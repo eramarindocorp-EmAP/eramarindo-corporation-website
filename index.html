@@ -180,6 +180,27 @@
       .hero { min-height: 550px; padding-top: 85px; }
       section { padding: 65px 7%; }
     }
+
+
+    /* ERAMARINDO DAY / NIGHT DESIGN SYSTEM */
+    :root { color-scheme: dark; --page:#090f19; --surface:#111c2b; --surface2:#172437; --text:#f4f7fb; --subtext:#c1cad6; --line:rgba(198,164,92,.24); }
+    body, header, section, .portfolio, .item, footer { transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
+    body[data-theme="light"] { color-scheme:light; --page:#f5f7fa; --surface:#ffffff; --surface2:#edf2f7; --text:#14243a; --subtext:#53647a; --line:#dce4ed; background:var(--page); color:var(--text); }
+    body[data-theme="light"] header { background:rgba(255,255,255,.96); border-bottom-color:#d9e2ec; }
+    body[data-theme="light"] nav a { color:#263b54; }
+    body[data-theme="light"] .hero { background:linear-gradient(100deg,rgba(245,247,250,.97),rgba(245,247,250,.86)),radial-gradient(circle at 80% 35%,#d8c69c,#f5f7fa 62%); }
+    body[data-theme="light"] .hero p, body[data-theme="light"] .intro { color:#53647a; }
+    body[data-theme="light"] .portfolio { background:#eaf0f6; }
+    body[data-theme="light"] .item { background:#fff; border-color:#d8e1eb; }
+    body[data-theme="light"] .item p, body[data-theme="light"] footer { color:#607086; }
+    body[data-theme="light"] footer { border-top-color:#d8e1eb; }
+    body[data-theme="light"] .cta { color:#87651f; border-color:#b38b3f; }
+    body[data-theme="light"] .cta:hover { background:#c6a45c; color:#101827; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--gold); border-radius:999px; padding:9px 13px; background:transparent; color:var(--gold); font:700 11px Arial,sans-serif; letter-spacing:.7px; cursor:pointer; white-space:nowrap; }
+    .theme-toggle:hover { background:rgba(198,164,92,.13); }
+    body[data-theme="light"] .theme-toggle { color:#765718; border-color:#b38b3f; }
+    .theme-toggle:focus-visible { outline:3px solid #22c8e8; outline-offset:3px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
   </style>
 </head>
 
@@ -193,6 +214,7 @@
       <a href="#governance">Governance</a>
       <a href="learning/financial-governance/">Learning Center</a>
       <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☀ <span>DAY MODE</span></button>
     </nav>
   </header>
 
@@ -314,8 +336,28 @@
   </footer>
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+  <script>
+    (function(){
+      const key='emap-theme';
+      const saved=localStorage.getItem(key);
+      const preferred=window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      const initial=saved || preferred;
+      document.body.dataset.theme=initial;
+      const btn=document.getElementById('themeToggle');
+      function paint(theme){
+        document.body.dataset.theme=theme;
+        btn.setAttribute('aria-pressed',String(theme==='light'));
+        btn.innerHTML=theme==='light'?'☾ <span> NIGHT MODE</span>':'☀ <span> DAY MODE</span>';
+        btn.setAttribute('aria-label',theme==='light'?'Switch to night mode':'Switch to day mode');
+      }
+      paint(initial);
+      btn.addEventListener('click',function(){
+        const next=document.body.dataset.theme==='dark'?'light':'dark';
+        localStorage.setItem(key,next); paint(next);
+      });
+    })();
+</script>
 </body>
 </html>
