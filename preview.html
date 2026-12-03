@@ -180,6 +180,22 @@
       .hero { min-height: 550px; padding-top: 85px; }
       section { padding: 65px 7%; }
     }
+
+    .access-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+    .access-card{display:block;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);transition:transform .2s,border-color .2s}
+    .access-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+    .access-card strong{display:block;color:var(--gold);font-size:17px;margin-bottom:8px}
+    .access-card span{display:block;color:var(--subtext);font-size:13px}
+    .contact-form{max-width:850px;margin-top:30px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .contact-form label{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text);margin-bottom:6px}
+    .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);font:14px Arial,sans-serif}
+    .contact-form textarea{min-height:130px;resize:vertical}
+    .contact-form .full{grid-column:1/-1}
+    .contact-form .consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--subtext)}
+    .contact-form .consent input{width:auto;margin-top:3px}
+    .contact-form button{padding:13px 18px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#111827;font-weight:800;letter-spacing:.5px;cursor:pointer}
+    .form-note{font-size:12px;color:var(--subtext);line-height:1.5}
+    @media(max-width:650px){.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}}
   </style>
 </head>
 
@@ -191,7 +207,7 @@
       <a href="#business">Business</a>
       <a href="#investment">Investment</a>
       <a href="#governance">Governance</a>
-      <a href="#contact">Contact</a>
+      <a href="#access">Digital Access</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -288,20 +304,31 @@
       </div>
     </section>
 
+
+    <section id="access" class="portfolio">
+      <div class="section-label">Digital Access</div>
+      <h2>Explore Eramarindo Learning & Knowledge</h2>
+      <p class="intro">Pilih layanan digital yang ingin Anda akses. Setiap halaman menyediakan pilihan Day dan Night Mode.</p>
+      <div class="access-grid">
+        <a class="access-card" href="learning/financial-governance/"><strong>Financial Governance</strong><span>Flashcards, finance management knowledge and assessment</span></a>
+        <a class="access-card" href="learning/yesaya-61-ebook/"><strong>Yesaya 61 Digital Book</strong><span>Spiritual and corporate character foundation</span></a>
+      </div>
+    </section>
+
     <section id="contact">
-      <div class="section-label">Connect With Us</div>
+      <div class="section-label">Contact Us</div>
       <h2>Let's Build Strategic Partnerships</h2>
-      <p class="intro">
-        For corporate enquiries, investment discussions, and
-        strategic collaboration, please contact our corporate office.
-      </p>
-      <p style="margin-top:25px;color:#c6a45c;">
-        PT. ERAMARINDO ANUGERAH PRATAMA
-      </p>
-      <p style="color:#aaa;font-size:13px;">
-        Official corporate contact details will be published
-        after verification.
-      </p>
+      <p class="intro">For corporate enquiries, investment discussions, institutional cooperation, and strategic collaboration, please send us a message using the form below.</p>
+      <form class="contact-form" id="corporateContactForm">
+        <div><label for="contactName">Full Name *</label><input id="contactName" name="name" autocomplete="name" required maxlength="120" placeholder="Your full name"></div>
+        <div><label for="contactEmail">Email Address *</label><input id="contactEmail" type="email" name="email" autocomplete="email" required maxlength="160" placeholder="name@company.com"></div>
+        <div><label for="contactOrg">Organization / Company</label><input id="contactOrg" name="organization" autocomplete="organization" maxlength="160" placeholder="Company or institution"></div>
+        <div><label for="contactTopic">Enquiry Type *</label><select id="contactTopic" name="topic" required><option value="">Select an enquiry type</option><option>Corporate Partnership</option><option>Investment & Project Enquiry</option><option>Business Collaboration</option><option>Media & General Enquiry</option><option>Learning Center Support</option></select></div>
+        <div class="full"><label for="contactMessage">Message *</label><textarea id="contactMessage" name="message" required maxlength="5000" placeholder="How can Eramarindo assist you?"></textarea></div>
+        <label class="full consent"><input type="checkbox" name="consent" required><span>I agree that the information provided may be used to respond to this enquiry. *</span></label>
+        <div class="full"><button type="submit">Prepare Email Enquiry</button><p class="form-note" style="margin-top:10px">Selecting submit opens your email application with the message prepared for eramarindocorp@gmail.com. This static website does not store or transmit form submissions to a server.</p></div>
+      </form>
+      <p style="margin-top:25px;color:#c6a45c;">PT. ERAMARINDO ANUGERAH PRATAMA</p>
     </section>
   </main>
 
