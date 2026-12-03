@@ -21,13 +21,59 @@ button.primary{background:var(--blue);color:white}button.gold{background:var(--g
 .quiz-option{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer}.quiz-option:hover{border-color:var(--blue)}
 footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.card{min-height:210px}}
+
+
+/* ERAMARINDO DAY / NIGHT DESIGN SYSTEM — Learning Center */
+:root{color-scheme:light}
+body,header,.stat,.panel,.card,.quiz-option,footer{transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+.theme-toggle{position:absolute;right:max(5vw,20px);top:24px;border:1px solid rgba(216,180,107,.8);border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.08);color:#f4d99b;font-weight:700;font-size:11px;letter-spacing:.7px;cursor:pointer}
+.theme-toggle:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+body[data-theme="dark"]{color-scheme:dark;--paper:#091321;--ink:#e8eef6;--muted:#a6b4c6;--line:#29384b;background:var(--paper);color:var(--ink)}
+body[data-theme="dark"] header{background:linear-gradient(120deg,#050d19,#102b4d)}
+body[data-theme="dark"] .stat,body[data-theme="dark"] .panel{background:#111e2e;border-color:var(--line);box-shadow:0 8px 26px #0003}
+body[data-theme="dark"] .stat b,body[data-theme="dark"] .panel h2,body[data-theme="dark"] .card h3{color:#f0f5fb}
+body[data-theme="dark"] .card{background:linear-gradient(145deg,#17263a,#111d2c);border-color:#34445a}
+body[data-theme="dark"] .card p{color:#d5dfeb}
+body[data-theme="dark"] .toolbar button,body[data-theme="dark"] .actions button{background:#26364b;color:#eaf1f8}
+body[data-theme="dark"] button.primary{background:#1679e8;color:white}
+body[data-theme="dark"] button.gold{background:var(--gold);color:#18283c}
+body[data-theme="dark"] .progress{background:#29384b}
+body[data-theme="dark"] .quiz-option{background:#17263a;border-color:#34445a;color:#eaf1f8}
+body[data-theme="dark"] .quiz-option:hover{border-color:var(--cyan)}
+body[data-theme="dark"] footer{color:#9eafc3}
+@media(max-width:600px){.theme-toggle{top:18px;right:18px;padding:8px 10px}header{padding-top:62px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
 </style></head>
-<body><header><div class="brand">ERAMARINDO CORPORATION • EmAP</div><h1>Financial Governance<br>& Finance Management</h1><p>Learning Center • Flashcard & Assessment • White Orchid Culture • Golden RE People • 4SBO • AVODAH</p></header>
+<body><header><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☾ NIGHT MODE</button><div class="brand">ERAMARINDO CORPORATION • EmAP</div><h1>Financial Governance<br>& Finance Management</h1><p>Learning Center • Flashcard & Assessment • White Orchid Culture • Golden RE People • 4SBO • AVODAH</p></header>
 <main><div class="stats"><div class="stat"><b id="total">32</b><span>Kartu pembelajaran pada edisi ini</span></div><div class="stat"><b id="position">1 / 32</b><span>Posisi belajar</span></div><div class="stat"><b id="score">0</b><span>Jawaban benar pada sesi kuis</span></div></div>
 <div class="toolbar"><button class="primary" id="studyBtn">Mode Flashcard</button><button id="quizBtn">Mode Kuis</button><button id="shuffleBtn">Acak Kartu</button><button id="resetBtn">Mulai Ulang</button></div>
 <section class="panel" id="study"><div class="meta"><span id="category">FINANCIAL GOVERNANCE</span><span id="counter">Kartu 1 dari 32</span></div><div class="progress"><i id="bar"></i></div><div class="card" id="flash" tabindex="0" role="button" aria-label="Balik kartu"><small id="side">PERTANYAAN • KLIK UNTUK MEMBALIK</small><h3 id="front"></h3><p id="back" hidden></p></div><div class="actions"><button id="prev">← Sebelumnya</button><button class="primary" id="flip">Lihat Jawaban</button><button id="next">Berikutnya →</button><button class="gold" id="known">Saya Paham ✓</button><button id="review">Perlu Diulang ↻</button></div><p class="muted" id="mark">Status kartu: belum ditandai. Penandaan berlaku pada sesi browser ini.</p></section>
 <section class="panel" id="quiz" hidden><div class="meta"><span>ASSESSMENT • PILIH SATU JAWABAN</span><span id="qcounter">Pertanyaan 1</span></div><div class="progress"><i id="qbar"></i></div><h2 id="question"></h2><div id="options"></div><p id="feedback" aria-live="polite"></p><div class="actions"><button class="primary" id="nextQ" disabled>Berikutnya →</button><button id="restartQ">Ulangi Kuis</button></div></section>
 <p class="muted" style="margin:16px 2px">Catatan: edisi web ini adalah paket belajar mandiri. Nilai dan status belajar tersimpan hanya selama sesi halaman aktif; belum tersinkron ke HRIS, Supabase, atau Trinity Learning Grid.</p></main><footer>© Eramarindo Corporation • Financial Governance Learning Center</footer>
+<script>
+
+(function(){
+ const key='emap-theme';
+ const saved=localStorage.getItem(key);
+ const preferred=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ const initial=saved||preferred;
+ document.body.dataset.theme=initial;
+ const btn=document.getElementById('themeToggle');
+ function paint(theme){
+   document.body.dataset.theme=theme;
+   btn.setAttribute('aria-pressed',String(theme==='dark'));
+   btn.textContent=theme==='dark'?'☀ DAY MODE':'☾ NIGHT MODE';
+   btn.setAttribute('aria-label',theme==='dark'?'Switch to day mode':'Switch to night mode');
+ }
+ paint(initial);
+ btn.addEventListener('click',function(){
+   const next=document.body.dataset.theme==='dark'?'light':'dark';
+   localStorage.setItem(key,next);paint(next);
+ });
+})();
+
+</script>
 <script>
 const cards=[
 ["Financial Governance","Apa tujuan utama Financial Governance?","Memastikan keuangan dikelola transparan, tertib, aman, dan bertanggung jawab."],
