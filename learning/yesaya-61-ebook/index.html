@@ -16,10 +16,25 @@ main{max-width:1020px;margin:auto;padding:0 22px 70px}.chapter{padding:66px 0 10
 .gallery{background:#0b2348;color:white;padding:54px 22px 60px;margin:65px calc(50% - 50vw) 0}.gallery-inner{max-width:1020px;margin:auto}.gallery h2{color:white}.gallery p{color:#c8d4e5}.gallery-img{width:100%;display:block;max-height:820px;object-fit:contain;object-position:top;border:1px solid #d5b36c55;border-radius:8px;background:#07172d}.caption{font:12px Arial,sans-serif;color:#c3d0e0;margin-top:10px}.notice{font:12px/1.5 Arial,sans-serif;color:#c5d2e3;border:1px solid #ffffff30;padding:14px;border-radius:7px;margin-top:22px}
 ul{padding-left:22px}li{margin:7px 0}.closing{background:#fff;border:1px solid #e5ddcb;border-radius:12px;padding:28px;margin-top:28px}.closing h2{margin-top:0}footer{background:#06172f;color:#c5d0df;padding:28px 22px;font:12px/1.7 Arial,sans-serif;text-align:center}footer strong{color:var(--gold)}
 @media(max-width:760px){.hero-inner{grid-template-columns:1fr}.book{width:min(75%,300px);grid-row:1}.hero{text-align:center}.motto{text-align:left}.actions{justify-content:center}.bar{align-items:flex-start;flex-direction:column}nav{gap:12px}.chapter{padding-top:48px}}
+
+/* Shared Eramarindo theme preference */
+.theme-toggle{border:1px solid var(--gold);border-radius:999px;padding:8px 12px;background:transparent;color:var(--gold);font:700 11px Arial,sans-serif;letter-spacing:.6px;cursor:pointer}
+body[data-theme="dark"]{color-scheme:dark;--paper:#0b1421;--ink:#e7edf5;--muted:#aebbd0;background:var(--paper);color:var(--ink)}
+body[data-theme="dark"] header{background:#071b39ed}
+body[data-theme="dark"] nav a{color:#e6edf8}
+body[data-theme="dark"] .chapter h2,body[data-theme="dark"] .card h3,body[data-theme="dark"] .event b,body[data-theme="dark"] .closing h2,body[data-theme="dark"] .closing p,body[data-theme="dark"] .chapter>p{color:#e5edf7}
+body[data-theme="dark"] .lead{color:#b8c6d8}
+body[data-theme="dark"] .card,body[data-theme="dark"] .closing{background:#142238;border-color:#30435d}
+body[data-theme="dark"] .card p{color:#c3cfdd}
+body[data-theme="dark"] .verse{background:#263449;color:#f0dfb7}
+body[data-theme="dark"] .event:before{border-color:#0b1421}
+body[data-theme="dark"] .gallery{background:#061225}
+body[data-theme="dark"] .kicker{color:#d5b36c}
+body[data-theme="dark"] .chapter ul{color:#d7e0eb}
 </style></head>
 <body>
-<header><div class="bar"><div class="brand">EmAP · ERAMARINDO CORPORATION</div><nav>
-<a href="#awal">Awal</a><a href="#perjalanan">Perjalanan</a><a href="#yesaya">Yesaya 61</a><a href="#pilar">7 Pilar</a><a href="#komitmen">Komitmen</a><a href="#galeri">Galeri</a>
+<header><div class="bar"><div class="brand">EmAP · ERAMARINDO CORPORATION</div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">☾ NIGHT MODE</button><nav>
+<a href="#awal">Awal</a><a href="#perjalanan">Perjalanan</a><a href="#yesaya">Yesaya 61</a><a href="#pilar">7 Pilar</a><a href="#komitmen">Komitmen</a><a href="#galeri">Galeri</a><a href="../../">Corporate Website</a><a href="../financial-governance/">Learning Center</a>
 </nav></div></header>
 <section class="hero" id="awal"><div class="hero-inner"><div>
 <div class="eyebrow">Official digital book · Reflection 2018–2026</div>
@@ -87,4 +102,4 @@ ul{padding-left:22px}li{margin:7px 0}.closing{background:#fff;border:1px solid #
 </section>
 </main>
 <footer><strong>ERAMARINDO CORPORATION</strong><br>Spiritual & Corporate Character Foundation · Digital Book Edition 1.0 · 2026<br>Dokumen refleksi untuk pembelajaran dan peninjauan internal; bukan pengganti kebijakan resmi perusahaan.</footer>
-</body></html>
+<script>(function(){const k='emap-theme',saved=localStorage.getItem(k),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';const b=document.getElementById('themeToggle');function set(t){document.body.dataset.theme=t;b.textContent=t==='dark'?'☀ DAY MODE':'☾ NIGHT MODE';b.setAttribute('aria-pressed',String(t==='dark'));}set(saved||pref);b.addEventListener('click',()=>{const n=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(k,n);set(n);});})();</script></body></html>
