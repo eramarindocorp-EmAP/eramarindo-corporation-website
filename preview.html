@@ -354,5 +354,28 @@ body[data-theme="light"] .theme-toggle{color:#765718;border-color:#b38b3f}
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
-<script>(function(){const k='emap-theme',saved=localStorage.getItem(k),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',b=document.getElementById('themeToggle');function set(t){document.body.dataset.theme=t;b.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';b.setAttribute('aria-pressed',String(t==='light'));}set(saved||pref);b.addEventListener('click',()=>{const n=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(k,n);set(n);});})();</script></body>
+<script>(function(){const k='emap-theme',saved=localStorage.getItem(k),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',b=document.getElementById('themeToggle');function set(t){document.body.dataset.theme=t;b.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';b.setAttribute('aria-pressed',String(t==='light'));}set(saved||pref);b.addEventListener('click',()=>{const n=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(k,n);set(n);});})();</script>
+<script>
+(function(){
+ const form=document.getElementById('corporateContactForm');
+ if(!form)return;
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const subject='Website enquiry — '+data.get('topic');
+  const body=[
+   'ERAMARINDO CORPORATION — WEBSITE ENQUIRY','',
+   'Name: '+data.get('name'),
+   'Email: '+data.get('email'),
+   'Organization: '+(data.get('organization')||'-'),
+   'Enquiry type: '+data.get('topic'),'',
+   'Message:',data.get('message'),'',
+   'Consent: '+(data.get('consent')?'Provided':'Not provided')
+  ].join('\n');
+  window.location.href='mailto:eramarindocorp@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ });
+})();
+</script>
+</body>
 </html>
