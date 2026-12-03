@@ -196,7 +196,20 @@
     .contact-form button{padding:13px 18px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#111827;font-weight:800;letter-spacing:.5px;cursor:pointer}
     .form-note{font-size:12px;color:var(--subtext);line-height:1.5}
     @media(max-width:650px){.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}}
-  </style>
+  
+:root{--page:#090b0d;--surface:#15191b;--surface2:#111518;--text:#f7f6f2;--subtext:#c6c6c6;--line:rgba(198,164,92,.3)}
+body[data-theme="light"]{--page:#f5f7fa;--surface:#fff;--surface2:#eaf0f6;--text:#14243a;--subtext:#53647a;--line:#dce4ed;background:var(--page);color:var(--text)}
+body[data-theme="light"] header{background:rgba(255,255,255,.96);border-bottom-color:#d9e2ec}
+body[data-theme="light"] nav a{color:#263b54}
+body[data-theme="light"] .hero{background:linear-gradient(100deg,rgba(245,247,250,.97),rgba(245,247,250,.86)),radial-gradient(circle at 80% 35%,#d8c69c,#f5f7fa 62%)}
+body[data-theme="light"] .hero p,body[data-theme="light"] .intro{color:#53647a}
+body[data-theme="light"] .portfolio{background:#eaf0f6}
+body[data-theme="light"] .item,body[data-theme="light"] .access-card,body[data-theme="light"] .contact-form{background:#fff;border-color:#d8e1eb}
+body[data-theme="light"] .item p,body[data-theme="light"] footer{color:#607086}
+body[data-theme="light"] footer{border-top-color:#d8e1eb}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold);font:700 11px Arial,sans-serif;cursor:pointer}
+body[data-theme="light"] .theme-toggle{color:#765718;border-color:#b38b3f}
+</style>
 </head>
 
 <body>
@@ -207,7 +220,7 @@
       <a href="#business">Business</a>
       <a href="#investment">Investment</a>
       <a href="#governance">Governance</a>
-      <a href="#access">Digital Access</a><a href="#contact">Contact</a>
+      <a href="#access">Digital Access</a><a href="#contact">Contact</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☀ DAY MODE</button>
     </nav>
   </header>
 
@@ -341,5 +354,5 @@
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
-</body>
+<script>(function(){const k='emap-theme',saved=localStorage.getItem(k),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',b=document.getElementById('themeToggle');function set(t){document.body.dataset.theme=t;b.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';b.setAttribute('aria-pressed',String(t==='light'));}set(saved||pref);b.addEventListener('click',()=>{const n=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(k,n);set(n);});})();</script></body>
 </html>
