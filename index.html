@@ -386,5 +386,28 @@
       });
     })();
 </script>
+
+<script>
+(function(){
+ const form=document.getElementById('corporateContactForm');
+ if(!form)return;
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const subject='Website enquiry — '+data.get('topic');
+  const body=[
+   'ERAMARINDO CORPORATION — WEBSITE ENQUIRY','',
+   'Name: '+data.get('name'),
+   'Email: '+data.get('email'),
+   'Organization: '+(data.get('organization')||'-'),
+   'Enquiry type: '+data.get('topic'),'',
+   'Message:',data.get('message'),'',
+   'Consent: '+(data.get('consent')?'Provided':'Not provided')
+  ].join('\n');
+  window.location.href='mailto:eramarindocorp@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ });
+})();
+</script>
 </body>
 </html>
