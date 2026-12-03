@@ -344,6 +344,10 @@
       <div class="section-label">Contact Us</div>
       <h2>Let's Build Strategic Partnerships</h2>
       <p class="intro">For corporate enquiries, investment discussions, institutional cooperation, and strategic collaboration, please send us a message using the form below.</p>
+      <div class="contact-details" style="display:flex;flex-wrap:wrap;gap:18px;margin:22px 0;color:var(--text,#14243a);font-size:14px">
+        <a href="mailto:eramarindo.operation@gmail.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px">✉ eramarindo.operation@gmail.com</a>
+        <a href="https://wa.me/6281268615469" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">☏ WhatsApp: +62 812-6861-5469</a>
+      </div>
       <form class="contact-form" id="corporateContactForm">
         <div><label for="contactName">Full Name *</label><input id="contactName" name="name" autocomplete="name" required maxlength="120" placeholder="Your full name"></div>
         <div><label for="contactEmail">Email Address *</label><input id="contactEmail" type="email" name="email" autocomplete="email" required maxlength="160" placeholder="name@company.com"></div>
@@ -351,7 +355,7 @@
         <div><label for="contactTopic">Enquiry Type *</label><select id="contactTopic" name="topic" required><option value="">Select an enquiry type</option><option>Corporate Partnership</option><option>Investment & Project Enquiry</option><option>Business Collaboration</option><option>Media & General Enquiry</option><option>Learning Center Support</option></select></div>
         <div class="full"><label for="contactMessage">Message *</label><textarea id="contactMessage" name="message" required maxlength="5000" placeholder="How can Eramarindo assist you?"></textarea></div>
         <label class="full consent"><input type="checkbox" name="consent" required><span>I agree that the information provided may be used to respond to this enquiry. *</span></label>
-        <div class="full"><button type="submit">Prepare Email Enquiry</button><p class="form-note" style="margin-top:10px">Selecting submit opens your email application with the message prepared for eramarindocorp@gmail.com. This static website does not store or transmit form submissions to a server.</p></div>
+        <div class="full"><button type="submit">Prepare Email Enquiry</button><p class="form-note" style="margin-top:10px">Selecting submit opens your email application with the message prepared for eramarindo.operation@gmail.com. This static website does not store or transmit form submissions to a server.</p></div>
       </form>
       <p style="margin-top:25px;color:#c6a45c;">PT. ERAMARINDO ANUGERAH PRATAMA</p>
     </section>
@@ -405,7 +409,7 @@
    'Message:',data.get('message'),'',
    'Consent: '+(data.get('consent')?'Provided':'Not provided')
   ].join('\n');
-  window.location.href='mailto:eramarindocorp@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  window.location.href='mailto:eramarindo.operation@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  });
 })();
 </script>
