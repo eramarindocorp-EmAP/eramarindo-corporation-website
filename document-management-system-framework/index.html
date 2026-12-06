@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eramarindo Corp Document Management System Framework — standar tata kelola dokumen seluruh Departemen dan Divisi.">
+<title>Document Management System Framework | Eramarindo Corp</title>
+<style>
+:root{--navy:#081c42;--blue:#125bb4;--gold:#c49128;--bg:#f4f6fa;--paper:#fff;--ink:#233047;--muted:#64748b;--line:#dce3ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Georgia,serif}
+header{background:linear-gradient(120deg,#061633,#123d78);color:#fff;padding:48px max(6vw,24px) 42px;border-bottom:5px solid var(--gold)}
+.brand{font:700 13px Arial,sans-serif;letter-spacing:3px;color:#e4c77d}.tag{font:700 12px Arial,sans-serif;letter-spacing:2px;color:#e4c77d}
+h1{font:700 clamp(34px,5vw,58px)/1.1 Arial,sans-serif;max-width:950px;margin:20px 0 14px}header p{max-width:800px;color:#dce7f7;font:17px/1.6 Arial,sans-serif}
+.layout{display:grid;grid-template-columns:290px minmax(0,900px);gap:28px;max-width:1450px;margin:30px auto;padding:0 22px}
+aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;font:13px/1.5 Arial,sans-serif}
+aside strong{display:block;color:var(--navy);font-size:15px;margin-bottom:10px}aside a{display:block;color:#31527e;text-decoration:none;padding:5px 0}aside a:hover{color:#9a6c13}
+main{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,58px);min-width:0}
+h2{font:700 28px/1.25 Arial,sans-serif;color:var(--navy);margin:42px 0 14px;border-bottom:2px solid #e7d6ad;padding-bottom:9px}
+h3{font:700 20px Arial,sans-serif;color:#17467f;margin:28px 0 10px}h4{font:700 16px Arial,sans-serif;color:#8a641d}
+p,li{font-size:16px}li{margin:5px 0}blockquote{border-left:4px solid var(--gold);padding:10px 20px;margin:20px 0;background:#fbf8f0;color:#4a3b1c;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.5 Arial,sans-serif;display:block;overflow-x:auto}th{background:var(--navy);color:#fff;text-align:left}td,th{padding:10px 12px;border:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#f7f9fc}
+code,pre{font-family:Consolas,monospace}pre{white-space:pre-wrap;background:#101e35;color:#e7efff;padding:18px;border-radius:9px;overflow:auto;font-size:13px}
+.meta{font:13px/1.6 Arial,sans-serif;color:var(--muted);background:#f6f8fb;padding:14px;border-radius:8px}
+.part{margin-top:55px;padding-top:10px}.note{background:#fff8e7;border:1px solid #ead39b;border-radius:9px;padding:15px}
+footer{background:#061633;color:#dce7f7;text-align:center;padding:30px;font:13px Arial,sans-serif;margin-top:35px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.controls button{background:transparent;border:1px solid #e4c77d;color:#f5d991;border-radius:25px;padding:9px 14px;cursor:pointer}
+body.light{--bg:#eaf0f6;--paper:#fff;--ink:#233047}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}main{padding:24px}header{padding:34px 24px}}
+@media print{body{background:#fff}header{padding:20px}aside,.controls{display:none}.layout{display:block;margin:0;padding:0}main{border:0;padding:0}h2{break-after:avoid}table,pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">ERAMARINDO CORP</div><div class="tag">ONE GATE • ONE STANDARD • ONE COMMAND</div>
+<h1>DOCUMENT MANAGEMENT SYSTEM FRAMEWORK</h1>
+<p>Standar Penyusunan, Pengendalian, Penggunaan, dan Implementasi Dokumen untuk Seluruh Departemen, Divisi, Bidang, dan Sub-Bidang Eramarindo Corp.</p>
+<div class="meta" style="background:#ffffff12;color:#e6edf8;max-width:700px">Corporate Standard • Kode: EMS-DMS-FRM-001 • Versi: 1.0 • Tahun: 2026 • Pemilik: Corporate Management System</div>
+<div class="controls"><button onclick="window.print()">Cetak / Simpan PDF</button><button onclick="document.body.classList.toggle('light')">Ubah Tampilan</button></div>
+</header>
+<div class="layout">
+<aside><strong>DAFTAR ISI</strong>
+<a href="#identitas">Identitas & Status Dokumen</a><a href="#pengantar">Kata Pengantar</a><a href="#pendahuluan">Pendahuluan</a><a href="#tujuan">Tujuan, Ruang Lingkup & Prinsip</a><a href="#arsitektur">Arsitektur Dokumen</a><a href="#keluarga">Document Family & Paket Unit</a><a href="#coding">Coding & Metadata</a><a href="#template">Template Standar</a><a href="#proses">Process & SOP Standard</a><a href="#raci">RACI & Authority</a><a href="#risiko">Risk, Control & KPI</a><a href="#lifecycle">Lifecycle & Version Control</a><a href="#akses">Classification & Access</a><a href="#record">Records & Retention</a><a href="#exception">Exception & Emergency</a><a href="#audit">Audit & Non-Conformity</a><a href="#kualitas">Quality Score & Maturity</a><a href="#digital">Trinity Command Center</a><a href="#implementasi">Roadmap 90 Hari</a><a href="#catatan">Catatan Penting</a><a href="#kesimpulan">Kesimpulan</a>
+</aside>
+<main>
+<section id="identitas"><h2>Identitas dan Status Dokumen</h2><table><tr><th>Elemen</th><th>Ketetapan</th></tr><tr><td>Nama</td><td>Eramarindo Corp — Document Management System Framework</td></tr><tr><td>Kode</td><td>EMS-DMS-FRM-001</td></tr><tr><td>Versi</td><td>1.0</td></tr><tr><td>Status publikasi</td><td>Framework / baseline standar; penerapan efektif mengikuti pengesahan pejabat berwenang</td></tr><tr><td>Pemilik</td><td>Corporate Management System / Document Control</td></tr><tr><td>Cakupan</td><td>Corporate, Departemen, Divisi, Bidang, Sub-Bidang, Fungsi, dan Process Owner</td></tr></table><p class="note"><b>Catatan governance:</b> Naskah ini merupakan framework standar yang disusun sebagai baseline. Kode, jabatan, threshold, periode retensi, dan approval yang membutuhkan keputusan korporasi harus ditetapkan melalui master data dan Delegation of Authority resmi sebelum diberlakukan.</p></section>
+
+<section id="pengantar"><h2>Kata Pengantar</h2>
+<p>Puji syukur kita panjatkan kepada Tuhan Yang Maha Esa atas penyertaan dan hikmat-Nya, sehingga penyusunan <b>Eramarindo Corp — Document Management System Framework</b> dapat dikembangkan sebagai salah satu fondasi penting dalam membangun tata kelola, sistem kerja, dan budaya organisasi yang terintegrasi.</p>
+<p>Sebuah organisasi yang ingin bertumbuh secara sehat, profesional, terukur, dan berkelanjutan membutuhkan lebih dari sekadar struktur organisasi dan sumber daya manusia. Organisasi membutuhkan sistem yang jelas, proses yang konsisten, kewenangan yang tegas, pengendalian yang dapat dibuktikan, serta pengetahuan yang terdokumentasi dengan baik.</p>
+<p>Karena itu, DMS Eramarindo Corp tidak dimaksudkan hanya sebagai sistem penyimpanan dokumen. Framework ini dirancang sebagai infrastruktur manajemen perusahaan yang menghubungkan kebijakan, proses, SOP, instruksi kerja, formulir, rekaman, KPI, risiko, pengendalian, audit, dan continuous improvement dalam satu arsitektur terpadu.</p>
+<blockquote>One Gate • One Standard • One Command.</blockquote>
+<p>Setiap proses harus memiliki pemilik, setiap dokumen memiliki standar, setiap kewenangan memiliki dasar, setiap aktivitas penting memiliki bukti, dan setiap hasil dapat diukur serta diperbaiki. Penerapannya membutuhkan komitmen seluruh pimpinan dan insan Eramarindo Corp.</p>
+<p>Dokumen yang baik bukanlah dokumen yang paling banyak. Dokumen yang baik adalah dokumen yang tepat, jelas, relevan, terkendali, dapat digunakan, dapat dibuktikan, dan memberikan nilai bagi organisasi.</p>
+<p><b>Ferdynand Marthing</b><br>Author — Eramarindo Corp</p></section>
+
+<section id="pendahuluan"><h2>Pendahuluan</h2>
+<h3>1. Latar Belakang</h3><p>Pertumbuhan organisasi tidak hanya ditentukan oleh sumber daya, modal, teknologi, atau luasnya kegiatan usaha. Keberlanjutan organisasi sangat ditentukan oleh kemampuan membangun sistem kerja yang terstruktur, konsisten, terdokumentasi, terkendali, dan dapat dikembangkan.</p>
+<p>Tanpa standar dokumentasi, organisasi berisiko menghadapi format berbeda, kode tidak seragam, ownership tidak jelas, SOP tidak sesuai praktik, dokumen usang masih digunakan, approval tidak tepat, bukti pelaksanaan hilang, dan pengetahuan terlalu bergantung pada individu.</p>
+<h3>2. Pengertian DMS</h3><p>Document Management System adalah kerangka tata kelola yang mengatur siklus hidup dokumen mulai dari perencanaan, penyusunan, review, verifikasi, persetujuan, penerbitan, penggunaan, pemantauan, revisi, penggantian, hingga pengarsipan dan pemusnahan yang sah.</p>
+<h3>3. Dasar Pemikiran</h3><p>Dokumen merupakan memori organisasi, standar kerja, sumber pengetahuan, alat pengendalian, bukti akuntabilitas, dan dasar pengambilan keputusan. DMS menyatukan komponen tersebut agar setiap unit bekerja dengan pola yang konsisten.</p></section>
+
+<section id="tujuan"><h2>Tujuan, Ruang Lingkup, dan Prinsip</h2>
+<h3>Tujuan</h3><ol><li>Menyeragamkan format dan struktur dokumen.</li><li>Menetapkan ownership, kewenangan, dan approval.</li><li>Menghubungkan dokumen dengan proses, RACI, KPI, risiko, dan audit.</li><li>Menjamin identifikasi, versi, klasifikasi, retensi, dan traceability.</li><li>Mendukung audit, knowledge management, dan digital transformation.</li><li>Menjadi fondasi integrasi Trinity Command Center.</li></ol>
+<h3>Ruang Lingkup</h3><p>Framework berlaku pada Corporate → Department → Division → Bidang → Sub-Bidang → Function → Process → Sub-Process → Activity → Task. Tidak setiap level harus menerbitkan semua jenis dokumen; kewajiban ditentukan oleh risiko, kompleksitas, materialitas, dan kebutuhan regulasi.</p>
+<h3>Prinsip</h3><blockquote>One Process • One Owner • One Standard • One Record • One Source of Truth.</blockquote>
+<ul><li>Dokumentasi proporsional terhadap risiko dan kebutuhan.</li><li>Dokumen harus dapat dilaksanakan, bukan hanya baik di atas kertas.</li><li>Dokumen aktif harus disahkan, terkendali, dan tersedia di sumber resmi.</li><li>Setiap perubahan material harus dinilai dampaknya.</li></ul></section>
+
+<section id="arsitektur"><h2>Arsitektur Hierarki Dokumen</h2><p>Eramarindo Corp menggunakan tujuh lapisan utama. Hierarki ini menghubungkan arah organisasi dengan bukti pelaksanaan.</p>
+<table><tr><th>Layer</th><th>Kategori</th><th>Fungsi</th></tr><tr><td>L0</td><td>Corporate Governance / Constitution</td><td>Fondasi, mandat, tata kelola, dan kewenangan tertinggi.</td></tr><tr><td>L1</td><td>Policy</td><td>Menentukan prinsip, arah, dan batas kebijakan.</td></tr><tr><td>L2</td><td>Management Manual</td><td>Menjelaskan sistem manajemen dan tata kelolanya.</td></tr><tr><td>L3</td><td>Process & Procedure</td><td>Menjelaskan alur proses, input, output, dan hubungan antar fungsi.</td></tr><tr><td>L4</td><td>SOP</td><td>Menetapkan tata cara standar pelaksanaan proses.</td></tr><tr><td>L5</td><td>Work Instruction</td><td>Memberikan instruksi teknis rinci.</td></tr><tr><td>L6</td><td>Form, Checklist & Record</td><td>Merekam dan membuktikan pelaksanaan.</td></tr></table>
+<pre>GOVERNANCE
+  ↓ POLICY
+  ↓ MANAGEMENT MANUAL
+  ↓ PROCESS / PROCEDURE
+  ↓ SOP
+  ↓ WORK INSTRUCTION
+  ↓ FORM / CHECKLIST / RECORD
+  ↓ KPI • RISK • CONTROL • AUDIT • IMPROVEMENT</pre>
+<p>Dokumen turunan tidak boleh bertentangan dengan dokumen yang lebih tinggi. Konflik harus diselesaikan melalui review dan harmonisasi resmi.</p></section>
+
+<section id="keluarga"><h2>Document Family & Paket Dokumen Unit</h2>
+<h3>Document Family</h3><p>Satu proses tidak cukup hanya memiliki SOP. Document Family menghubungkan policy, manual, process, SOP, WI, form, checklist, record, KPI, risk, audit, dan improvement.</p>
+<pre>POLICY → MANUAL → PROCESS → SOP → WI
+                           ├→ FORM / CHECKLIST
+                           └→ RECORD
+PROCESS → KPI / SLA
+PROCESS → RISK → CONTROL → EVIDENCE
+AUDIT → FINDING → CAPA → IMPROVEMENT</pre>
+<h3>Department Document Pack</h3><ol><li>Department Charter</li><li>Department Policy</li><li>Management Manual</li><li>Organization Structure</li><li>Job Description</li><li>Authority Matrix</li><li>RACI Matrix</li><li>Process Architecture</li><li>Process Register</li><li>SOP Register</li><li>SOP</li><li>Work Instruction</li><li>Form & Checklist Register</li><li>Forms & Templates</li><li>KPI & SLA Register</li><li>Risk Register</li><li>Control Register</li><li>Compliance Register</li><li>Training & Competency Matrix</li><li>Reporting Matrix</li><li>Audit Checklist</li><li>Records Register</li><li>CAPA Register</li><li>Lessons Learned</li><li>Improvement Register</li></ol>
+<h3>Division / Bidang / Sub-Bidang</h3><p>Unit di bawah Departemen menurunkan dokumen sesuai mandat dan prosesnya. Minimum yang harus jelas pada setiap unit adalah mandat, pemilik proses, RACI, process map, SOP/WI yang relevan, evidence, KPI, risiko, dan mekanisme eskalasi. Charter atau policy tingkat unit bersifat conditional sesuai kebutuhan.</p>
+<h3>Tier Dokumentasi</h3><table><tr><th>Tier</th><th>Karakteristik</th><th>Minimum Dokumen</th></tr><tr><td>Tier 1 — Critical</td><td>Strategis, material, legal, finansial, keselamatan, atau business continuity.</td><td>Policy/Manual, Process, SOP, WI, Form, Record, RACI, KPI, Risk, Control, Audit.</td></tr><tr><td>Tier 2 — Important</td><td>Berpengaruh pada operasi utama.</td><td>Process, SOP, Form, Record, KPI, Risk sesuai kebutuhan.</td></tr><tr><td>Tier 3 — Routine</td><td>Aktivitas rutin dengan risiko rendah.</td><td>WI atau Checklist dan Record sesuai kebutuhan.</td></tr></table></section>
+
+<section id="coding"><h2>Document Coding & Metadata Standard</h2>
+<h3>Format Kode</h3><pre>[TYPE]-[DEPARTMENT]-[FUNCTION]-[NUMBER]-[VERSION]
+Contoh: SOP-FIN-TRS-001-V1.0
+ERAMARINDO-SOP-FIN-TRS-001 (format identitas alternatif bila diwajibkan)</pre>
+<table><tr><th>Elemen</th><th>Contoh</th><th>Arti</th></tr><tr><td>TYPE</td><td>SOP</td><td>Jenis dokumen</td></tr><tr><td>DEPARTMENT</td><td>FIN</td><td>Departemen Finance</td></tr><tr><td>FUNCTION</td><td>TRS</td><td>Fungsi Treasury</td></tr><tr><td>NUMBER</td><td>001</td><td>Nomor urut</td></tr><tr><td>VERSION</td><td>V1.0</td><td>Versi dokumen</td></tr></table>
+<h3>Document Type Code</h3><table><tr><th>Kode</th><th>Jenis</th><th>Kode</th><th>Jenis</th></tr><tr><td>CG</td><td>Corporate Governance</td><td>POL</td><td>Policy</td></tr><tr><td>MAN</td><td>Manual</td><td>CHR</td><td>Charter</td></tr><tr><td>PROC</td><td>Process</td><td>SOP</td><td>Standard Operating Procedure</td></tr><tr><td>WI</td><td>Work Instruction</td><td>FRM</td><td>Form</td></tr><tr><td>TMP</td><td>Template</td><td>CHK</td><td>Checklist</td></tr><tr><td>REG</td><td>Register</td><td>MAT</td><td>Matrix</td></tr><tr><td>RPT</td><td>Report</td><td>REC</td><td>Record</td></tr><tr><td>PLN</td><td>Plan</td><td>RSK</td><td>Risk Document</td></tr><tr><td>KPI</td><td>KPI Document</td><td>AUD</td><td>Audit Document</td></tr><tr><td>CAPA</td><td>Corrective / Preventive Action</td><td>IMP</td><td>Improvement</td></tr></table>
+<h3>Department Master Code</h3><p>Contoh kode: CG Corporate Governance; BOD Board/Executive Office; FIN Finance; ACC Accounting; TAX Tax; TRS Treasury; HC Human Capital; IT Information Technology; LEG Legal; PRC Procurement; SCM Supply Chain Management; LOG Logistics; GA General Affairs; RSK Risk Management; QMS Quality Management; HSE Health, Safety & Environment; IAU Internal Audit; PMO Project Management Office; INV Investment; BDE Business Development; OPS Operations; ENG Engineering; AST Asset Management; FLT Fleet; MRS Marine & Shipping; AGR Agribusiness; ENE Energy; FDE Food Estate; SEC Security; COM Corporate Communication; MKT Marketing; EDU Education; MED Medical & Clinic; WST Waste Management. Corporate Document Control memelihara master code agar tidak terjadi duplikasi.</p>
+<h3>Mandatory Metadata</h3><ul><li>Document ID dan Document Code</li><li>Document Title dan Document Type</li><li>Department, Division, Function, Process ID</li><li>Process Owner dan Document Owner</li><li>Reviewer, Approver, dan Authority</li><li>Version, Status, Classification, Criticality</li><li>Effective Date, Review Date, Retention Period</li><li>Related SOP, WI, Form, KPI, Risk, Control</li><li>Digital Location dan Revision History</li></ul></section>
+
+<section id="template"><h2>Template Standar Dokumen</h2>
+<h3>Document Control Header</h3><pre>ERAMARINDO CORP
+ONE GATE • ONE STANDARD • ONE COMMAND
+
+Document Title:
+Document Code:
+Document Type:
+Department:
+Division / Function:
+Process ID:
+Process Owner:
+Document Owner:
+Version:
+Status:
+Classification:
+Criticality:
+Effective Date:
+Review Date:
+Retention Period:
+Related Documents:</pre>
+<h3>Standard Document Body</h3><ol><li>Purpose</li><li>Scope</li><li>Definitions</li><li>References</li><li>Organization & Responsibilities</li><li>Authority</li><li>RACI</li><li>Process Description</li><li>Procedure</li><li>Control Points</li><li>Risk & Control</li><li>KPI / SLA</li><li>Exception</li><li>Emergency</li><li>Records</li><li>Related Documents</li><li>Monitoring & Reporting</li><li>Audit</li><li>Continuous Improvement</li><li>Revision History</li></ol>
+<h3>Approval Block</h3><pre>PREPARED BY:
+CHECKED BY:
+REVIEWED BY:
+APPROVED BY:
+RELEASED BY:
+DATE / SIGNATURE / ELECTRONIC APPROVAL REFERENCE:</pre>
+<h3>Revision History</h3><table><tr><th>Version</th><th>Date</th><th>Change Description</th><th>Author</th><th>Approver</th></tr><tr><td>1.0</td><td>[Tanggal]</td><td>Initial Release</td><td>[Nama/Jabatan]</td><td>[Pejabat berwenang]</td></tr></table></section>
+
+<section id="proses"><h2>Process, SOP, Work Instruction & Form Standard</h2>
+<h3>Process Definition Sheet</h3><pre>PROCESS ID:
+PROCESS NAME:
+DEPARTMENT / DIVISION / BIDANG / SUB-BIDANG:
+PROCESS OWNER:
+PROCESS MANAGER:
+PURPOSE:
+SUPPLIER:
+INPUT:
+PROCESS STEPS:
+OUTPUT:
+CUSTOMER:
+RELATED SOP / WI / FORM:
+RELATED KPI / SLA:
+RELATED RISK / CONTROL:
+AUTHORITY:
+RECORD:
+SYSTEM:
+STATUS:</pre>
+<h3>SOP Standard</h3><p>SOP menjawab apa yang harus dilakukan, oleh siapa, kapan, dengan kontrol apa, dan bukti apa yang dihasilkan. Struktur SOP meliputi Document Control, Purpose, Scope, Definitions, References, Roles, Authority, RACI, Preconditions, Inputs, Procedure, Control Points, Risk & Control, KPI/SLA, Exception, Emergency, Records, Related Documents, Monitoring, Audit, dan Revision History.</p>
+<h3>Process Flow</h3><pre>START → INPUT → VALIDATION → AUTHORIZATION → EXECUTION
+      → VERIFICATION → APPROVAL → RECORDING → REPORTING
+      → CLOSURE → END
+
+EXCEPTION → ESCALATION → DECISION → CORRECTIVE ACTION
+          → RESUME / CLOSE</pre>
+<h3>Work Instruction</h3><p>WI digunakan untuk pekerjaan teknis terperinci. Isi minimum: Purpose, Scope, Responsibility, Equipment, System, Safety Requirement, Preparation, Step-by-Step Instruction, Quality Check, Troubleshooting, Output, dan Record.</p>
+<h3>Form & Checklist</h3><p>Form harus mengumpulkan data yang diperlukan untuk proses dan evidence, tanpa meminta informasi yang tidak relevan. Header form mencantumkan judul, kode, versi, tanggal berlaku, unit, proses, dan klasifikasi. Bagian isi mencantumkan identitas pengaju, tanggal, referensi, uraian, kuantitas/nilai bila relevan, lampiran, pemeriksa, penyetuju, dan catatan.</p></section>
+
+<section id="raci"><h2>RACI, Ownership & Authority Matrix</h2>
+<p><b>Document Owner</b> bertanggung jawab atas isi, validitas, review, revisi, dan version control dokumen. <b>Process Owner</b> bertanggung jawab atas efektivitas proses, KPI, risiko, kontrol, dan hasil proses. Satu orang dapat memegang dua peran jika ditetapkan secara resmi.</p>
+<table><tr><th>RACI</th><th>Arti</th><th>Tanggung Jawab</th></tr><tr><td>R — Responsible</td><td>Pelaksana</td><td>Melaksanakan aktivitas.</td></tr><tr><td>A — Accountable</td><td>Pemegang akuntabilitas akhir</td><td>Memastikan hasil dan keputusan; satu A harus jelas untuk aktivitas kritis.</td></tr><tr><td>C — Consulted</td><td>Dikonsultasikan</td><td>Memberi masukan sebelum keputusan.</td></tr><tr><td>I — Informed</td><td>Diberi informasi</td><td>Menerima informasi yang relevan.</td></tr></table>
+<h3>Approval Workflow</h3><pre>AUTHOR → DOCUMENT OWNER → FUNCTION REVIEW
+→ DEPARTMENT REVIEW → CONTROL REVIEW (LEGAL / RISK / QMS SESUAI KEBUTUHAN)
+→ AUTHORITY APPROVAL → DOCUMENT CONTROL → RELEASE → IMPLEMENTATION</pre>
+<p>Approval harus mengikuti Authority Matrix dan Delegation of Authority yang disahkan. Matriks generik dalam framework ini bukan pengganti threshold atau kewenangan finansial yang telah ditetapkan secara resmi.</p>
+<h3>Authority Threshold</h3><p>Threshold ditentukan berdasarkan nilai, risiko, materialitas, urgensi, dampak, kewajiban hukum, dan signifikansi strategis. Level operasional, manajemen, direktur, eksekutif, dan corporate authority hanya digunakan sesuai DoA yang berlaku.</p></section>
+
+<section id="risiko"><h2>Risk, Control, KPI & SLA Integration</h2>
+<h3>Risk Register Minimum</h3><table><tr><th>Field</th><th>Isi</th></tr><tr><td>Risk ID</td><td>Identitas unik risiko</td></tr><tr><td>Process ID</td><td>Proses terkait</td></tr><tr><td>Risk Description</td><td>Peristiwa risiko dan penyebab</td></tr><tr><td>Impact / Likelihood</td><td>Penilaian dampak dan kemungkinan sesuai metodologi perusahaan</td></tr><tr><td>Control ID / Description</td><td>Kontrol yang merespons risiko</td></tr><tr><td>Control Owner</td><td>Pemilik pelaksanaan kontrol</td></tr><tr><td>Evidence</td><td>Bukti kontrol dijalankan</td></tr><tr><td>Residual Risk</td><td>Risiko setelah kontrol</td></tr></table>
+<h3>Jenis Control</h3><ul><li><b>Preventive:</b> mencegah kesalahan atau kejadian.</li><li><b>Detective:</b> mendeteksi kesalahan atau kejadian.</li><li><b>Corrective:</b> memperbaiki kondisi yang terjadi.</li><li><b>Compensating:</b> kontrol alternatif ketika kontrol utama tidak tersedia.</li></ul>
+<h3>KPI Dictionary</h3><p>Setiap KPI mencantumkan KPI ID, nama, tujuan, formula, unit, target, frekuensi, data source, owner, reviewer, escalation threshold, dan process ID. Target harus ditetapkan berdasarkan baseline dan keputusan manajemen; contoh angka dalam materi bukan otomatis target korporasi.</p>
+<h3>Control Points</h3><ol><li>Input Validation</li><li>Authorization</li><li>Execution Control</li><li>Verification</li><li>Approval</li><li>Recording</li><li>Monitoring</li><li>Closure</li></ol></section>
+
+<section id="lifecycle"><h2>Document Lifecycle, Review & Version Control</h2>
+<pre>DRAFT → REVIEW → VERIFICATION → APPROVED → RELEASED → EFFECTIVE
+  ↓                                                  ↓
+REVISION ← REVIEW DUE ← MONITORING ← IMPLEMENTATION
+  ↓
+SUPERSEDED / OBSOLETE → ARCHIVE → DISPOSAL (AUTHORIZED)</pre>
+<table><tr><th>Kode</th><th>Status</th><th>Makna</th></tr><tr><td>DFT</td><td>Draft</td><td>Dalam penyusunan</td></tr><tr><td>REV</td><td>Review</td><td>Dalam peninjauan</td></tr><tr><td>VRF</td><td>Verification</td><td>Dalam verifikasi</td></tr><tr><td>APR</td><td>Approved</td><td>Disetujui</td></tr><tr><td>REL</td><td>Released</td><td>Diterbitkan</td></tr><tr><td>EFF</td><td>Effective</td><td>Berlaku</td></tr><tr><td>SUS</td><td>Suspended</td><td>Ditangguhkan</td></tr><tr><td>RVN</td><td>Revision</td><td>Dalam revisi</td></tr><tr><td>SSP</td><td>Superseded</td><td>Digantikan</td></tr><tr><td>OBS</td><td>Obsolete</td><td>Tidak berlaku</td></tr><tr><td>ARC</td><td>Archived</td><td>Diarsipkan</td></tr></table>
+<h3>Versioning</h3><p>Contoh konvensi: 1.0 untuk initial release; 1.1 dan 1.2 untuk revisi minor; 2.0 untuk perubahan mayor. Definisi minor/major harus konsisten dalam prosedur Document Control.</p>
+<h3>Review Cycle</h3><p>Contoh baseline: Corporate Policy dan Manual ditinjau tahunan; SOP kritis tahunan atau berbasis kejadian; SOP non-kritis dan WI maksimal 24 bulan; Emergency SOP 6–12 bulan. Jadwal final harus disesuaikan dengan risiko, hukum, kontrak, dan keputusan pemilik dokumen. Perubahan regulasi, organisasi, teknologi, sistem, proses, audit finding, insiden, dan risiko memicu event-based review.</p>
+<h3>Document Change Request</h3><p>DCR wajib mencatat nomor permintaan, kode dan versi dokumen, alasan, kondisi saat ini, usulan perubahan, dampak, risiko, proses/SOP/form terdampak, kebutuhan training, kebutuhan perubahan sistem, reviewer, approver, dan tanggal efektif.</p>
+<h3>Impact Assessment</h3><p>Evaluasi dampak terhadap organisasi, proses, people, system, finance, legal, risk, KPI, training, dan kebutuhan komunikasi.</p></section>
+
+<section id="akses"><h2>Classification & Access Control</h2>
+<table><tr><th>Level</th><th>Klasifikasi</th><th>Penggunaan</th></tr><tr><td>C0</td><td>Public</td><td>Dapat dipublikasikan.</td></tr><tr><td>C1</td><td>Internal</td><td>Untuk penggunaan internal.</td></tr><tr><td>C2</td><td>Confidential</td><td>Akses terbatas sesuai kebutuhan kerja.</td></tr><tr><td>C3</td><td>Restricted</td><td>Akses sangat terbatas dan terotorisasi.</td></tr><tr><td>C4</td><td>Highly Restricted</td><td>Informasi strategis/critical dengan kontrol paling ketat.</td></tr></table>
+<p>Akses menggunakan prinsip <b>Need to Know</b> dan <b>Role-Based Access Control</b>. Hak dapat dipisah menjadi View, Download, Print, Edit, Review, Approve, dan Admin. Dokumen finansial, legal, personal, keamanan, dan teknologi harus diberi perlindungan sesuai sensitivitasnya.</p>
+<h3>Controlled Copy</h3><p>Salinan cetak atau file lokal tidak otomatis menjadi dokumen resmi. Dokumen resmi harus diambil dari sumber yang ditetapkan. Salinan harus ditandai sebagai controlled atau uncontrolled sesuai kebijakan perusahaan.</p></section>
+
+<section id="record"><h2>Records, Retention & Disposal</h2>
+<p>Record adalah bukti bahwa proses telah dilaksanakan. Setiap record wajib memiliki Record Owner, klasifikasi, retention period, lokasi penyimpanan, otoritas akses, otoritas disposal, dan metode pemusnahan.</p>
+<pre>RECORD CREATED → ACTIVE STORAGE → RETENTION PERIOD
+→ LEGAL HOLD CHECK → AUTHORIZED DISPOSAL / ARCHIVE
+→ DISPOSAL RECORD</pre>
+<p>Retensi ditetapkan berdasarkan peraturan, kontrak, kebutuhan audit, pajak, legal, bisnis, dan kebijakan perusahaan. Tidak boleh memusnahkan record yang sedang terkena legal hold, audit, investigasi, sengketa, atau instruksi resmi. Pemusnahan harus disetujui dan memiliki bukti.</p></section>
+
+<section id="exception"><h2>Exception & Emergency Management</h2>
+<p>Normal condition mengikuti SOP. Exception adalah penyimpangan yang dapat dikendalikan dengan alasan, otoritas, mitigasi, dan bukti. Emergency memerlukan tindakan segera sesuai emergency authority, disertai dokumentasi dan post-event review.</p>
+<pre>NORMAL → SOP
+EXCEPTION → REASON → AUTHORITY → MITIGATION → RECORD
+EMERGENCY → EMERGENCY AUTHORITY → TEMPORARY ACTION
+→ DOCUMENTATION → RATIFICATION → POST-EVENT REVIEW</pre>
+<p>Contoh kategori exception: process deviation, missing document, system unavailable, approval unavailable, dan emergency operation. Kode exception final dikelola dalam master code. Tidak ada pengecualian yang membenarkan hilangnya audit trail.</p></section>
+
+<section id="audit"><h2>Audit, Non-Conformity & CAPA</h2>
+<h3>Audit Checklist</h3><ul><li>Document code valid.</li><li>Document Owner dan Process Owner ditetapkan.</li><li>Version, status, approval, effective date, dan review date valid.</li><li>SOP sesuai proses aktual.</li><li>RACI tersedia dan aktivitas kritis memiliki A.</li><li>Risk dan control terkait telah diidentifikasi.</li><li>KPI/SLA relevan ditetapkan.</li><li>Record menjadi evidence yang memadai.</li><li>Training dilakukan bila perubahan berdampak pada pekerjaan.</li><li>Salinan obsolete dikendalikan.</li></ul>
+<h3>Non-Conforming Document</h3><p>Dokumen dapat dinyatakan non-conforming bila tidak memiliki kode, owner, approval, versi, atau revision history; menggunakan template yang tidak resmi; tidak sesuai proses; bertentangan dengan policy; atau tidak dapat ditelusuri. Temuan dicatat, dinilai tingkat keparahannya, ditetapkan owner dan due date, lalu ditutup setelah verifikasi.</p>
+<h3>CAPA</h3><p>CAPA mencatat sumber temuan, tanggal, unit, proses, deskripsi, root cause, correction, corrective action, preventive action bila relevan, owner, due date, priority, status, verification, closure date, dan lessons learned.</p></section>
+
+<section id="kualitas"><h2>Document Quality Score & Maturity</h2>
+<h3>Document Governance Scorecard</h3><table><tr><th>Dimensi</th><th>Bobot</th></tr><tr><td>Completeness</td><td>20%</td></tr><tr><td>Standardization</td><td>15%</td></tr><tr><td>Approval</td><td>10%</td></tr><tr><td>Version Control</td><td>10%</td></tr><tr><td>Process Alignment</td><td>15%</td></tr><tr><td>Risk Integration</td><td>10%</td></tr><tr><td>KPI Integration</td><td>10%</td></tr><tr><td>Auditability</td><td>10%</td></tr><tr><th>Total</th><th>100%</th></tr></table>
+<p>Formula: DCS = jumlah skor tertimbang dari seluruh dimensi. Kategori contoh: 90–100 Excellent; 80–89 Controlled; 70–79 Improvement Required; di bawah 70 Corrective Action Required. Skala dan bobot perlu disahkan sebelum dipakai sebagai penilaian resmi.</p>
+<h3>Document Maturity</h3><ol><li><b>Level 1 — Ad Hoc:</b> dokumen belum terstruktur.</li><li><b>Level 2 — Documented:</b> dokumen tersedia, belum seragam.</li><li><b>Level 3 — Standardized:</b> format, kode, owner, approval terkendali.</li><li><b>Level 4 — Integrated:</b> terhubung dengan process, KPI, risk, dan audit.</li><li><b>Level 5 — Intelligent:</b> terintegrasi dengan workflow, analytics, alert, dan decision support.</li></ol>
+<p>Target baseline yang direkomendasikan: minimum Level 3 untuk seluruh fungsi; Level 4–5 untuk fungsi kritis, mengikuti kesiapan dan prioritas implementasi.</p></section>
+
+<section id="digital"><h2>Integrasi Trinity Command Center</h2>
+<p>Trinity Command Center menjadi target integrasi digital untuk menyediakan satu sumber dokumen resmi dan menghubungkan dokumen dengan proses serta kinerja.</p>
+<pre>TRINITY COMMAND CENTER
+├── Corporate Governance
+├── Corporate Policies
+├── Department Management Systems
+├── Process Library
+├── SOP Library
+├── Work Instructions
+├── Forms & Templates
+├── Records
+├── KPI & SLA
+├── Risk & Control
+├── Compliance & Audit
+└── Continuous Improvement</pre>
+<h3>Dashboard yang Direkomendasikan</h3><ul><li>Total documents dan active documents.</li><li>Documents under review dan due for review.</li><li>Overdue, obsolete, dan superseded documents.</li><li>Missing critical SOP, RACI, KPI, atau risk control.</li><li>Audit findings, CAPA status, dan maturity per Departemen.</li></ul>
+<h3>Search & Notification</h3><p>Pencarian dasar berdasarkan code, title, department, division; pencarian lanjutan berdasarkan owner, process, KPI, risk, status, version, classification, effective date, dan review date. Notifikasi dapat dikirim pada D-90, D-60, D-30, D-7, dan overdue sesuai konfigurasi.</p>
+<p>Dokumen yang melewati review date tidak otomatis obsolete. Dokumen harus ditinjau dan direvalidasi, direvisi, disupersede, atau diarsipkan melalui proses yang disahkan.</p></section>
+
+<section id="implementasi"><h2>Roadmap Implementasi 90 Hari</h2>
+<table><tr><th>Periode</th><th>Fase</th><th>Aktivitas Utama</th><th>Output</th></tr><tr><td>Hari 1–15</td><td>Inventory</td><td>Inventarisasi dokumen, SOP, form, register, dan sumber penyimpanan.</td><td>Master inventory.</td></tr><tr><td>Hari 16–30</td><td>Classification & Gap</td><td>Klasifikasi valid, obsolete, duplicate, missing, dan non-compliant.</td><td>Gap assessment.</td></tr><tr><td>Hari 31–45</td><td>Architecture</td><td>Process map, document family, ownership, RACI, dan prioritas.</td><td>Architecture baseline.</td></tr><tr><td>Hari 46–60</td><td>Standardization</td><td>Coding, template, metadata, approval workflow, master data.</td><td>Corporate template pack.</td></tr><tr><td>Hari 61–75</td><td>Development</td><td>Menyusun/revisi SOP, WI, form, control, dan register.</td><td>Draft document pack.</td></tr><tr><td>Hari 76–90</td><td>Implementation</td><td>Review, approval, release, training, digitalization, baseline audit.</td><td>Implementation report.</td></tr></table>
+<h3>Governance Implementasi</h3><p>Corporate Management System menetapkan standard dan mengoordinasikan implementasi. Department Head bertanggung jawab atas kesiapan unit. Process Owner memastikan proses dan kontrol. Document Owner menjaga dokumen. Document Control mengelola register, versi, publikasi, dan arsip. Internal Audit memberikan assurance secara independen sesuai mandatnya.</p></section>
+
+<section id="catatan"><h2>Catatan Penting</h2>
+<ol><li>Dokumen adalah bagian dari sistem manajemen, bukan sekadar administrasi.</li><li>Dokumentasi harus proporsional terhadap risiko, kompleksitas, materialitas, dan criticality.</li><li>Tidak boleh ada dokumen aktif tanpa Document Owner.</li><li>Setiap proses harus mempunyai Process Owner.</li><li>Setiap SOP harus terhubung dengan proses dan evidence yang relevan.</li><li>Gunakan satu standar kode dan master data korporasi.</li><li>Hanya dokumen yang disahkan dan berstatus berlaku yang menjadi standar kerja.</li><li>Dokumen obsolete ditarik dari penggunaan aktif, tetapi dipertahankan sesuai retention.</li><li>Approval mengikuti Authority Matrix dan Delegation of Authority resmi.</li><li>SOP harus mencerminkan proses yang benar-benar dapat dilaksanakan.</li><li>Kontrol harus memiliki evidence yang dapat diverifikasi.</li><li>Perubahan proses memicu Document Impact Assessment.</li><li>Informasi sensitif dilindungi dengan classification dan access control.</li><li>Salinan lokal/cetak tidak otomatis menjadi controlled copy.</li><li>Perubahan yang berdampak harus dikomunikasikan dan diikuti training sesuai kebutuhan.</li><li>Audit finding, incident, complaint, dan lessons learned menjadi masukan improvement.</li><li>Trinity Command Center menjadi target integrasi, bukan alasan mengabaikan kontrol dasar.</li><li>Exception dan emergency tetap membutuhkan otoritas, alasan, evidence, dan post-event review.</li><li>Standar lokal yang bertentangan harus diharmonisasi dan disahkan, bukan diubah sepihak.</li><li>Dokumen harus cukup, jelas, terkendali, dapat dilaksanakan, dan memberikan nilai.</li></ol>
+<div class="note"><b>Prinsip penutup:</b> Terlalu sedikit dokumentasi membuat organisasi kehilangan kontrol. Terlalu banyak dokumentasi membuat organisasi kehilangan kecepatan. Standar yang baik adalah dokumentasi yang tepat dan proporsional.</div></section>
+
+<section id="kesimpulan"><h2>Kesimpulan</h2>
+<p>Document Management System Framework Eramarindo Corp merupakan fondasi standar untuk membangun sistem dokumentasi perusahaan yang terstruktur, terkendali, terintegrasi, dapat ditelusuri, dan berkelanjutan di seluruh Departemen, Divisi, Bidang, dan Sub-Bidang.</p>
+<p>Dokumen bukan sekadar arsip administratif. Dokumen merupakan instrumen governance, standar operasional, sumber pengetahuan, alat pengendalian, bukti akuntabilitas, serta dasar pengukuran dan peningkatan kinerja organisasi.</p>
+<blockquote>Write the Standard. Follow the Standard. Measure the Result. Improve the System.</blockquote>
+<p>Dokumen menjadi memori organisasi. SOP menjadi standar tindakan. Record menjadi bukti. KPI menjadi ukuran keberhasilan. Risk & Control menjadi perlindungan. Audit menjadi verifikasi. Improvement menjadi jalan pertumbuhan.</p>
+<p>Keberhasilan framework tidak diukur dari banyaknya dokumen yang dibuat, tetapi dari apakah dokumen dipahami, digunakan, dikendalikan, menghasilkan evidence, mendukung keputusan, mengurangi risiko, meningkatkan kinerja, dan terus diperbaiki.</p>
+<h3>Pernyataan Akhir</h3><blockquote>ONE GATE • ONE STANDARD • ONE COMMAND<br>PEOPLE • PROCESS • DOCUMENT • DATA • CONTROL • PERFORMANCE • IMPROVEMENT</blockquote>
+<p><b>ERAMARINDO CORP</b><br>White Orchid From The East — Anggrek Putih Dari Timur</p></section>
+</main></div>
+<footer>© 2026 Eramarindo Corp · Document Management System Framework · Corporate Standard Reference</footer>
+</body></html>
