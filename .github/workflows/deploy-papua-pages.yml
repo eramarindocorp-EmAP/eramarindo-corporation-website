@@ -1,12 +1,9 @@
-name: Publish Papua Strategic Initiative to GitHub Pages
+name: Publish Eramarindo Corporate Website to GitHub Pages
 
 on:
   push:
     branches:
       - main
-    paths:
-      - "papua-strategic-initiative/**"
-      - ".github/workflows/deploy-papua-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "github-pages-papua"
+  group: github-pages-corporate
   cancel-in-progress: true
 
 jobs:
@@ -31,10 +28,16 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Assemble static corporate website
+        run: |
+          mkdir -p _site
+          cp index.html README.md preview.html _site/
+          cp -R integrated-holding learning papua-strategic-initiative _site/
+
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: papua-strategic-initiative
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
