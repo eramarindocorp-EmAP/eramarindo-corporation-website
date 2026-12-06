@@ -1,0 +1,365 @@
+openapi: 3.1.0
+info:
+  title: Eramarindo Oil & Gas Trinity Financial Command Center API
+  version: 1.0.0
+  description: >
+    Backend contract for portfolio, KPI monitoring, treasury workflow,
+    controlled document metadata and audit events. Production availability
+    requires a separately deployed backend and approved identity provider.
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: Placeholder only — replace after approved API deployment.
+security:
+  - bearerAuth: []
+tags:
+  - name: System
+  - name: Portfolio
+  - name: Monitoring
+  - name: Treasury
+  - name: Documents
+  - name: Audit
+paths:
+  /health:
+    get:
+      tags: [System]
+      security: []
+      summary: Service health and dependency readiness
+      responses:
+        '200':
+          description: Health response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /portfolio:
+    get:
+      tags: [Portfolio]
+      summary: Read authorized portfolio summary
+      parameters:
+        - $ref: '#/components/parameters/EntityId'
+      responses:
+        '200':
+          description: Portfolio summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioSummary'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /kpis:
+    get:
+      tags: [Monitoring]
+      summary: Query KPI observations with freshness and quality state
+      parameters:
+        - name: entity_id
+          in: query
+          schema: {type: string, format: uuid}
+        - name: asset_id
+          in: query
+          schema: {type: string, format: uuid}
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [validated, manual, delayed, stale, quarantined, demo]
+        - name: since
+          in: query
+          schema: {type: string, format: date-time}
+      responses:
+        '200':
+          description: KPI observations
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/KpiObservation'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /events/kpi:
+    post:
+      tags: [Monitoring]
+      summary: Ingest signed KPI event from an allow-listed source
+      description: Service-to-service only. Validate source identity, schema, timestamp, units and idempotency before persistence.
+      security:
+        - serviceBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/KpiEvent'}
+      responses:
+        '202': {description: Accepted for validation/processing}
+        '400': {description: Invalid event}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '409': {description: Duplicate event}
+  /treasury/positions:
+    get:
+      tags: [Treasury]
+      summary: Read cash positions for authorized entities
+      parameters:
+        - $ref: '#/components/parameters/EntityId'
+        - name: as_of
+          in: query
+          schema: {type: string, format: date}
+      responses:
+        '200':
+          description: Cash positions (masked account references)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/CashPosition'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /treasury/requests:
+    post:
+      tags: [Treasury]
+      summary: Create a treasury request (maker action only)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 16, maxLength: 128}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TreasuryRequestInput'}
+      responses:
+        '201':
+          description: Request created in draft/submitted state
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TreasuryRequest'}
+        '400': {description: Validation failure}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {description: Duplicate idempotency key}
+  /treasury/requests/{requestId}/decisions:
+    post:
+      tags: [Treasury]
+      summary: Record checker or approver decision
+      description: Server enforces maker-checker separation, approval limits, valid state transitions and audit event creation.
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ApprovalDecision'}
+      responses:
+        '200': {description: Decision recorded}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {description: Invalid state transition or segregation-of-duties violation}
+  /treasury/requests/{requestId}/release:
+    post:
+      tags: [Treasury]
+      summary: Release an approved payment instruction through a secured bank adapter
+      description: Disabled until bank integration, dual control, limits and formal authorization are approved.
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '202': {description: Accepted by approved bank adapter}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {description: Not approved, duplicate or release blocked}
+        '503': {description: Bank adapter not configured}
+  /documents:
+    get:
+      tags: [Documents]
+      summary: Search authorized document metadata
+      parameters:
+        - name: project_id
+          in: query
+          schema: {type: string, format: uuid}
+        - name: classification
+          in: query
+          schema:
+            type: string
+            enum: [public, internal, confidential, restricted]
+      responses:
+        '200':
+          description: Document metadata only; file bytes remain in private object storage
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/DocumentMetadata'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /documents/{documentId}/download-url:
+    post:
+      tags: [Documents]
+      summary: Issue short-lived, single-purpose signed download URL
+      parameters:
+        - name: documentId
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200': {description: Short-lived signed URL and expiry}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {description: Not found or not authorized}
+  /audit/events:
+    get:
+      tags: [Audit]
+      summary: Search audit events (auditor/authorized compliance role only)
+      parameters:
+        - name: resource_type
+          in: query
+          schema: {type: string}
+        - name: resource_id
+          in: query
+          schema: {type: string}
+        - name: from
+          in: query
+          schema: {type: string, format: date-time}
+        - name: to
+          in: query
+          schema: {type: string, format: date-time}
+      responses:
+        '200':
+          description: Audit event records
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/AuditEvent'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    EntityId:
+      name: entity_id
+      in: query
+      schema: {type: string, format: uuid}
+  responses:
+    Unauthorized:
+      description: Missing or invalid authentication
+    Forbidden:
+      description: Authenticated identity lacks permission or resource scope
+  schemas:
+    Health:
+      type: object
+      required: [status, timestamp]
+      properties:
+        status: {type: string, enum: [ok, degraded, unavailable]}
+        timestamp: {type: string, format: date-time}
+        dependencies:
+          type: object
+          additionalProperties: {type: string, enum: [ok, degraded, unavailable]}
+    PortfolioSummary:
+      type: object
+      properties:
+        entity_id: {type: string, format: uuid}
+        currency: {type: string, minLength: 3, maxLength: 3}
+        project_count: {type: integer, minimum: 0}
+        approved_capex: {type: number}
+        committed_capex: {type: number}
+        actual_capex: {type: number}
+        data_status: {type: string, enum: [live, delayed, stale, manual, demo]}
+        as_of: {type: string, format: date-time}
+    KpiObservation:
+      type: object
+      required: [kpi_code, value, unit, observed_at, received_at, quality_status, source_system]
+      properties:
+        kpi_code: {type: string}
+        value: {type: number}
+        unit: {type: string}
+        observed_at: {type: string, format: date-time}
+        received_at: {type: string, format: date-time}
+        quality_status: {type: string, enum: [validated, manual, delayed, stale, quarantined, demo]}
+        source_system: {type: string}
+        asset_id: {type: string, format: uuid}
+    KpiEvent:
+      type: object
+      required: [event_id, source_system, source_record_id, event_type, occurred_at, schema_version, kpi_code, value, unit]
+      properties:
+        event_id: {type: string, format: uuid}
+        source_system: {type: string}
+        source_record_id: {type: string}
+        event_type: {type: string}
+        occurred_at: {type: string, format: date-time}
+        schema_version: {type: string}
+        entity_id: {type: string, format: uuid}
+        asset_id: {type: string, format: uuid}
+        project_id: {type: string, format: uuid}
+        kpi_code: {type: string}
+        value: {type: number}
+        unit: {type: string}
+        correlation_id: {type: string, format: uuid}
+    CashPosition:
+      type: object
+      properties:
+        account_label: {type: string}
+        masked_account_ref: {type: string}
+        bank_name: {type: string}
+        value_date: {type: string, format: date}
+        balance: {type: number}
+        currency: {type: string}
+        reconciliation_status: {type: string, enum: [pending, matched, exception, manual]}
+    TreasuryRequestInput:
+      type: object
+      required: [entity_id, request_code, request_type, beneficiary_name, amount, currency, purpose]
+      properties:
+        entity_id: {type: string, format: uuid}
+        project_id: {type: string, format: uuid}
+        request_code: {type: string}
+        request_type: {type: string, enum: [payment, transfer, fx, facility_drawdown, other]}
+        beneficiary_name: {type: string}
+        beneficiary_ref_masked: {type: string}
+        amount: {type: number, exclusiveMinimum: 0}
+        currency: {type: string, minLength: 3, maxLength: 3}
+        purpose: {type: string}
+    TreasuryRequest:
+      allOf:
+        - $ref: '#/components/schemas/TreasuryRequestInput'
+        - type: object
+          properties:
+            id: {type: string, format: uuid}
+            status: {type: string}
+            created_at: {type: string, format: date-time}
+    ApprovalDecision:
+      type: object
+      required: [stage, decision]
+      properties:
+        stage: {type: string, enum: [checker, approver]}
+        decision: {type: string, enum: [approved, rejected]}
+        comment: {type: string, maxLength: 2000}
+    DocumentMetadata:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        document_code: {type: string}
+        title: {type: string}
+        revision: {type: string}
+        classification: {type: string, enum: [public, internal, confidential, restricted]}
+        status: {type: string}
+        effective_at: {type: string, format: date-time}
+        checksum_sha256: {type: string}
+    AuditEvent:
+      type: object
+      properties:
+        event_id: {type: string, format: uuid}
+        occurred_at: {type: string, format: date-time}
+        actor: {type: string}
+        action: {type: string}
+        resource_type: {type: string}
+        resource_id: {type: string}
+        outcome: {type: string, enum: [success, denied, failure]}
+        correlation_id: {type: string}
