@@ -17,9 +17,9 @@ Static strategy-profile microsite for all six provinces of Tanah Papua.
 
 ## Deployment
 - Static HTML; no build step or runtime environment variables required.
-- Vercel root directory: `papua-strategic-initiative`.
-- Intended Git branch: `papua-strategic-initiative-preview`.
-- Preview first; no Production promotion until reviewed and separately authorized.
+- Published as a subdirectory of the Eramarindo Corporation website through GitHub Pages.
+- Public path: `/papua-strategic-initiative/`.
+- Deployment is triggered by updates to the `main` branch through the repository's GitHub Actions workflow.
 
 ## Local preview
 Open `index.html` in a browser or run `python -m http.server 8080` from this directory.
