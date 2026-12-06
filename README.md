@@ -1,1 +1,34 @@
-# eramarindo-corporation-website
+# Eramarindo Corporation Website
+
+Public corporate website and static microsites for Eramarindo Corporation.
+
+## Website structure
+
+- `index.html` — Corporate homepage, business portfolio, strategic initiatives, governance, Integrated Holding entry point, Learning Center and Contact Us.
+- `integrated-holding/index.html` — Public overview of the Eramarindo Integrated Holding Framework and its nine-volume architecture.
+- `learning/financial-governance/` — Financial Governance Learning Center.
+- `learning/yesaya-61-ebook/` — Yesaya 61 digital book.
+- `papua-strategic-initiative/` — Papua Strategic Initiative public strategy profile, appendices and supporting files.
+- `preview.html` — Corporate website preview.
+
+## Publishing
+
+The site is published as a static website using **GitHub Pages and GitHub Actions**. The workflow assembles the public site into `_site` and deploys it from the `main` branch.
+
+No Vercel deployment or external browser automation is required for this repository.
+
+## Integrated Holding access boundary
+
+The Integrated Holding page is a public-facing overview. The detailed working Master Book remains in its separate private GitHub repository:
+
+https://github.com/eramarindocorp-EmAP/eramarindo-integrated-holding-master-book
+
+Only authorized GitHub collaborators can access the private repository. Do not place confidential registers, personal data, credentials, internal financial records or restricted working papers in this public website repository.
+
+## Local preview
+
+Open `index.html` in a browser, or run a local static server from the repository root:
+
+```bash
+python -m http.server 8080
+```
