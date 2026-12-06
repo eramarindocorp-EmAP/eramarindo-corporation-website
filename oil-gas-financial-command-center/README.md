@@ -29,3 +29,13 @@ Every investment must pass opportunity screening, feasibility, finance readiness
 ## Deployment path
 The page is intended for GitHub Pages at:
 `/eramarindo-corporation-website/oil-gas-financial-command-center/`
+
+## Backend foundation (committed)
+The `backend/` directory contains the next-stage implementation foundation:
+- `openapi.yaml` — API Gateway contract for portfolio, KPI, treasury, documents and audit.
+- `schema.sql` — PostgreSQL reference schema for access scopes, KPI observations, cash positions, maker-checker approvals, document metadata and audit events.
+- `RBAC.md` — proposed roles, permissions and segregation-of-duties policy.
+- `INTEGRATION.md` — real-time monitoring flow, secure integration boundaries, treasury, document controls and production go-live gates.
+- `.env.example` — variable-name template only; no credentials.
+
+These are design and source artifacts, not a deployed backend. GitHub Pages remains the static front end. A separate approved runtime, database, OIDC provider, private object store and authorized source-system integrations are required before live operations. Payment release endpoints must remain disabled until bank connectivity and formal dual-control authorization are implemented.
