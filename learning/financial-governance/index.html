@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="EmAP Financial Governance & Finance Management Learning Center">
-<title>EmAP | Financial Governance Learning Center</title>
+<title>EmAP | Financial Governance Learning Center</title><link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-logo.jpg">
 <style>
 :root{--navy:#061833;--blue:#1679e8;--cyan:#22c8e8;--gold:#d8b46b;--ink:#172840;--muted:#718198;--line:#e4ebf4;--paper:#f4f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}
@@ -44,8 +44,17 @@ body[data-theme="dark"] footer{color:#9eafc3}
 @media(max-width:600px){.theme-toggle{top:18px;right:18px;padding:8px 10px}header{padding-top:62px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
+
+/* Permanent EmAP corporate identity */
+.emap-site-logo{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#fff;border:1px solid #c6a45c;padding:1px;box-shadow:0 0 18px rgba(20,105,220,.2);flex:0 0 auto}
+.emap-brand-lockup{display:inline-flex!important;align-items:center!important;gap:11px!important;text-decoration:none!important}
+.emap-brand-lockup span{display:inline-block}
+.emap-brand-lockup small{display:block;font-size:9px;letter-spacing:.1em;color:#c6a45c;margin-top:3px}
+.emap-footer-signature{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 14px;font:700 10px Arial,sans-serif;letter-spacing:.15em;color:#c6a45c}
+.emap-footer-signature img{width:34px;height:34px;object-fit:cover;border-radius:50%;background:#fff}
+@media(max-width:640px){.emap-site-logo{width:40px;height:40px}}
 </style></head>
-<body><header><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☾ NIGHT MODE</button><div class="brand">ERAMARINDO CORPORATION • EmAP</div><div class="toolbar"><a href="../../">Corporate Website</a><a href="../yesaya-61-ebook/">Yesaya 61 Digital Book</a></div><h1>Financial Governance<br>& Finance Management</h1><p>Learning Center • Flashcard & Assessment • White Orchid Culture • Golden RE People • 4SBO • AVODAH</p></header>
+<body><header><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☾ NIGHT MODE</button><div class="brand emap-brand-lockup"><img class="emap-site-logo" src="/eramarindo-corporation-website/assets/emap-logo.jpg" alt="Official EmAP logo"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></div><div class="toolbar"><a href="../../">Corporate Website</a><a href="../yesaya-61-ebook/">Yesaya 61 Digital Book</a></div><h1>Financial Governance<br>& Finance Management</h1><p>Learning Center • Flashcard & Assessment • White Orchid Culture • Golden RE People • 4SBO • AVODAH</p></header>
 <main><div class="stats"><div class="stat"><b id="total">32</b><span>Kartu pembelajaran pada edisi ini</span></div><div class="stat"><b id="position">1 / 32</b><span>Posisi belajar</span></div><div class="stat"><b id="score">0</b><span>Jawaban benar pada sesi kuis</span></div></div>
 <div class="toolbar"><button class="primary" id="studyBtn">Mode Flashcard</button><button id="quizBtn">Mode Kuis</button><button id="shuffleBtn">Acak Kartu</button><button id="resetBtn">Mulai Ulang</button></div>
 <section class="panel" id="study"><div class="meta"><span id="category">FINANCIAL GOVERNANCE</span><span id="counter">Kartu 1 dari 32</span></div><div class="progress"><i id="bar"></i></div><div class="card" id="flash" tabindex="0" role="button" aria-label="Balik kartu"><small id="side">PERTANYAAN • KLIK UNTUK MEMBALIK</small><h3 id="front"></h3><p id="back" hidden></p></div><div class="actions"><button id="prev">← Sebelumnya</button><button class="primary" id="flip">Lihat Jawaban</button><button id="next">Berikutnya →</button><button class="gold" id="known">Saya Paham ✓</button><button id="review">Perlu Diulang ↻</button></div><p class="muted" id="mark">Status kartu: belum ditandai. Penandaan berlaku pada sesi browser ini.</p></section>
