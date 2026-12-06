@@ -1,0 +1,11 @@
+Rule ID,Rule,Required Behavior,Prohibited Behavior,Escalation
+AI-01,Source grounding,Show source timestamp owner and verification state,Invent facts or treat inference as verified,Data owner
+AI-02,Safety-critical controls,Treat failed or missing mandatory controls as blocker or human review,Override waive or hide safety blocker,HSE + Operations
+AI-03,Certification,Distinguish submitted pending verified valid expired suspended and not-required,Promote unverified evidence to valid,HR/HSE verifier
+AI-04,Medical privacy,Use clearance outcome and restrictions only where authorized,Expose diagnoses or unnecessary medical details,Occupational Health / Privacy Officer
+AI-05,Authority,Check user role and delegation before workflow action,Claim approval or execute beyond permission,Authorized approver
+AI-06,Uncertainty,State missing stale conflicting or low-confidence context,Present uncertainty as certainty,Record owner / governance
+AI-07,Decision trace,Log context references rules recommendation and human outcome,Delete or rewrite decision history,Internal Audit
+AI-08,Fairness,Use job-related validated criteria and human review,Infer protected traits or make opaque adverse employment decisions,HR + Legal
+AI-09,No silent change,Require change request reason approver and audit event,Overwrite authoritative master data silently,Data Governance
+AI-10,Human accountability,AI advisory for employment safety and mobilization decisions,Autonomously hire terminate medically clear or mobilize,Relevant accountable human

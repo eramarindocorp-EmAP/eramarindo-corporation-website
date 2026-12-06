@@ -1,0 +1,22 @@
+Field Group,Field Name,Definition,Data Type,Required,Authoritative Source,Owner,Sensitivity,Validation Rule
+Identity,employee_id,Unique non-reusable workforce identifier,String,Yes,HRIS / approved personnel register,HR,Confidential,Unique immutable
+Identity,employment_status,Current engagement status,Enum,Yes,HRIS / contract register,HR,Confidential,Controlled vocabulary
+Organization,business_unit_id,Business unit identifier,String,Yes,Approved organization register,HR / Corporate Secretariat,Internal,Must exist in org master
+Organization,department_id,Department identifier,String,Yes,Approved organization register,HR,Internal,Must exist in department master
+Position,position_id,Controlled position identifier,String,Yes,Approved position register,HR + Operations,Internal,Unique in position master
+Position,criticality,Role criticality classification,Enum,Yes,Approved risk/position assessment,Operations + HSE,Internal,Critical/High/Standard
+Assignment,project_id,Project identifier for assignment,String,Conditional,PMIS / approved project register,Project Controls,Internal,Must be active for current assignment
+Assignment,asset_id,Asset/site identifier,String,Conditional,Asset register,Asset Manager,Internal,Must exist in asset master
+Competency,competency_code,Controlled competency identifier,String,Conditional,Competency framework,HR + Technical Authority,Internal,Match role profile
+Competency,assessed_level,Verified competency level,Integer,Conditional,Assessment record,Technical Authority,Confidential,Approved scale assessor and date
+Certification,certification_id,Unique certification record identifier,String,Conditional,Issuer document + verification log,HR / HSE,Confidential,Issuer scope issue/expiry verification
+Certification,verification_status,Evidence verification state,Enum,Conditional,Issuer/authorized verifier,HR / HSE,Confidential,Unverified evidence cannot be VALID
+HSE,site_induction_status,Site-specific induction status,Enum,Conditional,HSE training system,HSE,Confidential,Current for applicable site
+HSE,medical_clearance_status,Fitness/clearance outcome only,Enum,Conditional,Authorized occupational health provider,Occupational Health,Highly restricted,Do not store diagnosis in general HR register
+Time,duty_hours_period,Duty hours within defined fatigue window,Decimal,Conditional,Roster/timekeeping system,Operations,Confidential,Window and local rules configured
+Time,rest_hours_period,Rest hours within defined fatigue window,Decimal,Conditional,Roster/timekeeping system,Operations,Confidential,Validate against approved fatigue policy
+Finance,cost_center_id,Approved workforce cost center,String,Conditional,ERP/Finance master,Finance,Internal,Must exist in finance master
+Governance,record_owner,Accountable owner for record quality,String,Yes,RACI / organization register,Data Owner,Internal,Must map to active role/person
+Governance,evidence_reference,Reference to controlled evidence object,String,Conditional,Document management system,Record Owner,Confidential,No verified status without evidence
+Governance,last_verified_at,Timestamp of last verification,Datetime,Conditional,System audit log,Record Owner,Internal,System-generated where possible
+Governance,approval_status,Approval state,Enum,Yes,Workflow engine,Approver,Internal,Draft/Submitted/Approved/Rejected/On Hold

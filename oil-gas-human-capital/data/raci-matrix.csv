@@ -1,0 +1,12 @@
+Process / Decision,Board,CEO,CHRO,COO / Asset Ops,HSE,CFO,CTO / Data,Legal / Compliance,Internal Audit
+Approve HC policy,A,R,R,C,C,C,C,C,I
+Approve organization & critical positions,A,R,R,C,I,I,I,C,I
+Maintain workforce master,I,I,A/R,C,C,I,C,C,I
+Define technical role competency,I,I,C,A/R,C,I,I,C,I
+Verify certification evidence,I,I,A/R,C,R,I,C,C,I
+Approve site-specific HSE controls,I,I,C,R,A,I,C,C,I
+Authorize mobilization,I,I,R,A,C / stop-work authority,I,I,C,I
+Approve workforce budget,A (per delegation),R,C,C,C,A/R,I,C,I
+Approve executive succession,A,R,R,C,I,I,I,C,I
+Approve AI/data governance,A,R,C,C,C,C,R,C,I
+Audit evidence and access,I,I,C,C,C,C,R,C,A/R

@@ -1,0 +1,9 @@
+Gate,Purpose,Entry Criteria,Exit Criteria,Accountable,Evidence Required,Failure State
+G0,Program charter & authority,Sponsor scope objectives owners,Charter RACI data authority and security class approved,CEO / Board delegate,Signed charter and decision record,HOLD
+G1,Baseline & data discovery,Source inventory and access approvals,Data inventory quality assessment gap register source owners,CHRO,Source inventory and signed data assessment,HOLD
+G2,Context/data architecture,G1 accepted and requirements captured,Data dictionary identifiers taxonomy context model reviewed,CTO / Data Governance,Architecture decision record,REWORK
+G3,Governance & control,G2 accepted and policy owners assigned,RACI approval evidence exception and audit process approved,CEO / Legal / CHRO,Approved policies and workflow maps,HOLD
+G4,AI context & guardrails,Authoritative sources and access model defined,Context policy retrieval controls tests human escalation approved,CTO + Legal + HSE,Guardrail spec and test evidence,NO AI RELEASE
+G5,Dashboard & integration,Data contracts security design and environments ready,Role views tested feeds alert routing and audit logs,CTO,Integration and security test reports,NO PILOT
+G6,UAT & operational validation,Pilot dataset trained testers scenarios approved,Critical tests pass defects resolved or accepted sign-offs obtained,Business Process Owners,Signed UAT and defect register,NO GO-LIVE
+G7,Go-live authorization,G0-G6 passed DR security and training complete,Formal go-live support rollback and monitoring active,CEO / Board delegate,Go-live checklist and signed authorization,NO GO-LIVE

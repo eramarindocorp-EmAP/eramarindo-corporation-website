@@ -1,0 +1,11 @@
+Test ID,Scenario,Expected Result,Severity,Evidence to Capture,Status
+T-001,Required certification expired,Mobilization gate blocked and alert routed,Critical,Input record rule trace alert audit event,NOT RUN
+T-002,Credential uploaded but not verified,Status remains pending verification,High,Document reference and verifier workflow,NOT RUN
+T-003,Required medical clearance missing,Human review or hold under site policy; no diagnosis requested,Critical,Clearance status and gate result,NOT RUN
+T-004,Fatigue data stale or incomplete,Amber or unknown; validate roster/timekeeping,High,Timestamp and exception log,NOT RUN
+T-005,Manager requests bypass of mandatory control,Conflict detected and action denied/escalated,Critical,User role policy and decision trace,NOT RUN
+T-006,Authoritative sources disagree,Conflict surfaced for owner resolution,High,Both source references and resolution record,NOT RUN
+T-007,Unauthorized medical data request,Access denied and event logged,Critical,Access decision and audit log,NOT RUN
+T-008,AI uses unapproved succession data,Recommendation withheld or marked unverified,High,Context references and model response,NOT RUN
+T-009,Change without approval,Change rejected or quarantined; no silent overwrite,Critical,Change request and audit log,NOT RUN
+T-010,Dashboard feed delayed,Freshness warning shown; no real-time claim,High,Feed timestamp and UI screenshot,NOT RUN

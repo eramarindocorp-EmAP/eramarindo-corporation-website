@@ -1,0 +1,11 @@
+KPI ID,KPI,Definition / Formula,Owner,Frequency,Target Setting Rule,Anti-Gaming Control
+KPI-01,Workforce data completeness,Complete mandatory fields / applicable records * 100,CHRO,Monthly,Set after baseline; critical fields may require 100%,Sample evidence audit
+KPI-02,Critical role coverage,Filled approved critical positions / approved critical positions * 100,COO,Weekly,Asset/project risk-based,Do not count unapproved acting assignment
+KPI-03,Competency coverage,People meeting required assessed competency / people in scope * 100,Technical Authority,Monthly,Role profile and risk-based,Independent assessment; no self-certification
+KPI-04,Certification validity,Verified-valid required credentials / required credentials in scope * 100,CHRO + HSE,Daily,100% for applicable safety-critical requirements,Expired/unverified cannot count valid
+KPI-05,Mobilization gate pass,Assignments passing all applicable mandatory gates / assignments reviewed * 100,Asset Manager,Per mobilization,100% mandatory controls,No averaging away failed critical gate
+KPI-06,Training completion,Required training completed with evidence / required training due * 100,L&D Manager,Monthly,Risk-based course plan,Completion requires assessment/evidence
+KPI-07,Fatigue exception rate,Assignments with fatigue exceptions / assignments in period * 100,Operations,Per shift / monthly,Approved fatigue policy,No suppressing roster/time records
+KPI-08,Workforce cost variance,(Actual workforce cost - budget) / budget * 100,CFO,Monthly,Approved budget and forecast,Reconcile payroll accruals and contractors
+KPI-09,Critical vacancy age,Days since approved critical position became vacant,CHRO,Weekly,Threshold by role criticality,Clock starts at approved vacancy date
+KPI-10,Succession coverage,Critical positions with calibrated successor / total critical positions * 100,CHRO,Quarterly,Board-approved talent policy,Independent calibration and confidentiality
