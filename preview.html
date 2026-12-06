@@ -1,384 +1,234 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eramarindo Corporation - Strategic Holding, Investment and Project Management Partner.">
-  <title>Eramarindo Corporation | Sovereign. Powerful. Global.</title>
-
-  <style>
-    :root {
-      --black: #090b0d;
-      --gold: #c6a45c;
-      --white: #f7f6f2;
-      --muted: #a9a9a9;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--black);
-      color: var(--white);
-      line-height: 1.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(9,11,13,.96);
-      border-bottom: 1px solid rgba(198,164,92,.3);
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--gold);
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    nav { display: flex; flex-wrap: wrap; gap: 22px; }
-
-    nav a {
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    nav a:hover { color: var(--gold); }
-
-    .hero {
-      min-height: 650px;
-      padding: 120px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        linear-gradient(90deg, rgba(9,11,13,.98), rgba(9,11,13,.72)),
-        radial-gradient(circle at 80% 35%, #51401f, #090b0d 60%);
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 900px;
-      margin: 22px 0;
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-    }
-
-    h1 span { color: var(--gold); }
-
-    .hero p {
-      max-width: 680px;
-      color: #d0d0d0;
-      font-size: 18px;
-    }
-
-    .cta {
-      display: inline-block;
-      width: fit-content;
-      margin-top: 35px;
-      padding: 13px 25px;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      letter-spacing: 1px;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-
-    .cta:hover { background: var(--gold); color: var(--black); }
-
-    section { padding: 85px 8%; }
-
-    .section-label {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-    }
-
-    h2 {
-      font-size: clamp(30px, 4vw, 46px);
-      margin: 12px 0 25px;
-      line-height: 1.2;
-    }
-
-    .intro { max-width: 850px; color: #c6c6c6; }
-
-    .portfolio {
-      background: #111518;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-top: 35px;
-    }
-
-    .item {
-      min-height: 155px;
-      padding: 25px;
-      border: 1px solid #343434;
-      background: #15191b;
-    }
-
-    .item h3 {
-      color: var(--gold);
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
-
-    .item p { color: var(--muted); font-size: 13px; }
-
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 25px;
-      margin-top: 30px;
-    }
-
-    .principles strong {
-      display: block;
-      color: var(--gold);
-      font-size: 20px;
-      letter-spacing: 1px;
-    }
-
-    footer {
-      padding: 35px 8%;
-      border-top: 1px solid #343434;
-      color: var(--muted);
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    @media (max-width: 700px) {
-      header { align-items: flex-start; flex-direction: column; }
-      nav { gap: 12px; }
-      .hero { min-height: 550px; padding-top: 85px; }
-      section { padding: 65px 7%; }
-    }
-
-    .access-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
-    .access-card{display:block;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);transition:transform .2s,border-color .2s}
-    .access-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-    .access-card strong{display:block;color:var(--gold);font-size:17px;margin-bottom:8px}
-    .access-card span{display:block;color:var(--subtext);font-size:13px}
-    .contact-form{max-width:850px;margin-top:30px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .contact-form label{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text);margin-bottom:6px}
-    .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);font:14px Arial,sans-serif}
-    .contact-form textarea{min-height:130px;resize:vertical}
-    .contact-form .full{grid-column:1/-1}
-    .contact-form .consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--subtext)}
-    .contact-form .consent input{width:auto;margin-top:3px}
-    .contact-form button{padding:13px 18px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#111827;font-weight:800;letter-spacing:.5px;cursor:pointer}
-    .form-note{font-size:12px;color:var(--subtext);line-height:1.5}
-    @media(max-width:650px){.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}}
-  
-:root{--page:#090b0d;--surface:#15191b;--surface2:#111518;--text:#f7f6f2;--subtext:#c6c6c6;--line:rgba(198,164,92,.3)}
-body[data-theme="light"]{--page:#f5f7fa;--surface:#fff;--surface2:#eaf0f6;--text:#14243a;--subtext:#53647a;--line:#dce4ed;background:var(--page);color:var(--text)}
-body[data-theme="light"] header{background:rgba(255,255,255,.96);border-bottom-color:#d9e2ec}
-body[data-theme="light"] nav a{color:#263b54}
-body[data-theme="light"] .hero{background:linear-gradient(100deg,rgba(245,247,250,.97),rgba(245,247,250,.86)),radial-gradient(circle at 80% 35%,#d8c69c,#f5f7fa 62%)}
-body[data-theme="light"] .hero p,body[data-theme="light"] .intro{color:#53647a}
-body[data-theme="light"] .portfolio{background:#eaf0f6}
-body[data-theme="light"] .item,body[data-theme="light"] .access-card,body[data-theme="light"] .contact-form{background:#fff;border-color:#d8e1eb}
-body[data-theme="light"] .item p,body[data-theme="light"] footer{color:#607086}
-body[data-theme="light"] footer{border-top-color:#d8e1eb}
-.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold);font:700 11px Arial,sans-serif;cursor:pointer}
-body[data-theme="light"] .theme-toggle{color:#765718;border-color:#b38b3f}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Corporation — strategic holding, investment management, integrated projects and long-term value creation.">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-logo.jpg">
+<title>Eramarindo Corporation | Sovereign. Powerful. Global.</title>
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--paper:#f4f6f8;--white:#f8f7f3;--ink:#14243a;--muted:#aeb9c7;--line:rgba(201,169,106,.28);--surface:#0e1c2e;--surface2:#14263d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--navy);color:var(--white);line-height:1.65;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(4,13,25,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,169,106,.25)}
+.header-inner{max-width:1440px;margin:auto;padding:13px clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand-lockup{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-logo{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--gold);box-shadow:0 0 22px rgba(30,133,255,.18)}
+.brand-copy strong{display:block;font:700 12px/1.3 Arial,sans-serif;letter-spacing:.17em;color:#f7f4eb}
+.brand-copy small{display:block;color:var(--gold2);font:10px/1.4 Arial,sans-serif;letter-spacing:.15em;margin-top:4px}
+.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,27px)}
+.nav-links a{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#d9e0e9;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold2)}
+.nav-links a.active{border-bottom:1px solid var(--gold);padding-bottom:8px}
+.theme-toggle,.menu-toggle{border:1px solid rgba(201,169,106,.7);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+.menu-toggle{display:none}
+.hero{min-height:760px;position:relative;display:flex;align-items:center;overflow:hidden;background:#06101f}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,20,.98) 0%,rgba(3,10,20,.88) 32%,rgba(3,10,20,.32) 72%,rgba(3,10,20,.12) 100%),linear-gradient(0deg,rgba(3,10,20,.85),transparent 45%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85') center 54%/cover no-repeat;transform:scale(1.015)}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 35%,rgba(201,169,106,.12),transparent 38%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:1440px;width:100%;margin:auto;padding:110px clamp(22px,6vw,92px) 155px}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hero h1{font:500 clamp(48px,7.4vw,100px)/.99 Georgia,'Times New Roman',serif;letter-spacing:-.045em;max-width:780px;margin:28px 0 25px;color:#f7f5f0}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-copy{max-width:600px;color:#d1d8e1;font-size:16px;line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 23px;border-radius:3px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#101b2a;border:1px solid var(--gold)}
+.btn-outline{border:1px solid rgba(231,210,166,.6);color:#fff;background:rgba(5,14,26,.25)}
+.hero-note{margin-top:68px;color:#9ba8b8;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.trust-strip{position:relative;z-index:2;max-width:1320px;margin:-74px auto 0;padding:0 22px}
+.trust-panel{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(8,20,36,.92);backdrop-filter:blur(18px);border:1px solid rgba(201,169,106,.25);border-radius:15px;box-shadow:0 24px 70px #0005;overflow:hidden}
+.trust-item{padding:27px 25px;border-right:1px solid rgba(201,169,106,.17)}
+.trust-item:last-child{border:0}
+.trust-item b{display:block;color:var(--gold2);font:600 15px Georgia,serif;margin-bottom:7px}
+.trust-item span{font-size:12px;color:#aeb9c7;line-height:1.6}
+section.content-section{padding:105px clamp(22px,7vw,100px);max-width:1500px;margin:auto}
+.section-kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.section-title{font:500 clamp(34px,4.7vw,58px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:16px 0 22px;color:var(--white);max-width:900px}
+.section-lead{max-width:850px;color:#b8c3d1;font-size:15px;line-height:1.9}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.editorial-card{padding:36px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border-radius:8px}
+.editorial-card h3{font:500 25px Georgia,serif;color:var(--gold2);margin-bottom:13px}
+.editorial-card p{color:#b9c4d1;font-size:13px;line-height:1.85}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.metric{padding:18px 15px;border-left:2px solid var(--gold);background:rgba(255,255,255,.035)}
+.metric b{display:block;color:var(--gold2);font:500 22px Georgia,serif}
+.metric span{font-size:10px;color:#9fabb9;letter-spacing:.07em}
+.section-dark{background:#09182b;border-top:1px solid rgba(201,169,106,.13);border-bottom:1px solid rgba(201,169,106,.13)}
+.sector-grid,.pillar-grid,.access-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:38px}
+.sector-card,.pillar-card,.access-card{min-height:190px;padding:25px 23px;border:1px solid rgba(201,169,106,.22);background:linear-gradient(145deg,#11243b,#0b192b);border-radius:6px;transition:transform .25s,border-color .25s,background .25s}
+.sector-card:hover,.pillar-card:hover,.access-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card-index{font-size:10px;color:var(--gold);letter-spacing:.2em}
+.sector-card h3,.pillar-card h3,.access-card h3{font:500 21px/1.2 Georgia,serif;color:#f3ead7;margin:18px 0 10px}
+.sector-card p,.pillar-card p,.access-card p{font-size:12px;color:#aeb9c7;line-height:1.75}
+.initiative-banner{margin-top:34px;padding:35px;border:1px solid rgba(201,169,106,.35);background:linear-gradient(110deg,rgba(201,169,106,.1),rgba(255,255,255,.02));display:flex;align-items:center;justify-content:space-between;gap:30px}
+.initiative-banner h3{font:500 28px Georgia,serif;color:var(--gold2);margin-bottom:9px}
+.initiative-banner p{font-size:13px;color:#bac4d0;max-width:750px}
+.principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.principle{padding-top:18px;border-top:1px solid var(--gold)}
+.principle b{display:block;font:500 23px Georgia,serif;color:var(--gold2);margin-bottom:8px}
+.principle p{font-size:12px;color:#aeb9c7}
+.contact-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;margin-top:35px}
+.contact-details{display:grid;gap:14px;margin-top:25px}
+.contact-details a{color:var(--gold2);font-size:14px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px;background:#0d1d31;border:1px solid rgba(201,169,106,.26);border-radius:8px}
+.contact-form label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d7dfeb;margin-bottom:7px}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:13px 14px;border:1px solid #34445a;border-radius:3px;background:#091627;color:#f6f3ec;outline:none;font-size:13px}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form .full{grid-column:1/-1}
+.contact-form .consent{display:flex;align-items:flex-start;gap:9px;font-size:11px;letter-spacing:0;text-transform:none;color:#aeb9c7}
+.contact-form .consent input{width:auto;margin-top:3px}
+.contact-form button{justify-self:start;padding:14px 20px;background:var(--gold);border:0;color:#101b2a;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.form-note{font-size:10px;color:#8997a9;line-height:1.6}
+.site-footer{padding:35px clamp(22px,7vw,100px);background:#040c17;border-top:1px solid rgba(201,169,106,.24);display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
+.footer-brand strong{display:block;font-size:10px;letter-spacing:.16em;color:var(--gold2)}
+.footer-brand small{display:block;font-size:10px;color:#8997a9;margin-top:3px}
+.footer-meta{font-size:10px;color:#8794a5}
+body[data-theme="light"]{color-scheme:light;background:#f3f5f8;color:var(--ink);--white:#17263b}
+body[data-theme="light"] .site-header{background:rgba(247,249,252,.94);border-color:#d8e0e9}
+body[data-theme="light"] .brand-copy strong{color:#13243a}
+body[data-theme="light"] .nav-links a{color:#35455a}
+body[data-theme="light"] .hero:before{background:linear-gradient(90deg,rgba(10,22,39,.9),rgba(10,22,39,.55) 52%,rgba(10,22,39,.18)),linear-gradient(0deg,rgba(10,22,39,.7),transparent 45%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85') center 54%/cover no-repeat}
+body[data-theme="light"] .section-title{color:#14243a}
+body[data-theme="light"] .section-lead{color:#53647a}
+body[data-theme="light"] .section-dark{background:#e8edf3;border-color:#d9e1e9}
+body[data-theme="light"] .editorial-card{background:#fff;border-color:#d5dee8}
+body[data-theme="light"] .editorial-card p,body[data-theme="light"] .principle p{color:#596a7e}
+body[data-theme="light"] .sector-card,body[data-theme="light"] .pillar-card,body[data-theme="light"] .access-card{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .sector-card h3,body[data-theme="light"] .pillar-card h3,body[data-theme="light"] .access-card h3{color:#162b45}
+body[data-theme="light"] .sector-card p,body[data-theme="light"] .pillar-card p,body[data-theme="light"] .access-card p{color:#5d6d80}
+body[data-theme="light"] .initiative-banner{background:#fff;border-color:#d6c49b}
+body[data-theme="light"] .initiative-banner p{color:#53647a}
+body[data-theme="light"] .principle p{color:#53647a}
+body[data-theme="light"] .contact-form{background:#fff;border-color:#d5dee8}
+body[data-theme="light"] .contact-form label{color:#293d55}
+body[data-theme="light"] .contact-form input,body[data-theme="light"] .contact-form select,body[data-theme="light"] .contact-form textarea{background:#f7f9fb;border-color:#d2dce7;color:#17263b}
+body[data-theme="light"] .contact-form .consent{color:#596a7e}
+body[data-theme="light"] .site-footer{background:#e7edf3;border-color:#d3dce6}
+body[data-theme="light"] .footer-brand strong{color:#233b57}
+body[data-theme="light"] .footer-meta{color:#5d6d80}
+@media(max-width:1080px){.nav-links{gap:12px}.nav-links a{font-size:10px}.sector-grid,.pillar-grid,.access-grid{grid-template-columns:repeat(2,1fr)}.trust-item{padding:22px 17px}}
+@media(max-width:760px){.header-inner{flex-wrap:wrap}.menu-toggle{display:inline-flex}.nav-links{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;padding:14px 0 7px}.nav-links.open{display:flex}.nav-links a{padding:8px 2px;font-size:11px}.theme-toggle{align-self:flex-start}.hero{min-height:680px}.hero-content{padding-top:90px;padding-bottom:130px}.hero h1{font-size:clamp(48px,12vw,72px)}.trust-strip{margin-top:-60px}.trust-panel{grid-template-columns:repeat(2,1fr)}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid rgba(201,169,106,.17)}.split,.contact-wrap{grid-template-columns:1fr;gap:28px}section.content-section{padding-top:75px;padding-bottom:75px}.principle-grid{grid-template-columns:repeat(2,1fr)}.initiative-banner{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.brand-logo{width:46px;height:46px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.sector-grid,.pillar-grid,.access-grid,.principle-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}.trust-item{padding:17px 14px}.trust-item b{font-size:13px}.trust-item span{font-size:10px}.hero-note{margin-top:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-  <header>
-    <a class="brand" href="#home">ERAMARINDO</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#business">Business</a>
-      <a href="#investment">Investment</a>
-      <a href="#governance">Governance</a>
-      <a href="#access">Digital Access</a><a href="#contact">Contact</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☀ DAY MODE</button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="eyebrow">Eramarindo Corporation</div>
-      <h1>Building Strategic Value.<br><span>Shaping the Future.</span></h1>
-      <p>
-        Strategic Holding, Investment & Fund Management,
-        and Project Management Partner supporting strategic
-        initiatives and long-term asset development.
-      </p>
-      <a class="cta" href="#about">Discover Eramarindo</a>
-    </section>
-
-    <section id="about">
-      <div class="section-label">Who We Are</div>
-      <h2>A Strategic Partner for Sustainable Growth</h2>
-      <p class="intro">
-        Eramarindo Corporation, under PT. Eramarindo Anugerah Pratama,
-        is positioned as an Indonesian holding company focused on
-        strategic partnerships, investment initiatives, project
-        management, and asset management. Our approach supports
-        the investment lifecycle — from opportunity origination
-        and feasibility through development, operations, and
-        long-term asset management.
-      </p>
-    </section>
-
-    <section class="portfolio" id="business">
-      <div class="section-label">Business Portfolio</div>
-      <h2>Integrated Business Sectors</h2>
-      <p class="intro">
-        An integrated portfolio framework designed to support
-        strategic opportunities across Indonesia's key sectors.
-      </p>
-
-      <div class="grid">
-        <article class="item">
-          <h3>Energy & Oil Gas</h3>
-          <p>Energy development and oil & gas strategic initiatives.</p>
-        </article>
-        <article class="item">
-          <h3>Mining & Minerals</h3>
-          <p>Mineral resources and responsible development opportunities.</p>
-        </article>
-        <article class="item">
-          <h3>Food Estate & Agro</h3>
-          <p>Agriculture, food systems, and integrated agribusiness.</p>
-        </article>
-        <article class="item">
-          <h3>EPCIC</h3>
-          <p>Engineering, procurement, construction, installation, and commissioning.</p>
-        </article>
-        <article class="item">
-          <h3>Logistics & Shipping</h3>
-          <p>Logistics infrastructure and maritime connectivity.</p>
-        </article>
-        <article class="item">
-          <h3>KEK & Property</h3>
-          <p>Special economic zones and strategic property development.</p>
-        </article>
-        <article class="item">
-          <h3>Digital & Command System</h3>
-          <p>Digital infrastructure, technology, and integrated systems.</p>
-        </article>
-        <article class="item">
-          <h3>Blue Economy</h3>
-          <p>Marine resources and sustainable ocean-based opportunities.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="investment">
-      <div class="section-label">Investment & Partnership</div>
-      <h2>Connecting Capital with Strategic Opportunities</h2>
-      <p class="intro">
-        We seek to facilitate strategic collaboration between
-        domestic and foreign investors, project owners, institutions,
-        and business partners. Each opportunity is subject to
-        feasibility assessment, due diligence, risk evaluation,
-        and applicable regulatory requirements.
-      </p>
-    </section>
-
-    <section id="governance" class="portfolio">
-      <div class="section-label">Our Principles</div>
-      <h2>Governance. Integrity. Execution.</h2>
-      <div class="principles">
-        <div><strong>Commitment</strong>Responsible commitment to agreed objectives.</div>
-        <div><strong>Excellent</strong>Professional standards and continuous improvement.</div>
-        <div><strong>Trusted</strong>Integrity, transparency, and accountability.</div>
-        <div><strong>Initiative</strong>Proactive thinking and responsible execution.</div>
-      </div>
-    </section>
-
-
-    <section id="access" class="portfolio">
-      <div class="section-label">Digital Access</div>
-      <h2>Explore Eramarindo Learning & Knowledge</h2>
-      <p class="intro">Pilih layanan digital yang ingin Anda akses. Setiap halaman menyediakan pilihan Day dan Night Mode.</p>
-      <div class="access-grid">
-        <a class="access-card" href="learning/financial-governance/"><strong>Financial Governance</strong><span>Flashcards, finance management knowledge and assessment</span></a>
-        <a class="access-card" href="learning/yesaya-61-ebook/"><strong>Yesaya 61 Digital Book</strong><span>Spiritual and corporate character foundation</span></a>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="section-label">Contact Us</div>
-      <h2>Let's Build Strategic Partnerships</h2>
-      <p class="intro">For corporate enquiries, investment discussions, institutional cooperation, and strategic collaboration, please send us a message using the form below.</p>
-      <div class="contact-details" style="display:flex;flex-wrap:wrap;gap:18px;margin:22px 0;color:var(--text,#14243a);font-size:14px">
-        <a href="mailto:eramarindo.operation@gmail.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px">✉ eramarindo.operation@gmail.com</a>
-        <a href="https://wa.me/6281268615469" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">☏ WhatsApp: +62 812-6861-5469</a>
-      </div>
-      <form class="contact-form" id="corporateContactForm">
-        <div><label for="contactName">Full Name *</label><input id="contactName" name="name" autocomplete="name" required maxlength="120" placeholder="Your full name"></div>
-        <div><label for="contactEmail">Email Address *</label><input id="contactEmail" type="email" name="email" autocomplete="email" required maxlength="160" placeholder="name@company.com"></div>
-        <div><label for="contactOrg">Organization / Company</label><input id="contactOrg" name="organization" autocomplete="organization" maxlength="160" placeholder="Company or institution"></div>
-        <div><label for="contactTopic">Enquiry Type *</label><select id="contactTopic" name="topic" required><option value="">Select an enquiry type</option><option>Corporate Partnership</option><option>Investment & Project Enquiry</option><option>Business Collaboration</option><option>Media & General Enquiry</option><option>Learning Center Support</option></select></div>
-        <div class="full"><label for="contactMessage">Message *</label><textarea id="contactMessage" name="message" required maxlength="5000" placeholder="How can Eramarindo assist you?"></textarea></div>
-        <label class="full consent"><input type="checkbox" name="consent" required><span>I agree that the information provided may be used to respond to this enquiry. *</span></label>
-        <div class="full"><button type="submit">Prepare Email Enquiry</button><p class="form-note" style="margin-top:10px">Selecting submit opens your email application with the message prepared for eramarindo.operation@gmail.com. This static website does not store or transmit form submissions to a server.</p></div>
-      </form>
-      <p style="margin-top:25px;color:#c6a45c;">PT. ERAMARINDO ANUGERAH PRATAMA</p>
-    </section>
-  </main>
-
-  <footer>
-    <span>© <span id="year"></span> Eramarindo Corporation. All rights reserved.</span>
-    <span>Sovereign – Powerful – Global</span>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-<script>(function(){const k='emap-theme',saved=localStorage.getItem(k),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',b=document.getElementById('themeToggle');function set(t){document.body.dataset.theme=t;b.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';b.setAttribute('aria-pressed',String(t==='light'));}set(saved||pref);b.addEventListener('click',()=>{const n=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(k,n);set(n);});})();</script>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand-lockup" href="#home" aria-label="Eramarindo Corporation home">
+   <img class="brand-logo" src="/eramarindo-corporation-website/assets/emap-logo.jpg" alt="Official EmAP logo">
+   <span class="brand-copy"><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">MENU ☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#business">Business</a><a href="#initiatives">Initiatives</a><a href="#governance">Governance</a><a href="#access">Insights</a><a href="#contact">Contact</a>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☀ DAY MODE</button>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Strategic Holding · Investment · Integrated Development</div>
+  <h1>Building Tomorrow's<br><em>Strategic Value, Today.</em></h1>
+  <p class="hero-copy">Eramarindo Corporation is an Indonesian strategic holding and investment management group focused on building partnerships, developing projects, and creating long-term value through disciplined governance and integrated execution.</p>
+  <div class="hero-actions"><a class="btn btn-gold" href="#business">Explore Our Business <span>↗</span></a><a class="btn btn-outline" href="#about">Discover Eramarindo <span>→</span></a></div>
+  <div class="hero-note">One Gate — One Standard — One Command &nbsp; · &nbsp; White Orchid From The East</div>
+ </div>
+</section>
+<div class="trust-strip"><div class="trust-panel">
+ <div class="trust-item"><b>Strategic Planning</b><span>Disciplined frameworks for sustainable long-term growth.</span></div>
+ <div class="trust-item"><b>Integrated Holding</b><span>One operating architecture across participating entities.</span></div>
+ <div class="trust-item"><b>Investment Management</b><span>Capital allocation guided by feasibility, risk and governance.</span></div>
+ <div class="trust-item"><b>Trusted Partnership</b><span>Collaboration built on integrity and accountability.</span></div>
+</div></div>
+<section class="content-section" id="about">
+ <div class="split">
+  <div><div class="section-kicker">Who We Are</div><h2 class="section-title">A strategic partner for sustainable growth.</h2><p class="section-lead">Eramarindo Corporation, under PT. Eramarindo Anugerah Pratama, is positioned as an Indonesian holding company focused on strategic partnerships, investment initiatives, project management, and asset management. Our approach supports the investment lifecycle — from opportunity origination and feasibility through development, operations, and long-term asset management.</p></div>
+  <div class="editorial-card"><h3>Our Corporate Philosophy</h3><p>Build with purpose. Govern with integrity. Execute with discipline. We bring people, capital, knowledge, and strategic opportunities into a coordinated framework for responsible and measurable progress.</p><div class="metric-row"><div class="metric"><b>01</b><span>ONE GATE</span></div><div class="metric"><b>01</b><span>ONE STANDARD</span></div><div class="metric"><b>01</b><span>ONE COMMAND</span></div></div></div>
+ </div>
+</section>
+<section class="section-dark" id="business"><div class="content-section">
+ <div class="section-kicker">Business Portfolio</div><h2 class="section-title">Integrated sectors. Shared strategic direction.</h2><p class="section-lead">A diversified portfolio framework designed to evaluate and develop opportunities across Indonesia's key sectors, subject to feasibility, regulatory compliance, risk review and approved investment decisions.</p>
+ <div class="sector-grid">
+  <article class="sector-card"><span class="card-index">01 / ENERGY</span><h3>Energy & Oil Gas</h3><p>Energy development, infrastructure and oil & gas strategic initiatives.</p></article>
+  <article class="sector-card"><span class="card-index">02 / RESOURCES</span><h3>Mining & Minerals</h3><p>Responsible mineral resources and value-chain development opportunities.</p></article>
+  <article class="sector-card"><span class="card-index">03 / FOOD SYSTEMS</span><h3>Food Estate & Agro</h3><p>Agriculture, food security and integrated agribusiness ecosystems.</p></article>
+  <article class="sector-card"><span class="card-index">04 / ENGINEERING</span><h3>EPCIC</h3><p>Engineering, procurement, construction, installation and commissioning.</p></article>
+  <article class="sector-card"><span class="card-index">05 / CONNECTIVITY</span><h3>Logistics & Shipping</h3><p>Maritime infrastructure, logistics and freight connectivity.</p></article>
+  <article class="sector-card"><span class="card-index">06 / PROPERTY</span><h3>KEK & Property</h3><p>Special economic zones and strategic property development.</p></article>
+  <article class="sector-card"><span class="card-index">07 / TECHNOLOGY</span><h3>Digital & Command Systems</h3><p>Digital infrastructure, enterprise systems and integrated command platforms.</p></article>
+  <article class="sector-card"><span class="card-index">08 / MARITIME</span><h3>Blue Economy</h3><p>Marine resources and sustainable ocean-based opportunities.</p></article>
+ </div>
+</div></section>
+<section class="content-section" id="initiatives">
+ <div class="section-kicker">Strategic Initiatives</div><h2 class="section-title">Long-term thinking. Responsible development.</h2><p class="section-lead">Our initiatives are developed through phased preparation, evidence-based assessment, meaningful stakeholder engagement, transparent decision gates and applicable legal safeguards.</p>
+ <div class="pillar-grid">
+  <article class="pillar-card"><span class="card-index">01 / PEOPLE</span><h3>Human Capital & Education</h3><p>Skills development, education access, workforce capability and local talent development.</p></article>
+  <article class="pillar-card"><span class="card-index">02 / PROSPERITY</span><h3>Food & Green Economy</h3><p>Integrated agribusiness, food systems and sustainable economic value creation.</p></article>
+  <article class="pillar-card"><span class="card-index">03 / INFRASTRUCTURE</span><h3>Strategic Infrastructure</h3><p>Feasibility-led infrastructure and connectivity development with safeguards.</p></article>
+  <article class="pillar-card"><span class="card-index">04 / INCLUSION</span><h3>Community Partnership</h3><p>Respectful engagement, inclusive livelihoods and responsible regional development.</p></article>
+ </div>
+ <div class="initiative-banner"><div><h3>Papua Strategic Initiative 2026–2045</h3><p>Executive summary of a long-term planning framework focused on human development, community livelihoods, Indigenous rights, peace, social cohesion and responsible investment. Current status: preparation, assessment and validation only.</p></div><a class="btn btn-outline" href="/eramarindo-corporation-website/papua-strategic-initiative/">Explore Executive Summary ↗</a></div>
+</section>
+<section class="section-dark" id="investment"><div class="content-section">
+ <div class="split"><div><div class="section-kicker">Investment & Partnership</div><h2 class="section-title">Connecting capital with strategic opportunities.</h2><p class="section-lead">We seek to facilitate strategic collaboration between domestic and foreign investors, project owners, institutions and business partners. Each opportunity is subject to feasibility assessment, due diligence, risk evaluation, governance review and applicable regulatory requirements.</p><a class="btn btn-gold" href="#contact" style="margin-top:28px">Start a Conversation →</a></div>
+ <div class="editorial-card"><h3>Responsible Investment Principles</h3><p>Capital discipline · Transparent decision-making · Risk-adjusted feasibility · Legal and regulatory compliance · Environmental and social safeguards · Measurable performance.</p></div></div>
+</div></section>
+<section class="content-section" id="governance">
+ <div class="section-kicker">Governance & Culture</div><h2 class="section-title">Integrity is the foundation of execution.</h2><p class="section-lead">Our governance principles support accountability, professional standards, risk awareness and a culture of responsible initiative across the corporate ecosystem.</p>
+ <div class="principle-grid">
+  <div class="principle"><b>Commitment</b><p>Responsible commitment to approved objectives and obligations.</p></div>
+  <div class="principle"><b>Excellence</b><p>Professional standards, learning and continuous improvement.</p></div>
+  <div class="principle"><b>Trust</b><p>Integrity, transparency, fairness and accountability.</p></div>
+  <div class="principle"><b>Initiative</b><p>Proactive thinking, disciplined ownership and responsible execution.</p></div>
+ </div>
+ <div class="initiative-banner"><div><h3>Integrated Holding Framework</h3><p>Explore the corporate operating architecture aligned around governance, capital discipline, people, processes, technology and performance.</p></div><a class="btn btn-outline" href="/eramarindo-corporation-website/integrated-holding/">View Framework ↗</a></div>
+</section>
+<section class="section-dark" id="access"><div class="content-section">
+ <div class="section-kicker">Digital Access · Knowledge</div><h2 class="section-title">Explore the Eramarindo ecosystem.</h2><p class="section-lead">Access selected corporate frameworks, learning resources and strategic knowledge pages.</p>
+ <div class="access-grid">
+  <a class="access-card" href="/eramarindo-corporation-website/learning/financial-governance/"><span class="card-index">LEARNING 01</span><h3>Financial Governance</h3><p>Interactive flashcards, finance management knowledge and assessment.</p></a>
+  <a class="access-card" href="/eramarindo-corporation-website/learning/yesaya-61-ebook/"><span class="card-index">CULTURE 02</span><h3>Yesaya 61 Digital Book</h3><p>Reflections on faith, integrity, brotherhood and corporate character.</p></a>
+  <a class="access-card" href="/eramarindo-corporation-website/green-economy-ecosystem/"><span class="card-index">STRATEGY 03</span><h3>Green Economy Ecosystem</h3><p>Executive summary of the strategic framework 2026–2045.</p></a>
+  <a class="access-card" href="/eramarindo-corporation-website/integrated-holding/"><span class="card-index">GOVERNANCE 04</span><h3>Integrated Holding</h3><p>One Gate — One Standard — One Command operating architecture.</p></a>
+ </div>
+</div></section>
+<section class="content-section" id="contact">
+ <div class="section-kicker">Contact Us</div><h2 class="section-title">Let's build strategic partnerships.</h2><p class="section-lead">For corporate enquiries, investment discussions, institutional cooperation and strategic collaboration, connect with our operations team.</p>
+ <div class="contact-wrap"><div><h3 style="font:500 24px Georgia,serif;color:var(--gold2)">Corporate Contact</h3><div class="contact-details"><a href="mailto:eramarindo.operation@gmail.com">✉ eramarindo.operation@gmail.com</a><a href="https://wa.me/6281268615469" target="_blank" rel="noopener noreferrer">◉ WhatsApp: +62 812-6861-5469</a><span style="font-size:12px;color:#aeb9c7">PT. Eramarindo Anugerah Pratama<br>Indonesia</span></div></div>
+ <form class="contact-form" id="corporateContactForm">
+  <div><label for="contactName">Full Name *</label><input id="contactName" name="name" required maxlength="120" autocomplete="name" placeholder="Your full name"></div>
+  <div><label for="contactEmail">Email Address *</label><input id="contactEmail" type="email" name="email" required maxlength="160" autocomplete="email" placeholder="name@company.com"></div>
+  <div><label for="contactOrg">Organization / Company</label><input id="contactOrg" name="organization" maxlength="160" autocomplete="organization" placeholder="Company or institution"></div>
+  <div><label for="contactTopic">Enquiry Type *</label><select id="contactTopic" name="topic" required><option value="">Select an enquiry type</option><option>Corporate Partnership</option><option>Investment & Project Enquiry</option><option>Business Collaboration</option><option>Media & General Enquiry</option><option>Learning Center Support</option></select></div>
+  <div class="full"><label for="contactMessage">Message *</label><textarea id="contactMessage" name="message" required maxlength="5000" placeholder="How can Eramarindo assist you?"></textarea></div>
+  <label class="full consent"><input type="checkbox" name="consent" required><span>I agree that the information provided may be used to respond to this enquiry. *</span></label>
+  <div class="full"><button type="submit">Prepare Email Enquiry →</button><p class="form-note" style="margin-top:10px">This static website opens your email application with the enquiry prepared. It does not store submissions on a server.</p></div>
+ </form></div>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-brand"><img src="/eramarindo-corporation-website/assets/emap-logo.jpg" alt="Official EmAP logo"><div><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></div></div><div class="footer-meta">© <span id="year"></span> Eramarindo Corporation · Sovereign. Powerful. Global.</div></footer>
 <script>
 (function(){
+ const key='emap-theme',saved=localStorage.getItem(key),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+ const btn=document.getElementById('themeToggle'),menu=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+ function paint(t){document.body.dataset.theme=t;btn.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';btn.setAttribute('aria-pressed',String(t==='light'));btn.setAttribute('aria-label',t==='light'?'Switch to night mode':'Switch to day mode')}
+ paint(saved||pref);
+ btn.addEventListener('click',()=>{const next=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(key,next);paint(next)});
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE ✕':'MENU ☰'});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU ☰'}));
+ document.getElementById('year').textContent=new Date().getFullYear();
  const form=document.getElementById('corporateContactForm');
- if(!form)return;
- form.addEventListener('submit',function(event){
-  event.preventDefault();
-  if(!form.reportValidity())return;
-  const data=new FormData(form);
-  const subject='Website enquiry — '+data.get('topic');
-  const body=[
-   'ERAMARINDO CORPORATION — WEBSITE ENQUIRY','',
-   'Name: '+data.get('name'),
-   'Email: '+data.get('email'),
-   'Organization: '+(data.get('organization')||'-'),
-   'Enquiry type: '+data.get('topic'),'',
-   'Message:',data.get('message'),'',
-   'Consent: '+(data.get('consent')?'Provided':'Not provided')
-  ].join('\n');
-  window.location.href='mailto:eramarindo.operation@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
- });
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const body=['ERAMARINDO CORPORATION — WEBSITE ENQUIRY','', 'Name: '+d.get('name'),'Email: '+d.get('email'),'Organization: '+(d.get('organization')||'-'),'Enquiry type: '+d.get('topic'),'','Message:',d.get('message'),'','Consent: Provided'].join('\n');location.href='mailto:eramarindo.operation@gmail.com?subject='+encodeURIComponent('Website enquiry — '+d.get('topic'))+'&body='+encodeURIComponent(body)});
 })();
 </script>
 </body>
