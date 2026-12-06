@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="ct cd">
+<title id="ct">Illustrative Corporate Identity Maturity Simulation</title><desc id="cd">Three illustrative weighted pillar scores and an overall maturity index, not actual company performance data.</desc>
+<rect width="1200" height="480" rx="22" fill="#09182b"/><text x="55" y="62" fill="#e7d2a6" font-family="Arial" font-size="26" letter-spacing="3">ILLUSTRATIVE MATURITY SCENARIO</text>
+<g font-family="Arial" font-size="22" fill="#f8f7f3">
+<text x="60" y="145">Integrity</text><text x="60" y="235">Teamwork</text><text x="60" y="325">Benefit</text></g>
+<g fill="#1d3853"><rect x="290" y="112" width="650" height="38" rx="8"/><rect x="290" y="202" width="650" height="38" rx="8"/><rect x="290" y="292" width="650" height="38" rx="8"/></g>
+<g fill="#c9a96a"><rect x="290" y="112" width="260" height="38" rx="8"/><rect x="290" y="202" width="390" height="38" rx="8"/><rect x="290" y="292" width="260" height="38" rx="8"/></g>
+<g fill="#fff" font-family="Arial" font-size="20"><text x="970" y="140">2 / 5</text><text x="970" y="230">3 / 5</text><text x="970" y="320">2 / 5</text></g>
+<path d="M60 370H1140" stroke="#52677d" stroke-width="2"/>
+<text x="60" y="425" fill="#e7d2a6" font-family="Arial" font-size="27" font-weight="bold">WEIGHTED INDEX: 2.35 / 5</text>
+<text x="575" y="425" fill="#aebdcb" font-family="Arial" font-size="18">Scenario only • Not measured company data</text></svg>
