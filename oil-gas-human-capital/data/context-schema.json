@@ -1,0 +1,14 @@
+{
+  "schema_version":"1.1",
+  "program":"ERAMARINDO O&G HUMAN CAPITAL CONTEXT ENGINEERING",
+  "document_code":"HC-GOV-O&G-CE",
+  "status":"DESIGN_BASELINE",
+  "layers":["identity","organization","position","competency","certification","project","asset","hse","time_fatigue","financial","performance","authority","evidence"],
+  "principles":["evidence_before_status","no_silent_change","safety_critical_no_bypass","least_privilege","ai_assists_human_decides"],
+  "readiness_states":["GREEN","AMBER","RED","BLACK"],
+  "credential_states":["SUBMITTED","PENDING_VERIFICATION","VERIFIED_VALID","EXPIRING","EXPIRED","SUSPENDED","REVOKED","NOT_REQUIRED"],
+  "approval_gates":["G0","G1","G2","G3","G4","G5","G6","G7"],
+  "decision_rule":"A failed, missing, stale or unverified mandatory safety-critical gate cannot be offset by an aggregate readiness score. Human authorization is required.",
+  "privacy_rule":"Store and expose only authorized occupational-health clearance outcome and relevant restrictions in general workforce contexts; keep clinical details in restricted occupational-health systems.",
+  "implementation_note":"This schema is a design reference, not a production authorization or evidence of live integration."
+}
