@@ -1,0 +1,35 @@
+/* ERAMARINDO CORPORATION — Global visual system v2.0 */
+:root{--emap-navy:#071426;--emap-navy-2:#0d2340;--emap-emerald:#087b62;--emap-gold:#c9a96a;--emap-gold-soft:#e7d2a6;--emap-paper:#f4f6f8;--emap-ink:#14243a;--emap-line:rgba(201,169,106,.28);--emap-radius:10px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.7}
+img,svg,video{max-width:100%;height:auto}
+a{transition:color .2s ease,border-color .2s ease,background .2s ease}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--emap-gold-soft)!important;outline-offset:3px}
+::selection{background:var(--emap-emerald);color:#fff}
+header, .site-header, nav{backdrop-filter:blur(16px)}
+header{z-index:100}
+header img[alt*="logo" i],.brand-logo,.footer-brand img{object-fit:contain}
+h1,h2,h3,h4{line-height:1.18;text-wrap:balance}
+p,li{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+th{background:rgba(201,169,106,.13);color:var(--emap-gold-soft)}
+td,th{padding:.7rem .85rem;border:1px solid var(--emap-line);vertical-align:top}
+button,.btn,[role=button]{cursor:pointer}
+.card,.panel,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card{border-radius:var(--emap-radius);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.panel:hover,.section-card:hover,.content-card:hover,.module-card:hover,.chapter-card:hover{border-color:var(--emap-gold);box-shadow:0 14px 36px rgba(0,0,0,.12)}
+footer{border-top:1px solid var(--emap-line)}
+.emap-language-control{z-index:120;position:relative}
+.emap-language-label{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--emap-gold);white-space:nowrap}
+#emap-language-switcher select{min-height:36px;max-width:175px;border:1px solid rgba(201,169,106,.7);border-radius:999px;padding:0 30px 0 12px;background:#0b1b2d;color:#f4ead5;font-size:11px;font-weight:700}
+body[data-theme=light] #emap-language-switcher select{background:#fff;color:#1b2b40}
+.emap-language-fallback{position:fixed;top:12px;right:12px;z-index:99999;background:#071426;padding:8px 10px;border:1px solid var(--emap-line);border-radius:12px}
+html[dir=rtl] body{text-align:start}
+html[dir=rtl] header,html[dir=rtl] nav,html[dir=rtl] footer{direction:rtl}
+html[dir=rtl] .emap-language-control{margin-inline:8px 0}
+html[dir=rtl] #emap-language-switcher select{direction:rtl;text-align:right}
+html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{text-align:start}
+html[dir=rtl] .hero-content,html[dir=rtl] .content-section,html[dir=rtl] main{direction:rtl}
+html[dir=rtl] .btn,html[dir=rtl] button{letter-spacing:normal}
+@media(max-width:760px){.emap-language-control{margin:8px 0;flex-wrap:wrap}#emap-language-switcher select{max-width:155px;min-width:120px}table{display:block;overflow-x:auto;white-space:normal}header .header-inner{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
