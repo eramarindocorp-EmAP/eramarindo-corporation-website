@@ -29,6 +29,21 @@ def test_project_membership_controls_real_api_routes():
         assert created.status_code == 201, created.text
         project_id = created.json()["project_id"]
 
+        # Seed a risk as the project owner so a read-only auditor can verify
+        # that risk visibility follows the same project-membership boundary.
+        owner_risk = client.post(
+            f"/v1/projects/{project_id}/risks",
+            json={
+                "category": "technical",
+                "title": "Integration test risk",
+                "likelihood": 2,
+                "impact": 4,
+                "risk_owner": owner,
+                "mitigation_plan": "Validate route authorization",
+            },
+        )
+        assert owner_risk.status_code == 201, owner_risk.text
+
         # A project creator is automatically an owner and cannot downgrade
         # their own owner membership through the member-grant endpoint.
         self_grant = client.post(
@@ -56,6 +71,15 @@ def test_project_membership_controls_real_api_routes():
         assert visible.status_code == 200
         assert [row["project_id"] for row in visible.json()] == [project_id]
 
+        set_identity(member, ["auditor"])
+        member_risks = client.get(f"/v1/projects/{project_id}/risks")
+        assert member_risks.status_code == 200
+        assert [row["risk_id"] for row in member_risks.json()] == [owner_risk.json()["risk_id"]]
+        audit_visible = client.get("/v1/audit-events")
+        assert audit_visible.status_code == 200
+        assert any(row["project_id"] == project_id for row in audit_visible.json())
+
+        set_identity(member, ["geology"])
         evidence = client.post(
             f"/v1/projects/{project_id}/evidence",
             json={
@@ -92,6 +116,9 @@ def test_project_membership_controls_real_api_routes():
         assert client.get("/v1/projects").json() == []
         denied = client.get(f"/v1/projects/{project_id}/evidence")
         assert denied.status_code == 404
+        assert client.get(f"/v1/projects/{project_id}/risks").status_code == 404
+        set_identity(member, ["auditor"])
+        assert client.get("/v1/audit-events").json() == []
         denied_write = client.post(
             f"/v1/projects/{project_id}/evidence",
             json={
