@@ -56,19 +56,45 @@ jobs:
         env:
           DATABASE_URL: postgresql+psycopg://ree_migrator:ree_migrator_test_password@localhost:5432/ree_test
         run: alembic upgrade head
-      - name: Verify runtime identity cannot perform DDL
+      - name: Verify database role least privilege
         run: |
           python - <<'PY'
           import os
           import psycopg
           from psycopg.errors import InsufficientPrivilege
 
-          try:
-              with psycopg.connect(os.environ["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://", 1), autocommit=True) as connection:
-                  connection.execute("CREATE TABLE runtime_ddl_probe (id integer)")
-          except InsufficientPrivilege:
-              print("PASS: runtime identity cannot create database objects")
-          else:
-              raise SystemExit("FAIL: runtime identity unexpectedly has DDL privileges")
+          admin_dsn = os.environ["DATABASE_ADMIN_URL"].replace("postgresql+psycopg://", "postgresql://", 1)
+          runtime_dsn = os.environ["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://", 1)
+
+          with psycopg.connect(admin_dsn) as admin:
+              rows = admin.execute("""
+                  SELECT rolname, rolsuper, rolcreatedb, rolcreaterole,
+                         rolreplication, rolbypassrls, rolinherit
+                  FROM pg_roles
+                  WHERE rolname IN ('ree_migrator', 'ree_app')
+              """).fetchall()
+              if len(rows) != 2 or any(any(row[1:]) for row in rows):
+                  raise SystemExit(f"FAIL: database roles have unexpected elevated attributes: {rows}")
+              if admin.execute(
+                  "SELECT has_database_privilege('ree_app', current_database(), 'CREATE')"
+              ).fetchone()[0]:
+                  raise SystemExit("FAIL: runtime role has database CREATE privilege")
+
+          with psycopg.connect(runtime_dsn, autocommit=True) as runtime:
+              if runtime.execute(
+                  "SELECT has_schema_privilege(current_user, 'public', 'CREATE')"
+              ).fetchone()[0]:
+                  raise SystemExit("FAIL: runtime role has schema CREATE privilege")
+              for statement in (
+                  "CREATE TABLE runtime_ddl_probe (id integer)",
+                  "CREATE SCHEMA runtime_ddl_probe",
+              ):
+                  try:
+                      runtime.execute(statement)
+                  except InsufficientPrivilege:
+                      pass
+                  else:
+                      raise SystemExit(f"FAIL: runtime role executed forbidden DDL: {statement}")
+          print("PASS: migration/runtime roles have no elevated role attributes; runtime has no database, schema or object DDL privileges")
           PY
       - run: pytest
