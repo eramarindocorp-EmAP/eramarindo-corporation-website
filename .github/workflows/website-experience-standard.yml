@@ -1,0 +1,46 @@
+name: Eramarindo Global Website Experience Standard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "assets/emap-language-switcher.js"
+      - "assets/emap-theme-manager.js"
+      - "assets/emap-global-theme.css"
+      - "assets/emap-permanent-brand.css"
+      - "assets/emap-official-logo.jpg"
+      - "scripts/validate-global-website-standard.mjs"
+      - ".github/workflows/website-experience-standard.yml"
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "assets/emap-language-switcher.js"
+      - "assets/emap-theme-manager.js"
+      - "assets/emap-global-theme.css"
+      - "assets/emap-permanent-brand.css"
+      - "assets/emap-official-logo.jpg"
+      - "scripts/validate-global-website-standard.mjs"
+      - ".github/workflows/website-experience-standard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  global-experience:
+    name: Validate all pages and shared experience assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate all website pages
+        run: node scripts/validate-global-website-standard.mjs
+      - name: Check global JavaScript syntax
+        run: |
+          node --check assets/emap-language-switcher.js
+          node --check assets/emap-theme-manager.js
