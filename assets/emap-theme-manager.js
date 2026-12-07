@@ -2,7 +2,7 @@
 (function(){
  "use strict";
  var KEY="emap-theme";
- var btn=null;
+ var btn=null;\n var legacyHandler=false;
  function preferred(){try{var v=localStorage.getItem(KEY);if(v==="light"||v==="dark")return v;}catch(e){}return window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}
  function paint(theme){
   document.body.setAttribute("data-theme",theme);
@@ -32,7 +32,7 @@
    }
   }
   paint(preferred());
-  if(!btn.dataset.emapThemeBound){
+  if(!legacyHandler&&!btn.dataset.emapThemeBound){
    btn.dataset.emapThemeBound="true";
    btn.addEventListener("click",function(){
     var next=document.body.getAttribute("data-theme")==="light"?"dark":"light";
