@@ -90,4 +90,67 @@ CREATE INDEX IF NOT EXISTS ix_audit_event_resource ON trinity.audit_event(resour
 -- Dedicated least-privilege DB roles; row-level security where needed;
 -- secrets in a vault; retention, backup, encryption and immutable audit policy;
 -- restricted direct writes; reviewed and versioned migrations.
+
+-- ICOR economic observation: same period, currency and price basis are mandatory.
+-- ICOR = incremental capital formation / incremental output.
+-- This is not a substitute for project NPV, IRR, DSCR or payback.
+CREATE TABLE IF NOT EXISTS trinity.icor_observation (
+  observation_id UUID PRIMARY KEY,
+  scope_type VARCHAR(20) NOT NULL CHECK (scope_type IN ('portfolio','sector','project')),
+  scope_id VARCHAR(100) NOT NULL,
+  sector_code VARCHAR(40) NOT NULL,
+  period_start DATE NOT NULL,
+  period_end DATE NOT NULL,
+  incremental_capital_formation NUMERIC(24,6) NOT NULL CHECK (incremental_capital_formation >= 0),
+  incremental_output NUMERIC(24,6) NOT NULL CHECK (incremental_output > 0),
+  currency_code CHAR(3) NOT NULL CHECK (currency_code ~ '^[A-Z]{3}
+),
+  price_basis VARCHAR(12) NOT NULL CHECK (price_basis IN ('constant','current')),
+  base_year SMALLINT,
+  icor_value NUMERIC(24,6) GENERATED ALWAYS AS
+    (incremental_capital_formation / NULLIF(incremental_output, 0)) STORED,
+  source_id UUID NOT NULL REFERENCES trinity.integration_source(source_id),
+  source_reference VARCHAR(500) NOT NULL,
+  methodology_version VARCHAR(40) NOT NULL,
+  data_owner VARCHAR(120) NOT NULL,
+  validation_status VARCHAR(20) NOT NULL DEFAULT 'pending'
+    CHECK (validation_status IN ('pending','validated','rejected')),
+  approved_by_role VARCHAR(120),
+  approval_reference VARCHAR(160),
+  validated_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (period_end >= period_start),
+  CHECK (price_basis <> 'constant' OR base_year IS NOT NULL),
+  UNIQUE(scope_type, scope_id, period_start, period_end, methodology_version)
+);
+CREATE INDEX IF NOT EXISTS ix_icor_observation_scope_period
+  ON trinity.icor_observation(scope_type, scope_id, period_start, period_end);
+CREATE INDEX IF NOT EXISTS ix_icor_observation_validation
+  ON trinity.icor_observation(validation_status, period_end DESC);
+
+-- Project cash-flow metrics remain separate from economic ICOR.
+CREATE TABLE IF NOT EXISTS trinity.project_financial_metric (
+  metric_id UUID PRIMARY KEY,
+  project_id VARCHAR(100) NOT NULL,
+  period_start DATE NOT NULL,
+  period_end DATE NOT NULL,
+  currency_code CHAR(3) NOT NULL CHECK (currency_code ~ '^[A-Z]{3}
+),
+  npv NUMERIC(24,6),
+  irr_percent NUMERIC(12,6),
+  dscr NUMERIC(12,6) CHECK (dscr IS NULL OR dscr >= 0),
+  payback_years NUMERIC(12,6) CHECK (payback_years IS NULL OR payback_years >= 0),
+  source_id UUID NOT NULL REFERENCES trinity.integration_source(source_id),
+  source_reference VARCHAR(500) NOT NULL,
+  validation_status VARCHAR(20) NOT NULL DEFAULT 'pending'
+    CHECK (validation_status IN ('pending','validated','rejected')),
+  approved_by_role VARCHAR(120),
+  approval_reference VARCHAR(160),
+  validated_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (period_end >= period_start)
+);
+CREATE INDEX IF NOT EXISTS ix_project_financial_metric_project_period
+  ON trinity.project_financial_metric(project_id, period_start, period_end);
+
 COMMIT;
