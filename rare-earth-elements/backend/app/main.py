@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from functools import lru_cache
-from uuid import UUID
+from uuid import UUID, uuid4
 import httpx
 import jwt
 from jwt import PyJWKClient
@@ -13,6 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from .authorization import ensure_project_member, ensure_project_owner
+from .security_events import log_access_denial
 from .schemas import ProjectCreate, EvidenceCreate, RiskCreate, MemberCreate
 
 class Settings(BaseSettings):
@@ -92,7 +93,9 @@ if origins:
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    request.state.request_id = str(uuid4())
     response = await call_next(request)
+    response.headers["X-Request-ID"] = request.state.request_id
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -100,6 +103,16 @@ async def security_headers(request: Request, call_next):
     if request.url.path not in {"/docs", "/redoc", "/openapi.json"}:
         response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     return response
+
+@app.exception_handler(HTTPException)
+async def http_error_handler(request: Request, exc: HTTPException):
+    if exc.status_code in {401, 403}:
+        log_access_denial(request, exc.status_code)
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"detail": exc.detail},
+        headers=exc.headers,
+    )
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error_handler(request: Request, exc: SQLAlchemyError):
