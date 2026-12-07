@@ -61,12 +61,18 @@ def authenticated_user(credentials: HTTPAuthorizationCredentials | None = Depend
             options={"require":["exp","iat","sub"], "verify_signature":True})
     except (jwt.PyJWTError, httpx.HTTPError, RuntimeError, ValueError):
         raise HTTPException(status_code=401, detail="Invalid or unverifiable access token", headers={"WWW-Authenticate":"Bearer"})
+    subject = claims.get("sub")
+    if not isinstance(subject, str) or not subject.strip():
+        raise HTTPException(status_code=401, detail="Invalid or unverifiable access token", headers={"WWW-Authenticate":"Bearer"})
     roles = claims.get(settings.oidc_role_claim, [])
     if isinstance(roles, str):
         roles = [roles]
     if not isinstance(roles, list):
         roles = []
-    return {"subject":claims["sub"], "roles":[role for role in roles if role in ROLE_PERMISSIONS]}
+    # Treat identity-provider role claims as untrusted input. Ignore nested
+    # objects, numbers and unknown role names rather than raising TypeError.
+    approved_roles = [role for role in roles if isinstance(role, str) and role in ROLE_PERMISSIONS]
+    return {"subject":subject, "roles":approved_roles}
 
 def require(permission: str):
     def guard(user=Depends(authenticated_user)):
