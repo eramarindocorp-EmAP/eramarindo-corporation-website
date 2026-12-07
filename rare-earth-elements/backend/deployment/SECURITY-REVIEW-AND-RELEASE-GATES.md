@@ -10,7 +10,7 @@
 - Project list, evidence, risks and audit endpoints are project-scoped.
 - Unit tests cover RS256 JWT signature verification, issuer/audience/expiry enforcement, missing credentials, allowlisted roles, malformed OIDC role-claim filtering, member allow, non-member denial, and owner-only membership administration.
 - PostgreSQL-backed API route tests cover project creation, owner assignment, member grant/revoke, concurrent idempotent membership grants, member project visibility, evidence submission, denial across two distinct existing projects, unknown-project concealment, role-based risk-write denial, audit visibility and denial after membership revocation.
-- CI applies Alembic migrations using the restricted migration identity, runs route tests using the restricted runtime identity, and asserts that the runtime identity cannot create database objects.
+- CI installs `pgcrypto` with the administrator identity, applies Alembic migrations using the restricted migration identity, runs route tests using the restricted runtime identity, and asserts that the runtime identity has no elevated role attributes or database/schema/object DDL privileges.
 - Versioned Alembic migration baseline; separate administrator, migration and runtime PostgreSQL identities with least-privilege default grants in local Compose and CI.
 - GitHub Actions PostgreSQL 16 service with migration upgrade and automated schema checks.
 - Structured 401/403 denial logs with request correlation IDs; bearer tokens, query strings and request bodies are excluded from the log payload.
