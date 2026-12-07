@@ -6,7 +6,21 @@
 **Related implementation:** Pull Request #20
 
 ## 1. Purpose and independence
-This package defines the minimum scope and evidence required from an independent security assessor. The implementer must not self-certify this review as independent. The assessor must be appointed by the project owner, disclose conflicts of interest, identify the tested commit, and sign the final report.
+This package defines the minimum scope and evidence required from a security assessor. The implementer must not self-certify this review as independent. The assessor must be appointed by the project owner, disclose conflicts of interest, identify the tested commit, and sign the final report.
+
+### Temporary central-management arrangement
+Until dedicated independent specialists are available, the interim assessor and security review panel may be drawn from Eramarindo central management experts on a temporary assignment.
+
+This is an **internal independent-from-implementation review**, not an external third-party certification or assurance opinion. The following safeguards are mandatory:
+- The interim lead and reviewers must not have authored, implemented, tested, or approved the specific REE backend controls under review.
+- The project owner records each person's name, role, relevant competence, assignment period and written conflict-of-interest declaration before access is granted.
+- Any reviewer with a delivery, design, financial or personal conflict must recuse themselves from the affected control and finding.
+- At least two reviewers participate in material security conclusions; the technical implementer may explain the design but cannot determine the final finding severity or close their own finding.
+- The interim panel reports findings directly to the executive risk owner and preserves evidence, dissent and remediation/retest history.
+- Qualified penetration testing must be conducted only by personnel competent for the approved scope, in an isolated non-production environment and under written authorization. If the temporary panel lacks that competence, it must limit its work to review and coordinate a qualified tester; it must not claim a penetration test was performed.
+- When dedicated independent specialists become available, they must perform a fresh review or formally validate the interim report and retest evidence. Interim internal review does not waive that handover.
+
+Appointment is temporary and does not itself mean the review has started or passed. Names, declarations, scope, dates and report evidence must be recorded in Issue #19.
 
 No production endpoint, production identity provider, live user account, real project data, or production database may be tested. Testing requires written authorization and an isolated test environment.
 
