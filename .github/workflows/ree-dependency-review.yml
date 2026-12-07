@@ -10,9 +10,18 @@ permissions:
   pull-requests: read
 jobs:
   dependency-review:
+    if: ${{ vars.REE_DEPENDENCY_GRAPH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Review dependency changes
         uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: high
+  dependency-review-prerequisite:
+    if: ${{ vars.REE_DEPENDENCY_GRAPH_ENABLED != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report repository prerequisite
+        run: |
+          echo "::warning::Dependency Review is not active. A repository administrator must enable the GitHub Dependency Graph under Settings > Security > Code security and analysis, then set repository Actions variable REE_DEPENDENCY_GRAPH_ENABLED=true."
+          echo "This job is a prerequisite notice, not a dependency scan. Do not treat it as a security pass."
