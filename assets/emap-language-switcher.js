@@ -39,12 +39,28 @@
   };
 
   function ensureBrandStyles() {
-    if (document.querySelector('link[data-emap-brand-style="true"]')) return;
-    var link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = STYLE;
-    link.setAttribute("data-emap-brand-style", "true");
-    (document.head || document.documentElement).appendChild(link);
+    var head = document.head || document.documentElement;
+    if (!document.querySelector('link[data-emap-brand-style="true"]')) {
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = STYLE;
+      link.setAttribute("data-emap-brand-style", "true");
+      head.appendChild(link);
+    }
+    if (!document.querySelector('link[data-emap-theme-style="true"]')) {
+      var themeStyle = document.createElement("link");
+      themeStyle.rel = "stylesheet";
+      themeStyle.href = ROOT + "assets/emap-global-theme.css";
+      themeStyle.setAttribute("data-emap-theme-style", "true");
+      head.appendChild(themeStyle);
+    }
+    if (!document.querySelector('script[data-emap-theme-manager="true"]')) {
+      var themeScript = document.createElement("script");
+      themeScript.src = ROOT + "assets/emap-theme-manager.js";
+      themeScript.defer = true;
+      themeScript.setAttribute("data-emap-theme-manager", "true");
+      head.appendChild(themeScript);
+    }
   }
 
   function createLogo(className) {
