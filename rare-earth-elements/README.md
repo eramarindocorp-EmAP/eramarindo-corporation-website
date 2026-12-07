@@ -10,3 +10,7 @@ This section publishes the REE strategic program for online reading. The main pa
 - Project timing is indicative and subject to technical, legal, environmental, social and financial validation.
 
 Open: https://eramarindocorp-emap.github.io/eramarindo-corporation-website/rare-earth-elements/
+
+
+## Platform and backend status
+GitHub is the approved platform for source control, automated validation, and static REE publication. No Vercel integration or external cloud provisioning is authorized. The FastAPI/PostgreSQL backend is maintained as source code only and is not deployed as a live service. See the [GitHub-first operating model](backend/deployment/GITHUB-FIRST-OPERATING-MODE.md).
