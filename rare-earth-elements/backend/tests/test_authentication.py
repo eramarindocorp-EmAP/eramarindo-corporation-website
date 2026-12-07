@@ -15,7 +15,7 @@ def _key_pair():
     return private_key, private_key.public_key()
 
 
-def _credentials(private_key, *, issuer=None, audience=None, expires_delta=60):
+def _credentials(private_key, *, issuer=None, audience=None, expires_delta=60, roles=None):
     now = datetime.now(timezone.utc)
     claims = {
         "sub": "identity-user-001",
@@ -23,7 +23,7 @@ def _credentials(private_key, *, issuer=None, audience=None, expires_delta=60):
         "aud": audience or main.settings.oidc_audience,
         "iat": now,
         "exp": now + timedelta(seconds=expires_delta),
-        "roles": ["geology", "unapproved-role"],
+        "roles": roles if roles is not None else ["geology", "unapproved-role"],
     }
     token = jwt.encode(claims, private_key, algorithm="RS256")
     return HTTPAuthorizationCredentials(scheme="Bearer", credentials=token)
@@ -96,3 +96,34 @@ def test_permission_guard_denies_unassigned_roles():
     with pytest.raises(HTTPException) as error:
         guard({"subject": "unknown-user", "roles": []})
     assert error.value.status_code == 403
+
+def test_malformed_role_claim_entries_are_ignored(monkeypatch):
+    private_key, public_key = _key_pair()
+    monkeypatch.setattr(
+        main,
+        "jwks_client",
+        lambda: SimpleNamespace(
+            get_signing_key_from_jwt=lambda token: SimpleNamespace(key=public_key)
+        ),
+    )
+    credentials = _credentials(
+        private_key,
+        roles=["geology", {"role": "project_director"}, 123, None, "unapproved-role"],
+    )
+    user = main.authenticated_user(credentials)
+    assert user == {"subject": "identity-user-001", "roles": ["geology"]}
+
+
+def test_non_list_non_string_role_claim_is_denied_without_server_error(monkeypatch):
+    private_key, public_key = _key_pair()
+    monkeypatch.setattr(
+        main,
+        "jwks_client",
+        lambda: SimpleNamespace(
+            get_signing_key_from_jwt=lambda token: SimpleNamespace(key=public_key)
+        ),
+    )
+    credentials = _credentials(private_key, roles={"role": "project_director"})
+    user = main.authenticated_user(credentials)
+    assert user == {"subject": "identity-user-001", "roles": []}
+

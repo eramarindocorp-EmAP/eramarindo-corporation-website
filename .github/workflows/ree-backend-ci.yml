@@ -1,9 +1,11 @@
 name: REE Backend CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'rare-earth-elements/backend/**'
       - '.github/workflows/ree-backend-ci.yml'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -19,12 +21,12 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_DB: ree_test
-          POSTGRES_USER: ree_test
-          POSTGRES_PASSWORD: ree_test_password
+          POSTGRES_USER: ree_admin
+          POSTGRES_PASSWORD: ree_admin_test_password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U ree_test -d ree_test"
+          --health-cmd "pg_isready -U ree_admin -d ree_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -32,7 +34,10 @@ jobs:
       run:
         working-directory: rare-earth-elements/backend
     env:
-      DATABASE_URL: postgresql+psycopg://ree_test:ree_test_password@localhost:5432/ree_test
+      DATABASE_ADMIN_URL: postgresql+psycopg://ree_admin:ree_admin_test_password@localhost:5432/ree_test
+      DATABASE_URL: postgresql+psycopg://ree_app:ree_app_test_password@localhost:5432/ree_test
+      REE_MIGRATOR_PASSWORD: ree_migrator_test_password
+      REE_APP_PASSWORD: ree_app_test_password
       OIDC_ISSUER: https://identity.example.invalid/
       OIDC_AUDIENCE: ree-api
       OIDC_JWKS_URL: https://identity.example.invalid/.well-known/jwks.json
@@ -45,6 +50,25 @@ jobs:
           cache: pip
           cache-dependency-path: rare-earth-elements/backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: python -m compileall -q app tests migrations
-      - run: alembic upgrade head
+      - run: python -m compileall -q app tests migrations scripts
+      - run: python scripts/bootstrap_db_roles.py
+      - name: Apply migrations using restricted migration identity
+        env:
+          DATABASE_URL: postgresql+psycopg://ree_migrator:ree_migrator_test_password@localhost:5432/ree_test
+        run: alembic upgrade head
+      - name: Verify runtime identity cannot perform DDL
+        run: |
+          python - <<'PY'
+          import os
+          import psycopg
+          from psycopg.errors import InsufficientPrivilege
+
+          try:
+              with psycopg.connect(os.environ["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://", 1), autocommit=True) as connection:
+                  connection.execute("CREATE TABLE runtime_ddl_probe (id integer)")
+          except InsufficientPrivilege:
+              print("PASS: runtime identity cannot create database objects")
+          else:
+              raise SystemExit("FAIL: runtime identity unexpectedly has DDL privileges")
+          PY
       - run: pytest
