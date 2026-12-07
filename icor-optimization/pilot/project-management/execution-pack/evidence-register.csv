@@ -1,0 +1,13 @@
+Evidence ID,Workstream,Evidence item,Expected source / custodian,Classification,Required approval,Reference in approved internal repository,Verification status,Reviewer,Review date,Notes
+EVD-001,System Inventory,System catalogue and application profile,IT System Owner,Internal,IT owner,TBD,Not received,TBD,TBD,
+EVD-002,Architecture,System context / deployment diagram,IT System Owner,Internal or Confidential,IT owner + Security,TBD,Not received,TBD,TBD,
+EVD-003,Project Data,Project master and WBS data dictionary,PMO / Project Controls,Internal,PMO data owner,TBD,Not received,TBD,TBD,
+EVD-004,Schedule,Approved baseline and progress methodology,PMO / Project Controls,Internal,PMO data owner,TBD,Not received,TBD,TBD,
+EVD-005,Finance,Budget, commitments, actual cost definitions,Finance,Confidential,Finance Controller,TBD,Not received,TBD,TBD,
+EVD-006,Output,Physical output / asset definitions and measurement units,Operations / Asset Owner,Internal,Operations owner,TBD,Not received,TBD,TBD,
+EVD-007,SCM,Procurement commitment reference definitions,SCM / Procurement,Confidential,SCM accountable owner,TBD,Not received,TBD,TBD,
+EVD-008,Data Governance,Data classification, retention and stewardship policy,Data Governance,Internal,Data Governance lead,TBD,Not received,TBD,TBD,
+EVD-009,Security,Access control and approved sandbox policy,IT Security,Confidential,IT Security authority,TBD,Not received,TBD,TBD,
+EVD-010,Integration,API specification or sanitized export specification,System Owner / Integration Lead,Internal,IT owner + Security,TBD,Not received,TBD,TBD,
+EVD-011,Methodology,ICOR scope, period, unit, currency and price-basis decision,Finance + PMO,Internal,Finance authority,TBD,Not received,TBD,TBD,
+EVD-012,Approval,Assessment decision record and UAT / go-live approval where applicable,Executive Sponsor / Management,Internal,Competent authority,TBD,Not received,TBD,TBD,
