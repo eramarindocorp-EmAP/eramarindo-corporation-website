@@ -1,31 +1,31 @@
 # REE Backend Security Review and Release Gates
 
 **Status:** Iterative engineering review — not an independent penetration test.  
-**Current branch:** `ree-security-hardening-v3`  
+**Current workstream:** PR #7 — project-scoped authorization, migration controls and PostgreSQL CI.  
 **Release status:** Not production-approved.
 
 ## Implemented in this iteration
 - Project membership table with active/revoked state.
-- Project creator is assigned as owner.
-- Project list is filtered to active membership.
-- Evidence and risk endpoints require active project membership.
-- Only active project owner can grant or revoke members.
-- Audit events are associated with a project and filtered to active membership.
-- Unit tests cover active member, non-member denial, and owner-only membership management.
+- Project creator is assigned as owner; only active owners can grant/revoke members.
+- Project list, evidence, risks and audit endpoints are project-scoped.
+- Unit tests cover member allow, non-member denial, and owner-only membership administration.
+- Versioned Alembic migration baseline and a one-shot local migration service.
+- GitHub Actions PostgreSQL 16 service with migration upgrade and automated tests.
+- Structured warning logs for authentication and authorization denials.
 
-## Remaining release gates
+## Mandatory remaining release gates
 | Priority | Item | Required action |
 |---|---|---|
 | High | OIDC role mapping | Approve identity provider, claim shape, role lifecycle, privileged access and MFA |
-| High | Database privilege separation | Separate migration/schema owner from runtime database role; add grants |
-| High | Rate limiting | Add gateway/reverse-proxy controls before any public exposure |
-| High | Security event logging | Persist authentication and authorization failures to protected log sink with redaction |
-| Medium | Integration testing | Add PostgreSQL-backed route tests for cross-project reads/writes, membership grant/revoke and audit behavior |
-| Medium | Migration management | Adopt versioned migration framework and controlled release procedure |
-| Medium | Supply chain | Pin dependencies/images and add dependency, static and container scanning |
+| High | Database privilege separation | Create distinct migration and runtime roles; prove runtime role has no DDL/owner privileges |
+| High | Gateway protection | Enforce WAF, rate limits, request-size limits and abuse monitoring at the approved gateway |
+| High | Central security logging | Export structured denial logs to a protected sink with redaction, retention and alerting |
+| Medium | Route integration coverage | Add end-to-end PostgreSQL tests for cross-project reads/writes, grant/revoke and audit transactions |
+| Medium | Supply chain | Pin dependencies and base image digests; add dependency, static and container scanning |
 | Medium | Audit integrity | Export audit events to separately controlled storage; restrict database-owner access |
+| High | Independent assurance | Threat model, independent penetration test, remediation and UAT sign-off |
 
-## Operational boundary
-GitHub is the current source/documentation platform; GitHub Pages serves static content. Docker Compose is local development only. No shared API runtime or production database exists in this implementation. Do not put confidential geological, assay, financial, legal, commercial or community records into the development scaffold or browser-local Data Room.
+## Operating boundary
+GitHub is the source/documentation platform; GitHub Pages serves static content. Docker Compose is local development only. GitHub Actions PostgreSQL is an ephemeral CI test database, not a production database. No shared API runtime, cloud account or production database exists in this implementation. Do not put confidential geological, assay, financial, legal, commercial or community records into the development scaffold or browser-local Data Room.
 
-A successful CI run validates only the automated checks executed. Production requires security review, UAT, data governance approval, restore testing and authorized business sign-off.
+A green CI run validates only the checks executed. Production requires security approval, data governance approval, restore testing, UAT and authorized business sign-off.
