@@ -1,0 +1,2 @@
+inventory_id,domain,system_name,vendor,system_purpose,system_of_record,environment,hosting_model,technical_owner,data_owner,data_steward,data_classification,interface_type,api_or_export_reference,read_only_available,refresh_frequency,retention_policy,security_contact,evidence_reference,inventory_status,notes
+PM-SYS-001,Project Management,,,,,,,,,,,,,,,,,,,TBD,"Do not assume source platform; complete with confirmed system owner"
