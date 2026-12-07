@@ -51,12 +51,16 @@ def test_project_membership_controls_real_api_routes():
             json={"subject": owner},
         )
         assert self_grant.status_code == 409
+        self_revoke = client.delete(f"/v1/projects/{project_id}/members/{owner}")
+        assert self_revoke.status_code == 400
 
-        # A different identity cannot see the project before being added.
-        set_identity(member, ["geology"])
+        # A different identity cannot see project, evidence or risk records.
+        set_identity(member, ["auditor"])
         assert client.get("/v1/projects").json() == []
         hidden = client.get(f"/v1/projects/{project_id}/evidence")
         assert hidden.status_code == 404
+        hidden_risks = client.get(f"/v1/projects/{project_id}/risks")
+        assert hidden_risks.status_code == 404
 
         # Owner grants membership; member can now see the project and submit evidence.
         set_identity(owner, ["project_director"])
