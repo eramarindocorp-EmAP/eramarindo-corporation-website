@@ -10,7 +10,7 @@ import psycopg
 from psycopg import sql
 
 
-ADMIN_DSN = os.environ["DATABASE_ADMIN_URL"]
+ADMIN_DSN = os.environ["DATABASE_ADMIN_URL"].replace("postgresql+psycopg://", "postgresql://", 1)
 MIGRATOR_PASSWORD = os.environ["REE_MIGRATOR_PASSWORD"]
 APP_PASSWORD = os.environ["REE_APP_PASSWORD"]
 
