@@ -1,9 +1,11 @@
 name: REE Backend CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'rare-earth-elements/backend/**'
       - '.github/workflows/ree-backend-ci.yml'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
