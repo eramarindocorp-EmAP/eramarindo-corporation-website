@@ -11,7 +11,7 @@
 - Append-only, project-scoped audit event records
 - Versioned Alembic database migrations
 - Structured security-event logs for authentication/authorization denials
-- Authentication tests for RS256 signature, issuer, audience, expiry, missing credentials and allowlisted roles
+- Authentication tests for RS256 signature, issuer, audience, expiry, missing credentials and allowlisted roles, including malformed OIDC role-claim filtering
 - Local Docker Compose migration job and GitHub Actions PostgreSQL CI
 
 ## Local development
