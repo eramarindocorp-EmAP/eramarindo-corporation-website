@@ -1,0 +1,11 @@
+risk_id,category,risk_title,cause_or_event,consequence,likelihood_1_5,impact_1_5,inherent_score,mitigation_control,control_owner,residual_likelihood_1_5,residual_impact_1_5,status,review_date,evidence_reference
+REE-R001,Geology,Resource and grade not substantiated,Insufficient representative sampling or QA/QC,Incorrect mine plan and investment decision,,,,Independent sampling protocol; certified laboratory; QA/QC; competent person review,,,,Open,,
+REE-R002,Metallurgy,Recovery and product specification uncertainty,Insufficient mineralogy and variability testwork,Lower payable product and higher processing cost,,,,Bench and pilot testwork; mass balance; independent review,,,,Open,,
+REE-R003,Legal,Land tenure or permit conflict,Incomplete title and permit due diligence,Delay suspension or legal exposure,,,,Legal register; cadastral review; counsel opinion,,,,Open,,
+REE-R004,Environment,Tailings and water impacts,Inadequate baseline and engineering controls,Environmental harm and non-compliance,,,,Baseline studies; water balance; tailings design review; closure plan,,,,Open,,
+REE-R005,Social,Community impacts and grievances,Inadequate consultation or grievance resolution,Conflict and project delay,,,,Meaningful consultation; accessible grievance channel; independent monitoring,,,,Open,,
+REE-R006,Market,Price and offtake volatility,Commodity price changes or buyer concentration,Revenue and liquidity pressure,,,,Scenario testing; buyer due diligence; contract protections,,,,Open,,
+REE-R007,Financial,Capital cost escalation,Scope changes and input price inflation,Funding gap and lower returns,,,,Estimate class discipline; contingency; change control; independent cost review,,,,Open,,
+REE-R008,Governance,Fraud and conflict of interest,Weak procurement and segregation of duties,Financial loss and reputational damage,,,,Competitive tender; beneficial ownership checks; approval matrix; audit,,,,Open,,
+REE-R009,HSE,Critical control failure,Unsafe work or inadequate contractor management,Injury fatality or operational stoppage,,,,Critical risk standards; permit to work; contractor assurance; stop-work authority,,,,Open,,
+REE-R010,Cyber,Unauthorized access or data loss,Weak identity and security controls,Confidentiality and integrity compromise,,,,MFA; RBAC; encryption; backup; immutable audit logs; security testing,,,,Open,,
