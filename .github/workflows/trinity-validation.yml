@@ -1,0 +1,32 @@
+name: Trinity Command Center — Quality Gates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "trinity-command-center/**"
+      - ".github/workflows/trinity-validation.yml"
+  pull_request:
+    paths:
+      - "trinity-command-center/**"
+      - ".github/workflows/trinity-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-integration-blueprint:
+    name: Validate integration blueprint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install YAML parser
+        run: python -m pip install --disable-pip-version-check PyYAML
+      - name: Run Trinity quality gates
+        run: python trinity-command-center/scripts/validate_integration.py
