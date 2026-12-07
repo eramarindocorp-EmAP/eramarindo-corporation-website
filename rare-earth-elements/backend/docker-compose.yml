@@ -3,29 +3,39 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: ree_governance
-      POSTGRES_USER: ree_app
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_USER: ree_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ree_app -d ree_governance"]
+      test: ["CMD-SHELL", "pg_isready -U ree_admin -d ree_governance"]
       interval: 10s
       timeout: 5s
       retries: 5
     restart: unless-stopped
-  migrate:
+  bootstrap:
     build: .
-    command: ["alembic", "upgrade", "head"]
-    env_file: .env
+    command: ["python", "scripts/bootstrap_db_roles.py"]
     environment:
-      DATABASE_URL: postgresql+psycopg://ree_app:${POSTGRES_PASSWORD}@db:5432/ree_governance
+      DATABASE_ADMIN_URL: postgresql+psycopg://ree_admin:${POSTGRES_ADMIN_PASSWORD}@db:5432/ree_governance
+      REE_MIGRATOR_PASSWORD: ${REE_MIGRATOR_PASSWORD:?Set REE_MIGRATOR_PASSWORD}
+      REE_APP_PASSWORD: ${REE_APP_PASSWORD:?Set REE_APP_PASSWORD}
     depends_on:
       db:
         condition: service_healthy
+    restart: "no"
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://ree_migrator:${REE_MIGRATOR_PASSWORD}@db:5432/ree_governance
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
     restart: "no"
   api:
     build: .
     env_file: .env
     environment:
-      DATABASE_URL: postgresql+psycopg://ree_app:${POSTGRES_PASSWORD}@db:5432/ree_governance
+      DATABASE_URL: postgresql+psycopg://ree_app:${REE_APP_PASSWORD}@db:5432/ree_governance
     depends_on:
       migrate:
         condition: service_completed_successfully
