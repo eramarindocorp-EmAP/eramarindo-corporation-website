@@ -197,3 +197,47 @@ def test_project_membership_controls_real_api_routes():
         assert denied_write.status_code == 404
     finally:
         main.app.dependency_overrides.clear()
+
+def test_concurrent_member_grants_are_idempotent():
+    from concurrent.futures import ThreadPoolExecutor
+
+    owner = "integration-concurrent-owner-" + uuid4().hex
+    member = "integration-concurrent-member-" + uuid4().hex
+    project_code = "REE-" + uuid4().hex[:16].upper()
+
+    set_identity(owner, ["project_director"])
+    try:
+        with TestClient(main.app) as client:
+            created = client.post("/v1/projects", json={
+                "project_code": project_code,
+                "project_name": "REE Concurrent Membership Test",
+                "commodity": "Rare Earth Elements",
+                "country_code": "ID",
+            })
+        assert created.status_code == 201, created.text
+        project_id = created.json()["project_id"]
+
+        def grant_member(_):
+            with TestClient(main.app) as client:
+                return client.post(
+                    f"/v1/projects/{project_id}/members",
+                    json={"subject": member},
+                )
+
+        # Simultaneous retries must converge on one active membership rather
+        # than creating duplicates or returning intermittent server errors.
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            responses = list(executor.map(grant_member, range(6)))
+
+        assert all(response.status_code == 201 for response in responses), [
+            response.status_code for response in responses
+        ]
+
+        set_identity(member, ["geology"])
+        with TestClient(main.app) as client:
+            visible_projects = client.get("/v1/projects")
+        assert visible_projects.status_code == 200
+        assert [row["project_id"] for row in visible_projects.json()] == [project_id]
+    finally:
+        main.app.dependency_overrides.clear()
+
