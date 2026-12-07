@@ -1,0 +1,176 @@
+openapi: 3.1.0
+info:
+  title: Eramarindo Trinity Integration API
+  version: 1.0.0
+  description: Reference contract only; no production endpoint is active.
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: Placeholder; replace only after approved infrastructure provisioning.
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Service health
+      security: []
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /kpi:
+    get:
+      operationId: listKpiObservations
+      summary: Read authorized KPI observations
+      parameters:
+        - in: query
+          name: domain
+          schema: { type: string }
+        - in: query
+          name: period
+          schema: { type: string, example: '2026-12' }
+      responses:
+        '200':
+          description: KPI observations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/KpiObservation' }
+                  correlation_id: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /events/project-progress:
+    post:
+      operationId: ingestProjectProgress
+      summary: Submit a project progress event
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 12, maxLength: 128 }
+        - in: header
+          name: X-Correlation-ID
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjectProgressEvent' }
+      responses:
+        '202':
+          description: Event accepted for validation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Accepted' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Idempotency conflict }
+        '422': { description: Business validation failed }
+  /audit/events:
+    get:
+      operationId: listAuditEvents
+      summary: Read audit events for authorized audit roles
+      parameters:
+        - in: query
+          name: from
+          required: true
+          schema: { type: string, format: date-time }
+        - in: query
+          name: to
+          required: true
+          schema: { type: string, format: date-time }
+      responses:
+        '200': { description: Audit events }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Insufficient permission
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Health:
+      type: object
+      required: [status, timestamp]
+      properties:
+        status: { type: string, enum: [ok, degraded, unavailable] }
+        timestamp: { type: string, format: date-time }
+    Accepted:
+      type: object
+      required: [status, event_id, correlation_id]
+      properties:
+        status: { type: string, enum: [accepted] }
+        event_id: { type: string, format: uuid }
+        correlation_id: { type: string, format: uuid }
+    ProjectProgressEvent:
+      type: object
+      additionalProperties: false
+      required: [event_id, event_type, schema_version, occurred_at, source_system, project_id, period, progress]
+      properties:
+        event_id: { type: string, format: uuid }
+        event_type: { type: string, const: project.progress.recorded }
+        schema_version: { type: string, const: '1.0' }
+        occurred_at: { type: string, format: date-time }
+        source_system: { type: string, minLength: 2, maxLength: 80 }
+        project_id: { type: string, minLength: 2, maxLength: 80 }
+        period: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' }
+        progress:
+          type: object
+          additionalProperties: false
+          required: [planned_percent, actual_percent, unit]
+          properties:
+            planned_percent: { type: number, minimum: 0, maximum: 100 }
+            actual_percent: { type: number, minimum: 0, maximum: 100 }
+            unit: { type: string, const: percent }
+        evidence_refs:
+          type: array
+          items: { type: string, maxLength: 500 }
+        approval_ref: { type: [string, 'null'], maxLength: 120 }
+        data_owner: { type: string, minLength: 2, maxLength: 120 }
+    KpiObservation:
+      type: object
+      required: [kpi_id, period, value, unit, source_ref, validation_status]
+      properties:
+        kpi_id: { type: string }
+        period: { type: string }
+        value: { type: number }
+        unit: { type: string }
+        source_ref: { type: string }
+        validation_status: { type: string, enum: [pending, validated, rejected] }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, correlation_id]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            correlation_id: { type: string, format: uuid }
