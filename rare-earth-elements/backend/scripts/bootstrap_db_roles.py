@@ -31,6 +31,9 @@ def main() -> None:
     with psycopg.connect(ADMIN_DSN, autocommit=True) as connection:
         database_name = connection.info.dbname
         with connection.cursor() as cursor:
+            # Install the required extension with the administrator identity;
+            # the restricted migration role must not need database CREATE.
+            cursor.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto")
             ensure_login_role(cursor, "ree_migrator", MIGRATOR_PASSWORD)
             ensure_login_role(cursor, "ree_app", APP_PASSWORD)
 
