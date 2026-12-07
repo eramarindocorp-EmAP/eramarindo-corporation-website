@@ -107,6 +107,34 @@ def test_project_membership_controls_real_api_routes():
         )
         assert evidence.status_code == 201, evidence.text
 
+        # Create a separate real project owned by another identity. A member
+        # of the first project must not read or write the second project's
+        # evidence, even when the project identifier is valid.
+        second_owner = "integration-second-owner-" + uuid4().hex
+        set_identity(second_owner, ["project_director"])
+        second_project = client.post("/v1/projects", json={
+            "project_code": "REE-" + uuid4().hex[:16].upper(),
+            "project_name": "REE Cross-Project Isolation Test",
+            "commodity": "Rare Earth Elements",
+            "country_code": "ID",
+        })
+        assert second_project.status_code == 201, second_project.text
+        second_project_id = second_project.json()["project_id"]
+
+        set_identity(member, ["geology"])
+        cross_project_read = client.get(f"/v1/projects/{second_project_id}/evidence")
+        assert cross_project_read.status_code == 404
+        cross_project_write = client.post(
+            f"/v1/projects/{second_project_id}/evidence",
+            json={
+                "category": "geology",
+                "title": "Cross-project unauthorized evidence",
+                "source_reference": "TEST-REF-CROSS-PROJECT",
+                "observed_at": "2026-12-07",
+            },
+        )
+        assert cross_project_write.status_code == 404
+
         # A geology role may submit evidence but must not create project risks.
         denied_risk_write = client.post(
             f"/v1/projects/{project_id}/risks",
