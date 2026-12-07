@@ -38,7 +38,7 @@ Establish an evidence-based baseline of project systems, data domains, accountab
 - Data Governance — confirms definitions, stewardship, quality and lineage.
 - Internal Audit / Risk observer — reviews control design and evidence sufficiency, as assigned.
 
-Names and appointments must be recorded only after management confirmation.
+All PIC appointments, including Executive Sponsor and PMO Lead, are determined by Management Pusat. Names and appointment references must be recorded only after formal confirmation from Management Pusat.
 
 ## 6. Method
 1. Issue the assessment questionnaire and inventory templates through an approved internal channel.
