@@ -1,0 +1,11 @@
+Action ID,Workstream,Action,Accountable role,Assigned person,Target date,Priority,Dependency,Status,Closure evidence,Last updated
+ACT-001,Governance,Approve launch memo and appoint executive sponsor,Management,TBD,TBD,Critical,None,Pending,TBD,TBD
+ACT-002,Governance,Appoint PMO assessment coordinator,Management,TBD,TBD,Critical,ACT-001,Pending,TBD,TBD
+ACT-003,People,Confirm functional representatives and delegates,PMO Lead,TBD,TBD,High,ACT-001;ACT-002,Pending,Approved participant register,TBD
+ACT-004,Inventory,Identify Project Management source application and system owner,PMO + IT System Owner,TBD,TBD,Critical,ACT-003,Pending,System catalogue and owner confirmation,TBD
+ACT-005,Ownership,Appoint accountable data owners and stewards by domain,Management + Data Governance,TBD,TBD,Critical,ACT-003,Pending,Approved owner register,TBD
+ACT-006,Data,Collect approved data dictionary and sample schema,Data Stewards,TBD,TBD,High,ACT-004;ACT-005,Pending,Reviewed data dictionary,TBD
+ACT-007,Method,Validate capital and output definitions for ICOR,Finance + PMO + Operations,TBD,TBD,Critical,ACT-006,Pending,Signed methodology note,TBD
+ACT-008,Security,Approve data classification and permitted assessment repository,IT Security + Data Governance,TBD,TBD,Critical,ACT-001,Pending,Security review evidence,TBD
+ACT-009,Mapping,Complete field mapping and quality/reconciliation rules,Data Governance + IT,TBD,TBD,High,ACT-006;ACT-007,Pending,Approved mapping register,TBD
+ACT-010,Decision,Conduct assessment meeting and record gate decision,Executive Sponsor + PMO,TBD,TBD,High,ACT-004;ACT-005;ACT-007;ACT-008,Pending,Signed decision record,TBD
