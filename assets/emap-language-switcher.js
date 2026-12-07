@@ -1,30 +1,21 @@
-/* ERAMARINDO CORPORATION — 13-language website switcher
- * Client-side translation powered by the GTranslate Website Translator widget.
- * Each page's original language is read from its <html lang="..."> attribute.
- */
+/* ERAMARINDO CORPORATION — 13-language switcher + permanent global identity */
 (function () {
   "use strict";
 
-  // Indonesian, English, Arabic, German, French, Chinese (Simplified),
-  // Japanese, Italian, Hebrew, Spanish, Korean, Thai and Hindi.
-  // GTranslate uses "iw" as its language code for Hebrew.
-  var LANGUAGE_CODES = [
-    "id", "en", "ar", "de", "fr", "zh-CN",
-    "ja", "it", "iw", "es", "ko", "th", "hi"
-  ];
-  var RTL_LANGUAGES = ["ar", "iw"];
+  var ROOT = "/eramarindo-corporation-website/";
+  var LOGO = ROOT + "assets/emap-official-logo.jpg";
+  var STYLE = ROOT + "assets/emap-permanent-brand.css";
+  var LANGUAGE_CODES = ["id", "en", "zh-CN", "ar", "ja", "ko", "de", "fr", "es", "pt", "ru", "hi", "ms"];
+  var RTL_LANGUAGES = ["ar"];
   var STORAGE_KEY = "emap-language";
-  var source = (document.documentElement.getAttribute("lang") || "id")
-    .toLowerCase()
-    .split("-")[0];
+  var source = (document.documentElement.getAttribute("lang") || "id").toLowerCase().split("-")[0];
 
+  // Existing pages use Indonesian or English as their authored source language.
   if (source !== "en" && source !== "id") source = "id";
 
   function setDocumentLanguage(language) {
-    // "iw" is the GTranslate code; "he" is the modern HTML language tag.
-    document.documentElement.lang = language === "iw" ? "he" : language;
-    document.documentElement.dir =
-      RTL_LANGUAGES.indexOf(language) !== -1 ? "rtl" : "ltr";
+    document.documentElement.lang = language;
+    document.documentElement.dir = RTL_LANGUAGES.indexOf(language) !== -1 ? "rtl" : "ltr";
   }
 
   function setTranslationCookie(target) {
@@ -32,19 +23,14 @@
       document.cookie = "googtrans=;path=/;max-age=0;SameSite=Lax";
       return;
     }
-    document.cookie =
-      "googtrans=/" + source + "/" + target + ";path=/;SameSite=Lax";
+    document.cookie = "googtrans=/" + source + "/" + target + ";path=/;SameSite=Lax";
   }
 
   var remembered = "";
-  try {
-    remembered = localStorage.getItem(STORAGE_KEY) || "";
-  } catch (error) {}
-
-  if (LANGUAGE_CODES.indexOf(remembered) !== -1) {
-    setTranslationCookie(remembered);
-    setDocumentLanguage(remembered);
-  }
+  try { remembered = localStorage.getItem(STORAGE_KEY) || ""; } catch (error) {}
+  var initialLanguage = LANGUAGE_CODES.indexOf(remembered) !== -1 ? remembered : "id";
+  setTranslationCookie(initialLanguage);
+  setDocumentLanguage(initialLanguage);
 
   window.gtranslateSettings = {
     default_language: source,
@@ -52,63 +38,103 @@
     wrapper_selector: "#emap-language-switcher"
   };
 
+  function ensureBrandStyles() {
+    if (document.querySelector('link[data-emap-brand-style="true"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = STYLE;
+    link.setAttribute("data-emap-brand-style", "true");
+    (document.head || document.documentElement).appendChild(link);
+  }
+
+  function createLogo(className) {
+    var img = document.createElement("img");
+    img.src = LOGO;
+    img.alt = "Logo resmi EMAP — PT. Eramarindo Anugerah Pratama";
+    img.className = className;
+    img.width = 48;
+    img.height = 48;
+    img.loading = "eager";
+    return img;
+  }
+
+  function containsOfficialLogo(element) {
+    if (!element) return false;
+    return !!element.querySelector('img[src*="emap-logo"],img[src*="emap-official-logo"],img[alt*="Eramarindo"],img[alt*="EmAP"]');
+  }
+
+  function ensurePermanentBranding() {
+    var header = document.querySelector("header");
+    if (!header) {
+      var fallback = document.createElement("div");
+      fallback.className = "emap-global-sitebar";
+      fallback.setAttribute("role", "banner");
+      document.body.insertBefore(fallback, document.body.firstChild);
+      header = fallback;
+    }
+
+    if (!containsOfficialLogo(header)) {
+      var host = header.querySelector(".brand,.brand-lockup,.logo,.site-branding,[class*='brand']");
+      if (host) {
+        host.classList.add("emap-brand-host");
+        host.insertBefore(createLogo("emap-global-header-logo"), host.firstChild);
+      } else {
+        var brand = document.createElement("a");
+        brand.className = "emap-global-brand-link";
+        brand.href = ROOT;
+        brand.appendChild(createLogo("emap-global-header-logo"));
+        var copy = document.createElement("span");
+        copy.className = "emap-global-brand-copy";
+        copy.innerHTML = "<strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small>";
+        brand.appendChild(copy);
+        header.insertBefore(brand, header.firstChild);
+      }
+    }
+
+    var footer = document.querySelector("footer");
+    if (footer && !containsOfficialLogo(footer)) {
+      var footerBrand = document.createElement("a");
+      footerBrand.className = "emap-global-footer-brand";
+      footerBrand.href = ROOT;
+      footerBrand.appendChild(createLogo("emap-global-footer-logo"));
+      var footerCopy = document.createElement("span");
+      footerCopy.innerHTML = "<strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small>";
+      footerBrand.appendChild(footerCopy);
+      footer.insertBefore(footerBrand, footer.firstChild);
+    }
+
+    var icon = document.querySelector('link[rel~="icon"]');
+    if (!icon) {
+      icon = document.createElement("link");
+      icon.rel = "icon";
+      document.head.appendChild(icon);
+    }
+    icon.type = "image/jpeg";
+    icon.href = LOGO;
+  }
+
   function mount() {
     if (document.getElementById("emap-language-control")) return;
+    ensureBrandStyles();
+    ensurePermanentBranding();
 
     var control = document.createElement("div");
     control.id = "emap-language-control";
     control.className = "emap-language-control";
     control.innerHTML =
       '<span class="emap-language-label">LANGUAGE</span>' +
-      '<div id="emap-language-switcher" class="gtranslate_wrapper" ' +
-      'aria-label="Choose website language"></div>';
+      '<div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Choose website language"></div>';
 
-    var target =
-      document.querySelector("header .nav-links") ||
-      document.querySelector("header .navlinks") ||
-      document.querySelector("header nav") ||
-      document.querySelector("header .controls") ||
-      document.querySelector("header .bar") ||
-      document.querySelector("header .header-inner") ||
-      document.querySelector("header .row") ||
-      document.querySelector("header");
-
-    if (!target) {
-      target = document.createElement("div");
-      target.className = "emap-language-fallback";
-      document.body.insertBefore(target, document.body.firstChild);
-    }
+    var header = document.querySelector("header") || document.body;
+    var target = header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row") || header;
     target.appendChild(control);
-
-    var style = document.createElement("style");
-    style.textContent = [
-      ".emap-language-control{display:inline-flex;align-items:center;gap:7px;margin:4px 0 4px 8px;vertical-align:middle;flex:0 0 auto;}",
-      ".emap-language-label{font:800 9px/1 Arial,sans-serif;letter-spacing:.12em;color:#c9a96a;white-space:nowrap;}",
-      "#emap-language-switcher{display:inline-flex;align-items:center;min-width:120px;}",
-      "#emap-language-switcher select{max-width:170px;min-width:125px;height:34px;padding:0 27px 0 10px;border:1px solid rgba(201,169,106,.62);border-radius:999px;background:#0b1b2d;color:#f4ead5;font:700 11px Arial,sans-serif;cursor:pointer;}",
-      "#emap-language-switcher select:focus{outline:2px solid #22c8e8;outline-offset:2px;}",
-      "body[data-theme=light] #emap-language-switcher select,body.light #emap-language-switcher select{background:#fff;color:#1b2b40;border-color:#b99a5e;}",
-      ".emap-language-fallback{position:fixed;top:12px;right:12px;z-index:99999;background:#071426;padding:7px;border-radius:10px;}",
-      ".emap-language-fallback .emap-language-label{display:none;}",
-      "@media(max-width:760px){.emap-language-control{margin:7px 0;}.emap-language-label{font-size:8px;}#emap-language-switcher select{max-width:145px;min-width:115px;height:32px;font-size:10px;}}",
-      "html[dir=rtl] body{direction:rtl;text-align:start;}",
-      "html[dir=rtl] .emap-language-control{margin-right:8px;margin-left:0;}",
-      "html[dir=rtl] .emap-language-control select{direction:rtl;text-align:right;}"
-    ].join("");
-
-    document.head.appendChild(style);
 
     control.addEventListener("change", function (event) {
       var value = event.target && event.target.value;
       if (!value) return;
-
       var selected = String(value).split("|").pop();
       if (LANGUAGE_CODES.indexOf(selected) === -1) return;
-
-      try {
-        localStorage.setItem(STORAGE_KEY, selected);
-      } catch (error) {}
-
+      try { localStorage.setItem(STORAGE_KEY, selected); } catch (error) {}
       setTranslationCookie(selected);
       setDocumentLanguage(selected);
     }, true);
@@ -121,7 +147,6 @@
       note.className = "emap-language-load-error";
       note.setAttribute("role", "status");
       note.textContent = "Language service temporarily unavailable";
-      note.style.cssText = "font:10px Arial,sans-serif;color:#c9a96a";
       control.appendChild(note);
     };
     document.head.appendChild(script);
