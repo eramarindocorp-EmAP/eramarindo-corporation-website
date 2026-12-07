@@ -1,0 +1,21 @@
+{
+  "profile": "ERAMARINDO_ICOR_PILOT_SANDBOX_V1",
+  "environment": "NON_PRODUCTION",
+  "dataset_policy": "SYNTHETIC_ONLY",
+  "formula": "ICOR = delta_capital_formation / delta_output",
+  "required_fields": ["record_id", "sector", "period", "delta_capital_formation", "delta_output", "currency", "unit", "price_basis", "source_system", "source_reference"],
+  "rules": [
+    {"id":"ICOR-001","severity":"ERROR","rule":"delta_capital_formation > 0"},
+    {"id":"ICOR-002","severity":"ERROR","rule":"delta_output > 0 for standard ICOR calculation"},
+    {"id":"ICOR-003","severity":"ERROR","rule":"currency and unit must match between numerator and denominator"},
+    {"id":"ICOR-004","severity":"ERROR","rule":"price_basis must be explicit; constant-price records require base_year"},
+    {"id":"ICOR-005","severity":"ERROR","rule":"period, scope and methodology must be comparable"},
+    {"id":"ICOR-006","severity":"ERROR","rule":"source_system and source_reference are mandatory and traceable"},
+    {"id":"ICOR-007","severity":"WARNING","rule":"duplicate source_reference must be quarantined"},
+    {"id":"ICOR-008","severity":"WARNING","rule":"missing owner, approval reference or evidence prevents VALIDATED status"},
+    {"id":"ICOR-009","severity":"ERROR","rule":"synthetic data must never be represented as actual company data"}
+  ],
+  "status_model": ["RECEIVED", "VALIDATING", "QUARANTINED", "PENDING_OWNER_APPROVAL", "VALIDATED", "REJECTED"],
+  "publication_policy": "Only approved aggregate records may be published; personal, confidential and restricted source data remain internal.",
+  "note": "Synthetic pilot specification. Not a production endpoint and not a live integration."
+}
