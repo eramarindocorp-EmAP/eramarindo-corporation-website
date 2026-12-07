@@ -1,0 +1,19 @@
+activity,PMO,Project_Manager,Finance,SCM_Procurement,Operations_Asset,IT_System_Owner,IT_Security,Data_Governance,Internal_Audit
+Approve project master standard,A,R,C,I,C,C,I,C,I
+Maintain project master and WBS,A,R,I,I,C,C,I,C,I
+Approve schedule baseline,A,R,I,I,C,I,I,C,I
+Certify progress and milestone evidence,A,R,I,I,C,I,I,C,C
+Define budget and cost classification,C,C,A/R,C,I,C,I,C,I
+Reconcile actual cost to finance ledger,I,C,A/R,C,I,C,I,C,C
+Validate procurement commitments,I,C,C,A/R,I,C,I,C,I
+Define physical output measure,C,R,C,I,A/R,I,I,C,C
+Approve ICOR methodology,C,C,A,I,C,I,C,A/R,C
+Approve source-to-target mapping,A,R,R,C,C,R,C,C,I
+Authorize system access,I,I,I,I,I,A,R,C,C
+Perform data quality checks,A,R,R,C,C,R,C,C,I
+Approve pilot UAT,A,R,R,C,R,C,C,C,I
+Approve production go-live,A,C,C,C,C,R,R,C,C
+Independent assurance,I,I,I,I,I,I,C,C,A/R
+
+Legend: R = Responsible; A = Accountable; C = Consulted; I = Informed.
+Role allocations are proposed governance placeholders. Management must confirm organizational mandates, avoid conflicting accountability, and formally appoint role holders before operational use.
