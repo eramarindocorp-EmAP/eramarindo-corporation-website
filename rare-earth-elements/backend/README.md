@@ -1,0 +1,37 @@
+# REE Backend Foundation — v0.4
+**Status:** Development scaffold with project-scoped authorization and versioned database migrations; not deployed or production-approved.
+
+## Included
+- FastAPI REST API and PostgreSQL schema
+- OIDC/JWT verification through cached JWKS signing keys (RS256, issuer, audience, exp/iat/sub checks)
+- Deny-by-default role/permission mapping
+- Project membership authorization for project lists, evidence, risks and audit records
+- Project creator is assigned as owner; owners can grant/revoke project membership
+- Strict typed request validation and allowlisted evidence categories
+- Append-only, project-scoped audit event records
+- Versioned Alembic database migrations
+- Structured security-event logs for authentication/authorization denials
+- Authentication tests for RS256 signature, issuer, audience, expiry, missing credentials and allowlisted roles
+- Local Docker Compose migration job and GitHub Actions PostgreSQL CI
+
+## Local development
+1. Copy `.env.example` to `.env`.
+2. Set a unique local `POSTGRES_PASSWORD`, plus valid approved OIDC issuer, audience and JWKS URL.
+3. Run `docker compose up --build`. The one-shot migration service upgrades the local database before the API starts.
+4. Run `pytest` from this directory.
+5. API docs are available at `http://127.0.0.1:8000/docs` only outside production mode.
+
+## Authorization model
+Endpoint permissions and active project membership are both required. A role claim alone does not grant access to every project. Project creators become owners. Only an active owner can grant or revoke members.
+
+## Database migration policy
+Schema changes are versioned under `migrations/versions` and applied with `alembic upgrade head`. Production must use a separate, controlled migration identity; the API runtime identity must not own the schema or have DDL privileges. Review migration scripts before applying them to any shared environment. The Docker Compose setup intentionally uses one local development database identity for convenience only.
+
+## Security boundaries and remaining gates
+- Rate limiting, request-size limits and WAF controls must be enforced at the selected API gateway/reverse proxy; no in-process per-worker limiter is presented as production-grade.
+- Security denial logs are structured application logs. Production must export them to a protected centralized sink with retention, alerting and access controls.
+- OIDC role mapping is illustrative and requires corporate approval.
+- PostgreSQL-backed route integration tests cover project creation, owner assignment, member grant/revoke, project visibility, evidence submission, cross-project denial, and denial after membership revocation. Database role grants still require production verification.
+- Configure approved hosting/data residency, TLS, enterprise SSO/MFA, secrets management, managed database encryption, backups/PITR, monitoring, incident response, retention, privacy controls, threat model, independent penetration testing, restore test, UAT and formal sign-off.
+
+Default OIDC values intentionally use `.invalid`; authentication cannot succeed until valid identity-provider configuration is supplied. No secrets or confidential project data belong in this repository. This scaffold is not a substitute for an independent security assessment.
