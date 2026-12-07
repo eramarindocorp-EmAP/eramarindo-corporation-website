@@ -34,10 +34,10 @@ if not errors:
     sql = (BASE / "schema.sql").read_text(encoding="utf-8").lower()
     for table in ("integration_source", "integration_event", "kpi_definition",
                   "kpi_observation", "audit_event"):
-        require(f"create table" in sql and table in sql,
+        require(f"create table if not exists trinity.{table}" in sql,
                 f"Reference SQL should define table: {table}")
     require("primary key" in sql, "SQL schema must declare primary keys")
-    require("foreign key" in sql, "SQL schema must declare foreign keys")
+    require("references trinity." in sql, "SQL schema must declare foreign-key references")
 
     runbook = (BASE / "README.md").read_text(encoding="utf-8")
     for phrase in ("written authorization", "non-production", "UAT",
