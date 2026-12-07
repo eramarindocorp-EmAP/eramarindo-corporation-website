@@ -1,50 +1,53 @@
-/* Permanent Eramarindo corporate identity lockup */
-.emap-permanent-brand{
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  max-width:100%;
-  color:inherit;
-  text-decoration:none;
-  vertical-align:middle;
+/* ERAMARINDO CORPORATION — permanent identity and multilingual UI */
+.emap-permanent-brand,.emap-global-brand-link,.emap-global-footer-brand{
+  display:inline-flex;align-items:center;gap:12px;max-width:100%;
+  color:inherit;text-decoration:none;vertical-align:middle
 }
-.emap-permanent-logo{
-  display:block;
-  width:48px;
-  height:48px;
-  flex:0 0 48px;
-  object-fit:contain;
-  border-radius:50%;
-  background:#fff;
-  border:1px solid #c9a96a;
-  box-shadow:0 0 18px rgba(20,105,220,.2);
+.emap-brand-host{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap}
+.emap-global-header-logo,.emap-permanent-logo{
+  display:block!important;width:48px!important;height:48px!important;flex:0 0 48px!important;
+  object-fit:contain!important;border-radius:50%;background:#fff;
+  border:1px solid #c9a96a;box-shadow:0 0 18px rgba(20,105,220,.2)
 }
-.emap-permanent-brand-copy{
-  display:flex;
-  min-width:0;
-  flex-direction:column;
-  justify-content:center;
-  gap:3px;
+.emap-global-brand-copy,.emap-global-footer-brand>span{
+  display:flex;min-width:0;flex-direction:column;justify-content:center;gap:3px
 }
-.emap-permanent-brand-copy strong{
-  display:block;
-  color:#e4c77d;
-  font:700 12px/1.35 Arial,sans-serif;
-  letter-spacing:.16em;
+.emap-global-brand-copy strong,.emap-global-footer-brand strong{
+  display:block;color:#e4c77d;font:700 12px/1.35 Arial,sans-serif;letter-spacing:.16em
 }
-.emap-permanent-brand-copy small{
-  display:block;
-  color:#c6a45c;
-  font:9px/1.4 Arial,sans-serif;
-  letter-spacing:.1em;
+.emap-global-brand-copy small,.emap-global-footer-brand small{
+  display:block;color:#c6a45c;font:9px/1.4 Arial,sans-serif;letter-spacing:.1em
 }
-.emap-page-top .wrap{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-  flex-wrap:wrap;
+.emap-global-sitebar{
+  position:relative;z-index:1000;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 4vw;background:#071426;border-bottom:1px solid rgba(201,169,106,.35)
 }
-@media(max-width:640px){
-  .emap-permanent-logo{width:42px;height:42px;flex-basis:42px}
+.emap-global-footer-brand{margin:0 14px 10px 0}
+.emap-global-footer-logo{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid #c9a96a}
+.emap-language-control{
+  display:inline-flex;align-items:center;gap:7px;margin:5px 8px;vertical-align:middle;
+  flex:0 0 auto;position:relative;z-index:120
 }
+.emap-language-label{font:800 9px/1 Arial,sans-serif;letter-spacing:.13em;color:#c9a96a;white-space:nowrap}
+#emap-language-switcher{display:inline-flex;align-items:center;min-width:120px}
+#emap-language-switcher select{
+  max-width:175px;min-width:135px;min-height:36px;padding:0 28px 0 12px;
+  border:1px solid rgba(201,169,106,.7);border-radius:999px;
+  background:#0b1b2d;color:#f4ead5;font:700 11px Arial,sans-serif;cursor:pointer
+}
+#emap-language-switcher select:focus-visible{outline:2px solid #22c8e8;outline-offset:2px}
+.emap-language-load-error{font:10px Arial,sans-serif;color:#c9a96a}
+html[dir=rtl] body{text-align:start}
+html[dir=rtl] header,html[dir=rtl] nav,html[dir=rtl] footer{direction:rtl}
+html[dir=rtl] .emap-language-control{margin-inline:8px 0}
+html[dir=rtl] #emap-language-switcher select{direction:rtl;text-align:right}
+html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{text-align:start}
+@media(max-width:760px){
+  .emap-language-control{margin:8px 0;flex-wrap:wrap}
+  #emap-language-switcher select{max-width:155px;min-width:120px}
+  .emap-global-header-logo{width:42px!important;height:42px!important;flex-basis:42px!important}
+  .emap-global-brand-copy strong{font-size:10px}
+  .emap-global-brand-copy small{font-size:8px}
+  .emap-global-sitebar{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.emap-language-control *{transition:none!important;animation:none!important}}
