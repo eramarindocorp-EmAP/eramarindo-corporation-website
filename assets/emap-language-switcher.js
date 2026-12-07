@@ -5,8 +5,8 @@
   var ROOT = "/eramarindo-corporation-website/";
   var LOGO = ROOT + "assets/emap-official-logo.jpg";
   var STYLE = ROOT + "assets/emap-permanent-brand.css";
-  var LANGUAGE_CODES = ["id", "en", "zh-CN", "ar", "ja", "ko", "de", "fr", "es", "pt", "ru", "hi", "ms"];
-  var RTL_LANGUAGES = ["ar"];
+  var LANGUAGE_CODES = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
+  var RTL_LANGUAGES = ["ar", "iw"];
   var STORAGE_KEY = "emap-language";
   var source = (document.documentElement.getAttribute("lang") || "id").toLowerCase().split("-")[0];
 
@@ -14,7 +14,7 @@
   if (source !== "en" && source !== "id") source = "id";
 
   function setDocumentLanguage(language) {
-    document.documentElement.lang = language;
+    document.documentElement.lang = language === "iw" ? "he" : language;
     document.documentElement.dir = RTL_LANGUAGES.indexOf(language) !== -1 ? "rtl" : "ltr";
   }
 
