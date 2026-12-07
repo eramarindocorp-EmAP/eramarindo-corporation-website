@@ -35,3 +35,7 @@ Schema changes are versioned under `migrations/versions` and applied with `alemb
 - Configure approved hosting/data residency, TLS, enterprise SSO/MFA, secrets management, managed database encryption, backups/PITR, monitoring, incident response, retention, privacy controls, threat model, independent penetration testing, restore test, UAT and formal sign-off.
 
 Default OIDC values intentionally use `.invalid`; authentication cannot succeed until valid identity-provider configuration is supplied. No secrets or confidential project data belong in this repository. This scaffold is not a substitute for an independent security assessment.
+
+
+## GitHub-first operating model
+GitHub is the approved source-control, CI, and static-publication platform for this phase. No Vercel integration or external cloud provisioning is authorized. See [GitHub-first operating model](deployment/GITHUB-FIRST-OPERATING-MODE.md). GitHub Pages cannot run this FastAPI service or PostgreSQL; this backend remains a development foundation until separate runtime approval and production gates are complete.
