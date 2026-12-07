@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><meta name="description" content="Trinity Command Center Integration Blueprint — API, data governance, security, RBAC, event flows and implementation controls."><title>Trinity Integration Blueprint | Eramarindo Corporation</title>
+<style>
+:root{--n:#071426;--p:#0d2037;--p2:#102944;--g:#c9a96a;--g2:#ead8ae;--c:#63d7ff;--w:#f4f6f9;--m:#b6c3d1;--l:rgba(201,169,106,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#163b5a 0,#071426 52%);color:var(--w);font:15px/1.7 Inter,Arial,sans-serif}a{color:var(--g2);text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}header{position:sticky;top:0;z-index:9;background:#061222ef;border-bottom:1px solid var(--l);backdrop-filter:blur(14px)}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0}.brand{display:flex;align-items:center;gap:12px}.brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%}.brand b{display:block;font-size:11px;letter-spacing:.14em}.brand small{display:block;color:var(--g2);font-size:9px;letter-spacing:.12em}.back{font-size:11px;text-transform:uppercase;letter-spacing:.1em}.hero{text-align:center;padding:64px 0 40px}.eyebrow,.kicker{color:var(--g2);letter-spacing:.23em;font-size:10px;font-weight:800;text-transform:uppercase}.hero h1{font:500 clamp(36px,6vw,66px)/1.08 Georgia,serif;margin:15px 0}.hero h1 span{color:var(--g2)}.hero p,.lead{color:var(--m);max-width:900px;margin:0 auto}.panel{background:linear-gradient(145deg,#10243bdf,#081629f2);border:1px solid var(--l);border-radius:14px;padding:22px;box-shadow:0 22px 60px #0004}.notice{border-left:3px solid var(--g);padding:15px 18px;background:#c9a96a12;color:#d5deea;font-size:12px;margin:25px 0}.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 auto 28px}.toc a,.chip{border:1px solid var(--l);border-radius:8px;padding:7px 10px;font-size:10px;color:var(--g2)}section{padding:32px 0 48px}h2{font:500 clamp(29px,4vw,43px)/1.15 Georgia,serif;margin:9px 0 14px}.lead{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.card{background:linear-gradient(145deg,#102944,#0a1a2d);border:1px solid var(--l);border-radius:10px;padding:19px}.card h3{font:500 22px Georgia,serif;color:var(--g2);margin:0 0 8px}.card p,.card li{font-size:12px;color:#cbd6e2}.card ul{padding-left:18px}.tablewrap{overflow:auto;border:1px solid var(--l);border-radius:9px;margin-top:18px}table{width:100%;min-width:700px;border-collapse:collapse;font-size:12px}th,td{padding:12px;text-align:left;vertical-align:top;border:1px solid #31485f}th{color:var(--g2);background:#102944}td{color:#d6e0ea;background:#0a1a2c}pre{overflow:auto;background:#050f1d;border:1px solid #29435c;border-radius:9px;padding:16px;color:#bfeaff;font:12px/1.6 Consolas,monospace}code{color:#bfeaff}ol,ul{color:#cbd6e2}li{margin:5px 0}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:18px}.flow div{border:1px solid #3a607b;border-radius:8px;background:#0b1b2d;padding:14px;text-align:center;font-size:11px}.flow b{display:block;color:var(--c);font-size:10px;margin-bottom:6px}.foot{padding:28px 0;border-top:1px solid var(--l);color:#9eacbc;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.back{font-size:9px}}
+</style></head><body>
+<header><div class="wrap head"><a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a><a class="back" href="/eramarindo-corporation-website/trinity-command-center/">← Trinity Command Center</a></div></header>
+<main class="wrap"><div class="hero"><div class="eyebrow">Enterprise Integration · Technical Architecture</div><h1>TRINITY <span>INTEGRATION BLUEPRINT</span></h1><p>Spesifikasi teknis integrasi sistem perusahaan untuk mendukung satu arsitektur data, workflow, kontrol akses, auditability dan executive visibility.</p></div>
+<div class="notice"><b>Implementation status — Design specification.</b> Dokumen ini adalah rancangan integrasi. Belum ada koneksi produksi, kredensial, endpoint vendor, data transaksi atau status operasional yang dinyatakan aktif. Seluruh endpoint <code>/api/v1</code> di bawah adalah kontrak rancangan, bukan alamat server aktif. Integrasi hanya dapat diaktifkan setelah sistem sumber, pemilik data, otorisasi, keamanan, pengujian dan persetujuan tersedia.</div>
+<nav class="toc"><a href="#architecture">Architecture</a><a href="#systems">Source Systems</a><a href="#contracts">API Contracts</a><a href="#canonical">Canonical Data</a><a href="#rbac">RBAC</a><a href="#security">Security</a><a href="#operations">Operations</a><a href="#delivery">Delivery Gates</a></nav>
+<section id="architecture"><div class="kicker">01 · Target Architecture</div><h2>Reference integration architecture</h2><p class="lead">Trinity berperan sebagai orchestration, governance dan presentation layer. Sistem sumber tetap menjadi system of record; integrasi bersifat API-first dan event-capable dengan validasi, observability dan kontrol keamanan di setiap batas layanan.</p>
+<div class="panel"><div class="flow"><div><b>01 · SOURCES</b>ERP · HRIS · SCM<br>PMIS · EAM · IoT</div><div><b>02 · CONNECT</b>API Gateway<br>Adapters · Events</div><div><b>03 · GOVERN</b>Identity · Policy<br>Validation · Lineage</div><div><b>04 · PROCESS</b>Workflow · Analytics<br>Rules · AI Assist</div><div><b>05 · PRESENT</b>Command Center<br>KPI · Alerts · Audit</div></div></div>
+<div class="grid"><article class="card"><h3>System of Record</h3><p>Data master dan transaksi resmi tetap dikelola oleh aplikasi sumber yang ditetapkan pemilik domain.</p></article><article class="card"><h3>Integration Gateway</h3><p>Menangani autentikasi layanan, rate limit, schema validation, routing, idempotency dan API versioning.</p></article><article class="card"><h3>Governed Data Layer</h3><p>Menyediakan metadata, data quality, lineage, klasifikasi, retensi dan data mart sesuai hak akses.</p></article></div></section>
+<section id="systems"><div class="kicker">02 · Integration Domains</div><h2>Daftar sistem sumber dan prioritas</h2><p class="lead">Pemilihan vendor dan produk final dilakukan setelah inventarisasi sistem yang benar-benar digunakan Eramarindo.</p>
+<div class="tablewrap"><table><thead><tr><th>Domain</th><th>Data / layanan</th><th>Prioritas pilot</th><th>Validasi sebelum koneksi</th></tr></thead><tbody>
+<tr><td>Finance & Treasury</td><td>Chart of accounts, budget, cash position, payment status, approval reference</td><td>High</td><td>ERP owner, chart mapping, maker-checker, reconciliation, access segregation</td></tr>
+<tr><td>Human Capital / HRIS</td><td>Organization, position, workforce, competency, training and attendance status</td><td>High</td><td>Privacy impact, lawful purpose, role restrictions, employee-data minimization</td></tr>
+<tr><td>SCM & Procurement</td><td>Vendor master, sourcing, tender, PO, contract, goods receipt, invoice match</td><td>High</td><td>Vendor due diligence, conflict-of-interest controls, approval authority</td></tr>
+<tr><td>Project Management</td><td>WBS, schedule, milestones, progress evidence, risks, change orders</td><td>High</td><td>Approved baseline, work breakdown structure, project owner, evidence rules</td></tr>
+<tr><td>Asset & Operations</td><td>Asset registry, maintenance, inspection, fleet and incident records</td><td>Medium</td><td>Asset identity, timestamps, operational safety, device authentication</td></tr>
+<tr><td>ESG / HSE</td><td>Environmental, social, safety indicators, grievance and corrective actions</td><td>Medium</td><td>Data sensitivity, consent/notice, retention, community safeguards</td></tr>
+<tr><td>AI & Analytics</td><td>Forecasts, anomaly signals, model outputs, scenario analysis</td><td>Later</td><td>Approved use case, data lineage, validation, human review and model register</td></tr>
+</tbody></table></div></section>
+<section id="contracts"><div class="kicker">03 · API Design</div><h2>API contract baseline</h2><p class="lead">Semua endpoint menggunakan HTTPS, JSON, versioning, structured error response dan correlation ID. Akses server-to-server melalui OAuth 2.0 client credentials atau mekanisme setara yang disetujui tim keamanan.</p>
+<pre>Base path: /api/v1
+
+GET    /health
+GET    /kpi?domain={domain}&amp;period={period}
+GET    /projects/{projectId}/summary
+POST   /events/finance
+POST   /events/workforce
+POST   /events/procurement
+POST   /events/project-progress
+GET    /audit/events?from={date}&amp;to={date}
+
+Headers:
+Authorization: Bearer &lt;access_token&gt;
+X-Correlation-ID: &lt;uuid&gt;
+Idempotency-Key: &lt;unique-key-for-write&gt;
+Content-Type: application/json</pre>
+<h3 style="color:var(--g2);font:500 22px Georgia,serif">Contoh event contract — project progress</h3>
+<pre>{
+  "event_id": "evt-unique-id",
+  "event_type": "project.progress.recorded",
+  "schema_version": "1.0",
+  "occurred_at": "2026-12-07T09:00:00+07:00",
+  "source_system": "approved-project-system",
+  "project_id": "PRJ-REPLACE-WITH-REGISTERED-ID",
+  "period": "2026-12",
+  "progress": {
+    "planned_percent": 0,
+    "actual_percent": 0,
+    "unit": "percent"
+  },
+  "evidence_refs": [],
+  "approval_ref": null,
+  "data_owner": "project-owner-role"
+}</pre>
+<p class="lead">Contoh nilai nol dan placeholder di atas adalah struktur demonstrasi, bukan laporan progres aktual. Payload produksi harus divalidasi dengan JSON Schema, aturan bisnis, identitas sumber dan referensi bukti.</p>
+<h3 style="color:var(--g2);font:500 22px Georgia,serif;margin-top:24px">Standar response dan error</h3>
+<pre>{
+  "status": "accepted",
+  "correlation_id": "generated-correlation-id",
+  "resource_id": "server-generated-id",
+  "received_at": "server-timestamp"
+}
+
+Error envelope:
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "Request did not pass validation",
+    "details": [],
+    "correlation_id": "same-correlation-id"
+  }
+}</pre></section>
+<section id="canonical"><div class="kicker">04 · Canonical Data Model</div><h2>Data dictionary minimum</h2><p class="lead">Entitas bersama mengurangi konflik identitas dan memastikan setiap indikator dapat ditelusuri ke sumber serta periode pelaporannya.</p>
+<div class="tablewrap"><table><thead><tr><th>Entity</th><th>Primary key</th><th>Mandatory metadata</th><th>Data owner</th></tr></thead><tbody>
+<tr><td>OrganizationUnit</td><td>org_unit_id</td><td>parent_id, name, status, effective_date, source_ref</td><td>Corporate / HR</td></tr>
+<tr><td>Project</td><td>project_id</td><td>owner, approved_scope_ref, status, baseline_ref, classification</td><td>PMO / Project Owner</td></tr>
+<tr><td>FinancialRecord</td><td>record_id</td><td>period, currency, amount, account_code, source_ref, approval_ref</td><td>Finance</td></tr>
+<tr><td>PurchaseOrder</td><td>po_id</td><td>vendor_id, contract_ref, amount, currency, approval_ref, status</td><td>SCM / Procurement</td></tr>
+<tr><td>Asset</td><td>asset_id</td><td>class, location_ref, custodian_role, lifecycle_status, source_ref</td><td>Asset Management</td></tr>
+<tr><td>KPIObservation</td><td>observation_id</td><td>kpi_id, period, value, unit, source_ref, validation_status, owner</td><td>KPI Owner</td></tr>
+<tr><td>AuditEvent</td><td>event_id</td><td>actor, action, resource, timestamp, outcome, correlation_id</td><td>System / Audit</td></tr>
+</tbody></table></div>
+<div class="notice"><b>Data rule:</b> gunakan identifier internal yang stabil, timestamp dengan zona waktu, currency code ISO 4217, unit pengukuran eksplisit, soft-delete/retention sesuai kebijakan, serta source reference untuk rekonsiliasi. Jangan menyalin data pribadi yang tidak dibutuhkan.</div></section>
+<section id="rbac"><div class="kicker">05 · Identity & Access</div><h2>Role-based access control matrix</h2><p class="lead">Hak akses ditentukan berdasarkan tugas, entitas, klasifikasi data dan batas kewenangan. Role berikut adalah rancangan awal untuk diselaraskan dengan struktur organisasi dan Delegation of Authority resmi.</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>View</th><th>Create / Update</th><th>Approve</th><th>Administer</th></tr></thead><tbody>
+<tr><td>Board / Executive</td><td>Enterprise summaries and approved reports</td><td>Strategic directives via governed workflow</td><td>Within delegated authority</td><td>No platform administration by default</td></tr>
+<tr><td>Function Owner</td><td>Own function and authorized cross-functional views</td><td>Own domain records and KPI attestations</td><td>Within delegated authority</td><td>Own workflow configuration requests</td></tr>
+<tr><td>Project Manager</td><td>Assigned project data</td><td>Progress, issues, risks, evidence</td><td>Operational acceptance within delegation</td><td>No global admin</td></tr>
+<tr><td>Finance / Treasury Maker</td><td>Authorized finance scope</td><td>Prepare transaction / payment proposal</td><td>Cannot approve own transaction</td><td>No global admin</td></tr>
+<tr><td>Finance / Treasury Checker</td><td>Authorized finance scope</td><td>Return for correction</td><td>Approve within separate limit</td><td>No global admin</td></tr>
+<tr><td>Auditor / Risk / Compliance</td><td>Read-only evidence and logs within mandate</td><td>Findings and control assessments</td><td>Control sign-off where assigned</td><td>No transaction administration</td></tr>
+<tr><td>Platform Administrator</td><td>Technical metadata; restricted business data</td><td>Technical configuration</td><td>No business approvals</td><td>Platform operations with privileged audit</td></tr>
+</tbody></table></div></section>
+<section id="security"><div class="kicker">06 · Security Baseline</div><h2>Security, privacy and resilience controls</h2><div class="grid">
+<article class="card"><h3>Identity</h3><ul><li>MFA for privileged and remote access</li><li>SSO/OIDC where supported</li><li>Short-lived access tokens</li><li>Quarterly access recertification</li></ul></article>
+<article class="card"><h3>Application & API</h3><ul><li>Input validation and schema enforcement</li><li>Rate limits and abuse protection</li><li>Secret vault; no secrets in browser</li><li>Dependency and vulnerability scanning</li></ul></article>
+<article class="card"><h3>Data Protection</h3><ul><li>Encryption in transit and at rest</li><li>Classification and least privilege</li><li>Retention and secure deletion</li><li>Backup and restore testing</li></ul></article>
+<article class="card"><h3>Auditability</h3><ul><li>Immutable or tamper-evident logs</li><li>Actor, action, timestamp and outcome</li><li>Correlation ID across services</li><li>Time synchronization</li></ul></article>
+<article class="card"><h3>Resilience</h3><ul><li>RTO/RPO approved per service</li><li>Health checks and alert routing</li><li>Retry with bounded backoff</li><li>Disaster recovery exercises</li></ul></article>
+<article class="card"><h3>AI Governance</h3><ul><li>Approved model and use-case register</li><li>Human decision authority</li><li>Output validation and drift review</li><li>Model and prompt change logs</li></ul></article>
+</div></section>
+<section id="operations"><div class="kicker">07 · Run & Monitor</div><h2>Operational service management</h2><div class="tablewrap"><table><thead><tr><th>Control</th><th>Minimum requirement</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Service health</td><td>Readiness/liveness, dependency checks, uptime monitoring</td><td>Health endpoint, monitoring history</td></tr>
+<tr><td>Data freshness</td><td>Per-source freshness threshold and late-data alert</td><td>Last successful sync, lag and exception queue</td></tr>
+<tr><td>Reconciliation</td><td>Source-to-target counts and control totals</td><td>Daily/periodic reconciliation report</td></tr>
+<tr><td>Incident response</td><td>Severity, owner, escalation and communication matrix</td><td>Incident record and post-incident review</td></tr>
+<tr><td>Change management</td><td>Peer review, test, approval, rollback plan</td><td>Change ticket, release notes, test evidence</td></tr>
+<tr><td>Service ownership</td><td>Business owner, technical owner and support contact</td><td>Service catalogue and RACI</td></tr>
+</tbody></table></div></section>
+<section id="delivery"><div class="kicker">08 · Implementation Gates</div><h2>Execution sequence and acceptance gates</h2><ol>
+<li><b>Inventory & authorization:</b> identify actual applications, owners, data classification, available API documentation and written authorization.</li>
+<li><b>Domain mapping:</b> approve system of record, canonical IDs, field mapping, KPI definitions and reconciliation rules.</li>
+<li><b>Secure foundation:</b> provision non-production environment, identity, secret management, network policy, logging and backup.</li>
+<li><b>First pilot:</b> select one low-risk, high-value read-only integration; validate data quality, latency, lineage and access boundaries.</li>
+<li><b>Controlled write workflows:</b> only after maker-checker, segregation of duties, audit, approval limits and rollback are tested.</li>
+<li><b>Production readiness:</b> UAT sign-off, security testing, DR test, operating procedures, support rota and formal go-live approval.</li>
+<li><b>Scale & assurance:</b> onboard remaining domains in waves and conduct periodic access, control and benefit reviews.</li>
+</ol><div class="notice"><b>Go-live rule:</b> No production integration is activated by this publication alone. The company must provide or authorize source-system endpoints, credentials through a secure channel, technical owners, data owners and written approval. Never publish API keys, passwords, private keys or personal data in this public repository.</div></section>
+</main><footer><div class="wrap foot"><span>© 2026 Eramarindo Corporation · PT. Eramarindo Anugerah Pratama</span><span>One Gate — One Standard — One Command</span></div></footer></body></html>
