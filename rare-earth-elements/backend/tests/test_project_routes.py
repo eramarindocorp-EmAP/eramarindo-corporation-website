@@ -117,7 +117,7 @@ def test_project_membership_controls_real_api_routes():
         denied = client.get(f"/v1/projects/{project_id}/evidence")
         assert denied.status_code == 404
         assert client.get(f"/v1/projects/{project_id}/risks").status_code == 404
-        set_identity(member, ["auditor"])
+        set_identity(member, ["geology", "auditor"])
         assert client.get("/v1/audit-events").json() == []
         denied_write = client.post(
             f"/v1/projects/{project_id}/evidence",
