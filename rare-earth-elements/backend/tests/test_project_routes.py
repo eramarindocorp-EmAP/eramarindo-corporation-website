@@ -16,6 +16,7 @@ def test_project_membership_controls_real_api_routes():
     client = TestClient(main.app)
     owner = "integration-owner-" + uuid4().hex
     member = "integration-member-" + uuid4().hex
+    non_owner_director = "integration-director-" + uuid4().hex
     project_code = "REE-" + uuid4().hex[:16].upper()
 
     try:
@@ -51,12 +52,16 @@ def test_project_membership_controls_real_api_routes():
             json={"subject": owner},
         )
         assert self_grant.status_code == 409
+        self_revoke = client.delete(f"/v1/projects/{project_id}/members/{owner}")
+        assert self_revoke.status_code == 400
 
-        # A different identity cannot see the project before being added.
-        set_identity(member, ["geology"])
+        # A different identity cannot see project, evidence or risk records.
+        set_identity(member, ["auditor"])
         assert client.get("/v1/projects").json() == []
         hidden = client.get(f"/v1/projects/{project_id}/evidence")
         assert hidden.status_code == 404
+        hidden_risks = client.get(f"/v1/projects/{project_id}/risks")
+        assert hidden_risks.status_code == 404
 
         # Owner grants membership; member can now see the project and submit evidence.
         set_identity(owner, ["project_director"])
@@ -65,6 +70,16 @@ def test_project_membership_controls_real_api_routes():
             json={"subject": member},
         )
         assert grant.status_code == 201, grant.text
+
+        # A project-director role without owner membership cannot manage members.
+        set_identity(non_owner_director, ["project_director"])
+        denied_grant = client.post(
+            f"/v1/projects/{project_id}/members",
+            json={"subject": "unauthorized-" + uuid4().hex},
+        )
+        assert denied_grant.status_code == 404
+        denied_revoke = client.delete(f"/v1/projects/{project_id}/members/{member}")
+        assert denied_revoke.status_code == 404
 
         set_identity(member, ["geology"])
         visible = client.get("/v1/projects")
@@ -92,6 +107,20 @@ def test_project_membership_controls_real_api_routes():
         )
         assert evidence.status_code == 201, evidence.text
 
+        # A geology role may submit evidence but must not create project risks.
+        denied_risk_write = client.post(
+            f"/v1/projects/{project_id}/risks",
+            json={
+                "category": "technical",
+                "title": "Unauthorized geology risk write",
+                "likelihood": 2,
+                "impact": 2,
+                "risk_owner": member,
+                "mitigation_plan": "This write must be denied by role policy",
+            },
+        )
+        assert denied_risk_write.status_code == 403
+
         # An unrelated project identifier is not disclosed to a non-member.
         unknown_project = uuid4()
         unknown = client.get(f"/v1/projects/{unknown_project}/evidence")
@@ -117,7 +146,7 @@ def test_project_membership_controls_real_api_routes():
         denied = client.get(f"/v1/projects/{project_id}/evidence")
         assert denied.status_code == 404
         assert client.get(f"/v1/projects/{project_id}/risks").status_code == 404
-        set_identity(member, ["geology", "auditor"])
+        set_identity(member, ["geology"])
         assert client.get("/v1/audit-events").json() == []
         denied_write = client.post(
             f"/v1/projects/{project_id}/evidence",
