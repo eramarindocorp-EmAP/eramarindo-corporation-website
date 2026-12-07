@@ -1,0 +1,9 @@
+Workstream ID,Phase,Workstream,Current status,Accountable role,Appointed PIC,Required output,Exit evidence,Dependency,Decision / blocker,Last reviewed
+WS-00,0,Management mobilization,Pending Management Pusat,Management Pusat,TBD,Approved appointments and TOR,Appointment references and approved TOR,None,PIC and meeting schedule pending,TBD
+WS-01,1,System discovery and inventory,Not started,IT System Owner + PMO,TBD,Verified system inventory and context diagram,Owner-confirmed inventory and architecture evidence,WS-00,Source application not identified,TBD
+WS-02,2,Data ownership and process walkthrough,Pending appointments,Management Pusat + Data Governance,TBD,Approved data owner register and RACI,Formal owner/steward/approver confirmation,WS-00,Functional PICs not appointed,TBD
+WS-03,3,Data dictionary and field mapping,Not started,Data Governance + IT + domain owners,TBD,Approved data dictionary and field mapping,Reviewed mapping and data-quality rules,WS-01;WS-02,Source schema and owners unavailable,TBD
+WS-04,3,ICOR methodology validation,Not started,Finance + PMO + Operations,TBD,Approved ICOR methodology note,Sign-off on capital/output basis and periods,WS-02;WS-03,Capital and output definitions not validated,TBD
+WS-05,4,Security and sandbox readiness,Not started,IT Security + System Owner,TBD,Security assessment and sandbox authorization,Written approval and access scope,WS-01;WS-02;WS-03,No environment or access authorized,TBD
+WS-06,5,Controlled testing and UAT,Not started,Business Owner + IT + Security,TBD,Test results, defect closure and UAT acceptance,Approved test pack and signed UAT,WS-03;WS-04;WS-05,Dependent phases not complete,TBD
+WS-07,6,Management readiness decision,Not started,Management Pusat,TBD,Signed go/no-go decision,Formal decision record and conditions,WS-00;WS-01;WS-02;WS-03;WS-04;WS-05;WS-06,No evidence pack yet,TBD
