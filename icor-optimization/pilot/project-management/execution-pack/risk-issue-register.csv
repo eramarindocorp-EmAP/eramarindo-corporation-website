@@ -1,0 +1,8 @@
+Record ID,Type,Description,Impact,Initial rating,Control / mitigation,Accountable role,Appointed PIC,Target date,Status,Closure evidence
+R-001,Risk,Source Project Management application and authoritative data source are unknown,High,High,Complete system discovery and owner confirmation,IT System Owner + PMO,TBD,TBD,Open,Verified inventory and system owner approval
+R-002,Risk,Data owner and approval authority have not been appointed,High,High,Management Pusat appoints PICs and domain owners,Management Pusat,TBD,TBD,Open,Formal appointment records
+R-003,Risk,Project progress may be incorrectly treated as incremental economic output,High,High,Require Finance and PMO methodology sign-off,Finance + PMO,TBD,TBD,Open,Approved ICOR methodology note
+R-004,Risk,Capital expenditure, commitments and capital formation may be conflated,High,High,Define numerator basis and reconcile to Finance records,Finance Controller,TBD,TBD,Open,Finance-approved data dictionary
+R-005,Risk,Unauthorized exposure of confidential project or personal data,High,High,Use approved internal repository, data minimization and access control,IT Security + Data Governance,TBD,TBD,Open,Security and privacy approval
+R-006,Risk,Public repository could be mistaken for production data interface,Medium,Medium,Label public pages as guidance only; keep production behind authenticated backend,IT System Owner + Security,TBD,TBD,Open,Architecture and publication review
+R-007,Risk,Unmatched periods, units, currencies or price bases could distort ICOR,High,High,Enforce mapping and reconciliation controls,Finance + Data Governance,TBD,TBD,Open,Validated mapping and quality rules
