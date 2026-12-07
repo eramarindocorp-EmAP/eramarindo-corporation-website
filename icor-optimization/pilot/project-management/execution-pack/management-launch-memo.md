@@ -14,8 +14,8 @@ Memohon persetujuan manajemen untuk memulai assessment terstruktur atas sistem P
 Domain Project Management telah dipilih sebagai pilot awal. Namun, aplikasi sumber, system owner, accountable data owner, struktur data, dan interface belum diverifikasi. Karena itu, kegiatan pertama adalah discovery dan penetapan tata kelola; bukan integrasi produksi.
 
 ### 3. Persetujuan yang dimohon
-1. Menunjuk Executive Sponsor / pejabat penanggung jawab assessment.
-2. Menunjuk PMO Lead / koordinator assessment.
+1. Menetapkan dan mengumumkan Executive Sponsor / pejabat penanggung jawab assessment melalui Management Pusat.
+2. Menetapkan dan mengumumkan PMO Lead / koordinator assessment melalui Management Pusat.
 3. Menunjuk perwakilan resmi dari Project Management, Finance, SCM / Procurement, Operations / Asset, IT System Owner, IT Security / Privacy, dan Data Governance.
 4. Menetapkan saluran penyimpanan dokumen internal yang disetujui dan klasifikasi informasinya.
 5. Mengizinkan pengumpulan dokumen non-rahasia atau dokumen internal melalui saluran resmi, sesuai kewenangan masing-masing fungsi.
@@ -43,4 +43,4 @@ Setelah memo disetujui, koordinator mengedarkan agenda dan questionnaire melalui
 | Head / Lead PMO | TBD | Pending | TBD | TBD |
 | Management Representative | TBD | Pending | TBD | TBD |
 
-**Catatan:** Memo ini merupakan draf. Dokumen tidak dianggap sebagai persetujuan, penunjukan, undangan terkirim, atau otorisasi akses sebelum disahkan melalui proses internal.
+**Catatan:** Memo ini merupakan draf. PIC (Executive Sponsor, PMO Lead, dan perwakilan fungsi) ditentukan oleh Management Pusat. Nama dan penetapan resmi menunggu keputusan tertulis Management Pusat. Dokumen ini tidak dianggap sebagai penunjukan, undangan terkirim, atau otorisasi akses sebelum disahkan melalui proses internal.
