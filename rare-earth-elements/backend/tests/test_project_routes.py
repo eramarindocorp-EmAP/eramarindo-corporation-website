@@ -112,7 +112,7 @@ def test_project_membership_controls_real_api_routes():
         revoked = client.delete(f"/v1/projects/{project_id}/members/{member}")
         assert revoked.status_code == 204
 
-        set_identity(member, ["geology"])
+        set_identity(member, ["geology", "auditor"])
         assert client.get("/v1/projects").json() == []
         denied = client.get(f"/v1/projects/{project_id}/evidence")
         assert denied.status_code == 404
