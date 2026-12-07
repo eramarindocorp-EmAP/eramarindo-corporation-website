@@ -146,8 +146,17 @@ def test_project_membership_controls_real_api_routes():
         denied = client.get(f"/v1/projects/{project_id}/evidence")
         assert denied.status_code == 404
         assert client.get(f"/v1/projects/{project_id}/risks").status_code == 404
+        # Audit visibility requires the auditor role and is still filtered by
+        # active project membership after revocation.
+        set_identity(member, ["auditor"])
+        audit_after_revocation = client.get("/v1/audit-events")
+        assert audit_after_revocation.status_code == 200
+        assert all(row["project_id"] != project_id for row in audit_after_revocation.json())
+
+        # Geology does not have audit:read, so this is a role denial (403),
+        # distinct from project-membership concealment (404) above.
         set_identity(member, ["geology"])
-        assert client.get("/v1/audit-events").json() == []
+        assert client.get("/v1/audit-events").status_code == 403
         denied_write = client.post(
             f"/v1/projects/{project_id}/evidence",
             json={
