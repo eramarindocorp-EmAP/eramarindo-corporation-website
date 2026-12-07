@@ -1,0 +1,7 @@
+dataset_id,record_id,sector,period,delta_capital_formation,delta_output,currency,unit,price_basis,base_year,source_system,source_reference,validation_status,data_classification
+DEMO-2026-A,DEMO-001,Agriculture,2026,120,60,IDR,billion,constant,2025,SYNTHETIC,synthetic://DEMO-001,SIMULATED,NON_PRODUCTION
+DEMO-2026-A,DEMO-002,Manufacturing,2026,300,75,IDR,billion,constant,2025,SYNTHETIC,synthetic://DEMO-002,SIMULATED,NON_PRODUCTION
+DEMO-2026-A,DEMO-003,Logistics,2026,180,30,IDR,billion,constant,2025,SYNTHETIC,synthetic://DEMO-003,SIMULATED,NON_PRODUCTION
+DEMO-2026-A,DEMO-004,Energy,2026,240,40,IDR,billion,constant,2025,SYNTHETIC,synthetic://DEMO-004,SIMULATED,NON_PRODUCTION
+DEMO-2026-A,DEMO-005,Digital,2026,90,45,IDR,billion,constant,2025,SYNTHETIC,synthetic://DEMO-005,SIMULATED,NON_PRODUCTION
+DEMO-2026-A,DEMO-006,Infrastructure,2026,400,50,IDR,billion,constant,2025,SYNTHETIC,synthetic://DEMO-006,SIMULATED,NON_PRODUCTION
