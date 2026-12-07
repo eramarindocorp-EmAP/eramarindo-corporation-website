@@ -8,7 +8,7 @@
 - Project membership table with active/revoked state.
 - Project creator is assigned as owner; only active owners can grant/revoke members.
 - Project list, evidence, risks and audit endpoints are project-scoped.
-- Unit tests cover member allow, non-member denial, and owner-only membership administration.
+- Unit tests cover RS256 JWT signature verification, issuer/audience/expiry enforcement, missing credentials, allowlisted roles, member allow, non-member denial, and owner-only membership administration.
 - PostgreSQL-backed API route test covers project creation, owner assignment, member grant/revoke, member project visibility, evidence submission, cross-project read/write denial, and denial after revocation.
 - Versioned Alembic migration baseline and a one-shot local migration service.
 - GitHub Actions PostgreSQL 16 service with migration upgrade and automated schema checks.
