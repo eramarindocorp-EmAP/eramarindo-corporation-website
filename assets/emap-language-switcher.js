@@ -142,7 +142,7 @@
       '<div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Choose website language"></div>';
 
     var header = document.querySelector("header") || document.body;
-    var target = header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row") || header;
+    var target = header.querySelector(".header-actions") || header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row") || header;
     target.appendChild(control);
 
     control.addEventListener("change", function (event) {
