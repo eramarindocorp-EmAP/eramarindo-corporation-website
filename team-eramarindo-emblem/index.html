@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="TEAM ERAMARINDO EmAP — Emblem Philosophy, Identity and Honour Code.">
+<title>TEAM ERAMARINDO | Emblem Philosophy & Honour Code</title>
+<link rel="icon" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--navy:#061326;--navy2:#0c2340;--gold:#d2b274;--gold2:#f0dfb8;--red:#e51c27;--blue:#0646a8;--line:rgba(210,178,116,.28)}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:#f6f4ef;font:15px/1.75 Inter,Arial,sans-serif}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(3,12,25,.95);border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.14em}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}.brand small{display:block;color:var(--gold2);font-size:9px;margin-top:3px}
+.actions{display:flex;align-items:center;gap:12px}.home-link,.theme{border:1px solid var(--gold);border-radius:99px;padding:9px 14px;color:var(--gold2);background:transparent;font-size:10px;font-weight:800;text-decoration:none}
+.hero{position:relative;overflow:hidden;padding:72px 20px 64px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#123e70 0%,#0b2444 40%,#061326 78%);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(20,117,255,.14),transparent 48%),linear-gradient(120deg,transparent 40%,rgba(210,178,116,.08),transparent 65%);pointer-events:none}
+.kicker{position:relative;color:var(--gold);font-size:10px;letter-spacing:.28em;font-weight:900;text-transform:uppercase}
+.hero h1{position:relative;font:500 clamp(35px,6vw,66px)/1.08 Georgia,serif;color:#f6ead0;margin:15px auto 10px}
+.hero p{position:relative;color:#c4d0df;max-width:800px;margin:0 auto;font-size:14px}
+.emblem-stage{position:relative;max-width:900px;margin:38px auto 0;padding:26px 20px 20px;border:1px solid rgba(210,178,116,.3);border-radius:18px;background:linear-gradient(145deg,rgba(17,47,82,.88),rgba(3,12,25,.9));box-shadow:0 25px 90px #0008,inset 0 1px 0 #ffffff18}
+.emblem-svg{display:block;width:min(100%,470px);height:auto;margin:auto;filter:drop-shadow(0 24px 28px #0009)}
+.caption{margin-top:12px;color:#d9c89f;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:auto;padding:64px clamp(18px,4vw,48px) 80px}
+.intro{max-width:880px;margin:0 auto 44px;text-align:center;color:#bdc9d7}
+.section-kicker{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.24em;text-transform:uppercase}
+h2{font:500 clamp(28px,4vw,43px)/1.15 Georgia,serif;color:var(--gold2);margin:10px 0 15px}
+h3{font:500 22px Georgia,serif;color:var(--gold2);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:24px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#112944,#0a1a2d)}
+.card p,.card li{font-size:13px;color:#bac6d4}.card ul{padding-left:20px;margin:10px 0 0}
+.number{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;color:var(--gold2);font-size:11px;margin-bottom:12px}
+.motto{margin:38px 0;padding:30px;text-align:center;border:1px solid var(--gold);background:linear-gradient(110deg,#0c2b50,#071426 60%,#251d13)}
+.motto strong{display:block;font:500 clamp(21px,3vw,32px) Georgia,serif;color:#f1dfb5;letter-spacing:.08em}
+.motto span{display:block;margin-top:8px;color:#b8c7d8;font-size:12px;letter-spacing:.16em}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.principle{padding:22px;border-top:2px solid var(--gold);background:#10243a}
+.principle b{display:block;color:#f0dfb8;font:500 23px Georgia,serif;margin-bottom:8px}.principle p{color:#b9c6d5;font-size:12px;margin:0}
+.declaration{padding:34px;border:1px solid var(--line);background:#0c1d32;text-align:center;margin-top:42px}
+.declaration p{max-width:850px;margin:10px auto;color:#c5cfdb;font-size:14px}
+footer{padding:30px 18px;text-align:center;background:#030b16;border-top:1px solid var(--line);color:#9eabba;font-size:11px}footer strong{display:block;color:var(--gold2);letter-spacing:.16em}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .topbar{background:rgba(255,255,255,.96)}body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d8e9f6,#edf3f8 76%)}body[data-theme="light"] .hero h1{color:#193756}body[data-theme="light"] .hero p{color:#53677c}
+body[data-theme="light"] .emblem-stage{background:linear-gradient(145deg,#fff,#e9f0f7);box-shadow:0 20px 60px #19375620}
+body[data-theme="light"] .intro{color:#52657a}body[data-theme="light"] .card{background:#fff;border-color:#d5dee8}body[data-theme="light"] .card p,body[data-theme="light"] .card li{color:#53677c}
+body[data-theme="light"] .motto{background:linear-gradient(110deg,#e4edf5,#fff 60%,#f6efdf)}body[data-theme="light"] .motto strong{color:#173756}body[data-theme="light"] .motto span{color:#586b80}
+body[data-theme="light"] .principle{background:#fff}body[data-theme="light"] .principle b{color:#1b3b5b}body[data-theme="light"] .principle p{color:#53677c}
+body[data-theme="light"] .declaration{background:#fff}body[data-theme="light"] .declaration p{color:#53677c}
+body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme="light"] footer strong{color:#243b56}
+@media(max-width:680px){.grid,.principles{grid-template-columns:1fr}.topbar{position:relative}.hero{padding:48px 16px}.emblem-stage{padding:16px 10px}.wrap{padding-top:48px}.declaration{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="actions"><a class="home-link" href="/eramarindo-corporation-website/digital-library/">DIGITAL LIBRARY</a><button class="theme" id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+</header>
+<section class="hero">
+<div class="kicker">Corporate Identity · Team Honour Code</div>
+<h1>TEAM ERAMARINDO</h1>
+<p>Emblem Philosophy, Identity & Honour Code</p>
+<div class="emblem-stage">
+<svg class="emblem-svg" viewBox="0 0 600 850" role="img" aria-label="TEAM ERAMARINDO emblem with eagle, EmAP, 4T1B and 4SBO">
+<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#0754c2"/><stop offset="1" stop-color="#032e80"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe18a"/><stop offset=".48" stop-color="#bd7927"/><stop offset="1" stop-color="#5a3215"/></linearGradient><linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9aa5b2"/></linearGradient></defs>
+<path d="M70 28 Q60 28 68 46 L195 470 L300 820 L405 470 L532 46 Q540 28 525 28 Z" fill="#080b10" stroke="#34383e" stroke-width="10"/>
+<path d="M88 48 L512 48 L438 272 L162 272 Z" fill="url(#blue)" stroke="#e51c27" stroke-width="13"/>
+<path d="M165 48v13m78-13v13m78-13v13m78-13v13m78-13v13" stroke="#e51c27" stroke-width="13"/>
+<path d="M163 290 L437 290 L390 510 L300 790 L210 510 Z" fill="#fff" stroke="#10151d" stroke-width="4"/>
+<path d="M178 525 L422 525 L300 790 Z" fill="url(#blue)" stroke="#e51c27" stroke-width="12"/>
+<g fill="#e51c27"><path d="M95 76l25 72-14 5-25-72z"/><path d="M477 76l-25 72 14 5 25-72z"/><path d="M205 730l-25-48 14-7 28 46z"/><path d="M395 730l25-48-14-7-28 46z"/></g>
+<text x="300" y="128" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="2">TEAM ERAMARINDO</text>
+<path d="M120 145H480" stroke="#fff" stroke-width="3"/>
+<text x="300" y="183" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700">Commitment - Excellent - Trusted</text>
+<text x="300" y="225" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="900">4T1B</text>
+<g transform="translate(0 10)">
+<path d="M205 460 Q150 390 210 335 Q230 300 280 312 Q310 280 350 313 Q405 300 420 350 Q448 395 390 435 L430 490 Q385 475 355 445 Q340 510 310 535 Q290 485 275 456 Q245 500 210 510 Q235 475 205 460Z" fill="url(#gold)" stroke="#28190d" stroke-width="8"/>
+<path d="M275 340 Q335 305 392 352 Q410 372 390 402 Q370 421 336 405 L300 392 Q330 380 345 360 Q310 372 275 365Z" fill="#17120f" stroke="#f0bd51" stroke-width="5"/>
+<path d="M386 365 Q430 350 450 378 Q420 405 385 390Z" fill="url(#gold)" stroke="#28190d" stroke-width="5"/>
+<path d="M445 378 Q463 393 444 412 Q430 399 437 388Z" fill="#17120f"/>
+<circle cx="370" cy="362" r="8" fill="#f5d36b" stroke="#120d08" stroke-width="4"/>
+<path d="M250 395 Q300 420 360 415 M238 430 Q280 452 330 448 M250 470 Q280 490 305 488" fill="none" stroke="#f6cf72" stroke-width="7" stroke-linecap="round"/>
+</g>
+<text x="300" y="470" fill="#202631" stroke="#fff" stroke-width="2" paint-order="stroke" text-anchor="middle" font-family="Georgia,serif" font-size="104" font-weight="bold">EmAP</text>
+<text x="300" y="620" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900">4SBO</text>
+</svg>
+<div class="caption">Commitment · Excellent · Trusted &nbsp; | &nbsp; 4T1B · 4SBO</div>
+</div>
+</section>
+<main class="wrap">
+<div class="intro"><div class="section-kicker">The meaning behind the emblem</div><h2>Identity that becomes character.</h2><p>Emblem TEAM ERAMARINDO bukan sekadar atribut. Ia menjadi pengingat bahwa visi perusahaan harus diwujudkan melalui integritas, kualitas kerja, tanggung jawab, kebersamaan, dan pengabdian yang nyata.</p></div>
+<div class="grid">
+<article class="card"><span class="number">01</span><h3>Elang — Vision & Leadership</h3><p>Melambangkan ketajaman visi, keberanian, keteguhan, dan kemampuan melihat peluang jangka panjang. Kepemimpinan harus berani mengambil keputusan dengan integritas dan tanggung jawab.</p></article>
+<article class="card"><span class="number">02</span><h3>EmAP — Corporate Identity</h3><p>Melambangkan satu identitas organisasi. Setiap insan menjaga nama baik perusahaan melalui perilaku, hasil kerja, disiplin, dan tanggung jawab yang dapat dipertanggungjawabkan.</p></article>
+<article class="card"><span class="number">03</span><h3>Biru — Trust & Stability</h3><p>Menggambarkan kepercayaan, profesionalisme, stabilitas, dan tata kelola yang konsisten. Kepercayaan dibangun melalui tindakan dan hasil, bukan sekadar janji.</p></article>
+<article class="card"><span class="number">04</span><h3>Merah — Courage & Commitment</h3><p>Menggambarkan keberanian, semangat, ketegasan, dan komitmen untuk menyelesaikan tanggung jawab serta bertindak benar ketika menghadapi tantangan.</p></article>
+<article class="card"><span class="number">05</span><h3>Putih — Integrity & Transparency</h3><p>Menggambarkan kejujuran, keterbukaan, niat yang bersih, dan integritas. Kemajuan tidak boleh dicapai dengan mengorbankan martabat manusia atau prinsip kebenaran.</p></article>
+<article class="card"><span class="number">06</span><h3>Bingkai Hitam — Discipline & Protection</h3><p>Menggambarkan ketegasan prinsip, kedisiplinan, perlindungan identitas, dan kehormatan organisasi. Setiap anggota bertanggung jawab menjaga reputasi Eramarindo.</p></article>
+<article class="card"><span class="number">07</span><h3>Segitiga — Unity & Foundation</h3><p>Menggambarkan kesatuan arah, fokus, dan fondasi nilai. Organisasi yang kuat dibangun dari karakter manusia yang kuat dan tujuan bersama yang jelas.</p></article>
+<article class="card"><span class="number">08</span><h3>Visi, Misi & Kesejahteraan</h3><p>Seluruh simbol diarahkan pada misi Eramarindo: mengembangkan manusia, bisnis, investasi, teknologi, dan peluang yang menciptakan nilai serta kesejahteraan secara bertanggung jawab.</p></article>
+</div>
+<div class="motto"><strong>COMMITMENT · EXCELLENT · TRUSTED</strong><span>Kesungguhan membangun kualitas; kualitas melahirkan kepercayaan.</span></div>
+<div class="section-kicker">Character foundations</div><h2>4T1B & 4SBO</h2>
+<div class="grid">
+<article class="card"><h3>4T1B — Pembentukan Karakter</h3><ul><li><b>Tetapkan:</b> menentukan arah, tujuan, dan standar.</li><li><b>Teguhkan:</b> memperkuat keyakinan dan komitmen.</li><li><b>Tanamkan:</b> menginternalisasi nilai menjadi karakter.</li><li><b>Terapkan Berkelanjutan:</b> menjalankan, mengevaluasi, dan memperbaiki secara konsisten.</li></ul></article>
+<article class="card"><h3>4SBO — Landasan Kebersamaan</h3><ul><li><b>Sehati:</b> satu visi dan tujuan.</li><li><b>Setia:</b> loyal kepada prinsip dan tanggung jawab.</li><li><b>Sabar:</b> teguh dalam proses dan tantangan.</li><li><b>Semangat:</b> aktif, produktif, dan berdaya juang.</li><li><b>Berdoa:</b> rendah hati dan mengandalkan penyertaan Tuhan.</li><li><b>Optimis:</b> memelihara harapan dan keyakinan terhadap masa depan.</li></ul></article>
+</div>
+<div class="principles">
+<div class="principle"><b>One Gate</b><p>Koordinasi melalui jalur dan sistem yang terstruktur.</p></div>
+<div class="principle"><b>One Standard</b><p>Standar etika, mutu, dan tata kelola yang konsisten.</p></div>
+<div class="principle"><b>One Command</b><p>Arah strategis, kewenangan, dan akuntabilitas yang jelas.</p></div>
+</div>
+<div class="declaration"><div class="section-kicker">Team declaration</div><h2>Our Identity. Our Integrity. Our Legacy.</h2><p>Kami adalah satu tim yang berdiri di atas integritas, bekerja dengan keunggulan, dan membangun kepercayaan. Kami menjaga kehormatan organisasi, menghargai manusia, mengembangkan potensi, menciptakan peluang, dan menghadirkan kesejahteraan.</p><p><b>“Bukan sekadar menjadi bagian dari Eramarindo, tetapi membawa nilai Eramarindo dalam setiap pikiran, perkataan, keputusan, dan tindakan.”</b></p><div class="motto"><strong>4T1B · 4SBO</strong><span>SATU PINTU — SATU STANDAR — SATU KOMANDO</span></div></div>
+</main>
+<footer><strong>TEAM ERAMARINDO · EmAP</strong>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND</footer>
+</body></html>
