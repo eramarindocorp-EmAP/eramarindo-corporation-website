@@ -30,7 +30,7 @@ Schema changes are versioned under `migrations/versions` and applied with `alemb
 - Rate limiting, request-size limits and WAF controls must be enforced at the selected API gateway/reverse proxy; no in-process per-worker limiter is presented as production-grade.
 - Security denial logs are structured application logs. Production must export them to a protected centralized sink with retention, alerting and access controls.
 - OIDC role mapping is illustrative and requires corporate approval.
-- Add full route-level cross-project integration tests and verify database role grants before release.
+- PostgreSQL-backed route integration tests cover project creation, owner assignment, member grant/revoke, project visibility, evidence submission, cross-project denial, and denial after membership revocation. Database role grants still require production verification.
 - Configure approved hosting/data residency, TLS, enterprise SSO/MFA, secrets management, managed database encryption, backups/PITR, monitoring, incident response, retention, privacy controls, threat model, independent penetration testing, restore test, UAT and formal sign-off.
 
 Default OIDC values intentionally use `.invalid`; authentication cannot succeed until valid identity-provider configuration is supplied. No secrets or confidential project data belong in this repository. This scaffold is not a substitute for an independent security assessment.
