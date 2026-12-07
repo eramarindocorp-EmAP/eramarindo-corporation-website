@@ -1,0 +1,35 @@
+{
+  "as_of": "2025-08-22",
+  "status": "historical user-provided context; verify against primary provider",
+  "commodities": {
+    "neodymium": {
+      "price": 785500,
+      "currency": "CNY",
+      "unit": "tonne",
+      "change_1m_pct": 21,
+      "change_1y_pct": 58
+    },
+    "rhodium": {
+      "change_1y_pct": 62
+    },
+    "platinum": {
+      "change_1y_pct": 50
+    },
+    "silver": {
+      "change_1y_pct": 34
+    },
+    "gold": {
+      "change_1y_pct": 28
+    },
+    "coal": {
+      "price": 111,
+      "currency": "USD",
+      "unit": "tonne"
+    }
+  },
+  "fx_demo": {
+    "USDIDR": 16000,
+    "CNYIDR": 2250
+  },
+  "note": "Not real-time, not investment advice, and not independently verified."
+}
