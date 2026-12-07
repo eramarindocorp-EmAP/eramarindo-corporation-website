@@ -24,3 +24,32 @@ body[data-theme=light] .emap-global-sitebar{background:#fff;color:#172940}
 body[data-theme=light] #emap-theme-toggle{background:#fff;color:#243b56;border-color:#b8a06e}
 @media(max-width:760px){#emap-theme-toggle{min-height:34px;padding:7px 10px;font-size:9px}.emap-theme-control{display:flex;align-items:center;gap:6px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){#emap-theme-toggle,body,html{transition:none!important}}
+
+/* v1.1 — harmonized light surfaces for every corporate microsite */
+body[data-theme=light] :is(main,.main,.main-content,.content-area,.page-shell,.layout,.workspace,.dashboard,.book-content,.chapter-content){
+  background-color:#f3f6fa!important;
+  color:#172940!important;
+}
+body[data-theme=light] :is(section:not(.hero):not(.hero-section),.section:not(.hero),.section-dark,.content-section,.page,.page-content,.module,.chapter,.content){
+  background-color:#f3f6fa!important;
+  color:#172940!important;
+  border-color:#d8e0e9!important;
+}
+body[data-theme=light] :is(.panel,.card,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card,.editorial-card,.metric,.table-wrap,.tablewrap,.dashboard-card,.glass,.box,.callout,.initiative-banner,.step,.notice,.toolbar,.side,.sidebar,.topbar,.summary,.check,.field,.form-card){
+  background-color:#fff!important;
+  color:#172940!important;
+  border-color:#d8e0e9!important;
+}
+body[data-theme=light] :is(.panel,.card,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card,.editorial-card,.metric,.table-wrap,.tablewrap,.dashboard-card,.glass,.box,.callout,.initiative-banner,.step,.notice,.toolbar,.side,.sidebar,.topbar,.summary,.check,.field,.form-card) :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend,summary){
+  color:#172940!important;
+}
+body[data-theme=light] :is(.panel,.card,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card,.editorial-card,.metric,.table-wrap,.tablewrap,.dashboard-card,.glass,.box,.callout,.initiative-banner,.step,.notice,.toolbar,.side,.sidebar,.topbar,.summary,.check,.field,.form-card) :is(p,li,small,span,dd,dt){
+  color:#53657a;
+}
+body[data-theme=light] :is(.eyebrow,.kicker,.section-kicker,.card-index,.label,.status,.tag,.pill){color:#795a22}
+body[data-theme=light] :is(.bar,.progress,.progress-track){background-color:#e4eaf1!important}
+body[data-theme=light] :is(.btn,.button,button,[role=button]){border-color:#b8a06e}
+body[data-theme=light] pre,body[data-theme=light] code{border:1px solid #d8e0e9;border-radius:6px}
+body[data-theme=light] .hero{background-color:#071426!important;color:#fff!important}
+body[data-theme=light] .hero :is(h1,h2,h3,p,.eyebrow,.section-kicker){color:inherit!important}
+body[data-theme=light] .hero :is(.btn,.button){color:#172940!important}
