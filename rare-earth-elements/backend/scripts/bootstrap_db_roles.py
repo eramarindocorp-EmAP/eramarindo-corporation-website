@@ -18,9 +18,9 @@ APP_PASSWORD = os.environ["REE_APP_PASSWORD"]
 def ensure_login_role(cursor, role_name: str, password: str) -> None:
     cursor.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (role_name,))
     statement = (
-        sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}")
+        sql.SQL("CREATE ROLE {} LOGIN PASSWORD {} NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT")
         if cursor.fetchone() is None
-        else sql.SQL("ALTER ROLE {} WITH LOGIN PASSWORD {}")
+        else sql.SQL("ALTER ROLE {} WITH LOGIN PASSWORD {} NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT")
     )
     cursor.execute(
         statement.format(sql.Identifier(role_name), sql.Literal(password))
@@ -38,9 +38,7 @@ def main() -> None:
             cursor.execute(
                 sql.SQL("GRANT CONNECT ON DATABASE {} TO ree_migrator, ree_app").format(database)
             )
-            cursor.execute(
-                sql.SQL("GRANT CREATE ON DATABASE {} TO ree_migrator").format(database)
-            )
+            # Migrations only need CREATE on the target schema, not the database.
             cursor.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
             cursor.execute("GRANT USAGE, CREATE ON SCHEMA public TO ree_migrator")
             cursor.execute("GRANT USAGE ON SCHEMA public TO ree_app")
