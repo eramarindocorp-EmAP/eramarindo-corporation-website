@@ -69,8 +69,19 @@ def test_project_membership_controls_real_api_routes():
         assert evidence.status_code == 201, evidence.text
 
         # An unrelated project identifier is not disclosed to a non-member.
-        unknown = client.get(f"/v1/projects/{uuid4()}/evidence")
+        unknown_project = uuid4()
+        unknown = client.get(f"/v1/projects/{unknown_project}/evidence")
         assert unknown.status_code == 404
+        unknown_write = client.post(
+            f"/v1/projects/{unknown_project}/evidence",
+            json={
+                "category": "geology",
+                "title": "Unauthorized evidence",
+                "source_reference": "TEST-REF-UNAUTHORIZED",
+                "observed_at": "2026-12-07",
+            },
+        )
+        assert unknown_write.status_code == 404
 
         # Owner revokes membership; all project-scoped access is removed.
         set_identity(owner, ["project_director"])
@@ -81,5 +92,15 @@ def test_project_membership_controls_real_api_routes():
         assert client.get("/v1/projects").json() == []
         denied = client.get(f"/v1/projects/{project_id}/evidence")
         assert denied.status_code == 404
+        denied_write = client.post(
+            f"/v1/projects/{project_id}/evidence",
+            json={
+                "category": "geology",
+                "title": "Evidence after revocation",
+                "source_reference": "TEST-REF-REVOKED",
+                "observed_at": "2026-12-07",
+            },
+        )
+        assert denied_write.status_code == 404
     finally:
         main.app.dependency_overrides.clear()
