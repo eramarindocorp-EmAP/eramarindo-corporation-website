@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Integrated Culture Framework — front and back cover</title>
+<desc id="desc">A navy, emerald and gold book jacket with front cover, spine and back cover for the Eramarindo corporate culture framework.</desc>
+<defs>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102c47"/><stop offset=".55" stop-color="#071426"/><stop offset="1" stop-color="#030a13"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9c7134"/><stop offset=".48" stop-color="#f0dba7"/><stop offset="1" stop-color="#9c7134"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#087b62" stop-opacity=".42"/><stop offset="1" stop-color="#087b62" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22L22 0" stroke="#fff" stroke-opacity=".025" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="720" rx="18" fill="#040b14"/>
+<!-- Back cover -->
+<rect x="28" y="28" width="530" height="664" rx="8" fill="url(#navy)" stroke="#c9a96a" stroke-width="2"/>
+<rect x="28" y="28" width="530" height="664" rx="8" fill="url(#grain)"/>
+<circle cx="292" cy="285" r="260" fill="url(#glow)"/>
+<path d="M78 90H508M78 630H508" stroke="url(#gold)" stroke-width="2"/>
+<text x="293" y="145" fill="#ead7ad" font-family="Georgia,serif" font-size="20" text-anchor="middle" letter-spacing="5">ERAMARINDO CORPORATION</text>
+<text x="293" y="225" fill="#f6f0e2" font-family="Georgia,serif" font-size="35" text-anchor="middle">The Culture We Live.</text>
+<text x="293" y="275" fill="#ead7ad" font-family="Georgia,serif" font-size="22" text-anchor="middle">The People We Become.</text>
+<text x="293" y="325" fill="#ead7ad" font-family="Georgia,serif" font-size="22" text-anchor="middle">The Character We Practice.</text>
+<text x="293" y="375" fill="#ead7ad" font-family="Georgia,serif" font-size="22" text-anchor="middle">The Work We Offer.</text>
+<path d="M190 425C230 385 270 390 293 425C316 390 356 385 396 425C360 480 325 500 293 520C261 500 226 480 190 425Z" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<text x="293" y="570" fill="#c8d3df" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">A framework for people, purpose,</text>
+<text x="293" y="595" fill="#c8d3df" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">character and responsible performance.</text>
+<!-- Spine -->
+<rect x="565" y="28" width="70" height="664" fill="#0a1c2d" stroke="#c9a96a" stroke-width="1.5"/>
+<path d="M575 48V672M625 48V672" stroke="#c9a96a" stroke-opacity=".5"/>
+<text transform="translate(604 360) rotate(-90)" fill="#ead7ad" font-family="Georgia,serif" font-size="19" text-anchor="middle" letter-spacing="3">ERAMARINDO • INTEGRATED CULTURE FRAMEWORK</text>
+<!-- Front cover -->
+<rect x="642" y="28" width="530" height="664" rx="8" fill="url(#navy)" stroke="#c9a96a" stroke-width="2"/>
+<rect x="642" y="28" width="530" height="664" rx="8" fill="url(#grain)"/>
+<circle cx="907" cy="300" r="260" fill="url(#glow)"/>
+<path d="M692 90H1122M692 630H1122" stroke="url(#gold)" stroke-width="2"/>
+<image href="/eramarindo-corporation-website/assets/emap-official-logo.jpg" x="842" y="118" width="130" height="130" preserveAspectRatio="xMidYMid meet"/>
+<text x="907" y="285" fill="#ead7ad" font-family="Arial,sans-serif" font-size="16" text-anchor="middle" letter-spacing="5">CORPORATE CULTURE SERIES</text>
+<text x="907" y="355" fill="#f8f3e8" font-family="Georgia,serif" font-size="42" text-anchor="middle">INTEGRATED</text>
+<text x="907" y="410" fill="#ead7ad" font-family="Georgia,serif" font-size="43" text-anchor="middle">CULTURE</text>
+<text x="907" y="465" fill="#f8f3e8" font-family="Georgia,serif" font-size="42" text-anchor="middle">FRAMEWORK</text>
+<text x="907" y="515" fill="#c9a96a" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" letter-spacing="2">WHITE ORCHID • GOLDEN RE PEOPLE</text>
+<text x="907" y="545" fill="#c9a96a" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" letter-spacing="2">4SBO • AVODAH</text>
+<text x="907" y="600" fill="#d6dfeb" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="3">ONE GATE • ONE STANDARD • ONE COMMAND</text>
+</svg>
