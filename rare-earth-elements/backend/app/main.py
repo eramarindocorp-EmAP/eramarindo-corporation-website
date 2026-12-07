@@ -150,10 +150,13 @@ def create_project(payload: ProjectCreate, user=Depends(require("project:write")
 def add_project_member(project_id: UUID, payload: MemberCreate, user=Depends(require("project:write"))):
     with engine.begin() as conn:
         ensure_project_owner(conn, project_id, user["subject"])
+        if payload.subject == user["subject"]:
+            raise HTTPException(status_code=409, detail="Project owner is already an active member")
         try:
             conn.execute(text("""INSERT INTO project_members(project_id,subject,membership_role,granted_by)
               VALUES(:pid,:subject,'member',:actor)
-              ON CONFLICT(project_id,subject) DO UPDATE SET membership_role='member',
+              ON CONFLICT(project_id,subject) DO UPDATE SET
+                membership_role=CASE WHEN project_members.membership_role='owner' THEN 'owner' ELSE 'member' END,
                 granted_by=:actor, granted_at=now(), revoked_at=NULL"""),
               {"pid":project_id,"subject":payload.subject,"actor":user["subject"]})
         except IntegrityError:
