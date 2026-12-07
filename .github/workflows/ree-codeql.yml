@@ -1,0 +1,35 @@
+name: REE CodeQL Security Analysis
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rare-earth-elements/backend/**"
+      - ".github/workflows/ree-codeql.yml"
+  pull_request:
+    paths:
+      - "rare-earth-elements/backend/**"
+      - ".github/workflows/ree-codeql.yml"
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+jobs:
+  analyze:
+    name: Analyze Python
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: python
+          build-mode: none
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@v3
