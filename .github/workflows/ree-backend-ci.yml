@@ -64,7 +64,7 @@ jobs:
           from psycopg.errors import InsufficientPrivilege
 
           try:
-              with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as connection:
+              with psycopg.connect(os.environ["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://", 1), autocommit=True) as connection:
                   connection.execute("CREATE TABLE runtime_ddl_probe (id integer)")
           except InsufficientPrivilege:
               print("PASS: runtime identity cannot create database objects")
