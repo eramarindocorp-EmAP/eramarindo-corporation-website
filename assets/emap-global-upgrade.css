@@ -19,7 +19,7 @@ button,.btn,[role=button]{cursor:pointer}
 .card,.panel,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card{border-radius:var(--emap-radius);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .card:hover,.panel:hover,.section-card:hover,.content-card:hover,.module-card:hover,.chapter-card:hover{border-color:var(--emap-gold);box-shadow:0 14px 36px rgba(0,0,0,.12)}
 footer{border-top:1px solid var(--emap-line)}
-.emap-language-control{z-index:120;position:relative}
+.emap-language-control{z-index:120;position:relative}.header-actions .emap-language-control{display:flex;align-items:center;gap:8px;margin:0;flex:0 0 auto}
 .emap-language-label{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--emap-gold);white-space:nowrap}
 #emap-language-switcher select{min-height:36px;max-width:175px;border:1px solid rgba(201,169,106,.7);border-radius:999px;padding:0 30px 0 12px;background:#0b1b2d;color:#f4ead5;font-size:11px;font-weight:700}
 body[data-theme=light] #emap-language-switcher select{background:#fff;color:#1b2b40}
