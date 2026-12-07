@@ -24,13 +24,44 @@ section{padding:35px 0 55px}.kicker{color:var(--gold);font-size:10px;font-weight
 footer{padding:30px 0;border-top:1px solid var(--line);color:#9eacbc;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.security{grid-template-columns:1fr 1fr}.diagram{padding:6px}.head{align-items:flex-start}.back{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Upgrade layer */
+:root{scroll-padding-top:88px}
+.progress{height:3px;background:#20344a;position:fixed;top:0;left:0;right:0;z-index:20}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;margin:4px auto 22px}
+.toolbar input{flex:1;min-width:220px;background:#071426;border:1px solid #45617c;border-radius:8px;color:#fff;padding:12px 14px;outline-offset:3px}
+.toolbar a,.toc a{font-size:11px;color:var(--gold2);padding:8px 10px;border:1px solid var(--line);border-radius:7px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 auto 30px}
+.subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.info-card{padding:19px;border:1px solid var(--line);border-radius:10px;background:#0b1c30}
+.info-card h3{font:500 21px Georgia,serif;color:var(--gold2);margin:0 0 8px}
+.info-card p,.info-card li{font-size:12px;color:#c5d1de}
+.info-card ul{padding-left:18px;margin:8px 0}
+.data-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12px;min-width:680px}
+.data-table th,.data-table td{padding:12px;text-align:left;border:1px solid #31485f;vertical-align:top}
+.data-table th{color:var(--gold2);background:#102944}
+.data-table td{color:#d6e0ea;background:#0a1a2c}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin-top:18px}
+.tag{display:inline-block;border:1px solid #3c6682;border-radius:99px;padding:4px 9px;margin:3px;color:#bceeff;font-size:10px}
+details{border:1px solid var(--line);border-radius:8px;background:#0b1c30;padding:14px 17px;margin:10px 0}
+summary{cursor:pointer;color:var(--gold2);font-weight:700;font-size:13px}
+details p{font-size:12px;color:#c4d1df;margin:10px 0 0}
+.pillar[hidden]{display:none}
+.section-intro{font-size:12px;color:#aebdce;max-width:900px}
+.kpi-number{font:500 26px Georgia,serif;color:var(--cyan);display:block;margin-bottom:4px}
+@media(max-width:800px){.subgrid{grid-template-columns:1fr 1fr}.toc{gap:6px}}
+@media(max-width:560px){.subgrid{grid-template-columns:1fr}.toolbar input{min-width:100%}.toc a{font-size:10px}}
+
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span id="readProgress"></span></div>
 <header><div class="wrap head"><a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a><a class="back" href="/eramarindo-corporation-website/">← Kembali ke Beranda</a></div></header>
 <main class="wrap">
 <div class="hero"><div class="eyebrow">Integrated Strategic Governance & Operations</div><h1>TRINITY <span>COMMAND CENTER</span></h1><p>Kerangka pusat komando dan integrasi Eramarindo Corporation yang menghubungkan tata kelola, pengendalian operasi, pelaksanaan proyek, kecerdasan digital, human capital, serta penciptaan nilai dalam satu arsitektur yang terkoordinasi.</p></div>
-<figure class="panel diagram">
+<div class="panel toolbar" aria-label="Navigasi dan pencarian"><input id="pillarSearch" type="search" placeholder="Cari pilar, proses, KPI, atau kontrol..." aria-label="Cari isi halaman"><a href="#governance-model">Operating Model</a><a href="#kpi-framework">KPI Framework</a><a href="#risk-control">Risk & Control</a><a href="#implementation-detail">Roadmap</a></div>
+<nav class="toc" aria-label="Daftar isi"><a href="#architecture">Arsitektur</a><a href="#pillar-detail">Enam Pilar</a><a href="#core-engine">Core Engine</a><a href="#governance-model">Operating Model</a><a href="#kpi-framework">KPI</a><a href="#data-architecture">Data & API</a><a href="#risk-control">Risiko</a><a href="#implementation-detail">Implementasi</a><a href="#faq">FAQ</a></nav>
+<figure class="panel diagram" id="architecture">
 <svg viewBox="0 0 1100 760" role="img" aria-labelledby="svgtitle svgdesc" xmlns="http://www.w3.org/2000/svg">
 <title id="svgtitle">Mind Mapping Trinity Command Center</title><desc id="svgdesc">Trinity Core Engine berada di pusat dan terhubung dengan enam pilar strategis serta fondasi keamanan dan hasil strategis.</desc>
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153c5c"/><stop offset="1" stop-color="#09182b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -55,7 +86,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#9eacbc;font-size:1
 <text x="550" y="708" text-anchor="middle" fill="#c9f0ff" font-family="Arial" font-size="14">SECURITY FOUNDATION · ENCRYPTION · ACCESS CONTROL · AUDIT TRAIL · QUANTUM-READY ARCHITECTURE</text>
 </svg><figcaption>Visual mind map — kerangka konseptual integrasi Trinity Command Center.</figcaption>
 </figure>
-<section><div class="kicker">Strategic Architecture</div><h2 class="section-title">Enam pilar integrasi</h2><p class="lead">Enam pilar menjadi domain kerja yang saling terhubung. Setiap modul harus memiliki pemilik proses, sumber data, indikator kinerja, kontrol risiko, dan jalur eskalasi yang ditetapkan.</p>
+<section id="pillar-detail"><div class="kicker">Strategic Architecture</div><h2 class="section-title">Enam pilar integrasi</h2><p class="lead">Enam pilar menjadi domain kerja yang saling terhubung. Setiap modul harus memiliki pemilik proses, sumber data, indikator kinerja, kontrol risiko, dan jalur eskalasi yang ditetapkan.</p>
 <div class="grid">
 <article class="pillar"><span class="num">PILLAR 01</span><h3>Governance Pillar</h3><p>Menjaga legitimasi keputusan, integritas, kepatuhan dan akuntabilitas korporasi.</p><ul><li>Board Resolution Registry dan keputusan direksi</li><li>Legal, compliance dan regulatory register</li><li>ESG, audit trail dan risk register</li><li>Policy management dan 4SBO governance alignment</li><li>Pengawasan tindak lanjut dan corrective action</li></ul></article>
 <article class="pillar"><span class="num">PILLAR 02</span><h3>Command & Control Pillar</h3><p>Menyatukan gambaran situasi dan koordinasi operasi pada tingkat korporasi, wilayah dan proyek.</p><ul><li>National &amp; Global Operations Map</li><li>Energy and Maritime Command</li><li>Fleet and logistics tracking</li><li>Incident, crisis and emergency management</li><li>Regional operational status and escalation</li></ul></article>
@@ -64,7 +95,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#9eacbc;font-size:1
 <article class="pillar"><span class="num">PILLAR 05</span><h3>Human Capital & Culture Pillar</h3><p>Mengembangkan kapasitas, kepemimpinan, kompetensi dan budaya kerja yang bertanggung jawab.</p><ul><li>Workforce planning and deployment dashboard</li><li>Competency mapping and certification</li><li>Leadership pipeline and succession planning</li><li>Trinity People Governance System</li><li>4SBO culture: Sehati, Setia, Sabar, Semangat, Berdoa dan Optimis</li></ul></article>
 <article class="pillar"><span class="num">PILLAR 06</span><h3>Value & Sovereign Growth Pillar</h3><p>Mengukur penciptaan nilai jangka panjang dan kontribusi pada ketahanan ekonomi serta keberlanjutan.</p><ul><li>Strategic asset and portfolio performance</li><li>Strategic petroleum reserve monitoring</li><li>SAF feedstock and carbon value-chain readiness</li><li>IPO readiness and capital-market governance</li><li>Export, partnership and global market monitoring</li></ul></article>
 </div></section>
-<section><div class="kicker">Central Integration</div><h2 class="section-title">Trinity Core Engine</h2><p class="lead">Trinity Core Engine berfungsi sebagai lapisan integrasi. Sistem ini menghubungkan data, proses, otorisasi, analitik, pelaporan dan dashboard eksekutif tanpa menghilangkan tanggung jawab pemilik data maupun pejabat pengambil keputusan.</p>
+<section id="core-engine"><div class="kicker">Central Integration</div><h2 class="section-title">Trinity Core Engine</h2><p class="lead">Trinity Core Engine berfungsi sebagai lapisan integrasi. Sistem ini menghubungkan data, proses, otorisasi, analitik, pelaporan dan dashboard eksekutif tanpa menghilangkan tanggung jawab pemilik data maupun pejabat pengambil keputusan.</p>
 <div class="panel core"><h3>Alur kerja inti</h3><div class="steps"><div class="step"><b>01 · INGEST</b>Data ingestion<br>ERP · HRIS · SCM · IoT</div><div class="step"><b>02 · VALIDATE</b>Data quality<br>identity · lineage</div><div class="step"><b>03 · ANALYZE</b>AI &amp; analytics<br>forecast · risk</div><div class="step"><b>04 · AUTHORIZE</b>Workflow<br>RBAC · approvals</div><div class="step"><b>05 · MONITOR</b>Executive view<br>KPI · audit · action</div></div></div>
 </section>
 <section><div class="kicker">Security & Architecture</div><h2 class="section-title">Fondasi keamanan dan kepercayaan</h2><p class="lead">Keamanan diterapkan sebagai kontrol menyeluruh sejak perencanaan arsitektur, pengelolaan identitas, integrasi API, penyimpanan, pemrosesan hingga audit.</p><div class="security"><div>Identity &amp; Role-Based Access Control</div><div>Encryption in Transit &amp; at Rest</div><div>Audit Trail &amp; Data Lineage</div><div>Secure API &amp; Integration Gateway</div><div>Quantum-Ready Cryptography Roadmap</div></div><div class="note"><b>Prinsip pengendalian:</b> akses berdasarkan kebutuhan kerja, pemisahan tugas (segregation of duties), maker-checker untuk transaksi kritis, pencatatan aktivitas, backup dan pemulihan, serta peninjauan keamanan berkala. Teknologi blockchain atau kriptografi pascakuantum hanya diterapkan setelah kajian kebutuhan, interoperabilitas, risiko dan kelayakan.</div></section>
@@ -76,6 +107,90 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#9eacbc;font-size:1
 <article class="pillar"><span class="num">PHASE 03</span><h3>Integration & Scale</h3><p>Memperluas modul berdasarkan hasil pilot, kesiapan organisasi, persetujuan investasi dan kapasitas operasional.</p></article>
 <article class="pillar"><span class="num">PHASE 04</span><h3>Assurance & Improvement</h3><p>Melaksanakan audit, evaluasi manfaat, pengujian keamanan, pembaruan SOP dan continuous improvement.</p></article>
 </div><div class="note">Dashboard ini merupakan blueprint konseptual. Tampilan ini belum menunjukkan koneksi data operasional secara langsung dan tidak menyatakan bahwa proyek, pendanaan, target produksi, atau integrasi telah terealisasi. Status aktual hanya boleh ditampilkan setelah diverifikasi melalui sumber data resmi, bukti, otorisasi dan audit trail.</div></section>
+
+<section id="governance-model">
+ <div class="kicker">Enterprise Operating Model</div><h2 class="section-title">Model operasi dan rantai akuntabilitas</h2>
+ <p class="lead">Setiap keputusan harus melewati pemilik proses, pemeriksaan risiko, otorisasi sesuai limit kewenangan, pencatatan bukti, dan pemantauan hasil. Trinity menjadi lapisan koordinasi dan visibilitas—bukan pengganti kewenangan Direksi, fungsi kontrol, atau regulator.</p>
+ <div class="subgrid">
+  <article class="info-card"><h3>Strategic Direction</h3><p>Direksi dan komite yang berwenang menetapkan arah, risk appetite, prioritas, serta keputusan investasi melalui dokumen resmi.</p><span class="tag">Board-approved</span><span class="tag">Policy register</span></article>
+  <article class="info-card"><h3>Management Control</h3><p>Pemilik fungsi menerjemahkan kebijakan menjadi rencana kerja, anggaran, SOP, target, dan kontrol operasional.</p><span class="tag">Budget owner</span><span class="tag">SOP owner</span></article>
+  <article class="info-card"><h3>Execution & Assurance</h3><p>Unit pelaksana menjalankan pekerjaan; fungsi risiko, legal, compliance, HSE, finance dan audit memberi pengawasan sesuai mandat.</p><span class="tag">Evidence-based</span><span class="tag">Independent review</span></article>
+ </div>
+ <div class="panel core"><h3>Decision lifecycle</h3><div class="steps"><div class="step"><b>01 · PROPOSE</b>Usulan & business case</div><div class="step"><b>02 · REVIEW</b>Legal · risk · finance</div><div class="step"><b>03 · APPROVE</b>Authority matrix</div><div class="step"><b>04 · EXECUTE</b>Work order & control</div><div class="step"><b>05 · VERIFY</b>Evidence · audit · close</div></div></div>
+</section>
+<section id="kpi-framework">
+ <div class="kicker">Performance Management</div><h2 class="section-title">KPI framework dan kamus indikator</h2>
+ <p class="lead">KPI berikut merupakan rancangan indikator. Nilai target, baseline dan status aktual wajib ditetapkan oleh pemilik KPI serta disahkan melalui tata kelola perusahaan. Tidak ada nilai realisasi yang diasumsikan.</p>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Domain</th><th>Contoh KPI</th><th>Definisi / Formula</th><th>Pemilik Data</th><th>Frekuensi</th></tr></thead><tbody>
+ <tr><td>Governance</td><td>Policy compliance rate</td><td>Kebijakan yang dipenuhi ÷ kebijakan yang berlaku × 100%</td><td>Compliance / Legal</td><td>Bulanan / kuartalan</td></tr>
+ <tr><td>Command & Control</td><td>Incident response time</td><td>Waktu dari notifikasi valid sampai respons awal tercatat</td><td>Operations / Security</td><td>Per insiden</td></tr>
+ <tr><td>Execution</td><td>Milestone on-time rate</td><td>Milestone selesai tepat waktu ÷ milestone jatuh tempo × 100%</td><td>PMO / Project Owner</td><td>Mingguan / bulanan</td></tr>
+ <tr><td>Digital Intelligence</td><td>Data quality score</td><td>Skor kelengkapan, validitas, konsistensi, keunikan dan ketepatan waktu</td><td>Data Owner / IT</td><td>Harian / bulanan</td></tr>
+ <tr><td>Human Capital</td><td>Competency coverage</td><td>Posisi kritis dengan kompetensi tervalidasi ÷ posisi kritis terdaftar</td><td>Human Capital</td><td>Kuartalan</td></tr>
+ <tr><td>Value & Growth</td><td>Portfolio value realization</td><td>Manfaat terverifikasi dibandingkan business case yang disetujui</td><td>Investment / Finance</td><td>Kuartalan</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Minimum KPI metadata:</b> KPI ID, nama, definisi, formula, unit, baseline, target, sumber data, data owner, KPI owner, frekuensi, tanggal cut-off, metode validasi, status persetujuan dan histori perubahan.</div>
+</section>
+<section id="data-architecture">
+ <div class="kicker">Digital Backbone</div><h2 class="section-title">Arsitektur data, integrasi dan interoperabilitas</h2>
+ <p class="lead">Integrasi dilakukan secara bertahap melalui kontrak data yang terdokumentasi. Setiap sistem sumber tetap menjadi system of record untuk domainnya; Trinity mengonsumsi data yang diotorisasi dan menyajikannya sesuai hak akses.</p>
+ <div class="subgrid">
+  <article class="info-card"><h3>Source Systems</h3><ul><li>ERP dan finance</li><li>HRIS dan learning</li><li>SCM dan procurement</li><li>Project controls dan asset</li><li>IoT, fleet dan operational systems</li></ul></article>
+  <article class="info-card"><h3>Integration Layer</h3><ul><li>API gateway dan service authentication</li><li>Event/message queue bila diperlukan</li><li>Schema registry dan versioning</li><li>Data validation dan reconciliation</li><li>Monitoring, retry dan dead-letter handling</li></ul></article>
+  <article class="info-card"><h3>Data Governance</h3><ul><li>Data owner dan steward</li><li>Classification dan retention</li><li>Lineage dan audit trail</li><li>Quality rules dan exception queue</li><li>Access review dan consent/legal basis</li></ul></article>
+ </div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Data domain</th><th>System of record (rancangan)</th><th>Data minimum</th><th>Kontrol utama</th></tr></thead><tbody>
+ <tr><td>Finance & Treasury</td><td>ERP / Treasury platform</td><td>Ledger, budget, cash position, approval reference</td><td>Maker-checker, reconciliation, segregation of duties</td></tr>
+ <tr><td>People</td><td>HRIS / LMS</td><td>Employee ID internal, role, competency, training status</td><td>Least privilege, privacy, retention policy</td></tr>
+ <tr><td>Projects</td><td>Project controls</td><td>WBS, milestone, cost, schedule, risk, change order</td><td>Baseline approval, change control, evidence</td></tr>
+ <tr><td>Supply Chain</td><td>SCM / procurement</td><td>Vendor, tender, PO, contract, delivery, acceptance</td><td>Vendor due diligence, conflict checks, three-way match</td></tr>
+ <tr><td>Assets & Operations</td><td>EAM / operational systems</td><td>Asset register, condition, maintenance, incident</td><td>Asset identity, timestamp, inspection traceability</td></tr>
+ </tbody></table></div>
+</section>
+<section id="risk-control">
+ <div class="kicker">Risk, Compliance & Assurance</div><h2 class="section-title">Risk register dan kontrol minimum</h2>
+ <p class="lead">Risiko harus dicatat, dinilai, dimitigasi, dipantau dan dieskalasikan oleh risk owner. Kategori di bawah merupakan baseline desain, bukan pernyataan bahwa insiden telah terjadi.</p>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Risk category</th><th>Contoh eksposur</th><th>Preventive control</th><th>Detective / corrective control</th><th>Accountable function</th></tr></thead><tbody>
+ <tr><td>Governance</td><td>Keputusan tanpa otorisasi</td><td>Delegation of Authority, approval workflow</td><td>Exception report, internal audit</td><td>Corporate Secretary / Compliance</td></tr>
+ <tr><td>Financial</td><td>Fraud, salah bayar, cash-flow mismatch</td><td>Segregation of duties, vendor validation</td><td>Reconciliation, anomaly review, audit</td><td>Finance / Treasury</td></tr>
+ <tr><td>Cybersecurity</td><td>Unauthorized access, data leakage</td><td>MFA, RBAC, encryption, secure SDLC</td><td>SIEM/log review, incident response, restore test</td><td>IT / Information Security</td></tr>
+ <tr><td>Project delivery</td><td>Cost overrun, delay, quality failure</td><td>Stage gate, baseline, contractor qualification</td><td>Earned value, inspection, change control</td><td>PMO / Project Director</td></tr>
+ <tr><td>HSE & ESG</td><td>Keselamatan, dampak lingkungan dan sosial</td><td>HSE plan, impact assessment, consultation</td><td>Incident reporting, monitoring, grievance mechanism</td><td>HSE / ESG / Project Owner</td></tr>
+ <tr><td>Data & AI</td><td>Bias, hallucination, data drift, over-reliance</td><td>Approved use cases, human oversight, model governance</td><td>Model validation, output sampling, override log</td><td>Data / AI Governance Committee</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>AI governance rule:</b> AI dapat membantu analisis, klasifikasi dan proyeksi. AI tidak boleh menjadi satu-satunya otoritas untuk keputusan investasi, pembayaran, ketenagakerjaan, keselamatan, kepatuhan atau keputusan berdampak tinggi. Keputusan akhir berada pada pejabat manusia yang berwenang.</div>
+</section>
+<section id="implementation-detail">
+ <div class="kicker">Delivery Roadmap</div><h2 class="section-title">Roadmap implementasi berbasis stage-gate</h2>
+ <div class="subgrid">
+  <article class="info-card"><span class="kpi-number">GATE 01</span><h3>Discover & Govern</h3><p>Mandat sponsor, process owner, scope, stakeholder map, data inventory, risk assessment dan baseline KPI.</p><p><b>Exit criteria:</b> charter dan governance disetujui.</p></article>
+  <article class="info-card"><span class="kpi-number">GATE 02</span><h3>Design & Validate</h3><p>Target architecture, security design, data contract, prototype, SOP, RACI dan test plan.</p><p><b>Exit criteria:</b> desain dan kontrol disetujui.</p></article>
+  <article class="info-card"><span class="kpi-number">GATE 03</span><h3>Pilot & Assure</h3><p>Pilot terbatas, UAT, penetration test, data reconciliation, training dan independent review.</p><p><b>Exit criteria:</b> hasil pilot memenuhi kriteria penerimaan.</p></article>
+  <article class="info-card"><span class="kpi-number">GATE 04</span><h3>Scale & Integrate</h3><p>Rollout bertahap, onboarding unit, support model, service-level objectives dan change management.</p><p><b>Exit criteria:</b> kesiapan operasi dan dukungan disahkan.</p></article>
+  <article class="info-card"><span class="kpi-number">GATE 05</span><h3>Optimize & Assure</h3><p>Audit berkala, manfaat terukur, model monitoring, lessons learned dan continuous improvement.</p><p><b>Exit criteria:</b> manfaat dan kontrol ditinjau berkala.</p></article>
+ </div>
+ <div class="note">Setiap gate memerlukan bukti, pemilik persetujuan, daftar isu terbuka, risk acceptance bila relevan, serta keputusan go / hold / remediate. Jadwal dan anggaran baru ditetapkan setelah ruang lingkup, kapasitas, serta kelayakan disetujui.</div>
+</section>
+<section id="faq">
+ <div class="kicker">Reference & Clarification</div><h2 class="section-title">Pertanyaan yang sering diajukan</h2>
+ <details><summary>Apakah halaman ini sudah menjadi dashboard operasional real-time?</summary><p>Belum. Halaman ini merupakan blueprint dan kerangka tata kelola. Integrasi real-time membutuhkan sistem sumber, API, identitas, infrastruktur, pengujian dan persetujuan yang belum dinyatakan tersedia.</p></details>
+ <details><summary>Apakah indikator KPI telah memiliki target dan realisasi?</summary><p>Belum. Formula dan pemilik data dicontohkan sebagai rancangan. Baseline, target dan realisasi harus divalidasi serta disahkan oleh pemilik KPI.</p></details>
+ <details><summary>Bagaimana status investasi atau proyek ditampilkan?</summary><p>Status hanya dapat ditampilkan berdasarkan dokumen resmi, bukti kemajuan, data keuangan yang direkonsiliasi dan persetujuan pejabat yang berwenang. Tidak boleh mengubah rencana menjadi klaim realisasi.</p></details>
+ <details><summary>Bagaimana menjaga kerahasiaan informasi?</summary><p>Gunakan klasifikasi data, least-privilege access, autentikasi kuat, enkripsi, audit trail, retention policy dan pemisahan lingkungan publik dengan sistem internal.</p></details>
+</section>
+
 </main>
 <footer><div class="wrap foot"><span>© 2026 Eramarindo Corporation · PT. Eramarindo Anugerah Pratama</span><span>One Gate — One Standard — One Command</span></div></footer>
+
+<script>
+(function(){
+ const progress=document.getElementById('readProgress');
+ function updateProgress(){const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;progress.style.width=(max>0?(d.scrollTop/max)*100:0)+'%'}
+ window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+ const search=document.getElementById('pillarSearch');
+ const cards=[...document.querySelectorAll('#pillar-detail .pillar')];
+ search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();cards.forEach(card=>{card.hidden=!!q&&!card.textContent.toLowerCase().includes(q)})});
+})();
+</script>
+
 </body></html>
