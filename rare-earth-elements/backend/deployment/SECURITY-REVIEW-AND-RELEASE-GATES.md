@@ -1,7 +1,7 @@
 # REE Backend Security Review and Release Gates
 
 **Status:** Iterative engineering review — not an independent penetration test.  
-**Current workstream:** PR #7 — project-scoped authorization, migration controls and PostgreSQL CI.  
+**Current workstream:** PR #7 — project-scoped authorization, Alembic migrations, PostgreSQL CI and structured denial logs.  
 **Release status:** Not production-approved.
 
 ## Implemented in this iteration
@@ -10,8 +10,10 @@
 - Project list, evidence, risks and audit endpoints are project-scoped.
 - Unit tests cover member allow, non-member denial, and owner-only membership administration.
 - Versioned Alembic migration baseline and a one-shot local migration service.
-- GitHub Actions PostgreSQL 16 service with migration upgrade and automated tests.
-- Structured warning logs for authentication and authorization denials.
+- GitHub Actions PostgreSQL 16 service with migration upgrade and automated schema checks.
+- Structured 401/403 denial logs with request correlation IDs; bearer tokens, query strings and request bodies are excluded from the log payload.
+- PostgreSQL migration test verifies required tables and the append-only audit trigger.
+- Security logging unit test verifies credential redaction.
 
 ## Mandatory remaining release gates
 | Priority | Item | Required action |
