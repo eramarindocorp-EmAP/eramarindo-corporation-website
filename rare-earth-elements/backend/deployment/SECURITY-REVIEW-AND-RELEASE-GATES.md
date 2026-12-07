@@ -9,6 +9,7 @@
 - Project creator is assigned as owner; only active owners can grant/revoke members.
 - Project list, evidence, risks and audit endpoints are project-scoped.
 - Unit tests cover member allow, non-member denial, and owner-only membership administration.
+- PostgreSQL-backed API route test covers project creation, owner assignment, member grant/revoke, member project visibility, evidence submission, cross-project read/write denial, and denial after revocation.
 - Versioned Alembic migration baseline and a one-shot local migration service.
 - GitHub Actions PostgreSQL 16 service with migration upgrade and automated schema checks.
 - Structured 401/403 denial logs with request correlation IDs; bearer tokens, query strings and request bodies are excluded from the log payload.
@@ -22,7 +23,7 @@
 | High | Database privilege separation | Create distinct migration and runtime roles; prove runtime role has no DDL/owner privileges |
 | High | Gateway protection | Enforce WAF, rate limits, request-size limits and abuse monitoring at the approved gateway |
 | High | Central security logging | Export structured denial logs to a protected sink with redaction, retention and alerting |
-| Medium | Route integration coverage | Add end-to-end PostgreSQL tests for cross-project reads/writes, grant/revoke and audit transactions |
+| Medium | Route integration coverage | Current CI includes PostgreSQL-backed membership and evidence route tests; expand coverage to risk routes, audit-event visibility and rollback/transaction failure cases |
 | Medium | Supply chain | Pin dependencies and base image digests; add dependency, static and container scanning |
 | Medium | Audit integrity | Export audit events to separately controlled storage; restrict database-owner access |
 | High | Independent assurance | Threat model, independent penetration test, remediation and UAT sign-off |
