@@ -20,9 +20,7 @@
 .kicker{position:relative;color:var(--gold);font-size:10px;letter-spacing:.28em;font-weight:900;text-transform:uppercase}
 .hero h1{position:relative;font:500 clamp(35px,6vw,66px)/1.08 Georgia,serif;color:#f6ead0;margin:15px auto 10px}
 .hero p{position:relative;color:#c4d0df;max-width:800px;margin:0 auto;font-size:14px}
-.emblem-stage{position:relative;max-width:900px;margin:38px auto 0;padding:26px 20px 20px;border:1px solid rgba(210,178,116,.3);border-radius:18px;background:linear-gradient(145deg,rgba(17,47,82,.88),rgba(3,12,25,.9));box-shadow:0 25px 90px #0008,inset 0 1px 0 #ffffff18}
-.emblem-svg{display:block;width:min(100%,470px);height:auto;margin:auto;filter:drop-shadow(0 24px 28px #0009)}
-.caption{margin-top:12px;color:#d9c89f;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.emblem-withdrawn{position:relative;max-width:760px;margin:32px auto 0;padding:18px 22px;border:1px solid rgba(210,178,116,.45);border-radius:10px;background:rgba(3,12,25,.45);color:#d9c89f;font-size:13px;letter-spacing:.04em}
 .wrap{max-width:1180px;margin:auto;padding:64px clamp(18px,4vw,48px) 80px}
 .intro{max-width:880px;margin:0 auto 44px;text-align:center;color:#bdc9d7}
 .section-kicker{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.24em;text-transform:uppercase}
@@ -44,13 +42,13 @@ footer{padding:30px 18px;text-align:center;background:#030b16;border-top:1px sol
 body[data-theme="light"]{background:#f3f6fa;color:#172940}
 body[data-theme="light"] .topbar{background:rgba(255,255,255,.96)}body[data-theme="light"] .brand{color:#172940}
 body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d8e9f6,#edf3f8 76%)}body[data-theme="light"] .hero h1{color:#193756}body[data-theme="light"] .hero p{color:#53677c}
-body[data-theme="light"] .emblem-stage{background:linear-gradient(145deg,#fff,#e9f0f7);box-shadow:0 20px 60px #19375620}
+body[data-theme="light"] .emblem-withdrawn{background:#fff;color:#52657a;border-color:#c5d0dc}
 body[data-theme="light"] .intro{color:#52657a}body[data-theme="light"] .card{background:#fff;border-color:#d5dee8}body[data-theme="light"] .card p,body[data-theme="light"] .card li{color:#53677c}
 body[data-theme="light"] .motto{background:linear-gradient(110deg,#e4edf5,#fff 60%,#f6efdf)}body[data-theme="light"] .motto strong{color:#173756}body[data-theme="light"] .motto span{color:#586b80}
 body[data-theme="light"] .principle{background:#fff}body[data-theme="light"] .principle b{color:#1b3b5b}body[data-theme="light"] .principle p{color:#53677c}
 body[data-theme="light"] .declaration{background:#fff}body[data-theme="light"] .declaration p{color:#53677c}
 body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme="light"] footer strong{color:#243b56}
-@media(max-width:680px){.grid,.principles{grid-template-columns:1fr}.topbar{position:relative}.hero{padding:48px 16px}.emblem-stage{padding:16px 10px}.wrap{padding-top:48px}.declaration{padding:24px 18px}}
+@media(max-width:680px){.grid,.principles{grid-template-columns:1fr}.topbar{position:relative}.hero{padding:48px 16px}.emblem-withdrawn{padding:16px 12px}.wrap{padding-top:48px}.declaration{padding:24px 18px}}
 </style>
 </head>
 <body>
@@ -62,32 +60,7 @@ body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme
 <div class="kicker">Corporate Identity · Team Honour Code</div>
 <h1>TEAM ERAMARINDO</h1>
 <p>Emblem Philosophy, Identity & Honour Code</p>
-<div class="emblem-stage">
-<svg class="emblem-svg" viewBox="0 0 600 850" role="img" aria-label="TEAM ERAMARINDO emblem with eagle, EmAP, 4T1B and 4SBO">
-<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#0754c2"/><stop offset="1" stop-color="#032e80"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe18a"/><stop offset=".48" stop-color="#bd7927"/><stop offset="1" stop-color="#5a3215"/></linearGradient><linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9aa5b2"/></linearGradient></defs>
-<path d="M70 28 Q60 28 68 46 L195 470 L300 820 L405 470 L532 46 Q540 28 525 28 Z" fill="#080b10" stroke="#34383e" stroke-width="10"/>
-<path d="M88 48 L512 48 L438 272 L162 272 Z" fill="url(#blue)" stroke="#e51c27" stroke-width="13"/>
-<path d="M165 48v13m78-13v13m78-13v13m78-13v13m78-13v13" stroke="#e51c27" stroke-width="13"/>
-<path d="M163 290 L437 290 L390 510 L300 790 L210 510 Z" fill="#fff" stroke="#10151d" stroke-width="4"/>
-<path d="M178 525 L422 525 L300 790 Z" fill="url(#blue)" stroke="#e51c27" stroke-width="12"/>
-<g fill="#e51c27"><path d="M95 76l25 72-14 5-25-72z"/><path d="M477 76l-25 72 14 5 25-72z"/><path d="M205 730l-25-48 14-7 28 46z"/><path d="M395 730l25-48-14-7-28 46z"/></g>
-<text x="300" y="128" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="2">TEAM ERAMARINDO</text>
-<path d="M120 145H480" stroke="#fff" stroke-width="3"/>
-<text x="300" y="183" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700">Commitment - Excellent - Trusted</text>
-<text x="300" y="225" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="900">4T1B</text>
-<g transform="translate(0 10)">
-<path d="M205 460 Q150 390 210 335 Q230 300 280 312 Q310 280 350 313 Q405 300 420 350 Q448 395 390 435 L430 490 Q385 475 355 445 Q340 510 310 535 Q290 485 275 456 Q245 500 210 510 Q235 475 205 460Z" fill="url(#gold)" stroke="#28190d" stroke-width="8"/>
-<path d="M275 340 Q335 305 392 352 Q410 372 390 402 Q370 421 336 405 L300 392 Q330 380 345 360 Q310 372 275 365Z" fill="#17120f" stroke="#f0bd51" stroke-width="5"/>
-<path d="M386 365 Q430 350 450 378 Q420 405 385 390Z" fill="url(#gold)" stroke="#28190d" stroke-width="5"/>
-<path d="M445 378 Q463 393 444 412 Q430 399 437 388Z" fill="#17120f"/>
-<circle cx="370" cy="362" r="8" fill="#f5d36b" stroke="#120d08" stroke-width="4"/>
-<path d="M250 395 Q300 420 360 415 M238 430 Q280 452 330 448 M250 470 Q280 490 305 488" fill="none" stroke="#f6cf72" stroke-width="7" stroke-linecap="round"/>
-</g>
-<text x="300" y="470" fill="#202631" stroke="#fff" stroke-width="2" paint-order="stroke" text-anchor="middle" font-family="Georgia,serif" font-size="104" font-weight="bold">EmAP</text>
-<text x="300" y="620" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900">4SBO</text>
-</svg>
-<div class="caption">Commitment · Excellent · Trusted &nbsp; | &nbsp; 4T1B · 4SBO</div>
-</div>
+<p class="emblem-withdrawn" role="status">Official TEAM ERAMARINDO emblem is temporarily withdrawn from display pending installation of the verified master artwork.</p>
 </section>
 <main class="wrap">
 <div class="intro"><div class="section-kicker">The meaning behind the emblem</div><h2>Identity that becomes character.</h2><p>Emblem TEAM ERAMARINDO bukan sekadar atribut. Ia menjadi pengingat bahwa visi perusahaan harus diwujudkan melalui integritas, kualitas kerja, tanggung jawab, kebersamaan, dan pengabdian yang nyata.</p></div>
