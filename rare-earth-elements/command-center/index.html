@@ -62,6 +62,44 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .side>button{white-space:normal;overflow-wrap:anywhere}
 }
 
+
+/* Definitive sidebar layout: flex column avoids inherited two-column grid rules */
+.layout .side{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%;
+  min-width:0;
+  gap:4px;
+}
+.layout .side>*{
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:100%;
+  min-width:0;
+  grid-column:auto!important;
+}
+.layout .side>b{flex:0 0 auto;margin:4px 8px 12px}
+.layout .side>button{
+  display:block;
+  flex:0 0 auto;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+.layout .side>a.btn{
+  display:block!important;
+  flex:0 0 auto;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-align:left;
+  line-height:1.5;
+  margin:0;
+  height:auto;
+}
+.layout .side>.hint{flex:0 0 auto}
+
 </style></head><body>
 <header class="top"><div class="brand">ERAMARINDO CORPORATION<small>RARE EARTH MINERAL COMMAND CENTER</small></div><nav class="topnav"><a href="/eramarindo-corporation-website/">Beranda</a><a href="/eramarindo-corporation-website/rare-earth-elements/">REE Program</a><a href="#governance" onclick="show('governance')">Governance</a></nav></header>
 <section class="hero"><div class="eyebrow">Strategic Mineral Intelligence · Governance · Investment Control</div><h1>Rare Earth Mineral<br><span style="color:var(--pale)">Command Center</span></h1><p>Ruang kendali konseptual untuk memantau kesiapan program mineral tanah jarang dari intelijen pasar, verifikasi sumber daya, pipeline proyek, operasi, model finansial, hingga tata kelola dan safeguards. Satu pintu data, satu standar validasi, satu komando pengendalian.</p><div class="hero-meta"><span class="pill">ONE GATE</span><span class="pill">ONE STANDARD</span><span class="pill">ONE COMMAND</span><span class="pill">STATUS: DESIGN / DEMONSTRATION</span></div></section>
