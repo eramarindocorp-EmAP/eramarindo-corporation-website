@@ -1,0 +1,202 @@
+openapi: 3.1.0
+info:
+  title: Eramarindo REE Governance API
+  version: 0.1.0-draft
+  description: >
+    Draft interface contract for the REE governance platform. This specification
+    is a design artifact only; no production API endpoint is currently deployed.
+servers:
+  - url: https://api.example.invalid/ree/v1
+    description: Placeholder only — replace after approved hosting and security architecture.
+security:
+  - bearerAuth: []
+tags:
+  - name: Projects
+  - name: Evidence
+  - name: Risks
+  - name: Stage Gates
+paths:
+  /projects:
+    get:
+      tags: [Projects]
+      summary: List authorized projects
+      responses:
+        '200':
+          description: Project list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Project'}
+    post:
+      tags: [Projects]
+      summary: Create a project record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProjectInput'}
+      responses:
+        '201': {description: Project created}
+        '400': {description: Validation error}
+        '401': {description: Authentication required}
+        '403': {description: Insufficient permission}
+  /projects/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Projects]
+      summary: Retrieve a project
+      responses:
+        '200': {description: Project detail}
+        '404': {description: Not found}
+    patch:
+      tags: [Projects]
+      summary: Update permitted project fields
+      responses:
+        '200': {description: Updated}
+        '409': {description: Version conflict}
+  /projects/{projectId}/evidence:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Evidence]
+      summary: List evidence records for a project
+      responses:
+        '200': {description: Evidence list}
+    post:
+      tags: [Evidence]
+      summary: Register evidence metadata
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EvidenceInput'}
+      responses:
+        '201': {description: Evidence registered}
+        '422': {description: Invalid metadata}
+  /evidence/{evidenceId}/verification:
+    parameters:
+      - name: evidenceId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      tags: [Evidence]
+      summary: Submit an evidence verification decision
+      description: Must record verifier identity, timestamp, decision and supporting note in immutable audit history.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, note]
+              properties:
+                decision: {type: string, enum: [verified, rejected, needs_revision]}
+                note: {type: string, minLength: 3, maxLength: 2000}
+      responses:
+        '200': {description: Decision recorded}
+        '403': {description: Verifier role required}
+  /projects/{projectId}/risks:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Risks]
+      summary: List project risks
+      responses:
+        '200': {description: Risk register}
+    post:
+      tags: [Risks]
+      summary: Create a risk record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RiskInput'}
+      responses:
+        '201': {description: Risk created}
+  /projects/{projectId}/stage-gates/{gateCode}/decision:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+      - name: gateCode
+        in: path
+        required: true
+        schema: {type: string, enum: [G0, G1, G2, G3, G4, G5]}
+    post:
+      tags: [Stage Gates]
+      summary: Record formal stage-gate decision
+      description: Requires authorized approver, complete gate checklist, evidence references and audit event.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, rationale, evidenceIds]
+              properties:
+                decision: {type: string, enum: [proceed, hold, reject, rework]}
+                rationale: {type: string, minLength: 10}
+                evidenceIds:
+                  type: array
+                  items: {type: string, format: uuid}
+      responses:
+        '200': {description: Decision recorded}
+        '409': {description: Gate prerequisites not met}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+  schemas:
+    Project:
+      type: object
+      required: [id, code, name, status, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        code: {type: string, maxLength: 40}
+        name: {type: string, maxLength: 180}
+        country: {type: string, default: Indonesia}
+        province: {type: string}
+        commodity: {type: string, example: rare earth elements}
+        status: {type: string, enum: [prospect, screening, exploration, study, development, operation, suspended, closed]}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+    ProjectInput:
+      type: object
+      required: [code, name]
+      properties:
+        code: {type: string, maxLength: 40}
+        name: {type: string, maxLength: 180}
+        country: {type: string}
+        province: {type: string}
+        commodity: {type: string}
+    EvidenceInput:
+      type: object
+      required: [category, title, sourceReference, observedAt, verificationStatus]
+      properties:
+        category: {type: string, enum: [geology, assay, market, legal, technical, environmental, community, finance, other]}
+        title: {type: string, maxLength: 200}
+        sourceReference: {type: string, maxLength: 1000}
+        observedAt: {type: string, format: date}
+        verificationStatus: {type: string, enum: [pending, under_review, verified, rejected]}
+        ownerId: {type: string, format: uuid}
+        confidentiality: {type: string, enum: [public, internal, confidential, restricted]}
+    RiskInput:
+      type: object
+      required: [title, category, likelihood, impact, owner]
+      properties:
+        title: {type: string, maxLength: 200}
+        category: {type: string, enum: [technical, market, financial, legal, environment, social, hse, governance, cyber, supply_chain]}
+        likelihood: {type: integer, minimum: 1, maximum: 5}
+        impact: {type: integer, minimum: 1, maximum: 5}
+        owner: {type: string, maxLength: 120}
+        mitigation: {type: string, maxLength: 2000}
+        status: {type: string, enum: [open, mitigating, accepted, closed]}
