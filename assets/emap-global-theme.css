@@ -1,0 +1,26 @@
+/* ERAMARINDO CORPORATION — Global Day/Night Theme v1.0 */
+:root{color-scheme:dark;--emap-theme-bg:#071426;--emap-theme-panel:#0d2037;--emap-theme-panel2:#142a43;--emap-theme-text:#f5f3ed;--emap-theme-muted:#b5c1cf;--emap-theme-border:rgba(201,169,106,.28);--emap-theme-link:#e7d2a6;--emap-theme-input:#091627}
+html{transition:background-color .25s ease}
+body{transition:background-color .25s ease,color .25s ease}
+#emap-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 13px;border:1px solid rgba(201,169,106,.75);border-radius:999px;background:#0b1b2d;color:#f4ead5;font:800 10px/1.2 Arial,sans-serif;letter-spacing:.09em;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#emap-theme-toggle:hover{border-color:#e7d2a6;transform:translateY(-1px)}
+#emap-theme-toggle:focus-visible{outline:2px solid #e7d2a6;outline-offset:3px}
+body[data-theme=light]{color-scheme:light;--emap-theme-bg:#f3f6fa;--emap-theme-panel:#fff;--emap-theme-panel2:#e9eff5;--emap-theme-text:#172940;--emap-theme-muted:#53657a;--emap-theme-border:rgba(113,129,148,.28);--emap-theme-link:#795a22;--emap-theme-input:#fff;background-color:var(--emap-theme-bg);color:var(--emap-theme-text)}
+body[data-theme=light] :is(header,.site-header,.top,.navbar,.nav,.site-nav,nav,.sidebar,.site-footer,footer){background-color:#fff!important;color:#172940!important;border-color:#d8e0e9!important}
+body[data-theme=light] :is(header a,nav a,.top a,.navbar a,.site-nav a){color:#243b56!important}
+body[data-theme=light] :is(main,section,article,aside,.wrap,.container,.content-section,.section,.section-dark,.content,.page,.page-content,.dashboard,.workspace,.module,.chapter,.book-content){color:var(--emap-theme-text)}
+body[data-theme=light] :is(.card,.panel,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card,.editorial-card,.metric,.table-wrap,.dashboard-card,.glass,.box,.callout,.initiative-banner){background-color:#fff!important;color:#172940!important;border-color:#d8e0e9!important;box-shadow:0 8px 26px rgba(23,41,64,.06)}
+body[data-theme=light] :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend,summary){color:#172940}
+body[data-theme=light] :is(p,li,dd,dt,small,.muted,.lead,.section-lead,.description,.caption){color:#53657a}
+body[data-theme=light] a{color:var(--emap-theme-link)}
+body[data-theme=light] :is(button,.btn,[role=button]){color:#172940}
+body[data-theme=light] :is(input,select,textarea){background:#fff!important;color:#172940!important;border-color:#cbd5e1!important}
+body[data-theme=light] :is(table,th,td){color:#243b56;border-color:#d8e0e9}
+body[data-theme=light] th{background:#e9eff5!important;color:#243b56!important}
+body[data-theme=light] pre,body[data-theme=light] code{background:#e9eff5;color:#243b56}
+body[data-theme=light] .hero{color:#fff}
+body[data-theme=light] .hero :is(h1,h2,h3,p,.eyebrow,.section-kicker){color:inherit}
+body[data-theme=light] .emap-global-sitebar{background:#fff;color:#172940}
+body[data-theme=light] #emap-theme-toggle{background:#fff;color:#243b56;border-color:#b8a06e}
+@media(max-width:760px){#emap-theme-toggle{min-height:34px;padding:7px 10px;font-size:9px}.emap-theme-control{display:flex;align-items:center;gap:6px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#emap-theme-toggle,body,html{transition:none!important}}
