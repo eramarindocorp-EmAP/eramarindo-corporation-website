@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Global Paradigm — Official Master Book. Philosophy, values, human development, culture, leadership, governance and implementation. Full online reading edition.">
+<title>Eramarindo Global Paradigm — Official Master Book</title>
+<style>
+:root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--paper:#f4f6f8;--ink:#172940;--muted:#aeb9c7;--line:rgba(201,169,106,.28);--panel:#0d2037;--bodycopy:#c5ced9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;background:var(--navy);color:#f6f3ec;font:16px/1.78 Inter,Arial,Helvetica,sans-serif}a{color:var(--gold2)}button,input{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-size:11px;font-weight:800;letter-spacing:.13em;line-height:1.5}.brand img{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;border:1px solid var(--gold)}.brand small{font-size:9px;color:var(--gold2);letter-spacing:.1em}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.book-nav{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.book-nav a{font-size:10px;text-decoration:none;color:#e6dcc8;letter-spacing:.075em;text-transform:uppercase}.book-nav a:hover{color:var(--gold)}
+#reading-progress{height:3px;background:linear-gradient(90deg,var(--emerald),var(--gold));position:fixed;top:0;left:0;width:0;z-index:30}
+.hero{padding:76px 22px 64px;text-align:center;background:radial-gradient(ellipse at 50% 5%,#1b4b69 0%,#0b2037 48%,#071426 80%);border-bottom:1px solid var(--line)}
+.hero-mark{width:68px;height:68px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:var(--gold2);font:34px Georgia,serif;background:rgba(201,169,106,.08)}
+.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:.24em;font-weight:800;text-transform:uppercase}
+.hero h1{font:500 clamp(36px,6vw,68px)/1.07 Georgia,serif;max-width:1000px;margin:17px auto;color:#f4ead5;letter-spacing:-.025em}.hero h1 span{color:var(--gold2)}.hero .lead{max-width:850px;margin:0 auto;color:#c8d2df;font-size:15px}.hero .doctrine{margin-top:25px;color:var(--gold2);letter-spacing:.14em;font-size:11px;font-weight:800}
+.meta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:27px auto 0}.meta-chip{border:1px solid #c9a96a66;border-radius:999px;padding:7px 12px;color:#e8dcc4;font-size:10px;letter-spacing:.08em}
+.status-note{max-width:1000px;margin:22px auto 0;padding:12px 16px;border:1px solid rgba(201,169,106,.35);background:rgba(4,13,25,.36);color:#d4dce5;font-size:11px;line-height:1.65}
+.shell{max-width:1320px;margin:auto;padding:44px clamp(16px,4vw,48px) 80px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:30px;align-items:start}
+.toc-panel{position:sticky;top:102px;max-height:calc(100vh - 120px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 17px}
+.toc-panel h2{font:500 21px Georgia,serif;color:var(--gold2);margin:0 0 12px}.toc-intro{font-size:11px;color:var(--muted);margin:0 0 13px}
+.toc-panel a{display:block;text-decoration:none;font-size:11px;line-height:1.45;padding:7px 8px;border-left:2px solid transparent;color:#d4dce5;border-radius:2px}.toc-panel a:hover,.toc-panel a.active{border-left-color:var(--gold);background:rgba(201,169,106,.08);color:var(--gold2)}
+.toc-group{font-size:9px;color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:17px 0 5px;padding-left:8px}
+.book-main{min-width:0}.intro-card{background:linear-gradient(145deg,#142c45,#0b1b2e);border:1px solid var(--line);border-radius:8px;padding:28px;margin-bottom:26px}.intro-card h2{font:500 29px/1.2 Georgia,serif;color:var(--gold2);margin:8px 0 14px}.intro-card p{color:#c8d2df;margin:9px 0}.intro-card .statement{padding:15px 18px;border-left:3px solid var(--gold);background:rgba(255,255,255,.04);color:#f0e6d1;margin-top:18px}
+.part-banner{margin:48px 0 20px;padding:23px 25px;border:1px solid rgba(201,169,106,.45);background:linear-gradient(110deg,rgba(201,169,106,.12),rgba(255,255,255,.025));border-radius:7px;scroll-margin-top:110px}
+.part-banner .part-no{font-size:9px;letter-spacing:.2em;color:var(--gold);font-weight:800}.part-banner h2{font:500 clamp(26px,3.3vw,37px)/1.14 Georgia,serif;color:#f1e7d1;margin:8px 0}.part-banner p{margin:0;color:#b9c6d5;font-size:13px}
+.book-chapter{scroll-margin-top:110px;background:var(--panel);border:1px solid rgba(201,169,106,.22);border-radius:7px;padding:25px 27px;margin:15px 0 19px;box-shadow:0 12px 34px rgba(0,0,0,.12)}
+.book-chapter h3{font:500 24px/1.25 Georgia,serif;color:var(--gold2);margin:0 0 17px}.book-chapter h4{font:600 15px/1.4 Arial,sans-serif;color:#e7d2a6;margin:23px 0 7px}.book-chapter p,.book-chapter li{font-size:13px;color:var(--bodycopy);line-height:1.85}.book-chapter p{margin:8px 0}.book-chapter ul,.book-chapter ol{padding-left:22px;margin:8px 0 15px}.book-chapter li{margin:4px 0}
+.callout{margin:17px 0;padding:15px 18px;border-left:3px solid var(--gold);background:#142b43;color:#e9dfca;font-size:13px}
+.table-wrap{overflow-x:auto;margin:17px 0;border:1px solid var(--line);border-radius:5px}table{border-collapse:collapse;width:100%;min-width:600px;background:#0b1b2d;font-size:12px}th{background:#17324d;color:var(--gold2);text-align:left;font-weight:700}th,td{padding:11px 13px;border-bottom:1px solid #ffffff1c;vertical-align:top}td{color:#d0d8e1}tr:last-child td{border-bottom:0}
+.reading-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 20px}.reading-tools input{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:#091627;color:#f6f3ec}.reading-tools button,.backtop{border:1px solid var(--gold);border-radius:4px;padding:10px 14px;background:transparent;color:var(--gold2);cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.08em}
+.doc-footer{margin-top:50px;padding:28px 20px;text-align:center;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}.doc-footer strong{display:block;color:var(--gold2);letter-spacing:.13em;margin-bottom:6px}.muted{font-size:11px;color:#9eabba}
+.backtop{position:fixed;right:18px;bottom:18px;background:#10243b;z-index:10;box-shadow:0 5px 18px #0005}
+body[data-theme="light"]{background:#f3f6fa;color:#172940;--panel:#fff;--bodycopy:#53657a}
+body[data-theme="light"] .topbar{background:rgba(255,255,255,.97);color:#172940}
+body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .book-nav a{color:#31445d}
+body[data-theme="light"] .toc-panel{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .toc-panel h2,body[data-theme="light"] .book-chapter h3,body[data-theme="light"] .book-chapter h4{color:#263d56}
+body[data-theme="light"] .toc-panel a{color:#43566e}
+body[data-theme="light"] .toc-panel a.active{color:#795a22;background:#f6f0e4}
+body[data-theme="light"] .intro-card,body[data-theme="light"] .book-chapter{background:#fff;color:#172940;border-color:#d8e0e9}
+body[data-theme="light"] .intro-card h2,body[data-theme="light"] .part-banner h2{color:#203a55}
+body[data-theme="light"] .intro-card p,body[data-theme="light"] .book-chapter p,body[data-theme="light"] .book-chapter li{color:#53657a}
+body[data-theme="light"] .part-banner{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .callout{background:#f7f2e8;color:#34465a}
+body[data-theme="light"] table{background:#fff}body[data-theme="light"] th{background:#e9eff5;color:#263d56}body[data-theme="light"] td{color:#43566e;border-color:#d8e0e9}
+body[data-theme="light"] .reading-tools input{background:#fff;color:#172940;border-color:#cbd5e1}
+body[data-theme="light"] .doc-footer{background:#e7edf3;color:#5d6d80}
+body[data-theme="light"] .doc-footer strong{color:#243b56}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.toc-panel{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}.toc-panel h2,.toc-intro,.toc-group{grid-column:1/-1}.toc-panel h2{margin-bottom:0}.toc-panel .toc-group{margin-top:12px}}
+@media(max-width:640px){.topbar{position:relative;align-items:flex-start}.book-nav{gap:9px}.book-nav a{font-size:9px}.shell{padding-top:24px}.toc-panel{grid-template-columns:1fr}.book-chapter{padding:19px 17px}.intro-card{padding:21px}.hero{padding:52px 17px 45px}.hero .lead{font-size:13px}.backtop{right:10px;bottom:10px}}
+@media print{.topbar,.toc-panel,.reading-tools,.backtop,#reading-progress{display:none!important}.shell{display:block;padding:0;max-width:none}.hero{background:white!important;color:#111;padding:24px}.hero h1,.hero .lead,.hero .doctrine{color:#111}.book-chapter,.intro-card{background:white!important;color:#111!important;box-shadow:none;break-inside:avoid}.book-chapter p,.book-chapter li,.intro-card p{color:#222!important}.part-banner{break-before:page}.doc-footer{background:white;color:#333}}
+</style>
+</head>
+<body data-theme="dark">
+<div id="reading-progress" aria-hidden="true"></div>
+<header class="topbar">
+ <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo permanen resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<br><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+ <div class="header-actions">
+  <nav class="book-nav" aria-label="Navigasi buku">
+   <a href="/eramarindo-corporation-website/">Beranda</a><a href="#daftar-isi">Daftar Isi</a><a href="#part-i">Philosophy</a><a href="#part-ii">Values</a><a href="#part-iii">People</a><a href="#part-vi">Governance</a>
+  </nav>
+ </div>
+</header>
+<section class="hero" id="top">
+ <div class="hero-mark" aria-hidden="true">✿</div>
+ <div class="eyebrow">Corporate Philosophy · Institutional Framework · Global Edition</div>
+ <h1>ERAMARINDO <span>GLOBAL PARADIGM</span></h1>
+ <p class="lead">OFFICIAL MASTER BOOK — PHILOSOPHY, VALUES, HUMAN DEVELOPMENT, CULTURE, LEADERSHIP, GOVERNANCE &amp; IMPLEMENTATION</p>
+ <div class="doctrine">ONE GATE — ONE STANDARD — ONE COMMAND</div>
+ <div class="meta-row"><span class="meta-chip">MASTER EDITION 1.0</span><span class="meta-chip">2026 EDITION</span><span class="meta-chip">ONLINE READING EDITION</span><span class="meta-chip">45 CHAPTERS · 7 PARTS</span></div>
+ <div class="status-note"><b>Document status:</b> Draft for Corporate Review &amp; Ratification. This publication is a public reading edition of the proposed framework. It does not by itself establish corporate approval, legal adoption, certification, or implementation. Effective status requires approval by the competent corporate authority.</div>
+</section>
+<div class="shell">
+<aside class="toc-panel" id="daftar-isi">
+ <h2>Daftar Isi</h2><p class="toc-intro">Pilih bab untuk langsung menuju bagian yang ingin dibaca. Seluruh isi buku tersedia pada halaman ini.</p>
+ <div class="toc-group">PART I · PHILOSOPHY</div>
+ <a href="#ch1">1. Institutional Philosophy</a><a href="#ch2">2. Paradigm Architecture</a><a href="#ch3">3. Scope of Application</a><a href="#ch4">4. Fundamental Philosophy</a>
+ <div class="toc-group">PART II · VALUES</div>
+ <a href="#ch5">5. 4SBO Core Values</a><a href="#ch6">6. Ethical Standards</a><a href="#ch7">7. Code of Conduct</a><a href="#ch8">8. Value-Based Decisions</a>
+ <div class="toc-group">PART III · HUMAN DEVELOPMENT</div>
+ <a href="#ch9">9. Human Development</a><a href="#ch10">10. Golden RE People</a><a href="#ch11">11. Human Capital Cycle</a><a href="#ch12">12. Competency Framework</a><a href="#ch13">13. Learning &amp; Development</a><a href="#ch14">14. Talent &amp; Succession</a>
+ <div class="toc-group">PART IV · CULTURE</div>
+ <a href="#ch15">15. White Orchid Philosophy</a><a href="#ch16">16. Behaviour Standards</a><a href="#ch17">17. AVODAH Philosophy</a><a href="#ch18">18. Culture Internalization</a><a href="#ch19">19. Culture Accountability</a>
+ <div class="toc-group">PART V · LEADERSHIP</div>
+ <a href="#ch20">20. Leadership Philosophy</a><a href="#ch21">21. Leadership Principles</a><a href="#ch22">22. Leadership Levels</a><a href="#ch23">23. Leadership Accountability</a><a href="#ch24">24. Leadership Development</a><a href="#ch25">25. Succession</a>
+ <div class="toc-group">PART VI · GOVERNANCE</div>
+ <a href="#ch26">26. Governance Philosophy</a><a href="#ch27">27. One Gate</a><a href="#ch28">28. One Standard</a><a href="#ch29">29. One Command</a><a href="#ch30">30. Corporate Governance</a><a href="#ch31">31. Risk &amp; Internal Control</a><a href="#ch32">32. Digital &amp; AI Governance</a>
+ <div class="toc-group">PART VII · IMPLEMENTATION</div>
+ <a href="#ch33">33. Implementation Philosophy</a><a href="#ch34">34. Implementation Governance</a><a href="#ch35">35. Policy &amp; SOP</a><a href="#ch36">36. KPI Management</a><a href="#ch37">37. Training &amp; Certification</a><a href="#ch38">38. Audit &amp; Evaluation</a><a href="#ch39">39. Continuous Improvement</a><a href="#ch40">40. Sustainability &amp; Legacy</a><a href="#ch41">41. Document Integration</a><a href="#ch42">42. Document Control</a><a href="#ch43">43. Paradigm KPI</a><a href="#ch44">44. Maturity Assessment</a><a href="#ch45">45. Trinity Integration</a>
+ <div class="toc-group">APPENDICES</div>
+ <a href="#appendix-a">A. Glossary</a><a href="#appendix-b">B. Corporate Policies</a><a href="#appendix-c">C. Standard Forms</a><a href="#appendix-d">D. KPI Template</a><a href="#appendix-e">E. Maturity Model</a><a href="#appendix-f">F. Ratification</a>
+</aside>
+<main class="book-main">
+<div class="reading-tools">
+ <input id="chapter-search" type="search" placeholder="Cari istilah atau bab dalam e-book…" aria-label="Cari isi e-book">
+ <button type="button" id="clear-search">RESET PENCARIAN</button>
+ <span class="muted" id="search-status" aria-live="polite">45 bab · seluruh isi terbuka untuk dibaca</span>
+</div>
+<section class="intro-card">
+ <div class="kicker">EXECUTIVE DECLARATION</div>
+ <h2>Paradigma yang menjadi sistem institusional.</h2>
+ <p>Eramarindo Global Paradigm adalah kerangka pemikiran dan sistem nilai yang menghubungkan karakter manusia, budaya organisasi, kepemimpinan, tata kelola, serta pelaksanaan kerja. Paradigma ini dirancang agar dapat dipahami secara global dan diterapkan secara umum dengan menghormati hukum, martabat manusia, perbedaan budaya, dan konteks lokal.</p>
+ <p>Enam fondasi utamanya adalah 4SBO; 4T1B; Golden RE People; White Orchid Culture; AVODAH; serta One Gate — One Standard — One Command. Ketujuh bagian buku ini menerjemahkan fondasi tersebut menjadi pedoman yang dapat diterapkan, diukur, diperiksa, dan dikembangkan.</p>
+ <div class="statement"><b>Visi:</b> To Build People of Integrity, Organizations of Excellence, and Institutions of Sustainable Impact.<br><b>Prinsip:</b> Character Before Power · Integrity Above Interest · People Before Position · Purpose Before Profit · Sustainability Beyond Generations.</div>
+</section>
+
+<div class="part-banner" id="part-i"><div class="part-no">PART I</div><h2>PHILOSOPHY</h2><p>Foundational Philosophy &amp; Institutional Identity — dasar pemikiran dan identitas institusi.</p></div>
+<article class="book-chapter" id="ch1" data-chapter><h3>CHAPTER 1 — Institutional Philosophy</h3>
+<h4>1.1 Definition</h4><p>Eramarindo Global Paradigm adalah kerangka institusional yang menetapkan filosofi bersama, nilai inti, prinsip pengembangan manusia, budaya, ekspektasi kepemimpinan, persyaratan tata kelola, dan disiplin pelaksanaan bagi Eramarindo Corporation beserta entitas yang mengadopsinya.</p>
+<h4>1.2 Purpose</h4><p>Paradigma ini menyelaraskan identitas institusi dengan perilaku dan kinerja organisasi sehari-hari. Tujuannya adalah memandu keputusan, mengembangkan manusia, menjaga kepercayaan, memperkuat kemampuan institusi, dan menghasilkan nilai ekonomi maupun sosial yang berkelanjutan.</p>
+<h4>1.3 Vision</h4><p><b>To Build People of Integrity, Organizations of Excellence, and Institutions of Sustainable Impact.</b></p>
+<h4>1.4 Mission</h4><ul><li>Mengembangkan manusia secara utuh.</li><li>Menjunjung integritas dalam setiap keputusan.</li><li>Membangun budaya profesional.</li><li>Memperkuat kompetensi dan inovasi.</li><li>Menerapkan tata kelola yang bertanggung jawab.</li><li>Menciptakan nilai ekonomi dan sosial secara etis.</li><li>Menjaga kemampuan institusi lintas generasi.</li></ul>
+<h4>1.5 Foundational Proposition</h4><p>Kualitas institusi tidak hanya tercermin dari aset, teknologi, modal, atau posisi pasar, tetapi juga dari karakter manusia, integritas keputusan, keandalan sistem, dan manfaat yang diciptakan bagi para pemangku kepentingan.</p>
+</article>
+<article class="book-chapter" id="ch2" data-chapter><h3>CHAPTER 2 — Paradigm Architecture</h3>
+<h4>2.1 Foundational Layer</h4><p>AVODAH dan 4SBO memberikan fondasi tujuan, orientasi moral, refleksi spiritual, serta karakter manusia.</p>
+<h4>2.2 Development Layer</h4><p>Golden RE People, White Orchid Culture, dan 4T1B menerjemahkan nilai menjadi kapabilitas manusia, perilaku organisasi, serta praktik yang konsisten dan berkelanjutan.</p>
+<h4>2.3 Institutional Layer</h4><p>One Gate — One Standard — One Command menetapkan integrasi akses dan proses, konsistensi standar, kejelasan kewenangan, serta pelaksanaan yang dapat dipertanggungjawabkan.</p>
+<h4>2.4 Integration Rule</h4><p>Tidak ada pilar yang boleh diterapkan hanya sebagai slogan. Setiap pilar harus diterjemahkan menjadi kebijakan, tanggung jawab jabatan, pembelajaran, pengendalian operasional, ukuran kinerja, dan bukti evaluasi.</p>
+<div class="callout"><b>Arsitektur integrasi:</b> AVODAH memberi makna; 4SBO membangun karakter; Golden RE People mengembangkan manusia; White Orchid Culture membentuk perilaku; 4T1B memastikan penerapan; dan One Gate — One Standard — One Command menyatukan tata kelola.</div>
+</article>
+<article class="book-chapter" id="ch3" data-chapter><h3>CHAPTER 3 — Scope of Application</h3>
+<h4>3.1 Organizational Scope</h4><p>Paradigma berlaku, setelah diadopsi oleh otoritas yang berwenang, bagi holding company, anak perusahaan, unit bisnis, shared services, project company, fungsi korporasi, dan pekerja dalam ruang lingkup tugasnya.</p>
+<h4>3.2 External Stakeholders</h4><p>Mitra, pemasok, kontraktor, dan pemangku kepentingan lain dapat diwajibkan mengikuti standar yang relevan melalui perjanjian, kode etik, atau kebijakan yang berlaku. Paradigma ini tidak otomatis menciptakan hubungan kerja dengan pihak ketiga yang independen.</p>
+<h4>3.3 Local Adaptation</h4><p>Penerapan harus menghormati hukum, anggaran dasar, ketentuan ketenagakerjaan, budaya lokal, hak asasi manusia, dan regulasi setiap yurisdiksi. Ketentuan hukum yang lebih ketat tetap berlaku dan mengesampingkan standar internal yang lebih longgar.</p>
+<h4>3.4 No Displacement of Authority</h4><p>Master Book tidak menggantikan anggaran dasar, piagam direksi/komisaris, kewajiban hukum organ perusahaan, peraturan perusahaan, perjanjian kerja bersama, atau persetujuan yang diwajibkan hukum.</p>
+</article>
+<article class="book-chapter" id="ch4" data-chapter><h3>CHAPTER 4 — Fundamental Philosophy</h3>
+<h4>4.1 Character Before Power</h4><p>Kewenangan harus digunakan dengan integritas, kompetensi, pengendalian diri, dan akuntabilitas.</p>
+<h4>4.2 Integrity Above Interest</h4><p>Kepentingan pribadi atau keuntungan jangka pendek tidak boleh mengalahkan hukum, etika, kewajiban fidusia, atau kepentingan sah para pemangku kepentingan.</p>
+<h4>4.3 People Before Position</h4><p>Martabat manusia, perlakuan adil, keselamatan, dan pengembangan merupakan fondasi kinerja institusi.</p>
+<h4>4.4 Purpose Before Profit</h4><p>Keberlanjutan keuangan penting, tetapi cara mencapainya harus tetap sah, etis, dan bertanggung jawab.</p>
+<h4>4.5 Sustainability Beyond Generations</h4><p>Keputusan perlu mempertimbangkan ketahanan jangka panjang institusi, manusia, masyarakat, dan lingkungan.</p>
+</article>
+
+<div class="part-banner" id="part-ii"><div class="part-no">PART II</div><h2>VALUES</h2><p>Core Values &amp; Ethical Standards — nilai inti, integritas, dan standar perilaku.</p></div>
+<article class="book-chapter" id="ch5" data-chapter><h3>CHAPTER 5 — The 4SBO Core Values</h3>
+<p>4SBO adalah fondasi karakter dan sikap hidup Eramarindo. Keenam unsur diterapkan sebagai perilaku yang dapat diamati dan dikembangkan.</p>
+<div class="table-wrap"><table><thead><tr><th>Nilai</th><th>Makna</th><th>Standar perilaku</th></tr></thead><tbody>
+<tr><td><b>Sehati</b></td><td>Unity of Purpose</td><td>Selaras pada tujuan bersama, terbuka terhadap perbedaan pandangan yang konstruktif.</td></tr>
+<tr><td><b>Setia</b></td><td>Loyalty &amp; Commitment</td><td>Setia pada kebenaran, amanah, komitmen yang sah dan tujuan institusi.</td></tr>
+<tr><td><b>Sabar</b></td><td>Patience &amp; Resilience</td><td>Mengendalikan diri, menimbang keputusan, dan tangguh menghadapi tekanan.</td></tr>
+<tr><td><b>Semangat</b></td><td>Passion &amp; Initiative</td><td>Menunjukkan inisiatif, pembelajaran, kepemilikan tugas, dan produktivitas.</td></tr>
+<tr><td><b>Berdoa</b></td><td>Spiritual Reflection</td><td>Menjaga refleksi, kerendahan hati, dan rasa syukur dengan menghormati kebebasan keyakinan.</td></tr>
+<tr><td><b>Optimis</b></td><td>Positive Determination</td><td>Membangun peluang melalui bukti, perencanaan, kesadaran risiko, dan tindakan.</td></tr>
+</tbody></table></div>
+<h4>5.1 Sehati — Unity of Purpose</h4><p>Sehati bukan berarti semua orang harus memiliki pendapat yang sama. Sehati berarti memiliki keselarasan tujuan yang sah, menghormati perbedaan profesional, dan bersedia bekerja sama demi kepentingan bersama.</p>
+<h4>5.2 Setia — Loyalty &amp; Commitment</h4><p>Kesetiaan adalah konsistensi terhadap kebenaran, tanggung jawab, dan komitmen. Kesetiaan tidak boleh dipakai untuk membenarkan kesalahan, penyalahgunaan kekuasaan, atau perintah yang melanggar hukum.</p>
+<h4>5.3 Sabar — Patience &amp; Resilience</h4><p>Kesabaran adalah kemampuan menjaga penilaian yang sehat saat menghadapi tekanan. Kesabaran tidak berarti membiarkan pelecehan, kondisi tidak aman, atau penundaan yang dapat dihindari.</p>
+<h4>5.4 Semangat — Passion &amp; Initiative</h4><p>Semangat berarti energi untuk belajar, bertindak, memperbaiki cara kerja, dan menyelesaikan tanggung jawab secara disiplin.</p>
+<h4>5.5 Berdoa — Spiritual Reflection</h4><p>Berdoa merupakan ekspresi spiritual, refleksi, kerendahan hati, dan pengharapan. Identitas spiritual Eramarindo dihormati, namun praktik keagamaan tidak boleh dipaksakan dan tidak boleh menjadi dasar diskriminasi dalam pekerjaan.</p>
+<h4>5.6 Optimis — Positive Determination</h4><p>Optimisme adalah keyakinan realistis yang disertai strategi, tindakan, evaluasi, dan pengelolaan risiko — bukan sekadar harapan tanpa rencana.</p>
+</article>
+<article class="book-chapter" id="ch6" data-chapter><h3>CHAPTER 6 — Ethical Standards</h3>
+<ul><li><b>Honesty &amp; Integrity:</b> menyampaikan informasi yang benar, menjaga catatan akurat, dan mengungkapkan fakta material.</li><li><b>Accountability:</b> bertanggung jawab atas keputusan, tindakan, kelalaian, dan hasil dalam batas kewenangan.</li><li><b>Respect &amp; Fairness:</b> menghormati martabat manusia, melarang diskriminasi, pelecehan, intimidasi, dan pembalasan.</li><li><b>Transparency &amp; Confidentiality:</b> membuka informasi secara tepat sekaligus melindungi data pribadi, informasi komersial sensitif, dan informasi yang dilindungi.</li><li><b>Compliance:</b> mematuhi hukum, regulasi, izin, kontrak, dan kebijakan perusahaan yang disahkan.</li><li><b>Responsible Stewardship:</b> menggunakan dana, aset, data, waktu, dan kewenangan perusahaan hanya untuk tujuan yang sah.</li></ul>
+</article>
+<article class="book-chapter" id="ch7" data-chapter><h3>CHAPTER 7 — Code of Conduct</h3>
+<h4>7.1 Prohibited Conduct</h4><p>Penipuan, suap, korupsi, pencurian, pemalsuan, pelecehan, diskriminasi, pembalasan, pelanggaran keselamatan yang disengaja, pengungkapan tanpa wewenang, dan penyalahgunaan jabatan dilarang.</p>
+<h4>7.2 Conflicts of Interest</h4><p>Konflik kepentingan aktual, potensial, atau yang dipersepsikan harus diungkapkan secepatnya dan dikelola melalui pemeriksaan, pengunduran diri dari proses keputusan, persetujuan, atau pengendalian lain yang terdokumentasi.</p>
+<h4>7.3 Gifts and Hospitality</h4><p>Hadiah, hiburan, donasi, sponsorship, dan permintaan terkait fasilitasi harus mengikuti kebijakan anti-penyuapan, batas nilai, jalur persetujuan, dan pencatatan yang berlaku.</p>
+<h4>7.4 Speak-up Protection</h4><p>Saluran pelaporan harus tersedia dan mudah diakses. Kerahasiaan dijaga sejauh memungkinkan dan sesuai hukum. Pembalasan terhadap pelapor beriktikad baik dilarang.</p>
+<h4>7.5 Investigations and Consequences</h4><p>Laporan harus ditelaah secara adil, independen bila diperlukan, dan sesuai hukum, privasi, asas proses yang wajar, serta prosedur disiplin yang disahkan.</p>
+</article>
+<article class="book-chapter" id="ch8" data-chapter><h3>CHAPTER 8 — Value-Based Decision Making</h3>
+<h4>8.1 Decision Test</h4><p>Sebelum keputusan material ditetapkan, pengambil keputusan perlu memeriksa apakah keputusan tersebut sah, etis, selaras dengan strategi yang disahkan, bebas konflik yang tidak dikelola, mempertimbangkan risiko, terdokumentasi, dan dapat dijelaskan kepada pemangku kepentingan.</p>
+<h4>8.2 Escalation</h4><p>Apabila terdapat kekhawatiran material terkait hukum, etika, keselamatan, keuangan, atau reputasi, keputusan harus ditunda bila aman untuk dilakukan dan dieskalasikan kepada fungsi yang berwenang.</p>
+<h4>8.3 Evidence</h4><p>Keputusan material harus mencatat alasan, pemilik keputusan, persetujuan, penilaian risiko yang sebanding dengan materialitas, dan tindak lanjut.</p>
+</article>
+
+<div class="part-banner" id="part-iii"><div class="part-no">PART III</div><h2>HUMAN DEVELOPMENT</h2><p>Golden RE People Development System — pembentukan manusia dan pengembangan kompetensi.</p></div>
+<article class="book-chapter" id="ch9" data-chapter><h3>CHAPTER 9 — Human Development Philosophy</h3>
+<p>Manusia adalah penggerak utama kemampuan institusi. Pengembangan manusia harus menggabungkan karakter, kompetensi, kesempatan, kinerja, kesejahteraan, dan kontribusi.</p>
+<h4>9.1 Holistic Development</h4><p>Pengembangan meliputi aspek moral dan etika, mental dan emosional, intelektual, profesional, sosial, serta kepemimpinan.</p>
+<h4>9.2 Fairness</h4><p>Rekrutmen, pelatihan, promosi, penghargaan, dan suksesi harus memakai kriteria yang relevan dengan pekerjaan dan proses yang adil serta terdokumentasi.</p>
+<h4>9.3 Human Dignity</h4><p>Penilaian tidak boleh dipakai untuk mendiskriminasi karakteristik pribadi yang dilindungi atau tidak relevan, maupun memaksa keyakinan atau praktik keagamaan.</p>
+</article>
+<article class="book-chapter" id="ch10" data-chapter><h3>CHAPTER 10 — Golden RE People Standards</h3>
+<div class="table-wrap"><table><thead><tr><th>Kompetensi</th><th>Standar</th></tr></thead><tbody>
+<tr><td>Integrity</td><td>Jujur, menjaga kepercayaan, dan menyampaikan masalah melalui jalur yang tepat.</td></tr><tr><td>Character</td><td>Menunjukkan rasa hormat, disiplin, kerendahan hati, dan penilaian yang sehat.</td></tr><tr><td>Competence</td><td>Memelihara pengetahuan serta keterampilan yang dibutuhkan pekerjaan.</td></tr><tr><td>Responsibility</td><td>Memiliki komitmen terhadap kualitas, keselamatan, dan hasil.</td></tr><tr><td>Loyalty</td><td>Memenuhi komitmen yang sah dan tujuan institusi.</td></tr><tr><td>Leadership</td><td>Mempengaruhi secara konstruktif dan mengembangkan orang lain.</td></tr><tr><td>Innovation</td><td>Memperbaiki produk, layanan, proses, dan keputusan secara bertanggung jawab.</td></tr><tr><td>Collaboration</td><td>Bekerja lintas fungsi, budaya, dan lokasi secara efektif.</td></tr><tr><td>Resilience</td><td>Beradaptasi tanpa mengorbankan standar etika dan profesional.</td></tr><tr><td>Contribution</td><td>Menciptakan nilai bagi pelanggan, kolega, masyarakat, dan institusi.</td></tr>
+</tbody></table></div>
+</article>
+<article class="book-chapter" id="ch11" data-chapter><h3>CHAPTER 11 — Human Capital Development Cycle</h3>
+<ol><li><b>Workforce Planning:</b> menerjemahkan strategi menjadi kebutuhan tenaga kerja, kemampuan, lokasi, anggaran, dan risiko suksesi.</li><li><b>Recruitment &amp; Selection:</b> menggunakan profil jabatan, asesmen terstruktur, pemeriksaan referensi sesuai hukum, dan keputusan seleksi terdokumentasi.</li><li><b>Onboarding:</b> memberikan kejelasan peran, orientasi kebijakan, keselamatan, keamanan informasi, dan pengenalan paradigma.</li><li><b>Learning &amp; Development:</b> menyusun rencana pengembangan individu berdasarkan kesenjangan kompetensi dan prioritas bisnis.</li><li><b>Performance Management:</b> menetapkan sasaran, memberi umpan balik, menilai hasil dan perilaku, serta mencatat keputusan.</li><li><b>Career &amp; Succession:</b> menggunakan kriteria transparan, penugasan pengembangan, dan tinjauan talenta.</li><li><b>Separation:</b> mengelola proses keluar, pencabutan akses, pengembalian aset, transfer pengetahuan, dan arsip secara tertib.</li></ol>
+</article>
+<article class="book-chapter" id="ch12" data-chapter><h3>CHAPTER 12 — Competency Framework</h3>
+<h4>12.1 Core Competencies</h4><p>Perilaku berbasis nilai yang wajib dimiliki seluruh pekerja sesuai peran.</p>
+<h4>12.2 Leadership Competencies</h4><p>Pemikiran strategis, kualitas keputusan, kepemimpinan manusia, pengawasan risiko, komunikasi, dan kepemimpinan perubahan.</p>
+<h4>12.3 Functional Competencies</h4><p>Pengetahuan dan keterampilan yang spesifik terhadap profesi atau fungsi bisnis.</p>
+<h4>12.4 Technical Competencies</h4><p>Keahlian teknis, digital, operasional, keselamatan, atau regulasi sesuai jabatan.</p>
+<h4>12.5 Proficiency Levels</h4><p>Gunakan skala yang jelas seperti Awareness, Working, Proficient, Advanced, dan Expert dengan bukti perilaku dan teknis yang dapat diamati.</p>
+<h4>12.6 Job Architecture</h4><p>Setiap posisi memiliki uraian jabatan, spesifikasi, jalur pelaporan, batas keputusan, profil kompetensi, dan ukuran kinerja yang disahkan.</p>
+</article>
+<article class="book-chapter" id="ch13" data-chapter><h3>CHAPTER 13 — Learning &amp; Development</h3>
+<p>Portofolio pembelajaran meliputi pengembangan karakter dan etika, kepemimpinan, keterampilan teknis/profesional, literasi digital dan AI, keuangan, risiko dan kepatuhan, keunggulan operasional, inovasi, serta keselamatan.</p>
+<h4>13.1 Learning Design</h4><p>Setiap program wajib menetapkan tujuan belajar, sasaran peserta, prasyarat, kurikulum, metode penyampaian, asesmen, bukti kehadiran, dan evaluasi.</p>
+<h4>13.2 Learning Effectiveness</h4><p>Efektivitas dievaluasi melalui respons peserta, pembelajaran, penerapan di tempat kerja, dan dampak organisasi bila dapat diukur.</p>
+<h4>13.3 Certification</h4><p>Sertifikat internal harus menjelaskan ruang lingkupnya dan tidak boleh disebut sebagai akreditasi profesional eksternal kecuali diterbitkan atau diakui lembaga berwenang.</p>
+</article>
+<article class="book-chapter" id="ch14" data-chapter><h3>CHAPTER 14 — Talent &amp; Succession Management</h3>
+<h4>14.1 Talent Identification</h4><p>Identifikasi talenta menggunakan bukti kinerja, potensi, kompetensi, perilaku, dan kesiapan yang relevan terhadap jabatan.</p>
+<h4>14.2 Promotion</h4><p>Promosi mempertimbangkan kinerja berkelanjutan, kebutuhan peran, kemampuan, integritas, dan kesempatan yang adil.</p>
+<h4>14.3 Succession</h4><p>Jabatan kritis harus memiliki pengaturan kesinambungan, kandidat pengganti yang dikembangkan, serta cakupan sementara untuk risiko operasional material.</p>
+<h4>14.4 Talent Governance</h4><p>Keputusan talenta dicatat, ditinjau atas potensi bias dan konflik kepentingan, serta dilindungi sebagai informasi pribadi rahasia.</p>
+</article>
+
+<div class="part-banner" id="part-iv"><div class="part-no">PART IV</div><h2>CULTURE</h2><p>White Orchid Culture &amp; AVODAH — budaya, etika, identitas, dan makna pekerjaan.</p></div>
+<article class="book-chapter" id="ch15" data-chapter><h3>CHAPTER 15 — White Orchid Culture Philosophy</h3>
+<p>White Orchid Culture adalah identitas budaya Eramarindo yang melambangkan integritas, martabat, disiplin, ketahanan, keunggulan, dan pertumbuhan berkelanjutan.</p>
+<div class="table-wrap"><table><thead><tr><th>Simbol</th><th>Makna organisasi</th></tr></thead><tbody><tr><td>White</td><td>Integritas dan kemurnian niat</td></tr><tr><td>Orchid</td><td>Keunggulan yang dibangun melalui pemeliharaan kualitas</td></tr><tr><td>Roots</td><td>Fondasi nilai dan karakter</td></tr><tr><td>Stem</td><td>Disiplin dan konsistensi</td></tr><tr><td>Flower</td><td>Hasil, kontribusi, dan pelayanan</td></tr><tr><td>Growth</td><td>Pembelajaran dan keberlanjutan</td></tr></tbody></table></div>
+<p>Budaya ditentukan oleh perilaku berulang yang dapat diamati dan sistem manajemen yang mendukungnya — bukan hanya slogan, seremoni, atau identitas visual.</p>
+</article>
+<article class="book-chapter" id="ch16" data-chapter><h3>CHAPTER 16 — White Orchid Behaviour Standards</h3>
+<ol><li><b>Integrity Above Everything:</b> berkata benar, menjaga catatan akurat, dan mengungkapkan masalah.</li><li><b>Respect Every Human Being:</b> melindungi martabat, keselamatan, inklusi, dan perlakuan adil.</li><li><b>Discipline in Every Responsibility:</b> memenuhi komitmen, mengikuti pengendalian, dan menggunakan sumber daya secara bertanggung jawab.</li><li><b>Excellence in Every Assignment:</b> menghasilkan mutu sesuai peran, risiko, dan sumber daya.</li><li><b>Accountability in Every Decision:</b> memiliki keputusan dan memperbaiki kesalahan.</li><li><b>Humility in Every Achievement:</b> menghargai orang lain dan terus belajar.</li><li><b>Courage to Speak the Truth:</b> menyampaikan kekhawatiran melalui jalur yang tepat.</li><li><b>Fairness in Every Relationship:</b> menghindari favoritisme, konflik, dan penyalahgunaan.</li><li><b>Excellence Without Arrogance:</b> mengejar standar tinggi dengan tetap menghormati rekan kerja.</li><li><b>Continuous Improvement:</b> belajar dari bukti, insiden, umpan balik, dan perubahan kebutuhan.</li></ol>
+</article>
+<article class="book-chapter" id="ch17" data-chapter><h3>CHAPTER 17 — AVODAH Philosophy</h3>
+<h4>17.1 Meaning</h4><p>AVODAH menghubungkan pekerjaan dengan pelayanan, tanggung jawab, tujuan, dan makna spiritual. Dalam filosofi Eramarindo, prinsip ini dinyatakan melalui <b>“When Work Becomes Worship.”</b></p>
+<h4>17.2 Professional Application</h4><ul><li>Work With Purpose.</li><li>Serve With Integrity.</li><li>Deliver With Excellence.</li><li>Respect Every Person.</li><li>Create Meaningful Impact.</li></ul>
+<h4>17.3 Faith and Inclusion</h4><p>AVODAH mempertahankan identitas spiritualnya dalam filosofi Eramarindo. Di lingkungan kerja dengan keyakinan yang beragam, partisipasi praktik keagamaan tidak boleh dipaksakan dan keputusan ketenagakerjaan tidak boleh mendiskriminasi agama atau keyakinan.</p>
+<h4>17.4 Work Standards</h4><p>Tujuan spiritual tidak menggantikan kompetensi profesional, keselamatan, perilaku yang sah, kompensasi yang adil, dan akuntabilitas.</p>
+</article>
+<article class="book-chapter" id="ch18" data-chapter><h3>CHAPTER 18 — Culture Internalization</h3>
+<ul><li><b>Leadership by Example:</b> pemimpin menunjukkan perilaku yang diharapkan.</li><li><b>Employee Orientation:</b> pekerja baru mengenal paradigma, kode etik, saluran pelaporan, dan kebijakan relevan.</li><li><b>Communication:</b> komunikasi berkala melalui pembelajaran, diskusi tim, dan contoh praktis.</li><li><b>Recognition:</b> penghargaan berdasarkan kontribusi yang terbukti dan perilaku etis.</li><li><b>Culture Review:</b> peninjauan melalui survei, wawancara, indikator, tren kasus, dan assurance yang sesuai.</li></ul>
+</article>
+<article class="book-chapter" id="ch19" data-chapter><h3>CHAPTER 19 — Culture Accountability</h3>
+<h4>19.1 Observable Measures</h4><p>Penilaian budaya dapat mengukur integritas, rasa hormat, kolaborasi, disiplin, inisiatif, kepatuhan, keselamatan, dan kualitas kerja.</p>
+<h4>19.2 Balanced Assessment</h4><p>Diam, kepatuhan tanpa pertanyaan, jam kerja panjang, atau keseragaman keyakinan tidak boleh dianggap sebagai ukuran budaya yang baik.</p>
+<h4>19.3 Remediation</h4><p>Kelemahan budaya ditangani melalui tindakan kepemimpinan, pelatihan, perbaikan proses, akuntabilitas yang adil, dan pemantauan.</p>
+</article>
+
+<div class="part-banner" id="part-v"><div class="part-no">PART V</div><h2>LEADERSHIP</h2><p>Leadership Philosophy &amp; Accountability — keteladanan, kewenangan, pengembangan, dan regenerasi.</p></div>
+<article class="book-chapter" id="ch20" data-chapter><h3>CHAPTER 20 — Leadership Philosophy</h3>
+<p>Kepemimpinan adalah penggunaan pengaruh dan kewenangan secara bertanggung jawab untuk menetapkan arah, memberdayakan manusia, melindungi tujuan institusi, dan menghasilkan kinerja berkelanjutan.</p>
+<h4>20.1 Stewardship</h4><p>Pemimpin adalah pengelola amanah atas manusia, modal, informasi, aset, reputasi, dan kewenangan yang didelegasikan.</p>
+<h4>20.2 Role Modelling</h4><p>Pemimpin wajib menunjukkan integritas, kompetensi, rasa hormat, akuntabilitas, serta kemauan belajar.</p>
+</article>
+<article class="book-chapter" id="ch21" data-chapter><h3>CHAPTER 21 — Leadership Principles</h3>
+<ol><li>Lead by Integrity — mengambil keputusan yang jujur, sah, dan berprinsip.</li><li>Lead by Example — menjadi teladan secara konsisten.</li><li>Lead with Responsibility — memahami konsekuensi keputusan dan kelalaian.</li><li>Lead with Competence — menjaga pengetahuan dan penilaian yang diperlukan.</li><li>Lead with Respect — mendengar, berkomunikasi jelas, dan menjaga martabat.</li><li>Lead with Courage — menangani isu sulit dan mengeskalasi risiko.</li><li>Lead with Humility — menerima tantangan dan mengakui kesalahan.</li><li>Lead with Accountability — menetapkan harapan, memantau hasil, dan memperbaiki kegagalan.</li><li>Lead through Empowerment — mendelegasikan dengan batas, sumber daya, dan pengawasan yang jelas.</li><li>Lead for Sustainability — membangun sistem dan penerus, bukan ketergantungan pada individu.</li></ol>
+</article>
+<article class="book-chapter" id="ch22" data-chapter><h3>CHAPTER 22 — Leadership Levels</h3>
+<div class="table-wrap"><table><thead><tr><th>Tingkat</th><th>Ruang lingkup</th></tr></thead><tbody><tr><td>Individual Leadership</td><td>Pengelolaan diri, etika, pembelajaran, dan ownership.</td></tr><tr><td>Team Leadership</td><td>Pembagian kerja, coaching, koordinasi, dan kinerja tim.</td></tr><tr><td>Functional Leadership</td><td>Strategi departemen, pengendalian, anggaran, dan kapabilitas.</td></tr><tr><td>Business Leadership</td><td>Kinerja entitas, pengelolaan komersial, risiko, dan pemangku kepentingan.</td></tr><tr><td>Corporate Leadership</td><td>Strategi grup, pengawasan portofolio, tata kelola, dan kemampuan institusi.</td></tr><tr><td>Strategic Leadership</td><td>Arah jangka panjang, ketahanan, transformasi, dan dampak bertanggung jawab.</td></tr></tbody></table></div>
+</article>
+<article class="book-chapter" id="ch23" data-chapter><h3>CHAPTER 23 — Leadership Accountability</h3>
+<h4>23.1 Accountabilities</h4><p>Pemimpin bertanggung jawab atas sasaran, kualitas keputusan, pengembangan orang, pengelolaan anggaran, manajemen risiko, kepatuhan hukum, keselamatan, ketepatan pelaporan, dan hasil operasional.</p>
+<h4>23.2 Delegation</h4><p>Delegasi harus terdokumentasi, proporsional, memiliki batas yang jelas, dan dipantau. Delegasi tidak menghapus pertanggungjawaban yang ditetapkan hukum atau tata kelola korporasi.</p>
+<h4>23.3 Challenge and Escalation</h4><p>Pemimpin wajib membuka ruang bagi tantangan yang beriktikad baik dan dilarang membalas pekerja yang menyampaikan kekhawatiran sah.</p>
+</article>
+<article class="book-chapter" id="ch24" data-chapter><h3>CHAPTER 24 — Leadership Development</h3>
+<p>Kurikulum pengembangan pemimpin mencakup pemikiran strategis, tata kelola, literasi keuangan, risiko, manajemen manusia, komunikasi, kepemimpinan digital, respons krisis, serta pengambilan keputusan etis.</p>
+<h4>24.1 Assessment</h4><p>Gunakan asesmen berbasis peran, umpan balik 360 derajat bila sesuai, bukti kinerja, dan tinjauan pengembangan.</p>
+<h4>24.2 Application</h4><p>Pengembangan diperkuat melalui coaching, proyek, rotasi, mentoring, dan bukti penerapan di tempat kerja.</p>
+</article>
+<article class="book-chapter" id="ch25" data-chapter><h3>CHAPTER 25 — Leadership &amp; Succession</h3>
+<h4>25.1 Critical Roles</h4><p>Identifikasi jabatan yang kekosongannya dapat berdampak material pada keselamatan, kepatuhan hukum, pengendalian keuangan, kesinambungan layanan, atau strategi.</p>
+<h4>25.2 Succession Plans</h4><p>Pelihara asesmen kesiapan, tindakan pengembangan, pejabat pengganti sementara, dan transfer pengetahuan.</p>
+<h4>25.3 Governance</h4><p>Pengangkatan dan pemberhentian tetap tunduk pada struktur hukum perusahaan, matriks kewenangan yang disahkan, dan hukum yang berlaku.</p>
+</article>
+
+<div class="part-banner" id="part-vi"><div class="part-no">PART VI</div><h2>GOVERNANCE</h2><p>One Gate — One Standard — One Command — sistem kewenangan, pengendalian, dan akuntabilitas.</p></div>
+<article class="book-chapter" id="ch26" data-chapter><h3>CHAPTER 26 — Governance Philosophy</h3>
+<h4>26.1 Objective</h4><p>Tata kelola bertujuan menciptakan kejelasan kewenangan, standar yang konsisten, proses terkendali, informasi yang dapat diandalkan, dan pelaksanaan yang akuntabel.</p>
+<h4>26.2 Governance Boundaries</h4><p>Prinsip ini harus berjalan sesuai hukum korporasi, kewenangan pemegang saham dan organ perusahaan, kewajiban hukum, pengawasan independen, serta delegasi yang disahkan.</p>
+<h4>26.3 Checks and Balances</h4><p>One Command tidak menghapus pemisahan tugas, assurance independen, pemeriksaan hukum, challenge risiko, atau saluran pelaporan yang dilindungi.</p>
+</article>
+<article class="book-chapter" id="ch27" data-chapter><h3>CHAPTER 27 — One Gate: Unified Access &amp; Integration</h3>
+<ul><li><b>Official Channels:</b> tetapkan kanal resmi untuk dokumen, permintaan, persetujuan, data, dan komunikasi korporasi.</li><li><b>Document Control:</b> gunakan ID unik, version control, catatan persetujuan, hak akses, retensi, dan distribusi terkendali.</li><li><b>Workflow:</b> petakan tahap permintaan, pemeriksaan, persetujuan, pelaksanaan, verifikasi, dan penutupan.</li><li><b>Access Control:</b> terapkan role-based access, least privilege, autentikasi, tinjauan akses berkala, dan pencabutan akses tepat waktu.</li><li><b>Exceptions:</b> pengecualian darurat harus dicatat, disahkan, dibatasi waktunya, dan ditinjau.</li></ul>
+</article>
+<article class="book-chapter" id="ch28" data-chapter><h3>CHAPTER 28 — One Standard: Unified Standards &amp; Quality</h3>
+<h4>28.1 Policy Hierarchy</h4><p>Kebijakan korporasi menetapkan persyaratan wajib; standar menentukan ekspektasi pengendalian; prosedur mengatur pelaksanaan; instruksi kerja dan formulir menyediakan rincian operasional.</p>
+<h4>28.2 Local Requirements</h4><p>Entitas lokal dapat mengadopsi persyaratan yang lebih ketat atau adaptasi yang sah, dengan persetujuan terdokumentasi dan keterlacakan terhadap standar grup.</p>
+<h4>28.3 Quality</h4><p>Setiap standar harus memiliki pemilik, ruang lingkup, definisi, tanggung jawab, pengendalian, bukti, tanggal tinjauan, dan riwayat perubahan.</p>
+<h4>28.4 Exceptions</h4><p>Pengecualian memerlukan alasan, penilaian risiko, persetujuan pejabat yang berwenang, pengendalian kompensasi, tanggal berakhir, dan tinjauan.</p>
+</article>
+<article class="book-chapter" id="ch29" data-chapter><h3>CHAPTER 29 — One Command: Unified Direction &amp; Accountability</h3>
+<h4>29.1 Direction</h4><p>Strategi dan sasaran korporasi harus diterjemahkan menjadi tanggung jawab entitas, departemen, dan individu.</p>
+<h4>29.2 Authority</h4><p>Pelihara Delegation of Authority dan Decision Rights Matrix yang menetapkan pihak yang merekomendasikan, memeriksa, menyetujui, melaksanakan, dan memverifikasi.</p>
+<h4>29.3 Escalation</h4><p>Tetapkan ambang dan jalur eskalasi bagi masalah keuangan, hukum, keselamatan, siber, operasional, dan reputasi yang material.</p>
+<h4>29.4 No Unauthorized Command</h4><p>Tidak seorang pun boleh melewati tata kelola wajib, pengendalian pengadaan, pengendalian keuangan, atau pengawasan independen dengan mengatasnamakan One Command.</p>
+</article>
+<article class="book-chapter" id="ch30" data-chapter><h3>CHAPTER 30 — Corporate Governance Framework</h3>
+<p>Prinsip tata kelola mencakup Accountability, Responsibility, Transparency, Fairness, dan Independence.</p>
+<h4>30.1 Governance Instruments</h4><p>Instrumen tata kelola meliputi anggaran dasar, piagam direksi dan komite, reserved matters, kebijakan, matriks kewenangan, kerangka risiko, dan protokol pelaporan.</p>
+<h4>30.2 Stakeholder Accountability</h4><p>Keputusan mempertimbangkan pemegang saham, pekerja, pelanggan, pemasok, masyarakat, regulator, dan pemangku kepentingan lain yang terdampak.</p>
+</article>
+<article class="book-chapter" id="ch31" data-chapter><h3>CHAPTER 31 — Risk &amp; Internal Control</h3>
+<ul><li><b>Enterprise Risk:</b> identifikasi, penilaian, perlakuan, pemantauan, dan pelaporan risiko dengan pemilik dan risk appetite yang jelas.</li><li><b>Internal Controls:</b> pengendalian preventif, detektif, dan korektif yang sebanding dengan risiko.</li><li><b>Financial Control:</b> otorisasi, segregation of duties, rekonsiliasi, pengendalian anggaran, perlindungan aset, dan pelaporan andal.</li><li><b>Compliance Monitoring:</b> register kewajiban, pengujian pengendalian, pelacakan isu, dan remediasi.</li><li><b>Internal Audit:</b> assurance berbasis risiko dengan piagam yang disahkan dan independensi memadai.</li><li><b>Business Continuity:</b> kesiapan kesinambungan, respons krisis, pemulihan, dan komunikasi insiden.</li></ul>
+</article>
+<article class="book-chapter" id="ch32" data-chapter><h3>CHAPTER 32 — Digital &amp; AI Governance</h3>
+<h4>32.1 Data Governance</h4><p>Tetapkan pemilik data, klasifikasi, kualitas, dasar pemrosesan yang sah, retensi, akses, dan pemusnahan aman.</p>
+<h4>32.2 Cybersecurity</h4><p>Terapkan identity management, least privilege, konfigurasi aman, manajemen kerentanan, respons insiden, backup, dan keamanan pemasok.</p>
+<h4>32.3 Responsible AI</h4><p>Dokumentasikan use case yang disetujui, keterbatasan data, pemeriksaan manusia, risiko model, validasi keluaran, dan pihak yang bertanggung jawab.</p>
+<h4>32.4 Human Oversight</h4><p>Sistem AI dapat mendukung analisis dan alur kerja, tetapi tidak menggantikan persetujuan manusia yang diwajibkan hukum, tingkat risiko, atau kebijakan.</p>
+<h4>32.5 Auditability</h4><p>Pelihara catatan yang sesuai atas keputusan otomatis yang material, akses sistem, perubahan, dan persetujuan.</p>
+</article>
+
+<div class="part-banner" id="part-vii"><div class="part-no">PART VII</div><h2>IMPLEMENTATION MANUAL</h2><p>Institutional Execution &amp; Continuous Improvement — penerapan, KPI, audit, dan keberlanjutan.</p></div>
+<article class="book-chapter" id="ch33" data-chapter><h3>CHAPTER 33 — Implementation Philosophy</h3>
+<p>4T1B adalah metodologi utama penerapan paradigma.</p>
+<div class="table-wrap"><table><thead><tr><th>Tahap</th><th>Arti</th><th>Bukti penerapan</th></tr></thead><tbody><tr><td>Tetapkan</td><td>Menetapkan tujuan, kebijakan, standar, dan pemilik.</td><td>Kebijakan disahkan, tujuan dan standar terdokumentasi.</td></tr><tr><td>Teguhkan</td><td>Memperkuat komitmen, kemampuan, dan konsistensi.</td><td>Komitmen pimpinan, sumber daya, dan pengawasan.</td></tr><tr><td>Tanamkan</td><td>Menginternalisasi nilai dan kebiasaan.</td><td>Materi pembelajaran, kehadiran, asesmen dan keteladanan.</td></tr><tr><td>Terapkan</td><td>Menjalankan prinsip dalam proses kerja.</td><td>SOP, KPI, laporan, dan bukti pelaksanaan.</td></tr><tr><td>Berkelanjutan</td><td>Mengukur, mengaudit, memperbaiki, dan menjaga pengetahuan.</td><td>Audit, tindakan korektif, tinjauan dan pembaruan.</td></tr></tbody></table></div>
+<p>Setiap persyaratan harus memiliki pemilik, sasaran, mekanisme implementasi, bukti, pengukuran, serta siklus tinjauan.</p>
+</article>
+<article class="book-chapter" id="ch34" data-chapter><h3>CHAPTER 34 — Implementation Governance</h3>
+<div class="table-wrap"><table><thead><tr><th>Fungsi</th><th>Tanggung jawab</th></tr></thead><tbody>
+<tr><td>Otoritas korporasi yang berwenang</td><td>Mengesahkan Master Book dan perubahan material sesuai hukum serta dokumen perusahaan.</td></tr>
+<tr><td>Manajemen eksekutif</td><td>Mensponsori implementasi, menyediakan sumber daya, menyelesaikan hambatan, dan meninjau kinerja.</td></tr>
+<tr><td>Human Capital</td><td>Memiliki arsitektur pengembangan manusia, koordinasi pembelajaran, dan program budaya.</td></tr>
+<tr><td>Legal &amp; Compliance</td><td>Memeriksa kesesuaian hukum, kewajiban, pengendalian perilaku, dan interpretasi kebijakan.</td></tr>
+<tr><td>Risk Management</td><td>Mengoordinasikan kerangka risiko, rancangan pengendalian, pelaporan, dan pemantauan remediasi.</td></tr>
+<tr><td>Internal Audit</td><td>Memberikan assurance independen dan tidak mengambil alih kepemilikan pengendalian manajemen.</td></tr>
+<tr><td>Kepala departemen</td><td>Menerjemahkan persyaratan ke prosedur, peran, pelatihan, dan bukti departemen.</td></tr>
+<tr><td>Seluruh pekerja</td><td>Memahami dan mengikuti persyaratan, mengikuti pembelajaran, serta menyampaikan kekhawatiran.</td></tr>
+</tbody></table></div>
+</article>
+<article class="book-chapter" id="ch35" data-chapter><h3>CHAPTER 35 — Policy &amp; SOP Integration</h3>
+<div class="callout"><b>Hierarki dokumen:</b> Level 1 Paradigm Master Book → Level 2 Corporate Policies &amp; Regulations → Level 3 Management System Manuals &amp; Standards → Level 4 SOP, Work Instructions &amp; Forms → Level 5 Records, KPI Evidence &amp; Audit Evidence.</div>
+<h4>35.1 Traceability</h4><p>Setiap dokumen turunan harus mengidentifikasi persyaratan paradigma yang relevan dan pemilik dokumennya.</p>
+<h4>35.2 Approval</h4><p>Dokumen berlaku setelah pemeriksaan, persetujuan, penerbitan, dan komunikasi sesuai proses yang disahkan.</p>
+<h4>35.3 Conflict Resolution</h4><p>Jika terdapat konflik dokumen, penggunaan instruksi yang disengketakan harus ditunda bila aman, kemudian dieskalasikan kepada Legal/Compliance dan pemilik dokumen. Hukum dan tata kelola yang sah tetap menjadi acuan.</p>
+</article>
+<article class="book-chapter" id="ch36" data-chapter><h3>CHAPTER 36 — KPI &amp; Performance Management</h3>
+<h4>36.1 KPI Design</h4><p>Setiap KPI harus menjelaskan tujuan, definisi, formula, unit, baseline, target, sumber data, pemilik, frekuensi, validasi, dan ambang eskalasi.</p>
+<h4>36.2 Balanced Measures</h4><p>Gabungkan hasil, kualitas, risiko, dampak pelanggan/pemangku kepentingan, pengembangan manusia, dan perilaku etis.</p>
+<h4>36.3 Anti-Gaming</h4><p>Tidak ada target yang boleh mendorong perilaku tidak aman, manipulasi, diskriminasi, penyembunyian, atau jalan pintas yang melanggar hukum.</p>
+<h4>36.4 Review</h4><p>Penilaian kinerja perlu membedakan kontribusi individu dari faktor yang berada di luar kendali wajar individu tersebut.</p>
+</article>
+<article class="book-chapter" id="ch37" data-chapter><h3>CHAPTER 37 — Training &amp; Certification</h3>
+<h4>37.1 Mandatory Learning</h4><p>Tetapkan pembelajaran berbasis jabatan mengenai etika, kode perilaku, keselamatan, keamanan informasi, privasi, kepatuhan, dan persyaratan teknis yang relevan.</p>
+<h4>37.2 Assessment</h4><p>Gunakan tes yang proporsional, demonstrasi praktik, observasi, dan bukti penerapan di tempat kerja.</p>
+<h4>37.3 Records</h4><p>Simpan catatan kehadiran, penyelesaian, hasil asesmen, masa berlaku bila relevan, dan tindakan remediasi.</p>
+<h4>37.4 Certification Integrity</h4><p>Bedakan catatan penyelesaian pelatihan internal dari lisensi atau kualifikasi terakreditasi eksternal.</p>
+</article>
+<article class="book-chapter" id="ch38" data-chapter><h3>CHAPTER 38 — Audit &amp; Evaluation</h3>
+<h4>38.1 Assessment Methods</h4><p>Gunakan pemeriksaan dokumen, wawancara, survei, observasi, analisis data, pengujian pengendalian, dan verifikasi berbasis sampel.</p>
+<h4>38.2 Independence</h4><p>Evaluator harus cukup independen dari aktivitas yang dinilai.</p>
+<h4>38.3 Findings</h4><p>Klasifikasikan temuan berdasarkan tingkat keparahan, risiko, pemilik, tenggat, akar penyebab, dan tindakan korektif.</p>
+<h4>38.4 Closure</h4><p>Temuan hanya ditutup setelah bukti memverifikasi bahwa tindakan korektif dilaksanakan dan efektif.</p>
+</article>
+<article class="book-chapter" id="ch39" data-chapter><h3>CHAPTER 39 — Continuous Improvement</h3>
+<h4>39.1 PDCA</h4><p>Plan menetapkan perbaikan; Do melaksanakan; Check memeriksa hasil terhadap bukti; Act menstandarkan atau merevisi proses.</p>
+<h4>39.2 Learning Sources</h4><p>Gunakan audit, insiden, umpan balik pelanggan dan pekerja, perubahan risiko, perkembangan regulasi, serta tren kinerja.</p>
+<h4>39.3 Change Control</h4><p>Perubahan material memerlukan analisis dampak, konsultasi, persetujuan, komunikasi, pelatihan, dan pengendalian versi.</p>
+</article>
+<article class="book-chapter" id="ch40" data-chapter><h3>CHAPTER 40 — Sustainability &amp; Institutional Legacy</h3>
+<h4>40.1 Continuity</h4><p>Pelihara pengetahuan kritis, proses, catatan, sistem, dan kesiapan pengganti kepemimpinan.</p>
+<h4>40.2 Long-Term Value</h4><p>Pertimbangkan ketahanan keuangan, manusia, masyarakat, dampak lingkungan, dan inovasi yang bertanggung jawab.</p>
+<h4>40.3 Review</h4><p>Tinjau paradigma setidaknya setiap tahun dan ketika terjadi perubahan material dalam hukum, strategi, struktur, risiko, atau konteks operasi.</p>
+<h4>40.4 Legacy</h4><p>Bangun kemampuan institusi yang tetap efektif melampaui masa jabatan pemimpin tertentu.</p>
+</article>
+<article class="book-chapter" id="ch41" data-chapter><h3>CHAPTER 41 — Corporate Document Integration Matrix</h3>
+<div class="table-wrap"><table><thead><tr><th>Departemen</th><th>Dokumen turunan utama</th></tr></thead><tbody>
+<tr><td>Human Capital</td><td>Workforce planning, recruitment, learning, performance, career, succession.</td></tr>
+<tr><td>Finance</td><td>Budget, treasury, accounting, financial control, reporting.</td></tr>
+<tr><td>Legal &amp; Compliance</td><td>Contract management, legal review, compliance obligations, conduct.</td></tr>
+<tr><td>IT &amp; Digital</td><td>IT governance, cybersecurity, data management, AI governance.</td></tr>
+<tr><td>SCM &amp; Procurement</td><td>Sourcing, vendor due diligence, procurement approvals, contract controls.</td></tr>
+<tr><td>Risk &amp; Internal Audit</td><td>Risk register, control testing, audit charter, assurance and remediation.</td></tr>
+<tr><td>Operations &amp; HSE</td><td>Operational standards, quality, safety, environmental and service procedures.</td></tr>
+<tr><td>Corporate Strategy</td><td>Strategic plan, KPI, business review, performance reporting.</td></tr>
+</tbody></table></div>
+<p>Setiap departemen wajib memetakan kebijakan dan SOP terhadap ketentuan paradigma serta mengidentifikasi kesenjangan implementasi.</p>
+</article>
+<article class="book-chapter" id="ch42" data-chapter><h3>CHAPTER 42 — Standard Document Control</h3>
+<p>Setiap dokumen terkendali minimal memiliki metadata berikut:</p>
+<div class="table-wrap"><table><thead><tr><th>Elemen</th><th>Ketentuan</th></tr></thead><tbody>
+<tr><td>Document ID &amp; Title</td><td>Kode unik dan judul resmi dokumen.</td></tr><tr><td>Owner &amp; Author</td><td>Pemilik proses dan penyusun dokumen.</td></tr><tr><td>Reviewer &amp; Approver</td><td>Pemeriksa dan pejabat yang berwenang menyetujui.</td></tr><tr><td>Version</td><td>Nomor versi yang dapat dilacak.</td></tr><tr><td>Effective &amp; Review Date</td><td>Tanggal berlaku dan tanggal tinjauan.</td></tr><tr><td>Classification</td><td>Tingkat klasifikasi dan aturan akses.</td></tr><tr><td>Retention</td><td>Masa simpan dan ketentuan pemusnahan.</td></tr><tr><td>Change History</td><td>Riwayat perubahan dan alasan pembaruan.</td></tr></tbody></table></div>
+<p>Hanya versi terbaru yang telah disahkan boleh ditampilkan sebagai versi berlaku. Versi lama harus diarsipkan dan diberi penanda superseded.</p>
+</article>
+<article class="book-chapter" id="ch43" data-chapter><h3>CHAPTER 43 — Master Paradigm KPI Framework</h3>
+<p>Domain KPI tingkat korporasi yang dapat diuji dalam pilot awal:</p>
+<div class="table-wrap"><table><thead><tr><th>Domain KPI</th><th>Bobot indikatif</th><th>Contoh pengukuran</th></tr></thead><tbody>
+<tr><td>4SBO</td><td>15%</td><td>Pemahaman nilai dan perilaku yang dapat diamati.</td></tr><tr><td>4T1B</td><td>15%</td><td>Pencapaian tahapan implementasi dan bukti penerapan.</td></tr><tr><td>Golden RE People</td><td>20%</td><td>Pertumbuhan kompetensi dan hasil pengembangan.</td></tr><tr><td>White Orchid Culture</td><td>15%</td><td>Indikator etika, rasa hormat, disiplin, dan budaya.</td></tr><tr><td>AVODAH</td><td>10%</td><td>Tujuan profesional, tanggung jawab, dan kontribusi kerja.</td></tr><tr><td>Leadership</td><td>10%</td><td>Keteladanan dan akuntabilitas pemimpin.</td></tr><tr><td>Governance</td><td>15%</td><td>Kepatuhan, pengendalian, dan efektivitas risiko.</td></tr><tr><td><b>Total</b></td><td><b>100%</b></td><td>Rancangan pilot untuk divalidasi sebelum disahkan.</td></tr></tbody></table></div>
+<p>Bobot tersebut merupakan asumsi desain, bukan target yang sudah disahkan atau hasil kinerja aktual. Pengukuran AVODAH harus menilai tujuan profesional, tanggung jawab, dan kontribusi — bukan keyakinan atau praktik agama pribadi. Penilaian budaya dan kesetiaan tidak boleh menghukum kritik beriktikad baik.</p>
+</article>
+<article class="book-chapter" id="ch44" data-chapter><h3>CHAPTER 44 — Paradigm Maturity Assessment</h3>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Kematangan</th><th>Deskripsi</th></tr></thead><tbody>
+<tr><td>1</td><td>Initial</td><td>Prinsip terdokumentasi, tetapi penerapan masih ad hoc.</td></tr><tr><td>2</td><td>Defined</td><td>Pemilik, kebijakan, standar, dan tanggung jawab telah ditetapkan.</td></tr><tr><td>3</td><td>Implemented</td><td>Proses berjalan konsisten dan bukti disimpan.</td></tr><tr><td>4</td><td>Measured</td><td>Kinerja diukur, ditinjau, diaudit, dan diperbaiki.</td></tr><tr><td>5</td><td>Sustainable</td><td>Sistem tertanam, tangguh, terus diperbaiki, dan tidak bergantung pada individu.</td></tr></tbody></table></div>
+<p>Penilaian kematangan harus berbasis bukti. Untuk area yang material, penilaian mandiri perlu divalidasi secara independen.</p>
+</article>
+<article class="book-chapter" id="ch45" data-chapter><h3>CHAPTER 45 — Trinity Command Center Integration</h3>
+<h4>45.1 Proposed Modules</h4><ul><li>Paradigm Dashboard.</li><li>4SBO Assessment.</li><li>4T1B Tracker.</li><li>Golden RE People Development.</li><li>White Orchid Culture.</li><li>AVODAH Programme.</li><li>Governance Monitor.</li><li>KPI Performance.</li><li>Audit &amp; Improvement Register.</li></ul>
+<h4>45.2 System Controls</h4><p>Gunakan akses berbasis peran, minimisasi data, jejak audit, alur persetujuan, integrasi aman, aturan retensi, dan pemeriksaan manusia.</p>
+<h4>45.3 System Status</h4><p>Modul tersebut adalah rancangan target. Modul tidak boleh dinyatakan telah di-deploy atau operasional sebelum pembangunan, pengujian, dan verifikasi selesai.</p>
+</article>
+
+<div class="part-banner" id="appendices"><div class="part-no">APPENDICES</div><h2>REFERENCE &amp; CONTROL DOCUMENTS</h2><p>Lampiran untuk membantu penerjemahan paradigma ke dalam dokumen dan sistem kerja.</p></div>
+<article class="book-chapter" id="appendix-a" data-chapter><h3>APPENDIX A — Glossary</h3>
+<div class="table-wrap"><table><thead><tr><th>Istilah</th><th>Definisi</th></tr></thead><tbody>
+<tr><td>Paradigm</td><td>Kerangka pemikiran, nilai, dan prinsip institusi.</td></tr><tr><td>4SBO</td><td>Sehati, Setia, Sabar, Semangat, Berdoa, Optimis; fondasi karakter dan sikap hidup.</td></tr><tr><td>4T1B</td><td>Tetapkan, Teguhkan, Tanamkan, Terapkan, Berkelanjutan; metode implementasi dan kesinambungan.</td></tr><tr><td>Golden RE People</td><td>Konsep pengembangan manusia yang berfokus pada karakter, integritas, kompetensi, dan kontribusi.</td></tr><tr><td>White Orchid Culture</td><td>Identitas budaya institusi yang menekankan integritas, martabat, disiplin, ketahanan, dan keunggulan.</td></tr><tr><td>AVODAH</td><td>Filosofi kerja, pelayanan, dan tujuan yang dirumuskan sebagai “When Work Becomes Worship.”</td></tr><tr><td>One Gate</td><td>Kesatuan akses, informasi, dan integrasi proses yang terkendali.</td></tr><tr><td>One Standard</td><td>Persyaratan, ekspektasi kualitas, dan pengendalian korporasi yang konsisten.</td></tr><tr><td>One Command</td><td>Kesatuan arah strategis dengan kewenangan dan akuntabilitas yang jelas.</td></tr><tr><td>Governance</td><td>Sistem pengarahan, pengawasan, dan pengendalian institusi.</td></tr><tr><td>Sustainability</td><td>Keberlanjutan kemampuan institusi dan manfaat jangka panjang.</td></tr></tbody></table></div>
+</article>
+<article class="book-chapter" id="appendix-b" data-chapter><h3>APPENDIX B — Priority Corporate Policies</h3>
+<p>Daftar kebijakan prioritas yang direkomendasikan untuk dikembangkan dengan merujuk Master Book:</p>
+<ol><li>Corporate Philosophy &amp; Core Values Policy.</li><li>Code of Conduct and Ethics Policy.</li><li>Human Capital Master Policy.</li><li>Golden RE People Development Manual.</li><li>White Orchid Culture Implementation Manual.</li><li>AVODAH Workplace Philosophy Guidance.</li><li>Leadership Development &amp; Succession Policy.</li><li>Corporate Governance Master Policy.</li><li>Delegation of Authority &amp; Decision Rights Policy.</li><li>Risk Management &amp; Internal Control Policy.</li><li>Digital, Data, Cybersecurity &amp; AI Governance Policy.</li><li>KPI &amp; Performance Management Policy.</li><li>Learning &amp; Competency Development Policy.</li><li>Document &amp; Records Management Policy.</li><li>Continuous Improvement &amp; Corrective Action Procedure.</li></ol>
+</article>
+<article class="book-chapter" id="appendix-c" data-chapter><h3>APPENDIX C — Standard Forms &amp; Registers</h3>
+<ul><li>Paradigm Awareness Assessment.</li><li>4SBO Reflection and Behaviour Assessment.</li><li>Competency Assessment.</li><li>Individual Development Plan.</li><li>Department Implementation Checklist.</li><li>Policy-to-SOP Traceability Register.</li><li>Culture Review Record.</li><li>Leadership Assessment.</li><li>Training Evaluation Form.</li><li>Risk and Control Register.</li><li>Audit Finding and Corrective Action Register.</li><li>Paradigm Maturity Assessment.</li><li>Document Change Request.</li></ul>
+</article>
+<article class="book-chapter" id="appendix-d" data-chapter><h3>APPENDIX D — KPI Design Template</h3>
+<div class="table-wrap"><table><thead><tr><th>Field KPI</th><th>Definisi yang wajib diisi</th></tr></thead><tbody>
+<tr><td>KPI Name</td><td>Nama yang jelas dan unik.</td></tr><tr><td>Purpose</td><td>Hasil atau pengendalian yang diukur.</td></tr><tr><td>Formula</td><td>Perhitungan yang dapat direproduksi.</td></tr><tr><td>Unit &amp; Baseline</td><td>Satuan ukur dan titik awal yang telah diverifikasi.</td></tr><tr><td>Target &amp; Threshold</td><td>Hasil yang disetujui dan ambang eskalasi.</td></tr><tr><td>Data Source</td><td>Sistem, catatan, atau bukti yang divalidasi.</td></tr><tr><td>Owner</td><td>Peran yang bertanggung jawab.</td></tr><tr><td>Frequency</td><td>Bulanan, triwulanan, atau tahunan.</td></tr><tr><td>Validation</td><td>Pemeriksaan kualitas dan verifikasi independen.</td></tr><tr><td>Action</td><td>Respons atas variasi atau tren yang merugikan.</td></tr></tbody></table></div>
+</article>
+<article class="book-chapter" id="appendix-e" data-chapter><h3>APPENDIX E — Implementation Maturity Model</h3>
+<ol><li><b>Level 1 — Initial:</b> prinsip terdokumentasi; penerapan masih ad hoc.</li><li><b>Level 2 — Defined:</b> pemilik, kebijakan, standar, dan tanggung jawab ditetapkan.</li><li><b>Level 3 — Implemented:</b> proses berjalan konsisten dan bukti tersimpan.</li><li><b>Level 4 — Measured:</b> kinerja diukur, ditinjau, diaudit, dan diperbaiki.</li><li><b>Level 5 — Sustainable:</b> sistem tertanam, tangguh, dan terus ditingkatkan.</li></ol>
+</article>
+<article class="book-chapter" id="appendix-f" data-chapter><h3>APPENDIX F — Approval &amp; Ratification</h3>
+<p>Kolom persetujuan di bawah ini disediakan untuk diisi hanya oleh pejabat yang berwenang setelah proses pemeriksaan selesai. Pencantuman nama atau jabatan dalam lampiran ini tidak berarti persetujuan telah diberikan.</p>
+<div class="table-wrap"><table><thead><tr><th>Peran</th><th>Nama / Tanda Tangan</th><th>Tanggal</th></tr></thead><tbody>
+<tr><td>President Director / Authorized Executive</td><td>____________________________</td><td>____________</td></tr><tr><td>Corporate Legal Reviewer</td><td>____________________________</td><td>____________</td></tr><tr><td>Corporate Governance Reviewer</td><td>____________________________</td><td>____________</td></tr><tr><td>Human Capital Owner</td><td>____________________________</td><td>____________</td></tr><tr><td>Document Controller</td><td>____________________________</td><td>____________</td></tr></tbody></table></div>
+<h4>Ratification Conditions</h4><ul><li>Pemeriksaan substansi oleh Corporate Legal.</li><li>Pemeriksaan kesesuaian peraturan perusahaan dan kewenangan.</li><li>Persetujuan organ atau pejabat sesuai kewenangannya.</li><li>Penerbitan nomor versi, tanggal berlaku, dan salinan terkendali.</li><li>Distribusi dan komunikasi kepada entitas terkait.</li></ul>
+</article>
+<section class="intro-card" style="margin-top:34px">
+ <div class="kicker">FINAL DECLARATION</div>
+ <h2>The Eramarindo Principle</h2>
+ <p><b>4SBO builds character.</b> 4T1B builds consistency. Golden RE People develops human excellence. White Orchid Culture shapes institutional identity. AVODAH gives work purpose. One Gate — One Standard — One Command establishes coherent governance and accountable execution.</p>
+ <div class="statement"><b>ERAMARINDO — Building People, Strengthening Institutions, Creating Sustainable Impact.</b></div>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><strong>ERAMARINDO CORPORATION</strong>PT. ERAMARINDO ANUGERAH PRATAMA · GLOBAL PARADIGM · MASTER EDITION 1.0<br><span class="muted">Public online reading edition · Draft for Corporate Review &amp; Ratification</span><br><a href="/eramarindo-corporation-website/">Kembali ke website utama</a></footer>
+<button class="backtop" id="backtop" type="button" aria-label="Kembali ke atas">↑ ATAS</button>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<script>
+(function(){
+ const progress=document.getElementById('reading-progress');
+ function updateProgress(){const d=document.documentElement;const max=d.scrollHeight-window.innerHeight;const pct=max>0?(window.scrollY/max)*100:0;progress.style.width=Math.min(100,Math.max(0,pct))+'%'}
+ window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+ document.getElementById('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ const search=document.getElementById('chapter-search'),status=document.getElementById('search-status'),clear=document.getElementById('clear-search');
+ const chapters=[...document.querySelectorAll('[data-chapter]')];
+ function runSearch(){const q=search.value.trim().toLocaleLowerCase();let shown=0;chapters.forEach(ch=>{const match=!q||ch.textContent.toLocaleLowerCase().includes(q);ch.hidden=!match;if(match)shown++});status.textContent=q?(shown+' bagian cocok dari '+chapters.length+' bagian'):(chapters.length+' bab/lampiran · seluruh isi terbuka untuk dibaca')}
+ search.addEventListener('input',runSearch);clear.addEventListener('click',()=>{search.value='';runSearch();search.focus()});
+ const links=[...document.querySelectorAll('.toc-panel a')];
+ const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-18% 0px -72% 0px'});targets.forEach(t=>io.observe(t))}
+})();
+</script>
+</body>
+</html>
