@@ -85,7 +85,17 @@ Every release requires peer review, tests, change ticket, approval, deployment w
 ## 9. Current execution status
 The repository contains design artifacts only. No live endpoint, source credentials, operational data feed or production integration is asserted as active. The appointed system and data owners must provide authorized non-production connection details through a secure channel and approve the pilot scope.
 
-## 10. Artifact index
+## 10. ICOR data integration controls
+- Economic ICOR is incremental capital formation divided by incremental output. Both measures must use the same scope, period, currency and approved price basis.
+- Constant-price observations must include an approved base year and methodology version.
+- Incremental output must be positive; zero or negative output change is quarantined for methodology review and is not assigned a normal ICOR value.
+- Every observation requires source reference, named data owner, validation status and approval reference before publication as actual.
+- Project NPV, IRR, DSCR and payback are stored as separate project cash-flow metrics; they are not alternate ICOR formulas.
+- Public dashboards may display only approved aggregates. Restricted finance, personal, contract and counterparty data remain in authorized internal systems.
+- The OpenAPI and SQL artifacts are design templates. They do not imply a live API, database or vendor connection.
+
+## 11. Artifact index
 - openapi.yaml — API contract reference
 - schema.sql — PostgreSQL reference schema
 - README.md — this runbook
+- ICOR data integration guide — data mapping, controls and readiness
