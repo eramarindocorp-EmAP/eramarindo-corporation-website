@@ -37,5 +37,15 @@ Schema changes are versioned under `migrations/versions` and applied with `alemb
 Default OIDC values intentionally use `.invalid`; authentication cannot succeed until valid identity-provider configuration is supplied. No secrets or confidential project data belong in this repository. This scaffold is not a substitute for an independent security assessment.
 
 
+### Authorization response semantics
+- `403 Forbidden` means the authenticated identity lacks the endpoint permission required by its role.
+- `404 Not Found` is returned for a project-scoped resource when the caller has the required endpoint permission but is not an active project member; this avoids disclosing the existence of the project to otherwise authorized callers.
+- Integration tests deliberately distinguish these cases so role denial is not mistaken for a project-membership bypass.
+
+
+## CI validation policy
+Changes to this backend or its workflow must pass the GitHub Actions PostgreSQL 16 job: source compilation, Alembic migration against a clean database, and the complete pytest suite. A prior successful run on an earlier commit does not validate later commits; release decisions must use the exact current pull-request head SHA.
+
+
 ## GitHub-first operating model
 GitHub is the approved source-control, CI, and static-publication platform for this phase. No Vercel integration or external cloud provisioning is authorized. See [GitHub-first operating model](deployment/GITHUB-FIRST-OPERATING-MODE.md). GitHub Pages cannot run this FastAPI service or PostgreSQL; this backend remains a development foundation until separate runtime approval and production gates are complete.
