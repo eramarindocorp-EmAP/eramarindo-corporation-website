@@ -1,5 +1,5 @@
-Function,Required role,Name,Appointment reference,Attendance confirmation,Delegate,Contact via approved internal channel,Pre-read received,Notes
-Management,Executive Sponsor,TBD,TBD,Pending,TBD,TBD,Pending,
+Function,Required role,Name,Appointment authority,Appointment reference,Attendance confirmation,Delegate,Contact via approved internal channel,Pre-read received,Notes
+Management,Executive Sponsor,TBD,Management Pusat,TBD,Pending,TBD,TBD,Pending,
 PMO,Assessment Coordinator / PMO Lead,TBD,TBD,Pending,TBD,TBD,Pending,
 Project Management,Project Manager / Project Controls representative,TBD,TBD,Pending,TBD,TBD,Pending,
 Finance,Finance Controller / Project Accountant,TBD,TBD,Pending,TBD,TBD,Pending,
