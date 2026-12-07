@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Corporation Digital Library — online reading collection of corporate books, manuals and strategic frameworks.">
+<title>Digital Library | Eramarindo Corporation</title>
+<link rel="icon" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<style>
+:root{--navy:#071426;--panel:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--line:rgba(201,169,106,.28);--copy:#c5ced9}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:#f6f3ec;font:15px/1.75 Inter,Arial,sans-serif}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:12px clamp(16px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.13em}.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.theme{border:1px solid var(--gold);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;cursor:pointer}
+.hero{text-align:center;padding:70px 20px 55px;background:radial-gradient(ellipse at 50% 0%,#1b4b69,#0b2037 52%,#071426 82%);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:.24em;font-weight:800;text-transform:uppercase}.hero h1{font:500 clamp(36px,6vw,64px)/1.1 Georgia,serif;color:#f4ead5;margin:16px auto}.hero p{max-width:820px;margin:auto;color:#c8d2df;font-size:14px}
+.notice{max-width:1160px;margin:26px auto 0;padding:14px 18px;border:1px solid var(--line);background:#10243b;color:#dce4ed;font-size:12px}
+.wrap{max-width:1260px;margin:auto;padding:38px clamp(16px,4vw,44px) 76px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.toolbar input,.toolbar select{padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:#0b1b2d;color:#f6f3ec;min-height:44px}.toolbar input{flex:1;min-width:220px}
+.count{font-size:11px;color:#aeb9c7;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.book{display:flex;flex-direction:column;min-height:220px;padding:23px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#142b43,#0b1b2d);transition:transform .2s,border-color .2s}.book:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tag{font-size:9px;letter-spacing:.17em;color:var(--gold);font-weight:800;text-transform:uppercase}.book h2{font:500 22px/1.25 Georgia,serif;color:var(--gold2);margin:15px 0 10px}.book p{font-size:12px;color:#b9c6d5;line-height:1.75;margin:0 0 20px}.read{margin-top:auto;display:inline-flex;align-self:flex-start;border:1px solid var(--gold);padding:10px 14px;border-radius:3px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.empty{display:none;padding:35px;text-align:center;color:#aeb9c7;border:1px dashed var(--line)}
+footer{text-align:center;padding:28px 16px;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}footer strong{display:block;color:var(--gold2);letter-spacing:.13em;margin-bottom:5px}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .topbar{background:rgba(255,255,255,.97)}body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d9e6ef,#f3f6fa 80%)}body[data-theme="light"] .hero h1{color:#203a55}body[data-theme="light"] .hero p{color:#53657a}
+body[data-theme="light"] .notice{background:#fff;color:#43566e}
+body[data-theme="light"] .toolbar input,body[data-theme="light"] .toolbar select{background:#fff;color:#172940;border-color:#cbd5e1}
+body[data-theme="light"] .book{background:#fff;border-color:#d8e0e9}body[data-theme="light"] .book h2{color:#263d56}body[data-theme="light"] .book p{color:#53657a}
+body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme="light"] footer strong{color:#243b56}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:1fr}.count{margin-left:0}.topbar{position:relative}.hero{padding:48px 17px}}
+</style>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="header-actions"><a href="/eramarindo-corporation-website/" style="font-size:10px;color:var(--gold2);text-decoration:none">HOME</a><button class="theme" id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+</header>
+<section class="hero"><div class="eyebrow">Corporate Knowledge · Online Reading Edition</div><h1>Eramarindo Digital Library</h1><p>One reading destination for corporate books, governance manuals, culture frameworks, learning resources and strategic publications.</p><div class="notice"><strong>ONLINE READING EDITION</strong> — Materi dibaca langsung pada halaman website. Tidak disediakan tombol unduh PDF, Word, atau file dokumen. Gunakan pencarian dan kategori untuk menemukan publikasi.</div></section>
+<main class="wrap">
+<div class="toolbar"><input id="search" type="search" placeholder="Search title, subject or keyword…" aria-label="Search publications"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option value="governance">Governance</option><option value="culture">Culture & Faith</option><option value="strategy">Strategy & Investment</option><option value="learning">Learning</option><option value="technology">Technology</option></select><span class="count" id="count" aria-live="polite"></span></div>
+<div class="grid" id="library">
+<article class="book" data-category="governance" data-search="corporate integrity manual pakta integritas 40 SOP coverage linkage control evidence trinity"><span class="tag">GOVERNANCE · NEW</span><h2>Corporate Integrity Manual</h2><p>Pakta Integritas, document control, 40 SOP, coverage matrix, SOP linkage matrix, RACI, decision rights, evidence management, investigation, remediation and Trinity operating model.</p><a class="read" href="/eramarindo-corporation-website/corporate-integrity-manual/">Read online →</a></article>
+<article class="book" data-category="culture" data-search="eramarindo global paradigm philosophy values human development leadership governance implementation"><span class="tag">MASTER BOOK</span><h2>Eramarindo Global Paradigm — Official Master Book</h2><p>Philosophy, values, human development, culture, leadership, governance and implementation manual.</p><a class="read" href="/eramarindo-corporation-website/global-paradigm/">Read online →</a></article>
+<article class="book" data-category="culture" data-search="golden re people human capital culture"><span class="tag">CULTURE</span><h2>Golden RE People</h2><p>People philosophy, human development, organizational character and culture framework.</p><a class="read" href="/eramarindo-corporation-website/golden-re-people/">Read online →</a></article>
+<article class="book" data-category="culture" data-search="white orchid culture leadership performance integrity"><span class="tag">CULTURE</span><h2>White Orchid Culture</h2><p>Corporate culture, leadership, values, integrity, collaboration and performance standards.</p><a class="read" href="/eramarindo-corporation-website/white-orchid-culture/">Read online →</a></article>
+<article class="book" data-category="culture" data-search="white orchid leadership integrity performance manual"><span class="tag">CULTURE · VOLUME II</span><h2>White Orchid Culture — Leadership & Performance Manual</h2><p>Leadership, integrity, collaboration, performance, learning, service and responsible growth.</p><a class="read" href="/eramarindo-corporation-website/white-orchid-culture/leadership-integrity-performance/">Read online →</a></article>
+<article class="book" data-category="culture" data-search="benih iman integritas waktu tuaian refleksi"><span class="tag">DIGITAL BOOK</span><h2>Benih, Iman, Integritas, dan Waktu Tuaian</h2><p>Refleksi tentang iman, karakter, kepemimpinan, pekerja, tata kelola dan kesejahteraan bersama.</p><a class="read" href="/eramarindo-corporation-website/benih-iman-integritas/">Read online →</a></article>
+<article class="book" data-category="culture" data-search="yesaya 61 ebook faith integrity"><span class="tag">DIGITAL BOOK</span><h2>Yesaya 61 Digital Book</h2><p>Reflections on faith, integrity, brotherhood and corporate character.</p><a class="read" href="/eramarindo-corporation-website/learning/yesaya-61-ebook/">Read online →</a></article>
+<article class="book" data-category="governance" data-search="corporate identity integrity teamwork benefit"><span class="tag">GOVERNANCE & CULTURE</span><h2>Corporate Identity — Integrity, Teamwork & Benefit</h2><p>Corporate values, governance controls, KPI dictionary, maturity simulation and implementation roadmap.</p><a class="read" href="/eramarindo-corporation-website/corporate-identity/">Read online →</a></article>
+<article class="book" data-category="governance" data-search="document management system framework SOP RACI KPI audit"><span class="tag">GOVERNANCE</span><h2>Document Management System Framework</h2><p>Document governance, process, SOP, RACI, KPI, risk, audit and continuous improvement standards.</p><a class="read" href="/eramarindo-corporation-website/document-management-system-framework/">Read online →</a></article>
+<article class="book" data-category="governance" data-search="integrated corporate operating governance"><span class="tag">GOVERNANCE</span><h2>Integrated Corporate Operating Governance</h2><p>Corporate governance and integrated operating framework.</p><a class="read" href="/eramarindo-corporation-website/integrated-corporate-operating-governance/">Read online →</a></article>
+<article class="book" data-category="governance" data-search="integrated holding one gate one standard one command"><span class="tag">GOVERNANCE</span><h2>Integrated Holding Framework</h2><p>One Gate — One Standard — One Command operating architecture.</p><a class="read" href="/eramarindo-corporation-website/integrated-holding/">Read online →</a></article>
+<article class="book" data-category="strategy" data-search="green economy ecosystem 2026 2045"><span class="tag">STRATEGY</span><h2>Green Economy Ecosystem</h2><p>Executive summary of the strategic framework 2026–2045.</p><a class="read" href="/eramarindo-corporation-website/green-economy-ecosystem/">Read online →</a></article>
+<article class="book" data-category="strategy" data-search="oil gas integrated strategy 2025 2045"><span class="tag">STRATEGY</span><h2>Oil & Gas Integrated Strategy 2025–2045</h2><p>Upstream–Midstream–Downstream roadmap, financial strategy and departmental matrix.</p><a class="read" href="/eramarindo-corporation-website/oil-gas-strategy/">Read online →</a></article>
+<article class="book" data-category="strategy" data-search="papua strategic initiative social community human rights"><span class="tag">STRATEGY</span><h2>Papua Strategic Initiative</h2><p>Executive summary of a responsible planning framework, community safeguards and social development.</p><a class="read" href="/eramarindo-corporation-website/papua-strategic-initiative/">Read online →</a></article>
+<article class="book" data-category="technology" data-search="trinity command center integration blueprint API"><span class="tag">TECHNOLOGY</span><h2>Trinity Command Center & Integration Blueprint</h2><p>Digital command architecture, API contracts, data model, RBAC, security and implementation gates.</p><a class="read" href="/eramarindo-corporation-website/trinity-command-center/">Read online →</a></article>
+<article class="book" data-category="technology" data-search="ICOR optimization project management"><span class="tag">TECHNOLOGY & GOVERNANCE</span><h2>ICOR Optimization & Project Management</h2><p>ICOR methodology, project management pilot and supporting governance resources.</p><a class="read" href="/eramarindo-corporation-website/icor-optimization/">Read online →</a></article>
+<article class="book" data-category="learning" data-search="financial governance learning finance management"><span class="tag">LEARNING</span><h2>Financial Governance Learning</h2><p>Finance management knowledge, interactive flashcards and assessment.</p><a class="read" href="/eramarindo-corporation-website/learning/financial-governance/">Read online →</a></article>
+<article class="book" data-category="strategy" data-search="rare earth elements strategy investment command center"><span class="tag">STRATEGY</span><h2>Rare Earth Elements Strategic Framework</h2><p>Strategic overview, command center, data room and technical reference pages.</p><a class="read" href="/eramarindo-corporation-website/rare-earth-elements/">Read online →</a></article>
+<article class="book" data-category="strategy" data-search="oil gas human capital governance workforce"><span class="tag">PEOPLE & STRATEGY</span><h2>Oil & Gas Human Capital Governance</h2><p>Workforce governance, competency, certification, HSE gates and implementation roadmap.</p><a class="read" href="/eramarindo-corporation-website/oil-gas-human-capital/">Read online →</a></article>
+<article class="book" data-category="strategy" data-search="oil gas financial command center investment"><span class="tag">FINANCE & STRATEGY</span><h2>Oil & Gas Trinity Financial Command Center</h2><p>Executive dashboard, financial simulator, risk controls and SOP navigation.</p><a class="read" href="/eramarindo-corporation-website/oil-gas-financial-command-center/">Read online →</a></article>
+</div>
+<div class="empty" id="empty">No publications match your search.</div>
+</main>
+<footer><strong>ERAMARINDO CORPORATION</strong>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND</footer>
+<script>
+(function(){
+const key='emap-theme',saved=localStorage.getItem(key),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+const btn=document.getElementById('emap-theme-toggle');
+function paint(t){document.body.dataset.theme=t;document.documentElement.dataset.theme=t;btn.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';btn.setAttribute('aria-pressed',String(t==='light'))}
+paint(saved||pref);btn.addEventListener('click',()=>{const next=document.body.dataset.theme==='light'?'dark':'light';localStorage.setItem(key,next);paint(next)});
+const search=document.getElementById('search'),category=document.getElementById('category'),cards=[...document.querySelectorAll('.book')],count=document.getElementById('count'),empty=document.getElementById('empty');
+function filter(){const q=search.value.toLowerCase().trim(),c=category.value;let n=0;cards.forEach(card=>{const match=(c==='all'||card.dataset.category===c)&&(!q||(card.innerText+' '+card.dataset.search).toLowerCase().includes(q));card.hidden=!match;if(match)n++});count.textContent=n+' publications';empty.style.display=n?'none':'block'}
+search.addEventListener('input',filter);category.addEventListener('change',filter);filter();
+})();
+</script>
+</body>
+</html>
