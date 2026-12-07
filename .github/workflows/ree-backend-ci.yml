@@ -14,9 +14,29 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: ree_test
+          POSTGRES_USER: ree_test
+          POSTGRES_PASSWORD: ree_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ree_test -d ree_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: rare-earth-elements/backend
+    env:
+      DATABASE_URL: postgresql+psycopg://ree_test:ree_test_password@localhost:5432/ree_test
+      OIDC_ISSUER: https://identity.example.invalid/
+      OIDC_AUDIENCE: ree-api
+      OIDC_JWKS_URL: https://identity.example.invalid/.well-known/jwks.json
+      APP_ENV: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,5 +45,6 @@ jobs:
           cache: pip
           cache-dependency-path: rare-earth-elements/backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: python -m compileall -q app tests
+      - run: python -m compileall -q app tests migrations
+      - run: alembic upgrade head
       - run: pytest
