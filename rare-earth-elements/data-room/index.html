@@ -29,4 +29,4 @@ function parseLine(line){let a=[],v='',q=false;for(let i=0;i<line.length;i++){le
 function importCSV(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const lines=String(reader.result).replace(/^\ufeff/,'').split(/\r?\n/).filter(Boolean),keys=parseLine(lines.shift()).map(x=>x.trim().toLowerCase());let added=0;lines.forEach(line=>{const vals=parseLine(line),o={};keys.forEach((k,i)=>o[k]=vals[i]||'');if(o.name&&o.source){data.push({type:o.type||'Imported',name:o.name,value:o.value||'',date:o.date||'',source:o.source,status:o.status||'Pending'});added++}});save();alert(added+' record berhasil diimpor.');e.target.value=''};reader.readAsText(file)}
 function clearAll(){if(confirm('Hapus seluruh register dari browser ini?')){data=[];save()}}
 render();
-</script></body></html>
+</script><script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script></body></html>
