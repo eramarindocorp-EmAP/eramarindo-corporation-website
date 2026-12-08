@@ -58,7 +58,7 @@
   status("MENGHUBUNGKAN…","pending");
   try{
    const session=await request("/session");
-   if(!session.authenticated){renderSession(session);status("LOGIN DIPERLUKAN","warning");set("integrationMessage","Sesi tidak aktif. Autentikasi harus dilakukan melalui identity provider yang dikonfigurasi.");return}
+   if(!session.authenticated){sessionAuthorized=false;renderSession(session);status("LOGIN DIPERLUKAN","warning");set("integrationMessage","Sesi tidak aktif. Autentikasi harus dilakukan melalui identity provider yang dikonfigurasi.");return}
    renderSession(session);
    sessionAuthorized=true;
    const [kpis,audit]=await Promise.all([
@@ -70,6 +70,7 @@
    set("integrationMessage","Data dan identitas diterima dari API. Hak akses tetap divalidasi pada server untuk setiap permintaan.");
    set("integrationLastSync",dateLabel(new Date().toISOString()));
   }catch(error){
+   sessionAuthorized=false;
    const msg=error.message==="SESSION_REQUIRED"?"Sesi tidak aktif. Silakan masuk melalui identity provider.":error.message==="ACCESS_DENIED"?"Akses ditolak oleh kebijakan server.":error.name==="AbortError"?"Permintaan API melewati batas waktu.":"API belum tersedia atau gagal diverifikasi ("+error.message+").";
    status(error.message==="ACCESS_DENIED"?"AKSES DITOLAK":"TIDAK TERHUBUNG","warning");
    set("integrationMessage",msg);
