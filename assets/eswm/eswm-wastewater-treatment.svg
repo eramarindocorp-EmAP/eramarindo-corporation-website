@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Industrial wastewater treatment facility</title><desc id="desc">Illustration of an industrial wastewater treatment plant with aeration basins, clarifier tanks, pipes and a landscaped perimeter.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8fb4c5"/><stop offset="1" stop-color="#d7e2df"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#5cabb0"/><stop offset="1" stop-color="#1c6677"/></linearGradient>
+ <linearGradient id="concrete" x2="0" y2="1"><stop stop-color="#d9e0d9"/><stop offset="1" stop-color="#84969a"/></linearGradient>
+ <linearGradient id="tank" x2="0" y2="1"><stop stop-color="#c7d2ce"/><stop offset="1" stop-color="#71878a"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#142a35" flood-opacity=".22"/></filter>
+</defs>
+<rect width="960" height="540" fill="url(#sky)"/><circle cx="790" cy="90" r="48" fill="#f5d99b" opacity=".75"/>
+<path d="M0 240 Q140 170 275 230 T560 220 T960 195 V540 H0Z" fill="#789b83"/><path d="M0 305 Q210 270 390 305 T760 290 T960 275 V540 H0Z" fill="#416d5f"/>
+<g opacity=".5" fill="#244f48"><path d="M0 245l28-78 28 78zm50 3 30-92 32 92zm760-16 31-93 31 93zm63 5 30-87 30 87z"/></g>
+<g filter="url(#shadow)">
+ <path d="M60 292h840v195H60z" fill="url(#concrete)" stroke="#647c80" stroke-width="5"/>
+ <path d="M88 316h282v132H88z" fill="#8ea7a6" stroke="#eef0e8" stroke-width="7"/>
+ <path d="M99 329h260v105H99z" fill="url(#water)"/>
+ <path d="M390 316h220v132H390z" fill="#91a8a4" stroke="#eef0e8" stroke-width="7"/>
+ <path d="M402 329h196v105H402z" fill="url(#water)"/>
+ <path d="M630 315h235v133H630z" fill="#8ba2a0" stroke="#eef0e8" stroke-width="7"/>
+ <path d="M642 329h211v105H642z" fill="#4a8990"/>
+ <g fill="none" stroke="#e6f2e9" stroke-width="4" opacity=".8"><path d="M112 355h232M112 379h232M112 403h232M415 354h170M415 379h170M415 404h170"/></g>
+ <g fill="url(#tank)" stroke="#61777b" stroke-width="7">
+  <circle cx="260" cy="250" r="86"/><circle cx="710" cy="247" r="91"/>
+ </g>
+ <g fill="#2d7d86" stroke="#dce9e4" stroke-width="5">
+  <circle cx="260" cy="250" r="67"/><circle cx="710" cy="247" r="70"/>
+ </g>
+ <g stroke="#d5e5de" stroke-width="5" fill="none"><path d="M260 183v134M193 250h134M710 177v140M640 247h140"/></g>
+ <g fill="#d9e3dd" stroke="#62777a" stroke-width="4"><circle cx="260" cy="250" r="12"/><circle cx="710" cy="247" r="12"/></g>
+ <path d="M180 167h160v-42h86v42h80v-30h115v30" fill="none" stroke="#e5ece5" stroke-width="13"/>
+ <path d="M182 167h438" stroke="#4a6971" stroke-width="5"/>
+ <rect x="690" y="103" width="145" height="91" rx="6" fill="#e0e5de" stroke="#7b8b8a" stroke-width="5"/>
+ <path d="M711 128h103M711 151h103" stroke="#99aaa5" stroke-width="10"/>
+ <g stroke="#d9e8df" stroke-width="6" fill="none"><path d="M120 294V210h62M610 294V198h80M853 290V205h-30"/></g>
+</g>
+<g fill="#315d4d"><circle cx="65" cy="475" r="29"/><circle cx="104" cy="478" r="23"/><circle cx="890" cy="478" r="30"/><circle cx="930" cy="480" r="22"/></g>
+<path d="M0 500h960v40H0z" fill="#284f47"/><path d="M40 504h880" stroke="#d9d4bd" stroke-width="5" stroke-dasharray="24 18" opacity=".8"/>
+</svg>
