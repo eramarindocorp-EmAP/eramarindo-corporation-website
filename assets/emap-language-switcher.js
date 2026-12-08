@@ -189,40 +189,46 @@
   }
 
   function mount() {
-    // Branding must be enforced on every page load, even when a language
-    // selector was already rendered by the page template.
     ensureBrandStyles();
     ensurePermanentBranding();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
 
-    // Keep the language widget idempotent without skipping permanent branding.
-    if (document.getElementById("emap-language-control")) return;
+    var control = document.getElementById("emap-language-control");
+    if (!control) {
+      control = document.createElement("div");
+      control.id = "emap-language-control";
+      control.className = "emap-language-control";
+      control.innerHTML = '<span class="emap-language-label">BAHASA / LANGUAGE</span>';
+      var header = document.querySelector("header") || document.body;
+      var target = header.querySelector(".header-actions") || header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row,.tools") || header;
+      target.appendChild(control);
+    }
 
-    var control = document.createElement("div");
-    control.id = "emap-language-control";
-    control.className = "emap-language-control";
-    control.innerHTML =
-      '<span class="emap-language-label">BAHASA / LANGUAGE</span>' +
-      '<div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Pilih bahasa situs / Choose website language"></div>';
+    var wrapper = document.getElementById("emap-language-switcher");
+    if (!wrapper) {
+      wrapper = document.createElement("div");
+      wrapper.id = "emap-language-switcher";
+      wrapper.className = "gtranslate_wrapper";
+      wrapper.setAttribute("aria-label", "Pilih bahasa situs / Choose website language");
+      control.appendChild(wrapper);
+    }
 
-    var header = document.querySelector("header") || document.body;
-    var target = header.querySelector(".header-actions") || header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row") || header;
-    target.appendChild(control);
-
-    var script = document.createElement("script");
-    script.src = "https://cdn.gtranslate.net/widgets/latest/dropdown.js";
-    script.defer = true;
-    script.onerror = function () {
-      var note = document.createElement("span");
-      note.className = "emap-language-load-error";
-      note.setAttribute("role", "status");
-      note.textContent = "Language service temporarily unavailable";
-      control.appendChild(note);
-    };
-    document.head.appendChild(script);
+    if (!document.querySelector('script[data-emap-gtranslate="true"]')) {
+      var script = document.createElement("script");
+      script.src = "https://cdn.gtranslate.net/widgets/latest/dropdown.js";
+      script.defer = true;
+      script.setAttribute("data-emap-gtranslate", "true");
+      script.onerror = function () {
+        var note = document.createElement("span");
+        note.className = "emap-language-load-error";
+        note.setAttribute("role", "status");
+        note.textContent = "Layanan bahasa sementara tidak tersedia";
+        control.appendChild(note);
+      };
+      document.head.appendChild(script);
+    }
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mount, { once: true });
   } else {
