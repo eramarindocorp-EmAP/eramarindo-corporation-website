@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Corporation — Integrity Above Everything: prinsip integritas, kehormatan, kepemimpinan, akuntabilitas, peta tata kelola dan pedoman perilaku.">
+<meta property="og:title" content="Integrity Above Everything | Eramarindo Corporation">
+<meta property="og:description" content="Integritas di Atas Segalanya — prinsip, standar perilaku, kepemimpinan dan akuntabilitas Eramarindo Corporation.">
+<meta property="og:type" content="website">
+<title>Integrity Above Everything | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--line:rgba(201,169,106,.28);--muted:#aebccc;--paper:#f3f6fa;--ink:#172940;--panel:#0d1d31}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--navy);color:#f5f3ed;font:14px/1.75 Inter,Arial,sans-serif}
+a{color:inherit}
+button,input{font:inherit}
+.topbar{position:sticky;top:0;z-index:90;background:rgba(4,13,25,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px clamp(15px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-size:11px;font-weight:900;letter-spacing:.13em}
+.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}
+.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.header-actions a,.header-actions button{border:1px solid rgba(201,169,106,.72);border-radius:999px;padding:8px 12px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.07em;text-decoration:none}
+.header-actions button{cursor:pointer}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#1b4050 0%,#10243b 37%,#071426 78%);border-bottom:1px solid var(--line)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,#071426);pointer-events:none}
+.hero-inner{max-width:1380px;margin:auto;padding:78px clamp(18px,5vw,72px) 88px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:35px;align-items:center;position:relative;z-index:1}
+.eyebrow,.chapter-no,.label{font-size:10px;font-weight:900;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:500 clamp(40px,6.5vw,78px)/.99 Georgia,serif;letter-spacing:-.045em;color:#f5f0e6;margin:18px 0 20px;max-width:790px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-lead{max-width:760px;color:#d1dbe5;font-size:15px;line-height:1.9}
+.hero-quote{margin-top:27px;padding:19px 22px;border-left:3px solid var(--gold);background:#ffffff09;max-width:750px}
+.hero-quote strong{display:block;color:var(--gold2);font:500 clamp(18px,2vw,24px)/1.35 Georgia,serif}
+.hero-quote span{display:block;color:#b9c6d4;font-size:11px;margin-top:8px}
+.hero-art{width:100%;max-width:560px;margin:auto;filter:drop-shadow(0 24px 40px #0005)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{border:1px solid rgba(201,169,106,.35);background:#ffffff08;border-radius:999px;padding:6px 11px;font-size:9px;letter-spacing:.1em;color:#e4d7bd}
+.stat-strip{max-width:1250px;margin:-40px auto 0;padding:0 20px;position:relative;z-index:3}
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;background:#0d1d31;overflow:hidden;box-shadow:0 18px 45px #0004}
+.stat{padding:19px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;color:var(--gold2);font:500 19px Georgia,serif}
+.stat span{display:block;color:#9eacbd;font-size:10px;margin-top:4px}
+.reader-layout{max-width:1450px;margin:auto;padding:40px clamp(12px,3vw,34px) 80px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:91px;max-height:calc(100vh - 110px);overflow:auto;border:1px solid var(--line);border-radius:9px;background:#0c1c2e;padding:17px}
+.sidebar h2{margin:0 0 9px;color:var(--gold2);font:500 21px Georgia,serif}
+.sidebar-intro{color:#93a4b7;font-size:10px;margin:0 0 13px}
+.search{width:100%;min-height:40px;padding:9px 11px;border:1px solid #40536a;border-radius:5px;background:#071426;color:#f6f3ec;margin-bottom:10px}
+.count{font-size:10px;color:#9fadc0;margin:0 0 10px}
+.chapter-list{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.chapter-list a{display:block;padding:8px 9px;border-radius:4px;text-decoration:none;color:#c3cedb;font-size:11px;line-height:1.45;border-left:2px solid transparent}
+.chapter-list a:hover,.chapter-list a.active{background:#1a3049;color:var(--gold2);border-left-color:var(--gold)}
+.sidebar-note{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:#92a1b4;font-size:10px}
+.reader-main{min-width:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 15px;border:1px solid var(--line);border-radius:7px;background:#0e2034}
+.progress{height:5px;background:#273a50;border-radius:99px;overflow:hidden;flex:1;min-width:110px}
+.progress span{display:block;width:0;height:100%;background:var(--gold);transition:width .15s}
+.toolbar-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.toolbar-actions button{border:1px solid var(--line);background:#10243b;color:var(--gold2);border-radius:4px;padding:6px 10px;font-size:10px;cursor:pointer}
+.reader-status{font-size:10px;color:#aeb9c7;white-space:nowrap}
+.chapter{padding:28px clamp(17px,3vw,34px);margin-bottom:16px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#10243b,#0b1b2d);scroll-margin-top:106px}
+.chapter[hidden]{display:none}
+.chapter h2{font:500 clamp(25px,3vw,36px)/1.18 Georgia,serif;color:var(--gold2);margin:10px 0 18px}
+.chapter h3{font:600 16px/1.4 Inter,Arial,sans-serif;color:#f1dfbd;margin:24px 0 9px}
+.chapter h4{font-size:13px;color:#e3d2b1;margin:17px 0 6px}
+.chapter p,.chapter li{font-size:13px;color:#c1ccd8}
+.chapter ul,.chapter ol{padding-left:22px}
+.chapter li{margin:5px 0}
+.chapter strong{color:#f0dfc1}
+.lead{font-size:15px!important;color:#d6dfeb!important;line-height:1.85}
+.callout{margin:17px 0;padding:15px 17px;border-left:3px solid var(--gold);background:#ffffff08;color:#d7e0e9;font-size:12px}
+.small-note{font-size:10px!important;color:#9fafbf!important}
+.table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid rgba(201,169,106,.18);border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}
+th,td{border:1px solid rgba(201,169,106,.22);padding:10px 11px;vertical-align:top;text-align:left}
+th{background:#1b3048;color:var(--gold2);font-weight:800}
+td{color:#c3cedb}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.pillar{padding:16px;border:1px solid var(--line);border-radius:7px;background:#ffffff06}
+.pillar b{display:block;color:var(--gold2);font:500 18px Georgia,serif;margin-bottom:5px}
+.pillar p{margin:0;font-size:11px}
+.diagram{margin:18px 0;padding:17px;border:1px solid var(--line);border-radius:8px;background:#071426;overflow:hidden}
+.diagram figcaption{color:#9eacbd;font-size:10px;margin-top:10px}
+.diagram svg{display:block;width:100%;height:auto;max-width:100%}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.metric{padding:14px;border:1px solid var(--line);border-radius:6px;background:#ffffff06}
+.metric b{display:block;color:var(--gold2);font:500 20px Georgia,serif}
+.metric span{display:block;color:#aebccc;font-size:10px;margin-top:5px}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}
+.roadmap article{border-top:2px solid var(--gold);padding:15px 15px 12px;background:#ffffff06}
+.roadmap b{color:var(--gold2);font:500 18px Georgia,serif}
+.roadmap p{font-size:11px;margin-bottom:0}
+.pledge{margin:20px 0;padding:25px;text-align:center;border:1px solid var(--gold);background:linear-gradient(120deg,#c9a96a18,#ffffff05);border-radius:8px}
+.pledge strong{display:block;color:var(--gold2);font:500 clamp(21px,3vw,30px)/1.3 Georgia,serif}
+.pledge span{display:block;color:#aebccc;font-size:10px;letter-spacing:.15em;margin-top:12px}
+.footer{padding:27px 18px;text-align:center;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:10px}
+.footer strong{display:block;color:var(--gold2);letter-spacing:.13em;margin-bottom:5px}
+body[data-theme=light]{background:#f3f6fa;color:#172940}
+body[data-theme=light] .topbar{background:rgba(255,255,255,.97)}
+body[data-theme=light] .brand{color:#172940}
+body[data-theme=light] .hero{background:radial-gradient(ellipse at 72% 18%,#dce9e9 0%,#d7e3ec 38%,#f3f6fa 82%)}
+body[data-theme=light] .hero h1{color:#203a55}
+body[data-theme=light] .hero-lead{color:#53657a}
+body[data-theme=light] .hero-quote{background:#ffffffa8}
+body[data-theme=light] .hero-quote strong{color:#30465f}
+body[data-theme=light] .hero-quote span{color:#617286}
+body[data-theme=light] .tag{color:#334a61;background:#ffffffaa;border-color:#d2dce6}
+body[data-theme=light] .stat-grid,body[data-theme=light] .sidebar,body[data-theme=light] .toolbar,body[data-theme=light] .chapter{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .stat{border-color:#d8e0e9}
+body[data-theme=light] .stat b,body[data-theme=light] .sidebar h2,body[data-theme=light] .chapter h2,body[data-theme=light] .chapter h3,body[data-theme=light] .chapter h4{color:#293f58}
+body[data-theme=light] .stat span,body[data-theme=light] .sidebar-intro,body[data-theme=light] .count,body[data-theme=light] .sidebar-note,body[data-theme=light] .reader-status{color:#607286}
+body[data-theme=light] .search{background:#f7f9fb;border-color:#cbd5e1;color:#172940}
+body[data-theme=light] .chapter-list a{color:#465c73}
+body[data-theme=light] .chapter-list a:hover,body[data-theme=light] .chapter-list a.active{background:#edf2f7;color:#263c55}
+body[data-theme=light] .progress{background:#dce4ec}
+body[data-theme=light] .toolbar-actions button{background:#f8fafc;color:#344b63;border-color:#d1dbe6}
+body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] td{color:#4d6076}
+body[data-theme=light] .chapter strong{color:#243d57}
+body[data-theme=light] .lead{color:#40566e!important}
+body[data-theme=light] .callout{background:#f4f7fa;color:#42576d}
+body[data-theme=light] .pillar,body[data-theme=light] .metric,body[data-theme=light] .roadmap article{background:#f7f9fb;border-color:#d8e0e9}
+body[data-theme=light] .pillar b,body[data-theme=light] .metric b,body[data-theme=light] .roadmap b{color:#30465f}
+body[data-theme=light] .diagram{background:#f2f6f9;border-color:#d8e0e9}
+body[data-theme=light] .diagram figcaption,body[data-theme=light] .metric span{color:#607286}
+body[data-theme=light] th{background:#eaf0f5;color:#29435e}
+body[data-theme=light] td{border-color:#d8e0e9}
+body[data-theme=light] .pledge{background:#f7f9fb;border-color:#b8a06e}
+body[data-theme=light] .pledge strong{color:#243b56}
+body[data-theme=light] .footer{background:#e7edf3;color:#5d6d80}
+body[data-theme=light] .footer strong{color:#243b56}
+html[dir=rtl] .chapter-list a{border-left:0;border-right:2px solid transparent}
+html[dir=rtl] .chapter-list a.active,html[dir=rtl] .chapter-list a:hover{border-right-color:var(--gold)}
+html[dir=rtl] .hero-inner{direction:rtl}
+html[dir=rtl] .hero-quote{border-left:0;border-right:3px solid var(--gold)}
+html[dir=rtl] .chapter ul,html[dir=rtl] .chapter ol{padding-left:0;padding-right:22px}
+@media(max-width:1000px){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:490px}.stat-grid{grid-template-columns:repeat(3,1fr)}.stat:nth-child(3){border-right:0}.reader-layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:390px}.chapter-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{position:relative}.header-actions{width:100%;justify-content:flex-start}.hero-inner{padding:48px 18px 68px}.hero-art{max-width:390px}.stat-grid{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.reader-layout{padding:24px 12px 55px}.chapter-list{grid-template-columns:1fr}.toolbar{align-items:stretch}.progress{order:2;flex-basis:100%}.chapter{padding:23px 17px}.pillars,.metric-grid,.roadmap{grid-template-columns:1fr}.chapter h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="header-actions"><a href="/eramarindo-corporation-website/">HOME</a><a href="/eramarindo-corporation-website/white-orchid-culture/">CULTURE FRAMEWORK</a><button type="button" id="emap-theme-toggle">☀ DAY MODE</button></div>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div>
+<div class="eyebrow">CORPORATE VALUES · LEADERSHIP · GOVERNANCE</div>
+<h1>INTEGRITAS DI ATAS <em>SEGALANYA.</em></h1>
+<p class="hero-lead">Sebuah pernyataan karakter dan pedoman kepemimpinan Eramarindo Corporation: teguh dalam prinsip, jujur dalam keputusan, bertanggung jawab atas tindakan, dan tetap menghormati martabat setiap manusia.</p>
+<div class="hero-quote"><strong>“Lebih baik menjadi serigala yang dibenci banyak orang daripada menjadi keledai yang ditunggangi banyak orang.”</strong><span>Prinsip keberanian menjaga integritas — bukan pembenaran untuk menjadi keras, arogan, atau merendahkan orang lain.</span></div>
+<div class="hero-tags"><span class="tag">INTEGRITY ABOVE EVERYTHING</span><span class="tag">DIGNITY</span><span class="tag">ACCOUNTABILITY</span><span class="tag">RESPONSIBLE LEADERSHIP</span></div>
+</div>
+<figure class="hero-art" aria-label="Ilustrasi konseptual serigala yang berdiri teguh di punggung bukit, melambangkan keberanian dan kewaspadaan">
+<svg viewBox="0 0 620 430" role="img" aria-labelledby="wolfTitle wolfDesc">
+<title id="wolfTitle">Symbol of courage and integrity</title><desc id="wolfDesc">A calm, watchful wolf silhouette on a ridge beneath a north star, drawn in restrained navy, emerald and gold.</desc>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#244c59"/><stop offset="1" stop-color="#0b1c2e"/></linearGradient><linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a96a"/><stop offset="1" stop-color="#5c806e"/></linearGradient></defs>
+<rect x="12" y="12" width="596" height="406" rx="24" fill="url(#sky)" stroke="#c9a96a" stroke-opacity=".55"/>
+<circle cx="474" cy="102" r="53" fill="#c9a96a" opacity=".10"/><path d="M474 34v24m0 88v24m-66-68h24m84 0h24m-112-46 17 17m58 58 17 17m0-92-17 17m-58 58-17 17" stroke="#ead7ad" stroke-width="2" opacity=".8"/>
+<path d="M35 325 170 225l85 48 108-98 94 83 125-80v205H35z" fill="#18394b" opacity=".95"/>
+<path d="m35 352 151-74 102 34 101-56 104 45 97-59v141H35z" fill="url(#ridge)" opacity=".42"/>
+<path d="M85 365c87-37 159-46 228-38 91 10 157 2 222-29" fill="none" stroke="#c9a96a" stroke-width="2" opacity=".75"/>
+<path d="M212 296l-18-61 33 25 31-54 22 59 49 13 29 33-12 48h-93l-37-23-32 13-31-24 15-23z" fill="#091827" stroke="#ead7ad" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="m228 260 8-32 21 27m18 8 11-36 18 44" fill="#091827" stroke="#ead7ad" stroke-width="2" stroke-linejoin="round"/>
+<path d="m312 307 41-5 21 16-35 18-36-9" fill="#091827" stroke="#ead7ad" stroke-width="1.7"/>
+<circle cx="300" cy="290" r="3.5" fill="#ead7ad"/>
+<path d="M178 372h260" stroke="#c9a96a" stroke-width="1" opacity=".65"/>
+<text x="310" y="397" fill="#ead7ad" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="3">COURAGE · CLARITY · CHARACTER</text>
+</svg>
+</figure>
+</div>
+</section>
+<div class="stat-strip"><div class="stat-grid">
+<div class="stat"><b>Integrity</b><span>Truthful conduct and consistent principles</span></div>
+<div class="stat"><b>Dignity</b><span>Respect for people and their rights</span></div>
+<div class="stat"><b>Courage</b><span>Speak up and act responsibly</span></div>
+<div class="stat"><b>Accountability</b><span>Own decisions and their consequences</span></div>
+<div class="stat"><b>Wisdom</b><span>Firmness with judgment and restraint</span></div>
+</div></div>
+<main class="reader-layout">
+<aside class="sidebar" aria-label="Navigasi bab">
+<h2>Daftar Bab</h2><p class="sidebar-intro">Pilih bab untuk membaca pedoman integritas.</p>
+<input class="search" id="chapterSearch" type="search" placeholder="Cari isi bab..." aria-label="Cari isi bab">
+<p class="count" id="readerCount">11 bab</p>
+<ol class="chapter-list" id="chapterLinks">
+<li><a href="#bab-1">01 · Pernyataan Nilai</a></li>
+<li><a href="#bab-2">02 · Makna Metafora</a></li>
+<li><a href="#bab-3">03 · Hierarki Prinsip</a></li>
+<li><a href="#bab-4">04 · Enam Komitmen</a></li>
+<li><a href="#bab-5">05 · Standar Perilaku</a></li>
+<li><a href="#bab-6">06 · Keputusan Berintegritas</a></li>
+<li><a href="#bab-7">07 · Peta Tata Kelola</a></li>
+<li><a href="#bab-8">08 · Pengendalian Integritas</a></li>
+<li><a href="#bab-9">09 · Indikator & Evaluasi</a></li>
+<li><a href="#bab-10">10 · Roadmap Penerapan</a></li>
+<li><a href="#bab-11">11 · Ikrar Integritas</a></li>
+</ol>
+<div class="sidebar-note">EDISI BACA ONLINE · 11 BAB · TANPA TAUTAN UNDUH DOKUMEN</div>
+</aside>
+<div class="reader-main">
+<div class="toolbar">
+<div class="reader-status" id="activeChapter">BAB 01</div>
+<div class="progress" aria-label="Progress membaca"><span id="readerProgress"></span></div>
+<div class="toolbar-actions"><button type="button" id="fontSmaller" aria-label="Perkecil teks">A−</button><button type="button" id="fontLarger" aria-label="Perbesar teks">A+</button></div>
+</div>
+<article class="chapter" id="bab-1">
+<div class="chapter-no">BAB 01 · LANDASAN</div><h2>Pernyataan Nilai: Integritas di Atas Segalanya</h2>
+<p class="lead">Integritas adalah keselarasan antara perkataan, keputusan, dan tindakan. Ia harus tetap terjaga ketika seseorang sedang diawasi maupun ketika tidak ada orang yang melihat; ketika keputusan menguntungkan maupun ketika keputusan itu menuntut pengorbanan.</p>
+<p>Di Eramarindo Corporation, integritas ditempatkan sebagai fondasi kepercayaan. Kinerja dan pertumbuhan tidak dapat dianggap berhasil apabila dicapai melalui kebohongan, penyalahgunaan kewenangan, manipulasi informasi, pengabaian keselamatan, atau tindakan yang merendahkan martabat manusia.</p>
+<div class="callout"><strong>Prinsip utama:</strong> Jabatan dapat berubah, kepentingan dapat berganti, dan hasil usaha dapat berfluktuasi. Namun, kehormatan dan integritas tidak boleh diperdagangkan.</div>
+<h3>Komitmen institusi</h3>
+<ul><li>Mengutamakan kebenaran dan bukti dalam setiap keputusan.</li><li>Menjalankan kewenangan sesuai hukum, kebijakan, dan batas otorisasi.</li><li>Melindungi orang yang menyampaikan kekhawatiran secara jujur melalui saluran yang tersedia.</li><li>Mengakui kesalahan, memperbaiki dampak, dan mencegah pengulangan.</li></ul>
+</article>
+<article class="chapter" id="bab-2">
+<div class="chapter-no">BAB 02 · PENAFSIRAN</div><h2>Makna Metafora Serigala dan Keledai</h2>
+<p>Ungkapan tentang serigala dan keledai adalah metafora mengenai keberanian menjaga harga diri dan batas moral. Nilainya bukan pada kebencian, dominasi, atau kekerasan, melainkan pada keteguhan untuk tidak membiarkan diri diperalat hingga harus mengorbankan prinsip.</p>
+<div class="pillars">
+<div class="pillar"><b>Serigala: keberanian</b><p>Melambangkan kewaspadaan, keberanian berdiri pada prinsip, ketahanan menghadapi tekanan, dan kesediaan berkata benar.</p></div>
+<div class="pillar"><b>Keledai: peringatan</b><p>Melambangkan risiko kehilangan kemandirian ketika seseorang terus menerima beban yang tidak adil atau mengabaikan batas dirinya.</p></div>
+<div class="pillar"><b>Martabat: batas etis</b><p>Kekuatan harus disertai kendali diri. Tidak ada pembenaran untuk mengintimidasi, mempermalukan, atau mengeksploitasi orang lain.</p></div>
+</div>
+<div class="callout">Keberanian tanpa kebijaksanaan berubah menjadi arogansi. Kesetiaan tanpa batas dan tanpa pertimbangan dapat berubah menjadi pembiaran. Integritas menuntut ketegasan sekaligus rasa hormat.</div>
+</article>
+<article class="chapter" id="bab-3">
+<div class="chapter-no">BAB 03 · HIERARKI</div><h2>Hierarki Prinsip dalam Setiap Keputusan</h2>
+<p>Ketika kepentingan saling bertentangan, keputusan harus melalui urutan pertimbangan yang jelas. Perintah atasan, target komersial, dan tekanan kelompok tidak menghapus kewajiban mematuhi hukum maupun standar etika.</p>
+<div class="table-wrap"><table><thead><tr><th>Urutan</th><th>Landasan</th><th>Pertanyaan penguji</th></tr></thead><tbody>
+<tr><td>1</td><td>Hukum dan hak asasi manusia</td><td>Apakah tindakan ini sah, menghormati hak, dan tidak membahayakan orang?</td></tr>
+<tr><td>2</td><td>Integritas dan etika</td><td>Apakah tindakan ini jujur, adil, dan dapat dipertanggungjawabkan?</td></tr>
+<tr><td>3</td><td>Kebijakan dan otorisasi</td><td>Apakah kewenangan, prosedur, dan pengendalian telah dipenuhi?</td></tr>
+<tr><td>4</td><td>Tujuan organisasi</td><td>Apakah keputusan mendukung misi dan kepentingan jangka panjang?</td></tr>
+<tr><td>5</td><td>Kepentingan pribadi atau kelompok</td><td>Apakah ada konflik kepentingan yang harus diungkap dan dikelola?</td></tr>
+</tbody></table></div>
+<p class="small-note">Hierarki ini merupakan rancangan prinsip internal dan harus diselaraskan dengan peraturan perundang-undangan, anggaran dasar, kebijakan, serta matriks kewenangan perusahaan yang berlaku.</p>
+</article>
+<article class="chapter" id="bab-4">
+<div class="chapter-no">BAB 04 · ENAM KOMITMEN</div><h2>Enam Pilar Integritas Eramarindo</h2>
+<div class="pillars">
+<div class="pillar"><b>01 · Integrity Above Everything</b><p>Jujur dalam pelaporan, konsisten dalam tindakan, tidak memalsukan data, dan tidak menyembunyikan fakta material.</p></div>
+<div class="pillar"><b>02 · Dignity Above Popularity</b><p>Menjaga kehormatan dan martabat; tidak mengorbankan kebenaran demi pujian, popularitas, atau penerimaan sesaat.</p></div>
+<div class="pillar"><b>03 · Principles Above Interests</b><p>Menempatkan standar moral dan kepentingan institusi jangka panjang di atas keuntungan pribadi.</p></div>
+<div class="pillar"><b>04 · Courage Above Pressure</b><p>Berani mengangkat risiko, menolak instruksi tidak patut, dan melaporkan pelanggaran melalui jalur yang aman.</p></div>
+<div class="pillar"><b>05 · Respect Above Fear</b><p>Membangun budaya hormat, dialog, keselamatan psikologis, dan larangan pembalasan terhadap pelapor beritikad baik.</p></div>
+<div class="pillar"><b>06 · Accountability Above Excuses</b><p>Menerima konsekuensi, mendokumentasikan keputusan, memperbaiki kerugian, dan belajar dari kegagalan.</p></div>
+</div>
+</article>
+<article class="chapter" id="bab-5">
+<div class="chapter-no">BAB 05 · PERILAKU</div><h2>Standar Perilaku dan Kepemimpinan</h2>
+<p>Nilai harus terlihat dalam perilaku yang dapat diamati. Setiap insan, pimpinan, dan perwakilan yang bertindak atas nama perusahaan wajib menjaga standar yang sama sesuai peran dan kewenangannya.</p>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Perilaku yang diharapkan</th><th>Bukti penerapan</th><th>Perilaku yang harus dicegah</th></tr></thead><tbody>
+<tr><td>Informasi & pelaporan</td><td>Menyampaikan data benar, lengkap, tepat waktu, dan menyatakan ketidakpastian.</td><td>Dokumen sumber, jejak persetujuan, rekonsiliasi.</td><td>Manipulasi angka, pemalsuan, penghilangan fakta.</td></tr>
+<tr><td>Keuangan & pengadaan</td><td>Mengikuti otorisasi, kompetisi yang adil, dan kontrol anti-penyuapan.</td><td>Evaluasi penawaran, deklarasi konflik, audit trail.</td><td>Kickback, kolusi, vendor titipan, penggunaan dana tanpa izin.</td></tr>
+<tr><td>Manusia & tempat kerja</td><td>Adil, aman, inklusif, menghormati hak dan martabat.</td><td>Catatan pelatihan, mekanisme keluhan, tindakan korektif.</td><td>Perundungan, diskriminasi, pelecehan, pembalasan.</td></tr>
+<tr><td>Keselamatan & lingkungan</td><td>Hentikan aktivitas yang berbahaya dan laporkan insiden.</td><td>Risk assessment, izin kerja, laporan HSE.</td><td>Mengabaikan bahaya demi target atau jadwal.</td></tr>
+<tr><td>Konflik kepentingan</td><td>Mengungkap hubungan pribadi/finansial dan tidak ikut memutuskan bila berkonflik.</td><td>Register konflik, recusal, keputusan independen.</td><td>Keputusan untuk keuntungan diri, keluarga, atau pihak terafiliasi.</td></tr>
+<tr><td>Teknologi & AI</td><td>Menjaga privasi, keamanan, pengawasan manusia, dan validasi keluaran.</td><td>Log akses, persetujuan pemrosesan, review manusia.</td><td>Membocorkan data, mengotomasi keputusan berdampak tinggi tanpa kontrol.</td></tr>
+</tbody></table></div>
+<h3>Standar khusus bagi pemimpin</h3>
+<ul><li>Menjadi teladan, bukan meminta standar yang tidak ia jalankan.</li><li>Tidak menggunakan jabatan untuk intimidasi atau keuntungan pribadi.</li><li>Mendengar keberatan profesional dan memberi ruang untuk eskalasi.</li><li>Memastikan keputusan penting memiliki pemilik, dasar, otorisasi, dan rekam jejak.</li></ul>
+</article>
+<article class="chapter" id="bab-6">
+<div class="chapter-no">BAB 06 · PENGAMBILAN KEPUTUSAN</div><h2>Uji Lima Pertanyaan Sebelum Bertindak</h2>
+<p>Kerangka berikut membantu karyawan dan pimpinan memeriksa kualitas keputusan. Apabila satu jawaban menimbulkan keraguan material, hentikan proses yang relevan dan minta peninjauan sebelum bertindak.</p>
+<div class="metric-grid">
+<div class="metric"><b>01 · Legal?</b><span>Apakah sesuai hukum dan hak?</span></div>
+<div class="metric"><b>02 · True?</b><span>Apakah berdasarkan fakta teruji?</span></div>
+<div class="metric"><b>03 · Fair?</b><span>Apakah adil dan bebas konflik?</span></div>
+<div class="metric"><b>04 · Authorized?</b><span>Apakah otorisasi sudah benar?</span></div>
+<div class="metric"><b>05 · Explainable?</b><span>Bisakah alasan dijelaskan terbuka?</span></div>
+<div class="metric"><b>STOP</b><span>Jika ada tanda bahaya, eskalasi dan dokumentasikan.</span></div>
+</div>
+<div class="callout"><strong>Aturan praktis:</strong> Jangan menandatangani, menyetujui, mengirim, membayar, atau menginstruksikan sesuatu yang tidak dapat dijelaskan secara jujur dan didukung bukti yang memadai.</div>
+</article>
+<article class="chapter" id="bab-7">
+<div class="chapter-no">BAB 07 · PETA TATA KELOLA</div><h2>Peta Akuntabilitas dan Jalur Eskalasi</h2>
+<p>Peta berikut menunjukkan alur konseptual tanggung jawab. Ini bukan bagan organisasi yang menetapkan jabatan, bukan peta geografis, dan tidak menggantikan struktur kewenangan resmi atau mekanisme pelaporan yang berlaku.</p>
+<figure class="diagram">
+<svg viewBox="0 0 940 520" role="img" aria-labelledby="govTitle govDesc">
+<title id="govTitle">Peta konseptual tata kelola integritas</title><desc id="govDesc">A governance flow from board and authorized leadership to management, departments and employees, with independent control functions and stakeholder feedback.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#c9a96a" stroke-width="1.2"/></marker></defs>
+<rect x="334" y="18" width="272" height="62" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="470" y="44" text-anchor="middle" fill="#ead7ad" font-size="15" font-weight="700">BOARD / AUTHORIZED OVERSIGHT</text><text x="470" y="63" text-anchor="middle" fill="#b9c6d4" font-size="10">Direction · Oversight · Accountability</text>
+<path d="M470 80v36" stroke="#c9a96a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="334" y="119" width="272" height="62" rx="10" fill="#123d3b" stroke="#39a58c"/><text x="470" y="145" text-anchor="middle" fill="#d6f1e8" font-size="15" font-weight="700">EXECUTIVE LEADERSHIP</text><text x="470" y="164" text-anchor="middle" fill="#bad5cf" font-size="10">Tone at the top · Decision ownership</text>
+<path d="M470 181v36" stroke="#c9a96a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="334" y="220" width="272" height="62" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="470" y="246" text-anchor="middle" fill="#ead7ad" font-size="15" font-weight="700">MANAGEMENT & FUNCTION HEADS</text><text x="470" y="265" text-anchor="middle" fill="#b9c6d4" font-size="10">Controls · Resources · Supervision</text>
+<path d="M470 282v36" stroke="#c9a96a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="334" y="321" width="272" height="62" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="470" y="347" text-anchor="middle" fill="#ead7ad" font-size="15" font-weight="700">TEAMS & EVERY EMPLOYEE</text><text x="470" y="366" text-anchor="middle" fill="#b9c6d4" font-size="10">Daily conduct · Speak up · Evidence</text>
+<path d="M470 383v32" stroke="#c9a96a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="334" y="418" width="272" height="72" rx="10" fill="#142b40" stroke="#39a58c"/><text x="470" y="445" text-anchor="middle" fill="#d6f1e8" font-size="15" font-weight="700">STAKEHOLDERS & COMMUNITY</text><text x="470" y="465" text-anchor="middle" fill="#b9c6d4" font-size="10">Feedback · Remedy · Trust</text>
+<rect x="24" y="214" width="240" height="106" rx="10" fill="#2b2930" stroke="#c9a96a"/><text x="144" y="243" text-anchor="middle" fill="#ead7ad" font-size="14" font-weight="700">CONTROL FUNCTIONS</text><text x="144" y="266" text-anchor="middle" fill="#c5cfdb" font-size="10">Legal · Risk · Compliance</text><text x="144" y="283" text-anchor="middle" fill="#c5cfdb" font-size="10">Internal Audit · HSE · HR</text><text x="144" y="300" text-anchor="middle" fill="#c5cfdb" font-size="10">Independent review as applicable</text>
+<path d="M264 267h64" stroke="#c9a96a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+<rect x="676" y="214" width="240" height="106" rx="10" fill="#2b2930" stroke="#39a58c"/><text x="796" y="243" text-anchor="middle" fill="#d6f1e8" font-size="14" font-weight="700">SAFE REPORTING CHANNELS</text><text x="796" y="266" text-anchor="middle" fill="#c5cfdb" font-size="10">Concern · Incident · Grievance</text><text x="796" y="283" text-anchor="middle" fill="#c5cfdb" font-size="10">Protection from retaliation</text><text x="796" y="300" text-anchor="middle" fill="#c5cfdb" font-size="10">Review · Response · Closure</text>
+<path d="M612 267h64" stroke="#39a58c" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+<path d="M796 320v120h-190" stroke="#39a58c" stroke-width="1.7" stroke-dasharray="5 5" fill="none" marker-end="url(#arr)"/>
+<text x="470" y="510" text-anchor="middle" fill="#aebccc" font-size="10">Tanggung jawab berjalan ke bawah; umpan balik dan pengawasan berjalan ke atas.</text>
+</svg>
+<figcaption>Peta alur konseptual integritas, kontrol internal dan umpan balik pemangku kepentingan.</figcaption>
+</figure>
+<h3>Ketentuan akuntabilitas</h3>
+<ul><li>Setiap keputusan memiliki penanggung jawab yang ditetapkan secara formal.</li><li>Fungsi kontrol memiliki akses yang memadai dan tidak boleh dihalangi saat menjalankan mandatnya.</li><li>Pelaporan dapat dilakukan melalui jalur atasan, fungsi terkait, atau kanal independen yang tersedia.</li><li>Kasus sensitif ditangani dengan kerahasiaan, asas praduga baik, pemeriksaan adil, dan perlindungan dari pembalasan.</li></ul>
+</article>
+<article class="chapter" id="bab-8">
+<div class="chapter-no">BAB 08 · PENGENDALIAN</div><h2>Siklus Pengendalian Integritas</h2>
+<p>Integritas tidak cukup disampaikan melalui slogan. Prinsip harus diterjemahkan menjadi proses yang dapat diterapkan dan diperiksa.</p>
+<figure class="diagram">
+<svg viewBox="0 0 940 250" role="img" aria-labelledby="cycleTitle cycleDesc">
+<title id="cycleTitle">Integrity control cycle</title><desc id="cycleDesc">Six linked steps: prevent, declare, review, decide, record, and improve.</desc>
+<defs><marker id="cycleArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#c9a96a" stroke-width="1.3"/></marker></defs>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<g><rect x="16" y="68" width="130" height="85" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="81" y="102" fill="#ead7ad" font-size="15" font-weight="700">01 PREVENT</text><text x="81" y="124" fill="#c5cfdb" font-size="10">Policy & training</text></g>
+<g><rect x="174" y="68" width="130" height="85" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="239" y="102" fill="#ead7ad" font-size="15" font-weight="700">02 DECLARE</text><text x="239" y="124" fill="#c5cfdb" font-size="10">Disclosure & concerns</text></g>
+<g><rect x="332" y="68" width="130" height="85" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="397" y="102" fill="#ead7ad" font-size="15" font-weight="700">03 REVIEW</text><text x="397" y="124" fill="#c5cfdb" font-size="10">Evidence & fairness</text></g>
+<g><rect x="490" y="68" width="130" height="85" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="555" y="102" fill="#ead7ad" font-size="15" font-weight="700">04 DECIDE</text><text x="555" y="124" fill="#c5cfdb" font-size="10">Authorized response</text></g>
+<g><rect x="648" y="68" width="130" height="85" rx="10" fill="#17384a" stroke="#c9a96a"/><text x="713" y="102" fill="#ead7ad" font-size="15" font-weight="700">05 RECORD</text><text x="713" y="124" fill="#c5cfdb" font-size="10">Audit trail & closure</text></g>
+<g><rect x="806" y="68" width="118" height="85" rx="10" fill="#123d3b" stroke="#39a58c"/><text x="865" y="102" fill="#d6f1e8" font-size="15" font-weight="700">06 IMPROVE</text><text x="865" y="124" fill="#c5cfdb" font-size="10">Correct & learn</text></g>
+</g>
+<g stroke="#c9a96a" stroke-width="2" fill="none" marker-end="url(#cycleArrow)"><path d="M146 110h26"/><path d="M304 110h26"/><path d="M462 110h26"/><path d="M620 110h26"/><path d="M778 110h24"/></g>
+<path d="M865 153v52H81v-52" fill="none" stroke="#39a58c" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#cycleArrow)"/>
+<text x="470" y="229" fill="#aebccc" font-size="11" text-anchor="middle">Perbaikan berkelanjutan · pembelajaran organisasi · pengawasan proporsional</text>
+</svg>
+<figcaption>Siklus operasional yang direkomendasikan; penanggung jawab dan SLA harus ditetapkan dalam kebijakan resmi.</figcaption>
+</figure>
+<div class="table-wrap"><table><thead><tr><th>Tahap</th><th>Aktivitas minimum</th><th>Catatan yang dipelihara</th></tr></thead><tbody>
+<tr><td>Prevent</td><td>Sosialisasi kebijakan, pelatihan berbasis peran, uji kontrol.</td><td>Register kebijakan, kehadiran, hasil evaluasi.</td></tr>
+<tr><td>Declare</td><td>Deklarasi konflik kepentingan, hadiah, potensi pelanggaran.</td><td>Register deklarasi dan langkah mitigasi.</td></tr>
+<tr><td>Review</td><td>Pemeriksaan bukti dan keterangan dengan proses adil.</td><td>Rencana pemeriksaan, bukti, kronologi, akses terbatas.</td></tr>
+<tr><td>Decide</td><td>Keputusan oleh pihak berwenang yang tidak berkonflik.</td><td>Alasan, persetujuan, tindakan dan dasar keputusan.</td></tr>
+<tr><td>Record</td><td>Pencatatan hasil, remediasi, dan penutupan.</td><td>Audit trail dan bukti penyelesaian.</td></tr>
+<tr><td>Improve</td><td>Analisis akar masalah dan pencegahan pengulangan.</td><td>Rencana tindakan korektif dan verifikasi efektivitas.</td></tr>
+</tbody></table></div>
+</article>
+<article class="chapter" id="bab-9">
+<div class="chapter-no">BAB 09 · INDIKATOR & EVALUASI</div><h2>Indikator Kinerja Integritas</h2>
+<p>Pengukuran sebaiknya menilai kualitas sistem, bukan sekadar jumlah laporan atau ketiadaan keluhan. Sedikitnya laporan tidak otomatis berarti organisasi bebas dari pelanggaran; akses kanal, rasa aman, dan kepercayaan juga perlu diperiksa.</p>
+<div class="table-wrap"><table><thead><tr><th>Dimensi</th><th>Contoh indikator</th><th>Metode verifikasi</th><th>Catatan pengukuran</th></tr></thead><tbody>
+<tr><td>Kesadaran</td><td>Cakupan pelatihan dan pemahaman kebijakan.</td><td>Daftar peserta, tes pemahaman, survei anonim.</td><td>Ukur kualitas pemahaman, bukan kehadiran saja.</td></tr>
+<tr><td>Konflik kepentingan</td><td>Deklarasi dan mitigasi yang dituntaskan.</td><td>Sampling register, keputusan recusal.</td><td>Ukur ketepatan dan kecukupan mitigasi.</td></tr>
+<tr><td>Pengadaan & keuangan</td><td>Kelengkapan jejak audit dan pengecualian kontrol.</td><td>Audit sampel, rekonsiliasi, tender review.</td><td>Analisis pola, materialitas dan akar masalah.</td></tr>
+<tr><td>Pelaporan & remediasi</td><td>Ketepatan triase, kualitas investigasi, penutupan tindakan.</td><td>Case log terbatas, review independen.</td><td>Jaga kerahasiaan dan larangan pembalasan.</td></tr>
+<tr><td>Budaya kerja</td><td>Rasa aman untuk berbicara, keadilan perlakuan.</td><td>Survei anonim dan wawancara terstruktur.</td><td>Disagregasi secara etis dan lindungi privasi.</td></tr>
+<tr><td>Akuntabilitas</td><td>Keputusan memiliki pemilik, otorisasi dan bukti.</td><td>Sampling keputusan manajemen.</td><td>Uji kualitas, bukan hanya jumlah dokumen.</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Catatan tata kelola:</strong> Target angka belum ditetapkan pada halaman ini. Tetapkan baseline, definisi, pemilik data, frekuensi, toleransi, dan target melalui proses persetujuan manajemen. Jangan menyajikan ilustrasi sebagai capaian aktual.</div>
+<h3>Panel evaluasi berkala</h3>
+<div class="metric-grid">
+<div class="metric"><b>People</b><span>Perilaku, pemahaman, speak-up safety</span></div>
+<div class="metric"><b>Process</b><span>Kontrol, deklarasi, remediasi</span></div>
+<div class="metric"><b>Proof</b><span>Dokumen, audit trail, verifikasi</span></div>
+</div>
+</article>
+<article class="chapter" id="bab-10">
+<div class="chapter-no">BAB 10 · IMPLEMENTASI</div><h2>Roadmap Penerapan 90 Hari</h2>
+<p>Berikut rancangan tahap awal untuk mengubah prinsip menjadi praktik. Ini adalah usulan implementasi, bukan pernyataan bahwa kegiatan telah dilaksanakan atau target telah disetujui.</p>
+<div class="roadmap">
+<article><b>Hari 1–30</b><p><strong>Bangun fondasi.</strong> Tinjau kebijakan, petakan risiko integritas, identifikasi pemilik proses, susun kanal konsultasi dan pengaduan, serta lakukan baseline awal.</p></article>
+<article><b>Hari 31–60</b><p><strong>Aktifkan pengendalian.</strong> Sosialisasi pimpinan, pelatihan peran, register konflik kepentingan, protokol hadiah, dan prosedur penanganan laporan.</p></article>
+<article><b>Hari 61–90</b><p><strong>Uji dan perbaiki.</strong> Lakukan sampling kontrol, evaluasi akses kanal, uji perlindungan pelapor, tinjau temuan, dan sahkan rencana perbaikan.</p></article>
+</div>
+<h3>Prasyarat sebelum diberlakukan</h3>
+<ul><li>Persetujuan pejabat atau organ perusahaan yang berwenang.</li><li>Penyelarasan dengan hukum Indonesia, peraturan ketenagakerjaan, perlindungan data, dan ketentuan sektor terkait.</li><li>Konsultasi dengan pekerja dan pemangku kepentingan yang relevan.</li><li>Penetapan saluran pelaporan, pemisahan tugas, retensi data, kerahasiaan, dan perlindungan dari pembalasan.</li></ul>
+</article>
+<article class="chapter" id="bab-11">
+<div class="chapter-no">BAB 11 · KOMITMEN PRIBADI</div><h2>Ikrar Integritas Insan Eramarindo</h2>
+<p class="lead">Ikrar ini dapat digunakan sebagai bahan refleksi dan materi orientasi. Pengesahan sebagai pernyataan resmi perusahaan memerlukan proses persetujuan internal.</p>
+<div class="pledge"><strong>“Saya memilih kebenaran meskipun tidak mudah. Saya menjaga martabat orang lain, bertanggung jawab atas keputusan saya, dan tidak menukar integritas dengan keuntungan sesaat.”</strong><span>INTEGRITY ABOVE EVERYTHING · ERAMARINDO CORPORATION</span></div>
+<ol>
+<li>Saya akan menyampaikan fakta secara jujur dan tidak memanipulasi informasi.</li>
+<li>Saya akan mematuhi hukum, kebijakan, dan batas kewenangan.</li>
+<li>Saya akan mengungkap konflik kepentingan dan menghindari penyalahgunaan jabatan.</li>
+<li>Saya akan memperlakukan setiap orang dengan hormat dan adil.</li>
+<li>Saya akan berbicara ketika melihat risiko atau pelanggaran, dengan itikad baik dan melalui jalur yang tepat.</li>
+<li>Saya akan menerima tanggung jawab, memperbaiki kesalahan, dan belajar dari hasilnya.</li>
+</ol>
+<div class="callout"><strong>Penutup:</strong> Lebih baik berdiri teguh dengan integritas daripada memperoleh penerimaan melalui kompromi terhadap kebenaran. Jadilah kuat tanpa kejam, tegas tanpa arogan, dan berani tanpa kehilangan kebijaksanaan.</div>
+</article>
+</div>
+</main>
+<footer class="footer"><strong>ERAMARINDO CORPORATION</strong>PT. ERAMARINDO ANUGERAH PRATAMA<br>INTEGRITY ABOVE EVERYTHING · CHARACTER · ACCOUNTABILITY · RESPONSIBLE LEADERSHIP<br><br>Materi ini merupakan kerangka nilai dan pedoman konseptual. Penerapan formal tunduk pada persetujuan dan kebijakan perusahaan yang berlaku.</footer>
+<script>
+(function(){
+ const chapters=[...document.querySelectorAll('.chapter')];
+ const links=[...document.querySelectorAll('#chapterLinks a')];
+ const search=document.getElementById('chapterSearch');
+ const count=document.getElementById('readerCount');
+ const progress=document.getElementById('readerProgress');
+ const activeLabel=document.getElementById('activeChapter');
+ let fontSize=13;
+ function setActive(i){
+  links.forEach((a,j)=>a.classList.toggle('active',j===i));
+  const chapter=chapters[i];
+  if(chapter){activeLabel.textContent=(chapter.querySelector('.chapter-no')?.textContent||('BAB '+String(i+1))).toUpperCase();}
+ }
+ function filter(){
+  const q=search.value.toLocaleLowerCase().trim();let n=0;
+  chapters.forEach((c,i)=>{
+   const ok=!q||c.innerText.toLocaleLowerCase().includes(q);
+   c.hidden=!ok;links[i].parentElement.hidden=!ok;if(ok)n++;
+  });
+  count.textContent=n+' dari '+chapters.length+' bab ditampilkan';
+ }
+ search.addEventListener('input',filter);
+ links.forEach((a,i)=>a.addEventListener('click',()=>setActive(i)));
+ function changeFont(delta){
+  fontSize=Math.max(11,Math.min(19,fontSize+delta));
+  document.querySelectorAll('.chapter p,.chapter li,.chapter td').forEach(e=>e.style.fontSize=fontSize+'px');
+ }
+ document.getElementById('fontSmaller').addEventListener('click',()=>changeFont(-1));
+ document.getElementById('fontLarger').addEventListener('click',()=>changeFont(1));
+ function updateProgress(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';
+ }
+ window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(e=>{if(e.isIntersecting){const i=chapters.indexOf(e.target);if(i>=0)setActive(i);}});
+  },{rootMargin:'-18% 0px -68% 0px'});
+  chapters.forEach(c=>observer.observe(c));
+ }
+ filter();setActive(0);
+})();
+</script>
+</body>
+</html>
