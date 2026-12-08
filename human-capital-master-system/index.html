@@ -63,6 +63,9 @@ body[data-theme=light] .callout{background:#f8f3e8;color:#4c5c70}
 @media(max-width:900px){.reader-layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1240px)}.hero{padding:54px 0 44px}.reader-layout{padding-top:22px}.chapter{padding:18px}.toc{grid-template-columns:1fr}.chapter-nav{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* HIDE NON-ESSENTIAL PROMOTIONAL LABEL STRIP */
+.chips,.chips .chip{display:none!important;visibility:hidden!important;height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 </style>
 <style>
 .role-family{border-top:1px solid var(--line);padding:14px 0}
