@@ -29,6 +29,24 @@ nav{display:grid;gap:5px}nav button{text-align:left;padding:9px 10px;background:
 .flow{padding:15px;border:1px dashed #c9a96a88;border-radius:6px;background:#09192b;color:#e5d9c1;font-size:12px}
 footer{max-width:1440px;margin:auto;padding:23px clamp(16px,4vw,55px);border-top:1px solid var(--line);font-size:10px;color:#94a3b5;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] header{background:#fffffff2}body[data-theme=light] .brand b{color:#172940}body[data-theme=light] .hero{background:linear-gradient(115deg,#e9eff5,#d9e8e7)}body[data-theme=light] .hero h1{color:#172940}body[data-theme=light] .hero p{color:#43566e}body[data-theme=light] aside,body[data-theme=light] .chapter{background:#fff;border-color:#d7e0e9}body[data-theme=light] aside h2,body[data-theme=light] .chapter h2{color:#172940}body[data-theme=light] .chapter h3,body[data-theme=light] .chapter h4{color:#795a22}body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] td{color:#43566e}body[data-theme=light] nav button{color:#344b65}body[data-theme=light] nav button.active,body[data-theme=light] nav button:hover{background:#edf2f7;color:#795a22}body[data-theme=light] .search{background:#fff;color:#172940;border-color:#cbd5e1}body[data-theme=light] th{background:#e9eff5;color:#344b65}body[data-theme=light] .flow{background:#f5f8fb;color:#344b65}body[data-theme=light] .note{background:#fbf7ec;color:#5b4b2b}body[data-theme=light] .kpi{background:#f5f8fb}body[data-theme=light] .kpi span{color:#53657a}body[data-theme=light] .kpi b{color:#795a22}
+
+.visuals{max-width:1440px;margin:0 auto;padding:28px clamp(15px,4vw,55px) 8px}
+.visuals-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.visuals-head h2{font:500 clamp(24px,3vw,34px) Georgia,serif;color:var(--g2);margin:0}
+.visuals-head p{margin:0;color:#9eacbd;font-size:11px}
+.visual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.visual-card{position:relative;overflow:hidden;min-height:190px;border:1px solid var(--line);border-radius:8px;background:#102943}
+.visual-card img{display:block;width:100%;height:220px;object-fit:cover;transition:transform .45s ease;filter:saturate(.88)}
+.visual-card:hover img{transform:scale(1.045)}
+.visual-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,13,25,.92))}
+.visual-caption{position:absolute;z-index:1;left:15px;right:12px;bottom:13px;color:#fff}
+.visual-caption b{display:block;font:500 19px Georgia,serif}
+.visual-caption span{font-size:10px;color:#e7d2a6;letter-spacing:.08em;text-transform:uppercase}
+body[data-theme=light] .visuals-head h2{color:#795a22}
+body[data-theme=light] .visuals-head p{color:#53657a}
+@media(max-width:900px){.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.visual-grid{grid-template-columns:1fr 1fr;gap:8px}.visual-card img{height:155px}.visual-card{min-height:155px}.visual-caption{left:10px;bottom:9px}.visual-caption b{font-size:15px}.visual-caption span{font-size:8px}}
+
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hin{align-items:flex-start}.actions{width:100%}nav{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:48px}}
 </style>
@@ -42,6 +60,16 @@ body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] h
 <h1>Logistics & Shorebase Master Manual</h1>
 <p>Pedoman tata kelola logistik darat dan laut, trucking, warehouse, freight forwarding, EMKL, port handling, remote site, project logistics, Pusat Logistik Berikat (PLB), dan fasilitas shorebase. Edisi baca online Eramarindo Corporation.</p>
 <div class="meta"><span>DOCUMENT: EMAP-LWSB-MAN-001</span><span>EDITION 1.0 · WORKING MASTER</span><span>ONE GATE · ONE STANDARD · ONE COMMAND</span><span>READ ONLINE</span></div></section>
+
+<section class="visuals" aria-label="Logistics and shorebase operations gallery">
+  <div class="visuals-head"><h2>Logistics Operations in Focus</h2><p>Integrated land, warehouse, port and marine logistics</p></div>
+  <div class="visual-grid">
+    <figure class="visual-card"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=82" alt="Armada truk logistik untuk distribusi dan transportasi darat" loading="lazy" decoding="async"><figcaption class="visual-caption"><span>Land Transportation</span><b>Trucking & Fleet</b></figcaption></figure>
+    <figure class="visual-card"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=82" alt="Gudang logistik dengan rak penyimpanan dan material handling" loading="lazy" decoding="async"><figcaption class="visual-caption"><span>Storage & Inventory</span><b>Warehouse Management</b></figcaption></figure>
+    <figure class="visual-card"><img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=82" alt="Terminal peti kemas dan kegiatan penanganan kargo pelabuhan" loading="lazy" decoding="async"><figcaption class="visual-caption"><span>Port & Cargo</span><b>Container Handling</b></figcaption></figure>
+    <figure class="visual-card"><img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1000&q=82" alt="Kapal kargo untuk jaringan pengiriman dan logistik laut" loading="lazy" decoding="async"><figcaption class="visual-caption"><span>Marine Logistics</span><b>Shipping & Shorebase</b></figcaption></figure>
+  </div>
+</section>
 <main class="layout"><aside><h2>Daftar Isi / Chapters</h2><input id="search" class="search" type="search" placeholder="Cari bab atau topik…" aria-label="Cari bab"><nav id="chapterNav">
 <button class="active" data-target="c1">01 · Mandat & Ruang Lingkup</button><button data-target="c2">02 · Struktur Organisasi</button><button data-target="c3">03 · Deskripsi 9 Divisi</button><button data-target="c4">04 · SOP & Alur Operasi</button><button data-target="c5">05 · Equipment & Tools</button><button data-target="c6">06 · SDM & Sertifikasi</button><button data-target="c7">07 · CAPEX, OPEX & Budget</button><button data-target="c8">08 · KPI & Trinity Dashboard</button><button data-target="c9">09 · Risk, Contingency & BCP</button><button data-target="c10">10 · Matrix Regulation</button><button data-target="c11">11 · Maintenance & Lifecycle</button><button data-target="c12">12 · Timeline Implementasi</button><button data-target="c13">13 · Governance & Audit</button><button data-target="c14">14 · Lampiran & Definisi</button>
 </nav></aside>
