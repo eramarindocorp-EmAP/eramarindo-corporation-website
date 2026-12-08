@@ -20,7 +20,7 @@
 .kicker{position:relative;color:var(--gold);font-size:10px;letter-spacing:.28em;font-weight:900;text-transform:uppercase}
 .hero h1{position:relative;font:500 clamp(35px,6vw,66px)/1.08 Georgia,serif;color:#f6ead0;margin:15px auto 10px}
 .hero p{position:relative;color:#c4d0df;max-width:800px;margin:0 auto;font-size:14px}
-.emblem-withdrawn{position:relative;max-width:760px;margin:32px auto 0;padding:18px 22px;border:1px solid rgba(210,178,116,.45);border-radius:10px;background:rgba(3,12,25,.45);color:#d9c89f;font-size:13px;letter-spacing:.04em}
+.master-emblem-frame{position:relative;max-width:680px;margin:34px auto 0;padding:20px;border:1px solid rgba(210,178,116,.42);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(236,239,243,.98));box-shadow:0 24px 70px #0008}.master-emblem{display:block;width:100%;max-width:560px;max-height:760px;height:auto;object-fit:contain;margin:0 auto}.emblem-fallback{margin:0;color:#6a7280;font-size:12px;letter-spacing:.04em}.master-emblem-frame.loaded .emblem-fallback{display:none}
 .wrap{max-width:1180px;margin:auto;padding:64px clamp(18px,4vw,48px) 80px}
 .intro{max-width:880px;margin:0 auto 44px;text-align:center;color:#bdc9d7}
 .section-kicker{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.24em;text-transform:uppercase}
@@ -42,13 +42,13 @@ footer{padding:30px 18px;text-align:center;background:#030b16;border-top:1px sol
 body[data-theme="light"]{background:#f3f6fa;color:#172940}
 body[data-theme="light"] .topbar{background:rgba(255,255,255,.96)}body[data-theme="light"] .brand{color:#172940}
 body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d8e9f6,#edf3f8 76%)}body[data-theme="light"] .hero h1{color:#193756}body[data-theme="light"] .hero p{color:#53677c}
-body[data-theme="light"] .emblem-withdrawn{background:#fff;color:#52657a;border-color:#c5d0dc}
+body[data-theme="light"] .master-emblem-frame{background:linear-gradient(145deg,#fff,#edf1f5);border-color:#c5d0dc}
 body[data-theme="light"] .intro{color:#52657a}body[data-theme="light"] .card{background:#fff;border-color:#d5dee8}body[data-theme="light"] .card p,body[data-theme="light"] .card li{color:#53677c}
 body[data-theme="light"] .motto{background:linear-gradient(110deg,#e4edf5,#fff 60%,#f6efdf)}body[data-theme="light"] .motto strong{color:#173756}body[data-theme="light"] .motto span{color:#586b80}
 body[data-theme="light"] .principle{background:#fff}body[data-theme="light"] .principle b{color:#1b3b5b}body[data-theme="light"] .principle p{color:#53677c}
 body[data-theme="light"] .declaration{background:#fff}body[data-theme="light"] .declaration p{color:#53677c}
 body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme="light"] footer strong{color:#243b56}
-@media(max-width:680px){.grid,.principles{grid-template-columns:1fr}.topbar{position:relative}.hero{padding:48px 16px}.emblem-withdrawn{padding:16px 12px}.wrap{padding-top:48px}.declaration{padding:24px 18px}}
+@media(max-width:680px){.grid,.principles{grid-template-columns:1fr}.topbar{position:relative}.hero{padding:48px 16px}.master-emblem-frame{padding:12px}.wrap{padding-top:48px}.declaration{padding:24px 18px}}
 </style>
 </head>
 <body>
@@ -60,7 +60,7 @@ body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme
 <div class="kicker">Corporate Identity · Team Honour Code</div>
 <h1>TEAM ERAMARINDO</h1>
 <p>Emblem Philosophy, Identity & Honour Code</p>
-<p class="emblem-withdrawn" role="status">Official TEAM ERAMARINDO emblem is temporarily withdrawn from display pending installation of the verified master artwork.</p>
+<figure class="master-emblem-frame" id="master-emblem-frame"><img class="master-emblem" src="/eramarindo-corporation-website/assets/team-eramarindo-official-emblem.webp" alt="Official TEAM ERAMARINDO master emblem — original artwork" onload="document.getElementById('master-emblem-frame').classList.add('loaded')" onerror="this.hidden=true"><figcaption class="emblem-fallback" role="status">Master emblem asset is pending upload to the GitHub assets folder. The page will display the original artwork automatically once the file is published.</figcaption></figure>
 </section>
 <main class="wrap">
 <div class="intro"><div class="section-kicker">The meaning behind the emblem</div><h2>Identity that becomes character.</h2><p>Emblem TEAM ERAMARINDO bukan sekadar atribut. Ia menjadi pengingat bahwa visi perusahaan harus diwujudkan melalui integritas, kualitas kerja, tanggung jawab, kebersamaan, dan pengabdian yang nyata.</p></div>
