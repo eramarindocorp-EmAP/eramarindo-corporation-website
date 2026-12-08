@@ -121,6 +121,34 @@ body[data-theme="light"] .footer-meta{color:#5d6d80}
 @media(min-width:761px) and (max-width:980px){.header-inner{padding-inline:18px}.nav-links{width:100%;max-width:100%;overflow:visible}.nav-row{width:100%;min-width:0;max-width:100%;justify-content:center;flex-wrap:wrap;row-gap:5px;column-gap:6px}.nav-links a{white-space:normal;text-align:center;font-size:9px;padding:5px 5px;max-width:100%}}@media(max-width:760px){.header-inner{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px}.header-top{width:100%;flex-wrap:wrap;gap:12px}.header-actions{width:100%;justify-content:flex-start;gap:8px}.header-actions .menu-toggle{display:inline-flex;order:0}.header-actions .theme-toggle{order:1}.header-actions .emap-language-control{order:2}.nav-links{display:none;order:3;width:100%;padding:12px 0 5px;border-top:1px solid rgba(201,169,106,.22)}.nav-links.open{display:flex}.nav-row{flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(201,169,106,.14);padding-top:6px}.nav-row:first-child{border-top:0}.nav-links a{display:flex;min-height:40px;padding:9px 8px;font-size:11px;white-space:normal;border-bottom:1px solid rgba(201,169,106,.1)}.nav-links a.active{border-bottom:1px solid var(--gold);padding-bottom:9px}.hero{min-height:680px}.hero-content{padding-top:90px;padding-bottom:130px}.hero h1{font-size:clamp(48px,12vw,72px)}.trust-strip{margin-top:-60px}.trust-panel{grid-template-columns:repeat(2,1fr)}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid rgba(201,169,106,.17)}.split,.contact-wrap{grid-template-columns:1fr;gap:28px}.content-section{padding-top:75px;padding-bottom:75px}.principle-grid{grid-template-columns:repeat(2,1fr)}.initiative-banner{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.brand-logo{width:46px;height:46px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.header-actions .theme-toggle,.header-actions .menu-toggle{padding:8px 10px;font-size:9px}.emap-language-label{font-size:8px}.sector-grid,.pillar-grid,.access-grid,.principle-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}.trust-item{padding:17px 14px}.trust-item b{font-size:13px}.trust-item span{font-size:10px}.hero-note{margin-top:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* ERAMARINDO RESPONSIVE HOTFIX — 2026-12-08
+   Keep the full navigation accessible without allowing it to collide with content. */
+@media (max-width: 980px) {
+  .header-inner { display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:12px 18px; }
+  .header-top { width:100%; flex-wrap:wrap; gap:12px; }
+  .header-actions { width:auto; margin-left:auto; justify-content:flex-end; }
+  .header-actions .menu-toggle { display:inline-flex; align-items:center; justify-content:center; }
+  .nav-links { display:none; width:100%; padding:10px 0 4px; overflow:visible; }
+  .nav-links.open { display:flex; }
+  .nav-row { width:100%; max-width:100%; min-width:0; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:0; }
+  .nav-links a { display:flex; width:100%; min-height:40px; white-space:normal; overflow-wrap:anywhere; text-align:left; justify-content:flex-start; font-size:11px; padding:9px 10px; }
+  .nav-row + .nav-row { margin-top:8px; padding-top:8px; border-top:1px solid rgba(201,169,106,.18); }
+  .access-grid,.sector-grid,.pillar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .access-card,.sector-card,.pillar-card { min-width:0; overflow-wrap:anywhere; }
+}
+@media (max-width: 640px) {
+  .header-inner { padding:10px 14px; }
+  .brand-logo { width:46px; height:46px; }
+  .brand-copy strong { font-size:10px; }
+  .brand-copy small { font-size:8px; letter-spacing:.1em; }
+  .header-actions { width:100%; margin-left:0; justify-content:flex-start; }
+  .access-grid,.sector-grid,.pillar-grid,.principle-grid { grid-template-columns:minmax(0,1fr); }
+  .content-section { padding:64px 18px; }
+  .access-card { min-height:0; padding:22px 20px; }
+  .trust-strip { padding-inline:14px; }
+}
+
 </style>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
@@ -255,5 +283,19 @@ body[data-theme="light"] .footer-meta{color:#5d6d80}
  form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const body=['ERAMARINDO CORPORATION — WEBSITE ENQUIRY','', 'Name: '+d.get('name'),'Email: '+d.get('email'),'Organization: '+(d.get('organization')||'-'),'Enquiry type: '+d.get('topic'),'','Message:',d.get('message'),'','Consent: Provided'].join('\n');location.href='mailto:eramarindo.operation@gmail.com?subject='+encodeURIComponent('Website enquiry — '+d.get('topic'))+'&body='+encodeURIComponent(body)});
 })();
 </script>
+
+<script>
+/* Remove accidental escaped-newline text nodes left by content publishing tools. */
+(function () {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const remove = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue && /^\\\\n$/.test(node.nodeValue.trim())) remove.push(node);
+  }
+  remove.forEach(item => item.parentNode && item.parentNode.removeChild(item));
+})();
+</script>
+
 </body>
 </html>
