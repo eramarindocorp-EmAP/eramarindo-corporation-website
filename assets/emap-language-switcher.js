@@ -154,8 +154,8 @@
     control.id = "emap-language-control";
     control.className = "emap-language-control";
     control.innerHTML =
-      '<span class="emap-language-label">LANGUAGE</span>' +
-      '<div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Choose website language"></div>';
+      '<span class="emap-language-label">BAHASA / LANGUAGE</span>' +
+      '<div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Pilih bahasa situs / Choose website language"></div>';
 
     var header = document.querySelector("header") || document.body;
     var target = header.querySelector(".header-actions") || header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row") || header;
