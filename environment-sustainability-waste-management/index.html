@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-eswm" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-eswm-layoutfix" defer></script>
 <style>
 :root{--navy:#071426;--navy2:#102943;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--ink:#172940;--muted:#aebdcd;--line:rgba(201,169,106,.28);--panel:#10243a;--paper:#f3f6fa}
 *{box-sizing:border-box}
@@ -163,6 +163,67 @@ body[data-theme=light] .sop-search{background:#fff;color:#172940;border-color:#c
 @media(max-width:760px){.header-inner{flex-wrap:wrap;padding:10px 14px}.menu-toggle{display:inline-flex}.header-actions{width:100%;justify-content:flex-start}.main-nav{display:none;flex-direction:column;align-items:stretch;padding:6px 18px 14px}.main-nav.open{display:flex}.main-nav a{padding:8px 4px;border-top:1px solid rgba(201,169,106,.15)}.hero{min-height:510px}.hero-inner{padding:72px 22px}.quick-grid{grid-template-columns:repeat(2,1fr);margin-top:-24px}.grid-2,.grid-3{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr}.photo-card:first-child{grid-column:auto}.org-grid{grid-template-columns:1fr 1fr}.flow-row{grid-template-columns:repeat(2,1fr)}.flow-step:after{display:none!important}.sop-grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.section{padding:60px 0}.bar-row{grid-template-columns:125px 1fr 38px;font-size:10px}.chapter-nav{gap:6px}.chapter-nav a{font-size:9px}}
 @media(max-width:480px){.brand img{width:44px;height:44px}.brand strong{font-size:9px}.brand small{font-size:8px}.quick-grid{gap:8px}.quick-card{padding:15px}.quick-card b{font-size:22px}.org-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}#eswm-map{height:360px}.section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ESWM PAGE REPAIR — stable header, responsive navigation and local visual assets */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.site-header,.header-inner,.main-nav{min-width:0;max-width:100%}
+.header-inner{width:100%;gap:14px}
+.brand{flex:1 1 auto;min-width:0;max-width:100%;gap:12px}
+.brand img{flex:0 0 50px}
+.brand span{display:block;min-width:0;max-width:100%}
+.brand strong{line-height:1.35;white-space:normal}
+.brand small{line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 1 auto;min-width:0;max-width:100%}
+.menu-toggle{display:none;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(201,169,106,.7);border-radius:999px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap;cursor:pointer}
+#emap-language-control,.header-actions .emap-language-control{
+  display:flex!important;align-items:center;justify-content:flex-end;gap:8px;
+  flex-wrap:wrap;margin:0;min-width:0;max-width:100%;flex:0 1 auto
+}
+#emap-language-control .emap-language-label{font-size:9px;white-space:nowrap}
+#emap-language-switcher{display:inline-flex;align-items:center;min-width:0;max-width:100%}
+#emap-language-switcher select{width:min(175px,42vw);min-width:110px;max-width:100%;min-height:36px}
+#emap-theme-toggle{flex:0 0 auto;min-height:36px}
+.main-nav{
+  width:100%;display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:9px 16px;padding:0 clamp(16px,4vw,58px) 12px;
+  margin:0 auto;box-sizing:border-box;overflow:visible
+}
+.main-nav a{display:inline-flex;align-items:center;min-width:0;max-width:100%;white-space:normal;line-height:1.4;padding:5px 3px}
+.photo-grid{width:100%;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photo-card{width:100%;min-width:0;max-width:100%;display:flex;flex-direction:column}
+.photo-card img{
+  display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;
+  object-fit:cover;background:#dbe5e1
+}
+.photo-card figcaption{flex:1 1 auto;min-width:0;line-height:1.65;padding:13px 15px}
+.photo-card figcaption b{margin-bottom:5px}
+.photo-credit{display:inline-block;margin-top:4px;color:#93a9b8;font-size:9px;letter-spacing:.04em}
+@media(max-width:980px){
+  .header-inner{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px 18px}
+  .brand{width:100%}
+  .header-actions{width:100%;justify-content:space-between;flex-wrap:wrap}
+  #emap-language-control,.header-actions .emap-language-control{margin-left:auto}
+  .menu-toggle{display:inline-flex}
+  .main-nav{display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;padding:7px 18px 14px}
+  .main-nav.open{display:flex}
+  .main-nav a{display:flex;width:100%;min-height:39px;padding:9px 5px;border-top:1px solid rgba(201,169,106,.15);font-size:11px}
+  .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo-card:first-child{grid-column:auto}
+}
+@media(max-width:640px){
+  .header-inner{padding:10px 14px}
+  .brand img{width:44px;height:44px;flex-basis:44px}
+  .brand strong{font-size:10px}
+  .brand small{font-size:8px;letter-spacing:.075em}
+  .header-actions{justify-content:flex-start;gap:8px}
+  #emap-language-control,.header-actions .emap-language-control{width:100%;justify-content:flex-start;margin-left:0}
+  #emap-language-control .emap-language-label{font-size:8px}
+  #emap-language-switcher select{min-width:120px;width:auto}
+  .photo-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .photo-card:first-child{grid-column:auto}
+}
+
 </style>
 </head>
 <body>
@@ -219,9 +280,9 @@ body[data-theme=light] .sop-search{background:#fff;color:#172940;border-color:#c
   </div>
   <div class="notice"><b>Corporate principle:</b> One Environment · One Standard · One Governance. Satu standar korporat tidak menghapus kewajiban atau tanggung jawab hukum masing-masing entitas usaha, pemegang persetujuan lingkungan, penanggung jawab kegiatan dan pejabat berwenang.</div>
   <div class="photo-grid">
-   <figure class="photo-card"><img src="https://sparingklhk.co.id/digital-monitoring-limbah-cair-industri-menjaga-sungai-tetap-bernapas/_assets/media/58526d1cfe568cb9642e84813c4e278f.jpg" alt="Fasilitas pengolahan air limbah industri" loading="lazy"><figcaption><b>Wastewater treatment</b>Contoh fasilitas pengolahan air limbah untuk menjelaskan pengendalian proses. <a class="photo-credit" href="https://sparingklhk.co.id/digital-monitoring-limbah-cair-industri-menjaga-sungai-tetap-bernapas" target="_blank" rel="noopener">Image source</a></figcaption></figure>
-   <figure class="photo-card"><img src="https://www.mdstrashremoval.com/templates/yootheme/cache/34/recycling-center-34c9a7f1.jpeg" alt="Fasilitas pemilahan dan daur ulang material" loading="lazy"><figcaption><b>Material recovery</b>Pemilahan material untuk pemulihan dan daur ulang. <a class="photo-credit" href="https://www.mdstrashremoval.com/business-services/business-recycling-services" target="_blank" rel="noopener">Image source</a></figcaption></figure>
-   <figure class="photo-card"><img src="https://static.wixstatic.com/media/badbed_1eec35850426467db927a7d1ff9456cf~mv2.jpg/v1/fit/w_696%2Ch_464%2Cq_90%2Cenc_avif%2Cquality_auto/badbed_1eec35850426467db927a7d1ff9456cf~mv2.jpg" alt="Petugas mengambil sampel air untuk pemantauan lingkungan" loading="lazy"><figcaption><b>Environmental monitoring</b>Contoh pengambilan sampel air oleh petugas kompeten. <a class="photo-credit" href="https://www.triton-env.com/careers" target="_blank" rel="noopener">Image source</a></figcaption></figure>
+   <figure class="photo-card"><img src="/eramarindo-corporation-website/assets/eswm/eswm-wastewater-treatment.svg" alt="Ilustrasi fasilitas pengolahan air limbah industri dengan bak aerasi dan clarifier" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>Wastewater treatment</b>Contoh fasilitas pengolahan air limbah untuk menjelaskan pengendalian proses. <span class="photo-credit">ESWM visual illustration</span></figcaption></figure>
+   <figure class="photo-card"><img src="/eramarindo-corporation-website/assets/eswm/eswm-material-recovery.svg" alt="Ilustrasi fasilitas pemulihan material dan pemilahan daur ulang" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>Material recovery</b>Pemilahan material untuk pemulihan dan daur ulang. <span class="photo-credit">ESWM visual illustration</span></figcaption></figure>
+   <figure class="photo-card"><img src="/eramarindo-corporation-website/assets/eswm/eswm-environmental-monitoring.svg" alt="Ilustrasi petugas lingkungan mengambil sampel air sungai untuk pemantauan kualitas air" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>Environmental monitoring</b>Contoh pengambilan sampel air oleh petugas kompeten. <span class="photo-credit">ESWM visual illustration</span></figcaption></figure>
   </div>
  </div>
 </section>
