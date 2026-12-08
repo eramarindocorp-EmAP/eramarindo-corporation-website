@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="OceanSight marine fisheries and aquaculture command dashboard — Eramarindo Corporation.">
+<title>OceanSight Command Dashboard | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-oceansight" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261209-oceansight" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--gold:#c9a96a;--emerald:#087b62;--bg:#071426;--panel:#10223a;--panel2:#142a45;--ink:#f5f7fa;--muted:#aebdce;--line:rgba(201,169,106,.23);--cyan:#57b9c5;--red:#df7777;--green:#5bc49b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}
+.shell{max-width:1500px;margin:auto;padding:22px 26px 54px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.brand img{width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff}.brand strong{display:block;letter-spacing:.13em;font-size:13px}.brand small{color:var(--muted);font-size:10px;letter-spacing:.1em}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:var(--muted);font-size:11px}.pill.gold{color:var(--gold);border-color:var(--gold)}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:30px 0 24px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.035em}.hero p{color:var(--muted);max-width:720px;margin:0}.hero-meta{text-align:right;color:var(--muted);font-size:11px;min-width:190px}.hero-meta strong{display:block;color:var(--gold);font-size:14px}
+.notice{border:1px solid rgba(223,119,119,.42);background:rgba(223,119,119,.08);padding:12px 15px;border-radius:12px;color:#f0d6d6;margin:0 0 20px;font-size:12px}.notice strong{color:#ffd2b9}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:18px}.filters label{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.filters select{margin-left:7px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 28px 8px 10px;outline:none}.filters .scope{margin-left:auto;color:var(--muted);font-size:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:18px}.kpi,.panel{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:15px}.kpi{padding:16px}.kpi .label{color:var(--muted);font-size:10px;letter-spacing:.11em;text-transform:uppercase}.kpi .value{font-size:27px;font-weight:750;letter-spacing:-.04em;margin:8px 0 3px}.kpi .unit{font-size:11px;color:var(--muted)}.kpi .delta{font-size:10px;color:var(--gold);margin-top:8px}.grid-main{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;margin-bottom:16px}.grid-equal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.panel{padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:15px}.panel h2{font-size:14px;margin:0;letter-spacing:.01em}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:10px}.tag{font-size:9px;border:1px solid var(--line);padding:4px 8px;border-radius:30px;color:var(--gold);white-space:nowrap}.chart{width:100%;height:220px;display:block}.chart text{fill:var(--muted);font-size:10px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--gold)}.dot.cyan{background:var(--cyan)}.dot.green{background:var(--green)}
+#oceanMap{height:285px;border-radius:10px;overflow:hidden;background:#dce6e8}.map-caption{font-size:10px;color:var(--muted);margin-top:9px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}td strong{font-weight:650}.status{display:inline-block;border-radius:30px;padding:3px 8px;font-size:9px;background:rgba(201,169,106,.12);color:var(--gold)}.status.info{background:rgba(87,185,197,.12);color:var(--cyan)}.barrow{display:grid;grid-template-columns:105px 1fr 50px;gap:10px;align-items:center;margin:13px 0;font-size:10px;color:var(--muted)}.track{height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--emerald),var(--cyan));border-radius:10px}.barrow b{text-align:right;color:var(--ink);font-weight:600}.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.mile{padding:12px;border:1px solid var(--line);border-radius:10px}.mile b{display:block;color:var(--gold);font-size:16px}.mile span{color:var(--muted);font-size:10px}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.footer a{color:var(--gold)}
+body.light-mode,body[data-theme="light"]{--bg:#eef2f5;--panel:#fff;--panel2:#f7f9fb;--ink:#17283d;--muted:#627186;--line:rgba(18,47,75,.16);--gold:#98733a;color:var(--ink)}body.light-mode .notice,body[data-theme="light"] .notice{color:#673c37}body.light-mode .notice strong,body[data-theme="light"] .notice strong{color:#7d382d}body.light-mode .track,body[data-theme="light"] .track{background:#e7edf1}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-main,.grid-equal{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.hero-meta{text-align:left}}
+@media(max-width:620px){.shell{padding:14px 13px 36px}.topbar{align-items:flex-start}.brand img{width:42px;height:42px}.brand strong{font-size:10px}.actions{justify-content:flex-end}.pill{font-size:9px;padding:7px 9px}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px}.kpi .value{font-size:23px}.filters{align-items:flex-start}.filters label{width:100%}.filters select{margin:5px 5px 0 0}.filters .scope{margin-left:0;width:100%}.milestones{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><span><strong>ERAMARINDO CORPORATION</strong><small>OCEAN PROTEIN · TRINITY COMMAND</small></span></a>
+ <div class="actions"><a class="pill" href="/eramarindo-corporation-website/ocean-protein-industry/">STRATEGIC LIBRARY ↗</a><span class="pill gold">OCEANSIGHT · DEMO</span></div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">Marine Fisheries · Aquaculture · Blue Economy</div><h1>OceanSight Command Dashboard</h1><p>Executive overview for integrated fisheries, aquaculture, processing, cold-chain, logistics and market development. Designed for phased connection to verified operational systems.</p></div>
+ <div class="hero-meta"><strong>2025—2045</strong>Integrated Marine Industry Roadmap<br>Trinity Workspace · Read-only prototype</div>
+</section>
+<div class="notice"><strong>DATA GOVERNANCE NOTICE —</strong> seluruh angka, grafik, persentase, status dan tren pada halaman ini merupakan data demonstrasi untuk menguji tata letak dashboard, bukan data aktual, realisasi produksi, kontrak, pendanaan, KPI resmi, atau persetujuan investasi Eramarindo. Tidak ada dana yang diasumsikan telah dicairkan. Lokasi yang ditampilkan adalah kandidat untuk studi kelayakan.</div>
+<section class="filters" aria-label="Dashboard filters">
+ <label>Periode <select id="period"><option value="2025">2025 · Baseline demo</option><option value="2030">2030 · Scenario demo</option><option value="2035">2035 · Scenario demo</option><option value="2040">2040 · Scenario demo</option><option value="2045">2045 · Scenario demo</option></select></label>
+ <label>Wilayah <select id="region"><option value="national">Nasional</option><option value="west">Indonesia Barat</option><option value="central">Indonesia Tengah</option><option value="east">Indonesia Timur</option></select></label>
+ <label>Segmen <select id="segment"><option value="integrated">Terintegrasi</option><option value="capture">Perikanan Tangkap</option><option value="aqua">Akuakultur</option><option value="processing">Pengolahan & Rantai Dingin</option></select></label>
+ <span class="scope">Filter mengubah skenario ilustratif, bukan database live.</span>
+</section>
+<section class="kpis" aria-label="Illustrative key performance indicators">
+ <article class="kpi"><div class="label">Volume produksi</div><div class="value" id="kpiProduction">1.25</div><div class="unit">juta ton / tahun · demo</div><div class="delta" id="prodDelta">Indikator skenario</div></article>
+ <article class="kpi"><div class="label">Kapasitas budidaya</div><div class="value" id="kpiAqua">420</div><div class="unit">ribu ton / tahun · demo</div><div class="delta">Akuakultur terencana · demo</div></article>
+ <article class="kpi"><div class="label">Fasilitas rantai dingin</div><div class="value" id="kpiCold">18</div><div class="unit">unit fasilitas · demo</div><div class="delta">Hub dan cold storage · demo</div></article>
+ <article class="kpi"><div class="label">Tenaga kerja terampil</div><div class="value" id="kpiPeople">8,500</div><div class="unit">orang · demo</div><div class="delta">Kebutuhan model · demo</div></article>
+ <article class="kpi"><div class="label">Cakupan lokasi kandidat</div><div class="value" id="kpiSites">11</div><div class="unit">lokasi screening · demo</div><div class="delta">Belum merupakan lokasi disetujui</div></article>
+</section>
+<div class="grid-main">
+ <section class="panel">
+  <div class="panel-head"><div><h2>Production Pathway — Scenario Curve</h2><p>Contoh lintasan produksi agregat 2025–2045</p></div><span class="tag">ILLUSTRATIVE</span></div>
+  <svg class="chart" viewBox="0 0 720 235" role="img" aria-label="Illustrative production scenario chart">
+   <g stroke="currentColor" opacity=".12"><path d="M50 25H695M50 75H695M50 125H695M50 175H695M50 215H695"/></g>
+   <g><text x="8" y="28">5.0</text><text x="8" y="78">3.8</text><text x="8" y="128">2.5</text><text x="8" y="178">1.3</text><text x="8" y="218">0</text></g>
+   <path d="M55 204 C150 192 170 178 215 160 S330 125 375 105 S495 72 535 53 S640 28 690 18 L690 215 L55 215Z" fill="rgba(8,123,98,.18)"/>
+   <path d="M55 204 C150 192 170 178 215 160 S330 125 375 105 S495 72 535 53 S640 28 690 18" fill="none" stroke="#57b9c5" stroke-width="3"/>
+   <g fill="#c9a96a"><circle cx="55" cy="204" r="4"/><circle cx="215" cy="160" r="4"/><circle cx="375" cy="105" r="4"/><circle cx="535" cy="53" r="4"/><circle cx="690" cy="18" r="4"/></g>
+   <g><text x="45" y="232">2025</text><text x="200" y="232">2030</text><text x="360" y="232">2035</text><text x="520" y="232">2040</text><text x="670" y="232">2045</text></g>
+  </svg>
+  <div class="legend"><span><i class="dot cyan"></i>Ilustrasi volume produksi (juta ton)</span><span><i class="dot"></i>Titik horizon perencanaan</span></div>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div><h2>Value Chain Readiness</h2><p>Komposisi kesiapan proses — data demo</p></div><span class="tag">NOT LIVE</span></div>
+  <div id="readinessBars">
+   <div class="barrow"><span>Hulu & landing</span><div class="track"><div class="fill" style="width:62%"></div></div><b>62%</b></div>
+   <div class="barrow"><span>Budidaya</span><div class="track"><div class="fill" style="width:55%"></div></div><b>55%</b></div>
+   <div class="barrow"><span>Pengolahan</span><div class="track"><div class="fill" style="width:43%"></div></div><b>43%</b></div>
+   <div class="barrow"><span>Cold chain</span><div class="track"><div class="fill" style="width:38%"></div></div><b>38%</b></div>
+   <div class="barrow"><span>Pasar & ekspor</span><div class="track"><div class="fill" style="width:31%"></div></div><b>31%</b></div>
+  </div>
+  <p class="map-caption">Persentase adalah nilai placeholder untuk demonstrasi visual. Tidak boleh digunakan sebagai penilaian kesiapan aktual.</p>
+ </section>
+</div>
+<div class="grid-equal">
+ <section class="panel">
+  <div class="panel-head"><div><h2>Candidate Marine Industry Network</h2><p>Lokasi screening awal di Indonesia</p></div><span class="tag">CANDIDATE ONLY</span></div>
+  <div id="oceanMap" aria-label="Map of candidate marine industry locations"></div>
+  <p class="map-caption">Peta menggunakan OpenStreetMap. Pin tidak menyatakan kepemilikan lahan, izin, kesiapan infrastruktur, komitmen pemerintah, atau persetujuan proyek.</p>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div><h2>Commodity Portfolio</h2><p>Kelompok komoditas untuk perencanaan — contoh</p></div><span class="tag">PLANNING VIEW</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Komoditas</th><th>Segmen</th><th>Fokus sistem</th><th>Status data</th></tr></thead><tbody>
+   <tr><td><strong>Tuna & pelagis</strong></td><td>Tangkap</td><td>Traceability, mutu, cold chain</td><td><span class="status">Rencana</span></td></tr>
+   <tr><td><strong>Udang</strong></td><td>Budidaya</td><td>Biosecurity, hatchery, feed</td><td><span class="status">Rencana</span></td></tr>
+   <tr><td><strong>Rumput laut</strong></td><td>Budidaya</td><td>Benih, drying, processing</td><td><span class="status">Rencana</span></td></tr>
+   <tr><td><strong>Tilapia & ikan air tawar</strong></td><td>Budidaya</td><td>Nursery, feed, processing</td><td><span class="status">Rencana</span></td></tr>
+   <tr><td><strong>Produk olahan</strong></td><td>Industri</td><td>Food safety, packaging, market</td><td><span class="status info">Kajian</span></td></tr>
+  </tbody></table></div>
+ </section>
+</div>
+<div class="grid-equal">
+ <section class="panel">
+  <div class="panel-head"><div><h2>Operational Control Tower</h2><p>Daftar modul untuk integrasi bertahap ke Trinity</p></div><span class="tag">TARGET ARCHITECTURE</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Modul</th><th>Kontrol utama</th><th>Integrasi</th></tr></thead><tbody>
+   <tr><td><strong>Fleet & landing</strong></td><td>Trip, landing, vessel safety, traceability</td><td><span class="status">Desain</span></td></tr>
+   <tr><td><strong>Aquaculture</strong></td><td>Stocking, feed, mortality, water quality</td><td><span class="status">Desain</span></td></tr>
+   <tr><td><strong>Processing</strong></td><td>Yield, HACCP, quality, batch records</td><td><span class="status">Desain</span></td></tr>
+   <tr><td><strong>Cold chain & logistics</strong></td><td>Temperature, inventory, dispatch</td><td><span class="status">Desain</span></td></tr>
+   <tr><td><strong>Finance & risk</strong></td><td>CAPEX gate, OPEX, DSCR, risk register</td><td><span class="status info">Rencana integrasi</span></td></tr>
+  </tbody></table></div>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div><h2>Strategic Delivery Horizons</h2><p>Fase roadmap dan gerbang tata kelola</p></div><span class="tag">2025—2045</span></div>
+  <div class="milestones">
+   <div class="mile"><b>2025–30</b><span>Baseline, feasibility, pilot design</span></div>
+   <div class="mile"><b>2031–35</b><span>Capacity building, validated pilots</span></div>
+   <div class="mile"><b>2036–40</b><span>Scale-up after investment gates</span></div>
+   <div class="mile"><b>2041–45</b><span>Optimization, succession, legacy</span></div>
+  </div>
+  <p class="map-caption">Setiap tahap memerlukan studi, izin, konsultasi masyarakat, safeguards lingkungan dan sosial, keputusan investasi, pendanaan terverifikasi, serta audit independen.</p>
+ </section>
+</div>
+<section class="panel">
+ <div class="panel-head"><div><h2>Data Governance & Activation Checklist</h2><p>Prasyarat sebelum dashboard dapat menjadi sistem monitoring operasional</p></div><span class="tag">CONTROL BASELINE</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Domain</th><th>Persyaratan minimum</th><th>Owner yang diusulkan</th><th>Gate</th></tr></thead><tbody>
+  <tr><td><strong>Data source</strong></td><td>Named source system, owner, timestamp, lineage, validation</td><td>Data Governance Office</td><td><span class="status">Mandatory</span></td></tr>
+  <tr><td><strong>Operational KPI</strong></td><td>Approved definition, unit, target, actual, exception threshold</td><td>Marine Operations PMO</td><td><span class="status">Mandatory</span></td></tr>
+  <tr><td><strong>Financial control</strong></td><td>Approved budget, commitment, disbursement, actuals, audit trail</td><td>Finance & Investment Control</td><td><span class="status">Mandatory</span></td></tr>
+  <tr><td><strong>ESG & safeguards</strong></td><td>Environmental baseline, labor, community consultation, grievance mechanism</td><td>ESG / HSE / Legal</td><td><span class="status">Mandatory</span></td></tr>
+  <tr><td><strong>Cybersecurity</strong></td><td>RBAC, MFA, encryption, logging, backup, incident response</td><td>IT & Cyber Governance</td><td><span class="status">Mandatory</span></td></tr>
+ </tbody></table></div>
+</section>
+<footer class="footer"><span>© <span id="year"></span> ERAMARINDO CORPORATION · OCEANSIGHT</span><span><a href="/eramarindo-corporation-website/ocean-protein-industry/">Ocean Protein Strategic Library</a> · <a href="/eramarindo-corporation-website/">Corporate Home</a></span></footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ document.getElementById('year').textContent=new Date().getFullYear();
+ var data={
+  2025:{p:1.25,a:420,c:18,w:8500,s:11},
+  2030:{p:1.8,a:610,c:26,w:12500,s:11},
+  2035:{p:2.6,a:920,c:38,w:19000,s:11},
+  2040:{p:3.7,a:1320,c:54,w:28000,s:11},
+  2045:{p:4.8,a:1750,c:72,w:40000,s:11}
+ };
+ var factors={national:1,west:.42,central:.33,east:.25};
+ var seg={integrated:1,capture:.48,aqua:.34,processing:.18};
+ function update(){
+  var y=document.getElementById('period').value,r=document.getElementById('region').value,s=document.getElementById('segment').value;
+  var d=data[y],f=factors[r],g=seg[s];
+  document.getElementById('kpiProduction').textContent=(d.p*f*g).toFixed(2);
+  document.getElementById('kpiAqua').textContent=Math.round(d.a*f*(s==='capture'?.12:s==='processing'?.08:1)).toLocaleString('en-US');
+  document.getElementById('kpiCold').textContent=Math.max(1,Math.round(d.c*f*(s==='aqua'?.55:s==='capture'?.7:1)));
+  document.getElementById('kpiPeople').textContent=Math.round(d.w*f*(s==='processing'?.42:s==='aqua'?.36:1)).toLocaleString('en-US');
+  document.getElementById('kpiSites').textContent=r==='national'?d.s:r==='west'?4:r==='central'?4:3;
+  document.getElementById('prodDelta').textContent='Skenario '+y+' · wilayah '+(r==='national'?'nasional':r==='west'?'barat':r==='central'?'tengah':'timur');
+ }
+ ['period','region','segment'].forEach(function(id){document.getElementById(id).addEventListener('change',update)});
+ update();
+ if(window.L&&document.getElementById('oceanMap')){
+  var map=L.map('oceanMap',{scrollWheelZoom:false}).setView([-2.1,118],4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:9,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  [
+   ['Belawan',3.78,98.68,'Cold chain and processing screening'],
+   ['Batam',1.13,104.05,'Logistics and export interface screening'],
+   ['Jepara',-6.59,110.67,'Hatchery and aquaculture support screening'],
+   ['Benoa',-8.75,115.21,'Port and market interface screening'],
+   ['Makassar',-5.14,119.41,'Regional distribution screening'],
+   ['Bitung',1.44,125.19,'Marine processing and cold chain screening'],
+   ['Ambon',-3.70,128.18,'Landing and cold chain screening'],
+   ['Sorong',-0.88,131.25,'Eastern marine hub screening'],
+   ['Maumere',-8.62,122.21,'Seaweed and aquaculture screening'],
+   ['Kupang',-10.17,123.61,'Aquaculture and logistics screening'],
+   ['Tarakan',3.30,117.63,'Coastal aquaculture screening']
+  ].forEach(function(x){L.marker([x[1],x[2]]).addTo(map).bindPopup('<strong>'+x[0]+'</strong><br>'+x[3]+'<br><em>Candidate only — feasibility assessment required</em>')});
+ }
+})();
+</script>
+</body></html>
