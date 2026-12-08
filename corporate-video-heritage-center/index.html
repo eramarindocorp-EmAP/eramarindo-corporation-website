@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Corporate Video & Heritage Center — pusat dokumentasi audiovisual, perjalanan, paradigma, budaya, manusia, kepemimpinan, dan identitas Eramarindo Corporation.">
+<title>Corporate Video & Heritage Center | Eramarindo Corporation</title>
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--line:rgba(201,169,106,.28);--muted:#aeb9c7;--panel:#0d2037}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--navy);color:#f6f3ec;font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif;transition:background .2s,color .2s}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.page-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px clamp(16px,4vw,56px);background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.13em;line-height:1.45}
+.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--gold);border-radius:50%;flex:0 0 auto}
+.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:4px}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.header-actions>a,.theme-toggle{border:1px solid rgba(201,169,106,.65);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.08em}
+.hero{position:relative;overflow:hidden;padding:88px 20px 78px;text-align:center;background:radial-gradient(ellipse at 50% 5%,#1b4b69 0%,#0b2037 48%,#071426 80%);border-bottom:1px solid var(--line)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 65%,rgba(7,20,38,.2))}
+.hero-content{position:relative;z-index:1;max-width:1040px;margin:auto}
+.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:.24em;font-weight:800;text-transform:uppercase}
+.hero h1{max-width:1000px;margin:17px auto 14px;color:#f4ead5;font:500 clamp(38px,6vw,70px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.hero h1 span{color:var(--gold2)}
+.hero .lead{max-width:870px;margin:0 auto;color:#c8d2df;font-size:15px}
+.hero .doctrine{margin-top:25px;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.15em}
+.page-shell{max-width:1240px;margin:auto;padding:48px clamp(16px,4vw,44px) 78px}
+.intro-row{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;margin-bottom:43px}
+.intro-card{padding:25px 27px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#142c45,#0b1b2e)}
+.intro-card h2{margin:8px 0 10px;color:var(--gold2);font:500 26px/1.2 Georgia,serif}
+.intro-card p{margin:8px 0;color:#c0ccd9;font-size:13px}
+.archive-principle{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--gold);background:rgba(201,169,106,.07)}
+.archive-principle strong{display:block;color:var(--gold2);font:500 21px/1.35 Georgia,serif;margin-bottom:8px}
+.archive-principle span{color:#c0ccd9;font-size:12px}
+.section-heading{margin:0 0 22px}
+.section-heading h2{margin:8px 0 10px;color:var(--gold2);font:500 clamp(28px,4vw,39px)/1.15 Georgia,serif}
+.section-heading p{max-width:850px;margin:0;color:var(--muted);font-size:13px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;align-items:start}
+.video-card{overflow:hidden;border:1px solid var(--line);border-radius:11px;background:#030a13;box-shadow:0 18px 44px rgba(0,0,0,.2)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#02060c}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-info{padding:18px 19px 20px;background:linear-gradient(110deg,#10243b,#09182b)}
+.video-info .tag{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.video-info h3{margin:7px 0;color:var(--gold2);font:500 23px/1.2 Georgia,serif}
+.video-info p{margin:0;color:#c1ccda;font-size:12px;line-height:1.75}
+.video-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.video-actions a,.resource-link{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,169,106,.55);border-radius:4px;padding:9px 12px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.07em}
+.collection-section{margin-top:58px}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}
+.collection-card{display:block;min-height:205px;padding:23px 21px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#122841,#0a192a);transition:transform .2s,border-color .2s}
+.collection-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.collection-card .number{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.18em}
+.collection-card h3{margin:17px 0 9px;color:var(--gold2);font:500 21px/1.2 Georgia,serif}
+.collection-card p{margin:0 0 16px;color:#b7c4d2;font-size:12px;line-height:1.75}
+.collection-card .resource-link{border:0;padding:0;font-size:9px}
+.collection-card.pending{background:rgba(255,255,255,.025);border-style:dashed}
+.collection-card.pending h3{color:#e4d6b6}
+.collection-card.pending .resource-link{color:#aeb9c7}
+.archive-note{margin-top:28px;padding:19px 22px;border:1px solid var(--line);background:rgba(201,169,106,.055);color:#c6d0dc;font-size:12px}
+.archive-note strong{color:var(--gold2)}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:10px}
+.footer-nav a{color:var(--gold2)}
+.page-footer{padding:28px 18px;text-align:center;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}
+.page-footer strong{display:block;margin-bottom:5px;color:var(--gold2);letter-spacing:.13em}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .page-header{background:rgba(255,255,255,.97)}
+body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 5%,#dce9f1 0%,#eaf0f5 54%,#f3f6fa 85%)}
+body[data-theme="light"] .hero h1,body[data-theme="light"] .section-heading h2,body[data-theme="light"] .intro-card h2,body[data-theme="light"] .collection-card h3{color:#203a55}
+body[data-theme="light"] .hero .lead,body[data-theme="light"] .section-heading p{color:#53657a}
+body[data-theme="light"] .intro-card{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .intro-card p,body[data-theme="light"] .archive-principle span{color:#53657a}
+body[data-theme="light"] .archive-principle{background:#f5f0e6}
+body[data-theme="light"] .video-card{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .video-info{background:#e8eef4}
+body[data-theme="light"] .video-info p{color:#53657a}
+body[data-theme="light"] .collection-card{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .collection-card p{color:#53657a}
+body[data-theme="light"] .collection-card.pending{background:#f5f7fa}
+body[data-theme="light"] .archive-note{background:#fff;color:#53657a;border-color:#d6e0e9}
+body[data-theme="light"] .page-footer{background:#e7edf3;color:#5d6d80}
+body[data-theme="light"] .page-footer strong{color:#243b56}
+@media(max-width:980px){.intro-row{grid-template-columns:1fr}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.page-header{position:relative;align-items:flex-start}.header-actions{width:100%;justify-content:flex-start}.hero{padding:58px 17px 50px}.hero .lead{font-size:13px}.page-shell{padding-top:30px}.video-grid{grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}.collection-card{min-height:0}.brand{font-size:10px}.brand img{width:44px;height:44px}.intro-card{padding:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="page-header">
+ <a class="brand" href="/eramarindo-corporation-website/" aria-label="Kembali ke Eramarindo Corporation">
+  <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
+  <span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span>
+ </a>
+ <div class="header-actions">
+  <a href="/eramarindo-corporation-website/digital-library/">DIGITAL LIBRARY</a>
+  <button class="theme-toggle" id="themeToggle" type="button">☀ DAY MODE</button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Corporate Memory · Culture · Institutional Legacy</div>
+  <h1>ERAMARINDO <span>VIDEO & HERITAGE CENTER</span></h1>
+  <p class="lead">Pusat dokumentasi audiovisual dan materi warisan korporasi untuk mengenang perjalanan, memahami paradigma, merawat budaya, menghargai manusia, serta memperkuat kesinambungan institusi.</p>
+  <div class="doctrine">ONE GATE · ONE STANDARD · ONE COMMAND</div>
+ </div>
+</section>
+<div class="page-shell">
+ <section class="intro-row" aria-label="Pengantar pusat dokumentasi">
+  <article class="intro-card">
+   <div class="kicker">Purpose of the Center</div>
+   <h2>One Corporate Memory</h2>
+   <p>Halaman ini menjadi pintu masuk terpusat untuk materi video dan sumber bacaan resmi Eramarindo Corporation. Konten ditampilkan langsung di website, dengan tautan menuju halaman materi terkait.</p>
+   <p>Koleksi yang ditampilkan mengikuti sumber yang telah tersedia dan dapat diperluas secara bertahap setelah materi tambahan diserahkan serta disetujui untuk publikasi.</p>
+  </article>
+  <article class="intro-card archive-principle">
+   <strong>Commitment · Excellent · Trusted</strong>
+   <span>Dokumentasi menjaga memori institusi; nilai dan pembelajaran memberi arah bagi generasi berikutnya.</span>
+  </article>
+ </section>
+
+ <section aria-labelledby="featured-videos">
+  <div class="section-heading">
+   <div class="kicker">Featured Audiovisual Collection</div>
+   <h2 id="featured-videos">Video Utama</h2>
+   <p>Dua video yang telah disediakan ditampilkan dengan pemutar langsung. Gunakan kontrol di dalam pemutar untuk memulai, menjeda, atau mengatur tayangan.</p>
+  </div>
+  <div class="video-grid">
+   <article class="video-card" id="eramarindo-20-years">
+    <div class="video-frame">
+     <iframe src="https://www.youtube-nocookie.com/embed/ox64lHZDB9Y?rel=0&amp;playsinline=1" title="Eramarindo 20 Years" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-info">
+     <div class="tag">Corporate Heritage · Video 01</div>
+     <h3>Eramarindo 20 Years</h3>
+     <p>Dokumentasi perjalanan dua dekade Eramarindo Corporation sebagai materi refleksi atas perjalanan, kontribusi, nilai, dan kesinambungan institusi.</p>
+     <div class="video-actions"><a href="/eramarindo-corporation-website/eramarindo-20-years/">OPEN VIDEO PAGE ↗</a><a href="https://youtu.be/ox64lHZDB9Y" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a></div>
+    </div>
+   </article>
+   <article class="video-card" id="paradigma-4t1b">
+    <div class="video-frame">
+     <iframe src="https://www.youtube-nocookie.com/embed/qWlGdHUmIfw?rel=0&amp;playsinline=1" title="Paradigma 4T1B Eramarindo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-info">
+     <div class="tag">Paradigm & Implementation · Video 02</div>
+     <h3>Paradigma 4T1B Eramarindo</h3>
+     <p>Video pembelajaran mengenai kerangka Tetapkan, Teguhkan, Tanamkan, Terapkan, dan Berkelanjutan.</p>
+     <div class="video-actions"><a href="/eramarindo-corporation-website/paradigma-4t1b/">OPEN VIDEO PAGE ↗</a><a href="https://youtu.be/qWlGdHUmIfw" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a></div>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section class="collection-section" aria-labelledby="collections-title">
+  <div class="section-heading">
+   <div class="kicker">Knowledge & Heritage Collections</div>
+   <h2 id="collections-title">Jelajahi Koleksi Eramarindo</h2>
+   <p>Video dan publikasi terkait dikelompokkan menurut tema agar mudah ditemukan dan dipelajari.</p>
+  </div>
+  <div class="collection-grid">
+   <a class="collection-card" href="/eramarindo-corporation-website/eramarindo-20-years/">
+    <div class="number">COLLECTION 01 · HERITAGE</div>
+    <h3>Corporate Journey & Heritage</h3>
+    <p>Perjalanan korporasi, dokumentasi dua dekade, nilai, dan refleksi keberlanjutan institusi.</p>
+    <span class="resource-link">OPEN COLLECTION ↗</span>
+   </a>
+   <a class="collection-card" href="/eramarindo-corporation-website/paradigma-4t1b/">
+    <div class="number">COLLECTION 02 · PARADIGM</div>
+    <h3>Paradigm & Strategy</h3>
+    <p>Paradigma 4T1B sebagai kerangka penetapan arah, penguatan komitmen, penanaman nilai, penerapan, dan kesinambungan.</p>
+    <span class="resource-link">OPEN COLLECTION ↗</span>
+   </a>
+   <a class="collection-card" href="/eramarindo-corporation-website/white-orchid-culture/">
+    <div class="number">COLLECTION 03 · CULTURE</div>
+    <h3>White Orchid Culture</h3>
+    <p>Materi budaya, prinsip perilaku, integritas, martabat, disiplin, dan keunggulan institusi.</p>
+    <span class="resource-link">READ CULTURE FRAMEWORK ↗</span>
+   </a>
+   <a class="collection-card" href="/eramarindo-corporation-website/golden-re-people/">
+    <div class="number">COLLECTION 04 · PEOPLE</div>
+    <h3>Golden RE People</h3>
+    <p>Materi pengembangan manusia, karakter, kompetensi, kontribusi, dan pertumbuhan bersama.</p>
+    <span class="resource-link">READ PEOPLE FRAMEWORK ↗</span>
+   </a>
+   <a class="collection-card" href="/eramarindo-corporation-website/corporate-identity/">
+    <div class="number">COLLECTION 05 · VALUES & LEADERSHIP</div>
+    <h3>Commitment · Excellent · Trusted</h3>
+    <p>Identitas korporasi, nilai, teamwork, integritas, dan tanggung jawab pelaksanaan.</p>
+    <span class="resource-link">READ CORPORATE IDENTITY ↗</span>
+   </a>
+   <article class="collection-card pending">
+    <div class="number">COLLECTION 06 · DOCUMENTARY</div>
+    <h3>Activities & Achievements</h3>
+    <p>Koleksi dokumentasi kegiatan, pencapaian, dan kisah tim akan ditambahkan setelah materi audiovisual yang disetujui tersedia.</p>
+    <span class="resource-link">AWAITING APPROVED MEDIA</span>
+   </article>
+  </div>
+ </section>
+
+ <div class="archive-note"><strong>Documentary integrity:</strong> Pusat ini hanya menampilkan video yang sumbernya telah diberikan dan materi pendukung yang memiliki halaman publik. Kategori dokumentasi tambahan belum diisi dengan media rekaan; materi baru dapat ditambahkan setelah sumber dan izin publikasinya dikonfirmasi.</div>
+</div>
+</main>
+<footer class="page-footer">
+ <strong>ERAMARINDO CORPORATION</strong>
+ PT. ERAMARINDO ANUGERAH PRATAMA · CORPORATE VIDEO & HERITAGE CENTER
+ <div class="footer-nav">
+  <a href="/eramarindo-corporation-website/">Website Utama</a>
+  <a href="/eramarindo-corporation-website/digital-library/">Digital Library</a>
+  <a href="/eramarindo-corporation-website/paradigma-4t1b/">Paradigma 4T1B</a>
+  <a href="/eramarindo-corporation-website/eramarindo-20-years/">Eramarindo 20 Years</a>
+ </div>
+ <p>Konten untuk dibaca dan ditonton langsung di website · No document download</p>
+</footer>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+</body>
+</html>
