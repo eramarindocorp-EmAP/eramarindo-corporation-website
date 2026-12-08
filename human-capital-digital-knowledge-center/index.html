@@ -38,7 +38,7 @@ table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px;display:t
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.card{padding:18px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#142c45,#0b1b2e)}.card b{color:var(--g2);font:500 18px Georgia,serif}.card p{margin:6px 0 0}
 .flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}.flow span{padding:10px 13px;border:1px solid var(--g);background:#112941;border-radius:6px;color:var(--g2);font-size:11px;text-align:center}.flow i{color:var(--g);font-style:normal}
 .bars{display:grid;gap:12px;margin:20px 0}.barline{display:grid;grid-template-columns:180px 1fr 48px;gap:10px;align-items:center;font-size:11px;color:#c5ced9}.track{height:12px;background:#20364d;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:20px}
-svg{max-width:100%;height:auto}.mapbox{padding:16px;background:#0a1b2e;border:1px solid var(--line);border-radius:8px;margin:18px 0}.mapcaption{font-size:10px;color:#aeb9c7}
+svg{max-width:100%;height:auto}.mapbox{padding:16px;background:#0a1b2e;border:1px solid var(--line);border-radius:8px;margin:18px 0}.mapbox #indonesia-map{width:100%;height:460px;border-radius:8px;overflow:hidden;background:#dce6e8}.map-legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px 2px;color:#d6e0e8;font-size:11px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#087b62;margin-right:6px}.map-source{color:#aeb9c7}.mapcaption{font-size:10px;color:#aeb9c7}
 .note{font-size:11px;color:#9eabba}.badge{display:inline-block;border:1px solid rgba(201,169,106,.4);border-radius:20px;padding:3px 8px;color:var(--g2);font-size:10px}
 .footer{border-top:1px solid var(--line);padding:28px 0;color:#92a1b2;font-size:11px}
 .hidden{display:none!important}
@@ -63,11 +63,12 @@ body[data-theme=light] th{background:#e9eff5;color:#243b56}
 body[data-theme=light] .callout{background:#f8f3e8;color:#4c5c70}
 body[data-theme=light] .card{background:#fff}
 body[data-theme=light] .card p{color:#53657a}
-body[data-theme=light] .mapbox{background:#fff}
+body[data-theme=light] .mapbox{background:#fff}body[data-theme=light] .map-legend{color:#334b62}body[data-theme=light] .map-source{color:#64748b}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.wrap{width:min(100% - 28px,1240px)}.hero{padding:54px 0 44px}.layout{padding-top:22px}.chapter{padding:18px}.toc,.cards{grid-template-columns:1fr}.barline{grid-template-columns:110px 1fr 38px}}
+@media(max-width:560px){.mapbox #indonesia-map{height:360px}.wrap{width:min(100% - 28px,1240px)}.hero{padding:54px 0 44px}.layout{padding-top:22px}.chapter{padding:18px}.toc,.cards{grid-template-columns:1fr}.barline{grid-template-columns:110px 1fr 38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
 <body>
 <header class="site-top"><div class="wrap top-inner">
 <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
@@ -138,7 +139,11 @@ body[data-theme=light] .mapbox{background:#fff}
 <p>Sistem ini mengatur kerja lintas lokasi untuk memastikan produktivitas, komunikasi, perlindungan aset dan keamanan informasi. Kategori lokasi kerja meliputi kantor, site/project, remote approved dan mobile field assignment.</p>
 <div class="table-scroll"><table><tr><th>Kontrol</th><th>Standar operasional</th></tr><tr><td>Authorization</td><td>Pengajuan, pemeriksaan kelayakan dan persetujuan atasan/HC.</td></tr><tr><td>Task & Output</td><td>Penugasan, owner, due date, bukti hasil dan verifikasi supervisor.</td></tr><tr><td>Attendance</td><td>Metode pencatatan proporsional dan sesuai kebijakan; lokasi hanya dikumpulkan bila diperlukan dan diberitahukan.</td></tr><tr><td>Cybersecurity</td><td>SSO, MFA, RBAC, VPN bila diwajibkan, enkripsi, perangkat aman dan pelaporan insiden.</td></tr><tr><td>Wellbeing</td><td>Pengelolaan beban kerja, jam istirahat, komunikasi dan pencegahan overwork.</td></tr><tr><td>Review</td><td>Evaluasi berkala atas output, risiko, kepatuhan dan efektivitas pola kerja.</td></tr></table></div>
 <h3>Conceptual workforce coverage map</h3>
-<div class="mapbox"><svg viewBox="0 0 900 300" role="img" aria-label="Diagram konseptual cakupan workforce lintas wilayah Indonesia, bukan peta operasional atau lokasi kantor"><rect width="900" height="300" rx="14" fill="#0d2940"/><g fill="#c9a96a" opacity=".85"><path d="M80 95l70-18 58 24-22 23-60-2-47-14zM180 174l50-10 35 18-32 21-49-7zM330 110l60-22 43 21-15 30-67 5zM430 172l42-15 31 22-23 23-45-7zM520 90l90-18 45 27-40 29-75-7zM640 170l70-15 57 24-36 29-72-9zM770 100l48-8 28 22-22 22-50-9z"/></g><g fill="#e8d7b2" font-family="Arial" font-size="14"><text x="65" y="55">SUMATRA</text><text x="300" y="65">JAVA</text><text x="430" y="135">BALI · NUSA TENGGARA</text><text x="500" y="55">KALIMANTAN</text><text x="650" y="145">SULAWESI</text><text x="765" y="65">MALUKU · PAPUA</text></g><g stroke="#087b62" stroke-width="2" fill="none"><path d="M115 130Q340 210 545 115T790 140"/><path d="M340 135Q470 225 680 190"/></g><g fill="#087b62" stroke="#e8d7b2" stroke-width="2"><circle cx="115" cy="130" r="7"/><circle cx="340" cy="135" r="7"/><circle cx="545" cy="115" r="7"/><circle cx="680" cy="190" r="7"/><circle cx="790" cy="140" r="7"/></g><text x="24" y="270" fill="#b8c6d4" font-family="Arial" font-size="11">CONCEPTUAL REGIONAL WORKFORCE FRAMEWORK · NOT A MAP OF APPROVED SITES OR ACTIVE OPERATIONS</text></svg><p class="mapcaption">Ilustrasi konseptual hubungan kerja lintas kawasan. Tidak menunjukkan kantor, proyek, lokasi karyawan atau operasi yang telah disahkan.</p></div>
+<div class="mapbox">
+<div id="indonesia-map" role="img" aria-label="Peta geografis Indonesia dengan tampilan kepulauan dari Sumatra hingga Papua"></div>
+<div class="map-legend"><span><i class="legend-dot"></i> Wilayah kepulauan Indonesia</span><span class="map-source">Peta dasar: OpenStreetMap</span></div>
+<p class="mapcaption">Peta geografis untuk memberikan konteks spasial cakupan perencanaan tenaga kerja. Tidak menampilkan kantor, proyek, titik karyawan, lokasi operasi, atau status persetujuan.</p>
+</div>
 <p>Penggunaan GPS atau geo-tag tidak boleh menjadi pemantauan terus-menerus secara default. Pengumpulan data lokasi harus memiliki tujuan sah, pembatasan akses, masa retensi dan pemberitahuan yang jelas.</p>
 </section>
 <section class="chapter" id="ch11"><div class="head"><span class="num">11</span><h2>SOP & Operating Controls</h2></div>
@@ -174,4 +179,18 @@ body[data-theme=light] .mapbox{background:#fff}
 <script src="/eramarindo-corporation-website/assets/emap-theme-manager.js" defer></script>
 <script>
 (function(){var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();var search=document.getElementById('search');var chapters=[...document.querySelectorAll('.chapter')];var links=[...document.querySelectorAll('.toc a')];if(search){search.addEventListener('input',function(){var q=this.value.trim().toLowerCase();chapters.forEach(function(ch){ch.classList.toggle('hidden',!!q&&!ch.innerText.toLowerCase().includes(q))});links.forEach(function(a){var target=document.querySelector(a.getAttribute('href'));a.classList.toggle('hidden',!!target&&target.classList.contains('hidden'))})})}if('IntersectionObserver'in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id)})})},{rootMargin:'-18% 0px -70% 0px'});chapters.forEach(function(ch){observer.observe(ch)})}})();
-</script></body></html>
+</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ var el=document.getElementById('indonesia-map');
+ if(!el||!window.L)return;
+ var map=L.map(el,{scrollWheelZoom:false,zoomControl:true,minZoom:3,maxZoom:9,worldCopyJump:false}).setView([-2.5,118],4);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
+  subdomains:'abc',maxZoom:19
+ }).addTo(map);
+ map.setMaxBounds([[-13,90],[8,145]]);
+ setTimeout(function(){map.invalidateSize()},250);
+})();
+</script>
+</body></html>
