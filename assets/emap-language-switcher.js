@@ -158,8 +158,16 @@
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
     var nav = document.querySelector("#navLinks,.nav-links,nav");
-    if (!nav || nav.querySelector("[data-emap-coc-link]")) return;
-    var target = nav.querySelector(".nav-resource-panel") || nav.querySelector(".nav-secondary") || nav;
+    if (!nav) return;
+    var target = nav.querySelector(".nav-resource-panel") || nav.querySelector(".nav-secondary");
+    if (!target) return;
+    var existing = target.querySelector('a[href="' + ROOT + 'corporate-code-of-conduct/"]');
+    if (existing) {
+      existing.setAttribute("data-emap-coc-link", "true");
+      return;
+    }
+    var misplaced = nav.querySelector('a[href="' + ROOT + 'corporate-code-of-conduct/"]');
+    if (misplaced) misplaced.remove();
     var link = document.createElement("a");
     link.href = ROOT + "corporate-code-of-conduct/";
     link.textContent = "Code of Conduct";
