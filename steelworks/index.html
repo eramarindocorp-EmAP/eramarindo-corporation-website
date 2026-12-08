@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="ERAMARINDO STEELWORKS — perpustakaan digital rencana strategis, teknologi, investasi, kelayakan, tata kelola dan roadmap industri baja terintegrasi Indonesia.">
+<title>ERAMARINDO STEELWORKS™ | Strategic Master Library</title>
+<link rel="icon" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--line:rgba(201,169,106,.28);--copy:#c5ced9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--navy);color:#f6f3ec;font:15px/1.75 Inter,Arial,sans-serif}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:11px clamp(16px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.13em}.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.header-actions a{font-size:10px;color:var(--gold2);text-decoration:none}.theme{border:1px solid var(--gold);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;cursor:pointer}
+.hero{text-align:center;padding:70px 20px 52px;background:radial-gradient(ellipse at 50% 0%,#1b4b69,#0b2037 52%,#071426 82%);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:.24em;font-weight:800;text-transform:uppercase}.hero h1{font:500 clamp(36px,6vw,66px)/1.08 Georgia,serif;color:#f4ead5;margin:16px auto;max-width:1100px}.hero p{max-width:940px;margin:auto;color:#c8d2df;font-size:14px}
+.hero-meta{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}.hero-meta span{border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--gold2);font-size:10px;letter-spacing:.06em}
+.notice{max-width:1160px;margin:22px auto 0;padding:13px 17px;border:1px solid var(--line);background:#10243b;color:#dce4ed;font-size:12px;text-align:left}
+.reader-progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--gold);z-index:9999;transition:width .12s linear}
+.layout{max-width:1480px;margin:auto;padding:30px clamp(14px,3vw,38px) 80px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0d1e31;padding:17px}
+.sidebar h2{font:500 21px Georgia,serif;color:var(--gold2);margin:0 0 8px}.sidebar .hint{font-size:10px;color:#9eabba;margin-bottom:12px}
+.sidebar nav{display:grid;gap:2px}.sidebar a{display:block;padding:8px 9px;border-radius:4px;color:#c8d2df;text-decoration:none;font-size:10.5px;line-height:1.45;border-left:2px solid transparent}
+.sidebar a:hover,.sidebar a.active{background:rgba(201,169,106,.1);color:var(--gold2);border-left-color:var(--gold)}
+.content{min-width:0}.reader-tools{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:10px;align-items:center;padding:13px;margin-bottom:17px;border:1px solid var(--line);border-radius:8px;background:#0d1e31}
+.reader-tools input{min-width:0;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:#081729;color:#f6f3ec}
+.reader-tools button,.chapter-nav button{padding:9px 12px;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;cursor:pointer}
+.reader-tools button:hover,.chapter-nav button:hover{background:rgba(201,169,106,.13)}.reader-count{font-size:10px;color:#aeb9c7;white-space:nowrap}
+.chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:0 0 18px;flex-wrap:wrap}.chapter-nav button:disabled{opacity:.35;cursor:not-allowed}
+.chapter{scroll-margin-top:105px;margin-bottom:17px;padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#12283f,#0b1b2d)}
+.chapter .chapter-no{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.chapter h2{font:500 clamp(25px,3vw,35px)/1.2 Georgia,serif;color:var(--gold2);margin:8px 0 14px}
+.chapter h3{font:500 20px Georgia,serif;color:#f0e4c9;margin:25px 0 8px}.chapter h4{font-size:14px;color:#e5d5b1;margin:18px 0 6px}
+.chapter p,.chapter li{font-size:13px;color:#c0ccda;line-height:1.85}.chapter ul,.chapter ol{padding-left:22px;margin:8px 0 16px}.chapter li{margin:5px 0}
+.chapter table{width:100%;border-collapse:collapse;margin:15px 0 20px;font-size:12px}.chapter th{background:rgba(201,169,106,.16);color:var(--gold2);text-align:left}.chapter td,.chapter th{border:1px solid var(--line);padding:10px;vertical-align:top}
+.callout{border-left:3px solid var(--gold);padding:13px 16px;background:rgba(201,169,106,.08);margin:17px 0;color:#e2d8c4;font-size:12px}.subnote{font-size:11px!important;color:#98a8bb!important}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.kpi{padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:5px}.kpi b{display:block;font:500 22px Georgia,serif;color:var(--gold2)}.kpi span{font-size:10px;color:#aeb9c7}
+.chapter[hidden],.sidebar a[hidden]{display:none!important}
+footer{text-align:center;padding:28px 16px;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}footer strong{display:block;color:var(--gold2);letter-spacing:.13em;margin-bottom:5px}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .topbar{background:rgba(255,255,255,.97)}body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d9e6ef,#f3f6fa 80%)}body[data-theme="light"] .hero h1{color:#203a55}body[data-theme="light"] .hero p{color:#53657a}
+body[data-theme="light"] .notice{background:#fff;color:#43566e}
+body[data-theme="light"] .sidebar{background:#fff;border-color:#d6e0e9}body[data-theme="light"] .sidebar h2,body[data-theme="light"] .chapter h2{color:#263d56}
+body[data-theme="light"] .sidebar a{color:#465b73}body[data-theme="light"] .sidebar a:hover,body[data-theme="light"] .sidebar a.active{background:#edf2f7;color:#19324d}
+body[data-theme="light"] .reader-tools{background:#fff;border-color:#d6e0e9}body[data-theme="light"] .reader-tools input{background:#f7f9fb;color:#172940;border-color:#d2dce7}body[data-theme="light"] .reader-count{color:#5d6d80}
+body[data-theme="light"] .chapter{background:#fff;border-color:#d6e0e9}body[data-theme="light"] .chapter h3{color:#28415d}body[data-theme="light"] .chapter h4{color:#425b75}
+body[data-theme="light"] .chapter p,body[data-theme="light"] .chapter li{color:#4f6278}body[data-theme="light"] .chapter th{background:#edf2f7;color:#29435f}body[data-theme="light"] .chapter td,body[data-theme="light"] .chapter th{border-color:#d5dee8}
+body[data-theme="light"] .callout{background:#f7f3e9;color:#4c4b43}body[data-theme="light"] .kpi{background:#f7f9fb;border-color:#d6e0e9}body[data-theme="light"] .kpi b{color:#29435f}body[data-theme="light"] .kpi span{color:#5d6d80}
+body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme="light"] footer strong{color:#243b56}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sidebar nav{grid-template-columns:1fr}.reader-tools{grid-template-columns:1fr 1fr}.reader-tools input{grid-column:1/-1}.reader-tools .reader-count{grid-column:1/-1}.chapter{padding:19px}.chapter table{display:block;overflow-x:auto;white-space:normal}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{position:relative}.hero{padding:48px 17px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="header-actions"><a href="/eramarindo-corporation-website/">BERANDA</a><a href="/eramarindo-corporation-website/digital-library/">DIGITAL LIBRARY</a><button class="theme" id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+</header>
+<section class="hero">
+<div class="eyebrow">Strategic Industrial Development · Online Master Library</div>
+<h1>ERAMARINDO STEELWORKS™</h1>
+<p>Rencana pengembangan platform industri baja terintegrasi dan specialty steel di Indonesia, dengan sasaran kapasitas jangka panjang 15 juta ton per tahun, pembangunan bertahap, disiplin investasi, dan tata kelola berbasis bukti.</p>
+<div class="hero-meta"><span>HORIZON 2027–2045</span><span>ULTIMATE TARGET 15 MTPA</span><span>PHASED DEVELOPMENT</span><span>ONLINE READING EDITION</span></div>
+<div class="notice"><strong>EDISI BACA ONLINE.</strong> Seluruh materi ditampilkan langsung per bab pada website ini. Tidak tersedia tombol unduh, lampiran file, PDF, Word, PowerPoint, spreadsheet, atau tautan unduhan. Pemilihan 13 bahasa dan Day/Night Mode mengikuti pengaturan global website Eramarindo.</div>
+</section>
+<main class="layout">
+<div class="reader-progress" id="readerProgress" aria-hidden="true"></div>
+<aside class="sidebar">
+<h2>Daftar Isi</h2><div class="hint">Pilih judul bab untuk membaca langsung. Gunakan pencarian untuk menemukan topik.</div>
+<nav id="chapterLinks">
+<a href="#chapter-1">01 · Executive Overview</a><a href="#chapter-2">02 · Investment Thesis</a><a href="#chapter-3">03 · Market & Commercial</a><a href="#chapter-4">04 · Capacity Roadmap</a><a href="#chapter-5">05 · Product Portfolio</a><a href="#chapter-6">06 · Technology Architecture</a><a href="#chapter-7">07 · Site Selection</a><a href="#chapter-8">08 · Land & Masterplan</a><a href="#chapter-9">09 · Utilities & Infrastructure</a><a href="#chapter-10">10 · Operations & Digital</a><a href="#chapter-11">11 · Decarbonization & ESG</a><a href="#chapter-12">12 · Investment Structure</a><a href="#chapter-13">13 · Financial Framework</a><a href="#chapter-14">14 · Risk & Safeguards</a><a href="#chapter-15">15 · Development Gates</a><a href="#chapter-16">16 · 100-Day Mobilization</a><a href="#chapter-17">17 · Governance & Document Control</a><a href="#chapter-18">18 · Definitions & Disclaimers</a>
+</nav>
+</aside>
+<div class="content">
+<div class="reader-tools" role="search" aria-label="Pencarian isi master library">
+<input id="chapterSearch" type="search" placeholder="Cari bab, teknologi, kapasitas, lokasi, keuangan, risiko…" aria-label="Cari isi dokumen">
+<div style="display:flex;gap:6px"><button type="button" id="fontSmaller" aria-label="Perkecil ukuran teks">A−</button><button type="button" id="fontLarger" aria-label="Perbesar ukuran teks">A+</button></div>
+<span class="reader-count" id="readerCount" aria-live="polite">18 bab</span>
+</div>
+<div class="chapter-nav"><button type="button" id="previousChapter" disabled>← BAB SEBELUMNYA</button><button type="button" id="nextChapter">BAB BERIKUTNYA →</button></div>
+
+<section class="chapter" id="chapter-1"><div class="chapter-no">BAB 01 · EXECUTIVE OVERVIEW</div><h2>Ringkasan Eksekutif dan Mandat Pengembangan</h2>
+<p>ERAMARINDO STEELWORKS™ merupakan konsep pengembangan platform industri baja terintegrasi dan specialty steel di Indonesia. Gagasan utamanya bukan hanya membangun kapasitas produksi besar, melainkan mengembangkan kemampuan industri yang kompetitif dalam mutu, biaya produksi, produktivitas, keandalan, keselamatan, efisiensi energi, penguasaan teknologi, dan layanan pelanggan.</p>
+<p>Sasaran kapasitas jangka panjang yang digunakan dalam perencanaan awal adalah 15 juta ton crude steel per tahun. Pengembangan dirancang bertahap, dimulai dari 3 juta ton per tahun, kemudian menuju 6, 9, 12, hingga 15 juta ton per tahun. Setiap tahap harus melewati validasi pasar, kesiapan teknologi, kepastian pasokan bahan baku dan utilitas, perizinan, pendanaan, serta persetujuan investasi tersendiri.</p>
+<div class="kpi-grid"><div class="kpi"><b>15 Mtpa</b><span>Sasaran kapasitas akhir</span></div><div class="kpi"><b>3 Mtpa</b><span>Rancangan kapasitas tahap awal</span></div><div class="kpi"><b>2027–2045</b><span>Horizon pengembangan indikatif</span></div></div>
+<div class="callout"><strong>STATUS PROYEK.</strong> Materi ini adalah konsep strategis dan mandat pengembangan awal. Materi ini bukan persetujuan investasi final, bukan Bankable Feasibility Study, bukan keputusan konstruksi, dan bukan bukti bahwa pendanaan atau kontrak telah tersedia.</div>
+<h3>Tujuan utama</h3><ul><li>Membangun platform baja yang mampu melayani kebutuhan industri domestik dan peluang pasar regional yang terbukti.</li><li>Mengembangkan produk bernilai tambah, termasuk baja karbon, alloy, stainless, specialty, dan produk untuk sektor energi.</li><li>Mendorong integrasi hulu–hilir dengan pengendalian mutu, biaya, energi, keselamatan dan rantai pasok.</li><li>Menerapkan tata kelola proyek, investasi dan operasi dengan prinsip ONE GATE — ONE STANDARD — ONE COMMAND.</li></ul>
+</section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-no">BAB 02 · INVESTMENT THESIS</div><h2>Tesis Investasi dan Keunggulan Strategis</h2>
+<p>Tesis investasi harus dibuktikan melalui kombinasi permintaan yang dapat dikontrak, biaya produksi dan logistik yang kompetitif, akses bahan baku, ketersediaan energi dan air, teknologi yang sesuai dengan portofolio produk, serta kemampuan mencapai spesifikasi pelanggan. Kapasitas nominal bukan ukuran tunggal keberhasilan.</p>
+<h3>Pilar tesis</h3><table><thead><tr><th>Pilar</th><th>Nilai yang dituju</th><th>Bukti yang dibutuhkan</th></tr></thead><tbody>
+<tr><td>Market-led portfolio</td><td>Produksi mengikuti kebutuhan pelanggan dan margin yang berkelanjutan.</td><td>Studi pasar independen, segmentasi pelanggan, impor-ekspor, harga dan offtake.</td></tr>
+<tr><td>Integrated operations</td><td>Efisiensi proses, yield, energi, logistik dan pengendalian mutu.</td><td>Mass balance, energy balance, layout, vendor guarantees dan benchmark.</td></tr>
+<tr><td>Specialty capability</td><td>Produk bernilai tambah dengan persyaratan teknis yang lebih tinggi.</td><td>Rencana sertifikasi, laboratorium, uji produk dan persetujuan pelanggan.</td></tr>
+<tr><td>Capital discipline</td><td>Investasi bertahap sesuai kesiapan dan daya serap pasar.</td><td>Stage-gate approval, model keuangan teruji dan downside case.</td></tr>
+<tr><td>Responsible industry</td><td>Keselamatan, lingkungan, sosial dan emisi yang terukur.</td><td>AMDAL, baseline, rencana pengelolaan dan assurance independen.</td></tr>
+</tbody></table>
+<div class="callout">Keunggulan terhadap produsen lain harus dinilai melalui total delivered cost, konsistensi mutu, lead time, tingkat utilisasi, produktivitas, biaya energi, reliabilitas aset, dan rekam jejak layanan—bukan melalui klaim “lebih besar” semata.</div>
+</section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-no">BAB 03 · MARKET & COMMERCIAL</div><h2>Analisis Pasar, Pelanggan dan Strategi Komersial</h2>
+<p>Pasar potensial yang perlu diuji meliputi konstruksi dan infrastruktur, manufaktur, otomotif dan transportasi, mesin dan peralatan, galangan kapal, energi, pipa, fabrikasi, serta industri hilir. Daftar sektor ini merupakan ruang lingkup studi, bukan bukti permintaan yang telah diamankan.</p>
+<h3>Ruang lingkup studi pasar</h3><ul><li>Permintaan historis dan proyeksi per jenis produk, spesifikasi, wilayah dan industri pengguna.</li><li>Impor, ekspor, produksi domestik, kapasitas pesaing, utilisasi, harga dan struktur biaya landed.</li><li>Persyaratan standar nasional dan internasional, sertifikasi, audit pemasok dan product qualification.</li><li>Analisis pelanggan utama, kebutuhan kontrak, volume minimum, jadwal pengiriman, toleransi mutu dan syarat pembayaran.</li><li>Analisis perdagangan, tarif, aturan asal barang, tindakan pengamanan perdagangan dan persyaratan karbon di pasar tujuan.</li></ul>
+<h3>Strategi komersial</h3><p>Tim komersial membangun daftar pelanggan prioritas, melakukan technical engagement, mengembangkan sampel dan uji produk, memperoleh persetujuan teknis, lalu membangun kontrak pasokan sesuai kapasitas yang benar-benar siap. Penjualan ekspor hanya dimasukkan ke model dasar jika daya saing, akses pasar, kepatuhan dan logistik telah dibuktikan.</p>
+<div class="callout">Gerbang komersial setiap tahap adalah bukti permintaan yang kredibel, rencana kualifikasi pelanggan, struktur harga dan offtake yang selaras dengan jadwal kapasitas baru.</div>
+</section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-no">BAB 04 · CAPACITY ROADMAP</div><h2>Roadmap Kapasitas 3 hingga 15 Juta Ton per Tahun</h2>
+<table><thead><tr><th>Tahap</th><th>Kapasitas kumulatif target</th><th>Fokus pengembangan</th><th>Jendela indikatif</th></tr></thead><tbody>
+<tr><td>I</td><td>3 Mtpa</td><td>Platform operasi awal, validasi proses, produk dan pelanggan.</td><td>2027–2031*</td></tr><tr><td>II</td><td>6 Mtpa</td><td>Skala proses yang terbukti dan peningkatan utilisasi.</td><td>2031–2035*</td></tr><tr><td>III</td><td>9 Mtpa</td><td>Perluasan portofolio dan kemampuan finishing.</td><td>2035–2038*</td></tr><tr><td>IV</td><td>12 Mtpa</td><td>Penambahan kapasitas berdasarkan kontrak dan daya serap.</td><td>2038–2041*</td></tr><tr><td>V</td><td>15 Mtpa</td><td>Konfigurasi sasaran akhir dan optimisasi operasi.</td><td>2041–2045*</td></tr>
+</tbody></table>
+<p class="subnote">*Jendela waktu hanya ilustrasi perencanaan. Jadwal dapat berubah mengikuti studi kelayakan, lokasi, perizinan, kontrak, pembiayaan dan kondisi pasar.</p>
+<h3>Prinsip ekspansi</h3><ol><li>Pastikan tahap sebelumnya mencapai stabilitas operasi, mutu dan keselamatan.</li><li>Buktikan kebutuhan kapasitas tambahan melalui pelanggan dan analisis pasar independen.</li><li>Pastikan utilitas, bahan baku, pelabuhan dan infrastruktur mampu mendukung beban baru.</li><li>Perbarui model keuangan, risiko, pendanaan dan sensitivitas sebelum persetujuan tahap berikutnya.</li></ol>
+</section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-no">BAB 05 · PRODUCT PORTFOLIO</div><h2>Arsitektur Produk dan Alokasi Portofolio Awal</h2>
+<table><thead><tr><th>Keluarga produk</th><th>Alokasi indikatif</th><th>Contoh cakupan</th></tr></thead><tbody>
+<tr><td>Flat carbon steel</td><td>5,0 Mtpa</td><td>Hot rolled, cold rolled dan coated products.</td></tr><tr><td>Long & structural steel</td><td>3,0 Mtpa</td><td>Rebar, wire rod, sections dan structural grades.</td></tr><tr><td>Specialty & alloy steel</td><td>2,5 Mtpa</td><td>Engineering steel, wear-resistant, high-strength dan alloy grades.</td></tr><tr><td>Stainless steel</td><td>2,0 Mtpa</td><td>Selected stainless flat dan long products.</td></tr><tr><td>Energy & pipeline steel</td><td>2,5 Mtpa</td><td>Line pipe, plate dan grade untuk sektor energi.</td></tr><tr><th>Total envelope awal</th><th>15,0 Mtpa</th><th>Harus direkonsiliasi dengan kapasitas proses dan rolling.</th></tr>
+</tbody></table>
+<div class="callout"><strong>CATATAN PENTING:</strong> Energy & pipeline steel adalah keluarga produk berdasarkan penggunaan akhir, bukan selalu jalur metalurgi terpisah. Produk tersebut dapat berada di dalam kapasitas flat, plate, carbon atau alloy. Model kapasitas akhir wajib menghilangkan potensi penghitungan ganda.</div>
+<p>Untuk perencanaan jalur metalurgi tingkat awal, pembagian yang perlu diuji adalah sekitar 13 Mtpa baja karbon dan alloy serta 2 Mtpa stainless. Pembagian ini masih merupakan skenario konseptual, bukan desain proses yang telah disetujui.</p>
+</section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-no">BAB 06 · TECHNOLOGY ARCHITECTURE</div><h2>Arsitektur Teknologi dan Proses Produksi</h2>
+<h3>Carbon dan alloy steel</h3><p>Opsi awal yang perlu dievaluasi adalah DRI–EAF dengan campuran scrap dan bahan paduan sesuai kebutuhan grade. Rangkaian proses dapat mencakup secondary metallurgy, continuous casting, rolling, heat treatment, finishing, inspeksi dan pengujian. Pemilihan rute bergantung pada mutu bijih/pellet, harga gas atau reduktan, listrik, scrap availability, kualitas produk dan biaya siklus hidup.</p>
+<h3>Stainless steel</h3><p>Stainless memerlukan konfigurasi peleburan dan pemurnian tersendiri sesuai grade, termasuk evaluasi EAF dan proses refining seperti AOD/VOD jika relevan. Ketersediaan nickel, chromium, molybdenum dan bahan paduan lain harus diuji dari sisi mutu, asal, harga, risiko pasokan dan persyaratan perdagangan.</p>
+<h3>Finishing dan quality assurance</h3><ul><li>Continuous casting untuk slab, bloom atau billet sesuai portofolio.</li><li>Plate mill, hot strip mill, long-product mill, cold rolling dan coating sesuai kebutuhan produk.</li><li>Heat treatment, pickling, surface treatment, cutting dan finishing.</li><li>Laboratorium kimia, mekanik, metalografi, NDT, traceability dan sistem sertifikasi.</li></ul>
+<div class="callout">Istilah hydrogen-ready adalah opsi desain masa depan, bukan jaminan bahwa produk telah rendah karbon. Kinerja aktual bergantung pada sumber listrik, bahan reduktan, feedstock, konfigurasi proses dan utilisasi.</div>
+</section>
+
+<section class="chapter" id="chapter-7"><div class="chapter-no">BAB 07 · SITE SELECTION</div><h2>Studi Perbandingan Lokasi Nasional</h2>
+<p>Lokasi pabrik belum ditetapkan. Empat wilayah berikut hanya merupakan kandidat awal untuk disaring, bukan lokasi yang telah dipilih, dikuasai atau memperoleh persetujuan perizinan.</p>
+<table><thead><tr><th>Kandidat wilayah</th><th>Potensi yang perlu diuji</th><th>Isu validasi kritis</th></tr></thead><tbody>
+<tr><td>Tanah Kuning–Mangkupadi, Kalimantan Utara</td><td>Skala pengembangan industri, pelabuhan dan akses kawasan.</td><td>Pasokan listrik, air, konektivitas, status lahan, dampak ekologis dan sosial.</td></tr>
+<tr><td>Cilegon, Banten</td><td>Ekosistem industri dan kedekatan pasar Jawa.</td><td>Ketersediaan lahan, kepadatan, utilitas, logistik dan ruang ekspansi.</td></tr>
+<tr><td>Morowali, Sulawesi Tengah</td><td>Klaster industri dan ekosistem material.</td><td>Ketahanan utilitas, akses pasar, lingkungan, pelabuhan dan dampak kumulatif.</td></tr>
+<tr><td>Balikpapan–Penajam, Kalimantan Timur</td><td>Infrastruktur regional dan akses pasar Kalimantan.</td><td>Kesesuaian lahan, kedalaman pelabuhan, air, energi, geoteknik dan perizinan.</td></tr>
+</tbody></table>
+<h3>Metode penilaian</h3><p>Gunakan scorecard berbobot yang ditetapkan sebelum proses penilaian, didukung data yang dapat diverifikasi dan penelaahan independen. Kriteria mencakup pelabuhan/marine engineering, daya dan keandalan listrik, lahan dan hak atas tanah, bahan baku, air, pasar/logistik, lingkungan dan sosial, bencana/iklim, pajak serta kepastian hukum.</p>
+</section>
+
+<section class="chapter" id="chapter-8"><div class="chapter-no">BAB 08 · LAND & MASTERPLAN</div><h2>Konsep Penggunaan Lahan dan Masterplan Kawasan</h2>
+<p>Rentang kebutuhan lahan awal yang digunakan untuk screening adalah 1.500–2.500 hektare. Skenario tengah 2.000 hektare dipakai untuk menyusun konsep awal tata letak, bukan sebagai luas final atau bukti ketersediaan lahan.</p>
+<table><thead><tr><th>Fungsi</th><th>Alokasi konseptual</th></tr></thead><tbody>
+<tr><td>Ironmaking dan steelmaking</td><td>460 ha</td></tr><tr><td>Rolling dan finishing</td><td>470 ha</td></tr><tr><td>Pelabuhan, logistik dan storage</td><td>280 ha</td></tr><tr><td>Utilitas, air dan lingkungan</td><td>100 ha</td></tr><tr><td>R&D, administrasi dan layanan</td><td>70 ha</td></tr><tr><td>Gudang dan fasilitas pendukung</td><td>100 ha</td></tr><tr><td>Ekspansi dan green buffer</td><td>520 ha</td></tr><tr><th>Total skenario</th><th>2.000 ha</th></tr>
+</tbody></table>
+<p>Rencana final memerlukan survei topografi, geoteknik, hidrologi, banjir, gempa, ekologi, akses jalan/rel, kebutuhan buffer, jalur pipa, koridor listrik, keselamatan proses dan konsultasi pemangku kepentingan.</p>
+</section>
+
+<section class="chapter" id="chapter-9"><div class="chapter-no">BAB 09 · UTILITIES & INFRASTRUCTURE</div><h2>Kebutuhan Utilitas dan Infrastruktur Pendukung</h2>
+<h3>Energi listrik</h3><p>Asumsi screening awal intensitas listrik adalah 0,45–0,65 MWh per ton crude steel. Pada kapasitas 15 Mtpa, angka ini setara 6,75–9,75 TWh per tahun atau beban rata-rata ekuivalen sekitar 770–1.110 MW. Angka ini bukan desain kelistrikan dan harus divalidasi melalui load list, peak demand, diversity factor, route-specific energy balance dan filosofi redundansi.</p>
+<h3>Utilitas lain</h3><ul><li>Air baku, pengolahan, sirkulasi ulang, cooling water, air limbah dan discharge.</li><li>Gas alam, oksigen, nitrogen, argon, udara tekan dan bahan bakar pendukung.</li><li>Potensi pasokan hidrogen, penyimpanan dan infrastruktur masa depan.</li><li>Pelabuhan, draft kapal, dermaga, stockyard, conveyor, jalan, rel dan fasilitas bongkar muat.</li><li>Telekomunikasi, sistem keselamatan, pemadam kebakaran, emergency response dan fasilitas medis.</li></ul>
+<div class="callout">Perjanjian pasokan utilitas yang andal dan kompetitif merupakan salah satu prasyarat utama kelayakan proyek. Tidak ada pasokan listrik, gas, air atau kapasitas pelabuhan yang dianggap telah diamankan pada tahap ini.</div>
+</section>
+
+<section class="chapter" id="chapter-10"><div class="chapter-no">BAB 10 · OPERATIONS & DIGITAL</div><h2>Model Operasi, Produktivitas dan Sistem Digital</h2>
+<p>Rantai operasi dirancang dari pengadaan bahan baku hingga produk yang lolos inspeksi dan diterima pelanggan. Setiap tahap memerlukan standar operasi, kendali proses, pengukuran kinerja dan akuntabilitas yang jelas.</p>
+<table><thead><tr><th>Rantai proses</th><th>Kontrol utama</th></tr></thead><tbody>
+<tr><td>Feedstock dan bahan paduan</td><td>Supplier qualification, assay, inventory, traceability dan kontrak pasokan.</td></tr><tr><td>Ironmaking dan steelmaking</td><td>Process control, yield, energy, chemistry, safety dan emissions monitoring.</td></tr><tr><td>Casting dan rolling</td><td>Dimensi, temperatur, surface quality, throughput dan defect control.</td></tr><tr><td>Finishing dan testing</td><td>Heat treatment, NDT, laboratory testing, certification dan release authority.</td></tr><tr><td>Warehouse dan delivery</td><td>Product traceability, inventory accuracy, dispatch, OTIF dan customer feedback.</td></tr></tbody></table>
+<h3>Digital operating backbone</h3><ul><li>Integrated planning, ERP, MES, maintenance management dan supply-chain visibility.</li><li>Energy management, process historian, quality data dan real-time production monitoring.</li><li>Cybersecurity IT/OT, access control, network segmentation, backup dan incident response.</li><li>Audit trail, maker-checker, approval matrix dan dashboard kinerja untuk manajemen.</li></ul>
+</section>
+
+<section class="chapter" id="chapter-11"><div class="chapter-no">BAB 11 · DECARBONIZATION & ESG</div><h2>Dekarbonisasi, Lingkungan, Sosial dan Keselamatan</h2>
+<p>Agenda dekarbonisasi harus dibangun dari baseline yang terukur. Penggunaan EAF atau DRI tidak otomatis menjadikan baja rendah karbon. Faktor penting mencakup sumber listrik, bahan reduktan, bahan baku, scrap mix, efisiensi energi, yield, transportasi dan utilisasi aset.</p>
+<h3>Program yang perlu diuji</h3><ul><li>Evaluasi listrik rendah karbon, renewable PPA, firming, storage dan keandalan sistem.</li><li>Optimisasi bahan baku, scrap, DRI, efisiensi termal dan pemulihan energi.</li><li>Hydrogen readiness dan opsi transisi reduktan melalui analisis teknis-ekonomi.</li><li>Pengukuran emisi per produk, metodologi MRV, audit data dan assurance pihak ketiga.</li><li>Pengelolaan air, limbah padat, slag, debu, emisi udara, kebisingan dan biodiversitas.</li><li>Keselamatan kerja, process safety, emergency preparedness, kesehatan masyarakat dan konsultasi bermakna.</li></ul>
+<div class="callout">Tidak ada target intensitas emisi atau klaim sertifikasi yang ditetapkan dalam edisi ini. Target hanya ditentukan setelah baseline, rute proses dan metodologi pengukuran diverifikasi.</div>
+</section>
+
+<section class="chapter" id="chapter-12"><div class="chapter-no">BAB 12 · INVESTMENT STRUCTURE</div><h2>Struktur Investasi, Holding dan Project SPV</h2>
+<p>Struktur yang diusulkan adalah project holding dengan perusahaan proyek (SPV) yang memisahkan aset, risiko, kontrak dan arus kas. Bentuk hukum, pemegang saham, perizinan dan implikasi pajak harus dikaji oleh penasihat hukum dan pajak independen.</p>
+<table><thead><tr><th>Entitas usulan</th><th>Ruang lingkup aset/kegiatan</th></tr></thead><tbody>
+<tr><td>Project Holding</td><td>Strategi, alokasi modal, governance, risk oversight dan konsolidasi.</td></tr><tr><td>DRI / Ironmaking SPV</td><td>Fasilitas reduksi besi dan pengolahan bahan baku jika rute dipilih.</td></tr><tr><td>Carbon Steel SPV</td><td>Peleburan, casting dan produk baja karbon/alloy.</td></tr><tr><td>Stainless Steel SPV</td><td>Fasilitas stainless, refining dan finishing khusus.</td></tr><tr><td>Port & Utilities SPV</td><td>Infrastruktur pelabuhan dan utilitas sesuai model pembiayaan.</td></tr><tr><td>Logistics / Services SPV</td><td>Logistik, gudang, layanan bersama dan fasilitas pendukung.</td></tr></tbody></table>
+<h3>Sumber modal potensial</h3><p>Ekuitas sponsor, ekuitas mitra industri yang telah diverifikasi, project finance, export credit agencies, equipment finance, investor infrastruktur dan pembiayaan hijau yang memenuhi syarat. Tidak ada proporsi kepemilikan, komitmen modal atau mandat pembiayaan yang dinyatakan telah disepakati.</p>
+<div class="callout"><strong>Uji tuntas FDI.</strong> Identitas hukum, beneficial ownership, sumber dana, mandat investasi, kapasitas pendanaan, persetujuan internal dan komitmen yang mengikat harus diverifikasi sebelum FDI ditampilkan sebagai investor yang telah berkomitmen.</div>
+</section>
+
+<section class="chapter" id="chapter-13"><div class="chapter-no">BAB 13 · FINANCIAL FRAMEWORK</div><h2>Kerangka Model Keuangan dan Kelayakan Investasi</h2>
+<p>Model keuangan harus menghubungkan kapasitas, utilisasi, yield, harga jual, product mix, bahan baku, energi, tenaga kerja, logistik, maintenance, pajak, CAPEX, modal kerja, pembiayaan, bunga dan jadwal konstruksi dalam satu model terintegrasi.</p>
+<h3>Analisis yang wajib disiapkan</h3><ul><li>CAPEX per paket proses, utilitas, pelabuhan, lahan, infrastruktur, owner's cost, contingency dan escalation.</li><li>OPEX tetap dan variabel, konsumsi bahan baku, energi, yield, scrap, alloy dan biaya logistik.</li><li>Proyeksi laba-rugi, neraca, arus kas, working capital dan cash waterfall.</li><li>NPV, project IRR, equity IRR, payback, break-even dan sensitivitas.</li><li>Debt schedule, tenor, grace period, interest, covenant, DSCR dan debt sculpting.</li><li>Stress test harga baja, bahan baku, energi, kurs, bunga, keterlambatan dan utilisasi.</li></ul>
+<div class="callout"><strong>PERINGATAN MODEL.</strong> Angka USD 18 miliar yang pernah digunakan adalah placeholder screening, bukan estimasi CAPEX tervalidasi. Harga, biaya, leverage, tingkat bunga, pajak, WACC dan hasil Monte Carlo pada workbook awal juga merupakan asumsi ilustratif. Seluruhnya harus diganti dengan data vendor, studi lokasi, pasar, pajak dan pembiayaan sebelum digunakan untuk keputusan investasi atau kredit.</div>
+<p>Financial model final harus dapat diaudit, memiliki sumber setiap asumsi, kontrol versi, formula yang transparan, rekonsiliasi kapasitas dan sensitivitas risiko yang relevan. Monte Carlo perlu menggunakan distribusi dan korelasi yang dapat dipertanggungjawabkan.</p>
+</section>
+
+<section class="chapter" id="chapter-14"><div class="chapter-no">BAB 14 · RISK & SAFEGUARDS</div><h2>Register Risiko Utama dan Perlindungan Proyek</h2>
+<table><thead><tr><th>Risiko</th><th>Kontrol dan mitigasi yang direncanakan</th></tr></thead><tbody>
+<tr><td>Permintaan dan siklus harga</td><td>Pembangunan bertahap, segmentasi produk, offtake, downside case dan disiplin inventory.</td></tr><tr><td>Bahan baku dan kualitas</td><td>Multi-sourcing, assay, supplier audit, buffer stock dan strategi kontrak.</td></tr><tr><td>Energi, gas dan air</td><td>Studi utilitas independen, opsi pasokan, redundansi dan perjanjian layanan.</td></tr><tr><td>Teknologi dan konstruksi</td><td>FEED, vendor guarantees, EPC interface management, contingency dan independent engineer.</td></tr><tr><td>Lingkungan dan sosial</td><td>Baseline, AMDAL, konsultasi bermakna, grievance mechanism dan monitoring.</td></tr><tr><td>FX, bunga dan komoditas</td><td>Stress testing, natural hedge, hedging policy dan covenant headroom.</td></tr><tr><td>Cyber dan operasi</td><td>IT/OT security, backup, access control, incident response dan business continuity.</td></tr></tbody></table>
+<h3>Stop conditions</h3><p>Proyek harus ditunda, didesain ulang atau dihentikan apabila pasar tidak memadai, biaya utilitas tidak kompetitif, pasokan bahan baku tidak dapat diamankan, dampak lingkungan/sosial tidak dapat dimitigasi, perizinan tidak layak, atau arus kas tidak mendukung struktur pembiayaan yang sehat.</p>
+</section>
+
+<section class="chapter" id="chapter-15"><div class="chapter-no">BAB 15 · DEVELOPMENT GATES</div><h2>Gerbang Pengembangan Menuju Bankable Feasibility</h2>
+<table><thead><tr><th>Gerbang</th><th>Persyaratan bukti minimum</th><th>Keputusan</th></tr></thead><tbody>
+<tr><td>G1 · Strategic</td><td>Studi pasar independen, product mix, mandat sponsor dan governance.</td><td>Lanjutkan screening atau revisi tesis.</td></tr><tr><td>G2 · Site</td><td>Hak dan penguasaan lahan, geoteknik, marine, utilitas, baseline lingkungan dan sosial.</td><td>Pilih shortlist lokasi atau hentikan kandidat.</td></tr><tr><td>G3 · Technical</td><td>Rute proses, mass/energy balance, FEED, vendor guarantee dan independent engineer.</td><td>Setujui basis desain atau lakukan optimisasi.</td></tr><tr><td>G4 · Commercial</td><td>Pasokan bahan baku/utilitas, pelanggan terkualifikasi dan struktur offtake.</td><td>Validasi keekonomian komersial.</td></tr><tr><td>G5 · Financial & Legal</td><td>Model audit, perizinan, legal/tax due diligence dan komitmen pendanaan.</td><td>Keputusan final investment dan financial close.</td></tr></tbody></table>
+<p>Bankable Feasibility Study harus menggabungkan studi pasar, pemilihan lokasi, desain proses, FEED, jadwal proyek, estimasi CAPEX/OPEX dengan tingkat akurasi yang sesuai, AMDAL dan rencana sosial, kontrak utama, model keuangan, legal opinion serta laporan independent engineer. Persyaratan lender dapat berbeda menurut struktur proyek.</p>
+<div class="callout">Tidak ada perpindahan otomatis dari satu gerbang ke gerbang berikutnya. Setiap tahap memerlukan bukti, persetujuan dan anggaran tersendiri.</div>
+</section>
+
+<section class="chapter" id="chapter-16"><div class="chapter-no">BAB 16 · 100-DAY MOBILIZATION</div><h2>Rencana Mobilisasi 100 Hari Pertama</h2>
+<table><thead><tr><th>Workstream</th><th>Prioritas kerja</th><th>Output yang ditargetkan</th></tr></thead><tbody>
+<tr><td>Project Management Office</td><td>Mandat, organisasi, RACI, approval matrix, data room dan decision log.</td><td>Project Development Charter dan integrated workplan.</td></tr><tr><td>Market & Commercial</td><td>Mandat studi pasar, segmentasi produk dan pemetaan pelanggan.</td><td>Market study scope dan preliminary demand map.</td></tr><tr><td>Site & Infrastructure</td><td>Longlist lokasi, data lahan, pelabuhan, listrik, gas, air dan logistik.</td><td>National site-screening scorecard.</td></tr><tr><td>Technology</td><td>RFI kepada penyedia teknologi dan konsultan proses yang memenuhi syarat.</td><td>Technology options register dan budgetary inputs.</td></tr><tr><td>Legal, ESG & FDI verification</td><td>Legal identity, beneficial ownership, source of funds, perizinan dan baseline safeguards.</td><td>Due diligence register dan compliance gap assessment.</td></tr><tr><td>Finance</td><td>Rebuild model, sumber asumsi, struktur pendanaan dan downside scenarios.</td><td>Financial model development plan dan data requirements.</td></tr></tbody></table>
+<p class="subnote">100 hari merupakan jendela mobilisasi yang diusulkan, bukan janji bahwa seluruh studi kelayakan atau izin dapat diselesaikan dalam periode tersebut.</p>
+</section>
+
+<section class="chapter" id="chapter-17"><div class="chapter-no">BAB 17 · GOVERNANCE & DOCUMENT CONTROL</div><h2>Tata Kelola, Akuntabilitas dan Pengendalian Dokumen</h2>
+<p>Kerangka tata kelola proyek menggunakan prinsip ONE GATE — ONE STANDARD — ONE COMMAND. Setiap keputusan harus memiliki pemilik keputusan, kewenangan, bukti pendukung, batas anggaran, catatan risiko dan jejak audit.</p>
+<h3>Struktur kendali</h3><ul><li>Project Sponsor: mandat strategis dan persetujuan investasi sesuai kewenangan.</li><li>Project Steering Committee: arah strategis, eskalasi dan persetujuan gerbang.</li><li>Project Management Office: integrasi jadwal, biaya, risiko, dokumen dan pelaporan.</li><li>Technical Authority: keselamatan desain, integritas proses, mutu dan persetujuan teknis.</li><li>Finance & Investment Control: model, CAPEX, cashflow, procurement control dan covenant.</li><li>Legal, Compliance, ESG & HSE: kepatuhan, perizinan, safeguards dan assurance.</li><li>Independent reviewers: validasi pasar, teknik, lingkungan, biaya dan kelayakan.</li></ul>
+<h3>Document control</h3><p>Setiap dokumen memiliki kode, judul, pemilik, versi, tanggal, status, klasifikasi, reviewer, approver dan riwayat perubahan. Website ini adalah edisi publik untuk membaca materi strategis. Informasi rahasia, data pribadi, penawaran vendor, kontrak, data bank, dan dokumen due diligence terbatas tidak boleh dipublikasikan dalam repositori website publik.</p>
+</section>
+
+<section class="chapter" id="chapter-18"><div class="chapter-no">BAB 18 · DEFINITIONS & DISCLAIMERS</div><h2>Definisi, Batasan dan Pernyataan Kehati-hatian</h2>
+<table><thead><tr><th>Istilah</th><th>Definisi kerja</th></tr></thead><tbody>
+<tr><td>Mtpa</td><td>Million tonnes per annum atau juta ton per tahun.</td></tr><tr><td>Crude steel capacity</td><td>Kapasitas produksi baja mentah sebelum proses finishing hilir.</td></tr><tr><td>DRI</td><td>Direct Reduced Iron, besi hasil reduksi langsung.</td></tr><tr><td>EAF</td><td>Electric Arc Furnace, tanur busur listrik.</td></tr><tr><td>FEED</td><td>Front-End Engineering Design, pengembangan desain rekayasa sebelum EPC.</td></tr><tr><td>BFS</td><td>Bankable Feasibility Study, studi kelayakan untuk mendukung keputusan investasi dan pembiayaan.</td></tr><tr><td>SPV</td><td>Special Purpose Vehicle, entitas proyek dengan tujuan dan aset/kontrak tertentu.</td></tr><tr><td>DSCR</td><td>Debt Service Coverage Ratio, rasio arus kas yang tersedia terhadap kewajiban pembayaran utang.</td></tr></tbody></table>
+<h3>Pernyataan penting</h3><ul><li>Seluruh angka kapasitas, luas lahan, intensitas energi dan jadwal dalam dokumen ini adalah asumsi perencanaan awal kecuali dinyatakan telah diverifikasi secara independen.</li><li>Lokasi pabrik belum dipilih dan belum ada pernyataan bahwa hak atas tanah, izin, utilitas, kontrak pasokan atau offtake telah diperoleh.</li><li>Identitas dan komitmen pendanaan FDI belum diverifikasi dalam dokumen ini.</li><li>Angka CAPEX, OPEX, NPV, IRR, DSCR dan hasil simulasi keuangan tidak boleh diperlakukan sebagai proyeksi tervalidasi.</li><li>Dokumen ini bukan penawaran sekuritas, komitmen pendanaan, rekomendasi investasi, atau persetujuan pembangunan.</li><li>Keputusan investasi memerlukan penasihat profesional, studi independen, persetujuan korporasi dan pemenuhan seluruh ketentuan hukum yang berlaku.</li></ul>
+<div class="callout"><strong>ERAMARINDO STEELWORKS™</strong><br>Build with evidence. Scale with discipline. Compete on quality, reliability and delivered cost.</div>
+</section>
+<div class="chapter-nav"><button type="button" id="previousChapterBottom">← BAB SEBELUMNYA</button><button type="button" id="nextChapterBottom">KEMBALI KE ATAS ↑</button></div>
+</div>
+</main>
+<footer><strong>ERAMARINDO CORPORATION</strong>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND<br>ERAMARINDO STEELWORKS™ · ONLINE READING EDITION · NO DOCUMENT DOWNLOADS</footer>
+<script>
+(function(){
+ const chapters=[...document.querySelectorAll('.chapter')],links=[...document.querySelectorAll('#chapterLinks a')];
+ const search=document.getElementById('chapterSearch'),count=document.getElementById('readerCount'),progress=document.getElementById('readerProgress');
+ const prev=document.getElementById('previousChapter'),next=document.getElementById('nextChapter');
+ let active=0,fontSize=13;
+ function visible(){return chapters.filter(c=>!c.hidden)}
+ function setActive(i){active=Math.max(0,Math.min(chapters.length-1,i));prev.disabled=active===0;next.disabled=active===chapters.length-1;
+  const b1=document.getElementById('previousChapterBottom'),b2=document.getElementById('nextChapterBottom');if(b1)b1.disabled=active===0;
+  links.forEach((a,j)=>a.classList.toggle('active',j===active));
+ }
+ function go(i){setActive(i);chapters[active].scrollIntoView({behavior:'smooth',block:'start'});}
+ prev.addEventListener('click',()=>go(active-1));next.addEventListener('click',()=>go(active+1));
+ document.getElementById('previousChapterBottom').addEventListener('click',()=>go(active-1));
+ document.getElementById('nextChapterBottom').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ links.forEach((a,i)=>a.addEventListener('click',()=>setActive(i)));
+ function filter(){const q=search.value.toLocaleLowerCase().trim();let n=0;chapters.forEach((c,i)=>{const ok=!q||c.innerText.toLocaleLowerCase().includes(q);c.hidden=!ok;links[i].hidden=!ok;if(ok)n++;});count.textContent=n+' dari '+chapters.length+' bab';}
+ search.addEventListener('input',filter);
+ document.getElementById('fontSmaller').addEventListener('click',()=>{fontSize=Math.max(11,fontSize-1);document.querySelectorAll('.chapter p,.chapter li').forEach(e=>e.style.fontSize=fontSize+'px')});
+ document.getElementById('fontLarger').addEventListener('click',()=>{fontSize=Math.min(19,fontSize+1);document.querySelectorAll('.chapter p,.chapter li').forEach(e=>e.style.fontSize=fontSize+'px')});
+ function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max*100):0)+'%';}
+ window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();setActive(0);filter();
+ const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const i=chapters.indexOf(e.target);if(i>=0)setActive(i);}})},{rootMargin:'-18% 0px -68% 0px'});
+ chapters.forEach(c=>observer.observe(c));
+})();
+</script>
+</body>
+</html>
