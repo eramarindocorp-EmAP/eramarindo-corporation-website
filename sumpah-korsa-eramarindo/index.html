@@ -26,6 +26,41 @@ table{width:100%;border-collapse:collapse;min-width:700px;background:#0c1d31}th,
 .callout{margin-top:25px;padding:22px;border-left:3px solid var(--gold);background:#10243b;color:#d8e0e9}.poster{width:100%;max-height:700px;object-fit:contain;background:#f5eddb;border:1px solid var(--line);border-radius:8px;margin-top:24px}.footer{padding:30px 0;color:#9eacbd;border-top:1px solid var(--line);font-size:12px}
 body[data-theme="light"]{background:#f4f6f8;color:#17263b}body[data-theme="light"] header{background:#f8fafced}body[data-theme="light"] .hero:before{background:linear-gradient(90deg,#071426e8,#071426a8 55%,#07142635),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=85') center/cover}body[data-theme="light"] .lead{color:#53647a}body[data-theme="light"] .pillar,body[data-theme="light"] .oath,body[data-theme="light"] .map-box,body[data-theme="light"] .callout{background:#fff;color:#253950;border-color:#d6c49b}body[data-theme="light"] .pillar p,body[data-theme="light"] .oath li,body[data-theme="light"] td,body[data-theme="light"] .bar-row{color:#43566c}body[data-theme="light"] table{background:#fff}body[data-theme="light"] th{background:#e9dfca;color:#46371d}body[data-theme="light"] .track{background:#dce4eb}body[data-theme="light"] .map-box small{color:#52657a}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.head{padding:12px 0;align-items:flex-start;flex-direction:column}.head nav{gap:8px 12px;justify-content:flex-start;white-space:normal}.hero{padding:75px 0}.grid{grid-template-columns:1fr}.map{grid-template-columns:1fr}.map-arrow{transform:rotate(90deg);text-align:center}.oath{padding:22px}.bar-row{grid-template-columns:115px 1fr 35px;font-size:11px}#poster{padding-top:56px}.poster{margin-top:24px}}
+
+/* FINAL LAYOUT REPAIR — header wrapping, anchor clearance and poster sizing */
+html{scroll-padding-top:132px}
+header{min-height:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;padding-top:9px;padding-bottom:9px}
+.head nav{flex:1 1 100%;width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;padding:7px 0 2px;border-top:1px solid rgba(201,169,106,.16)}
+.head nav a{display:inline-flex;align-items:center;min-height:30px;padding:4px 3px;white-space:nowrap}
+#filosofi,#pilar,#ikrar,#tata,#implementasi,#poster{scroll-margin-top:132px}
+#poster{padding-top:48px}
+#poster .wrap{max-width:1120px}
+.poster{display:block;width:min(100%,920px);height:auto;max-height:none;object-fit:contain;margin:28px auto 0;background:#071426;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 55px rgba(0,0,0,.24)}
+#emap-language-control{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-inline:8px}
+#emap-language-switcher select{max-width:150px}
+#emap-theme-toggle{flex:0 0 auto}
+@media(min-width:761px){
+  .head nav{justify-content:flex-end}
+  .head nav a{font-size:12px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:155px}
+  .head{align-items:flex-start;gap:8px}
+  .head nav{justify-content:flex-start;gap:5px 13px}
+  .head nav a{font-size:11px;white-space:normal}
+  #filosofi,#pilar,#ikrar,#tata,#implementasi,#poster{scroll-margin-top:155px}
+  #poster{padding-top:38px}
+  .poster{width:100%;margin-top:22px}
+}
+@media(max-width:420px){
+  .wrap{width:min(100% - 28px,1160px)}
+  .brand{font-size:10px;letter-spacing:.1em}
+  .brand img{width:40px;height:40px}
+  .head nav{gap:4px 10px}
+  .head nav a{font-size:10px}
+}
+
 </style>
 </head>
 <body>
