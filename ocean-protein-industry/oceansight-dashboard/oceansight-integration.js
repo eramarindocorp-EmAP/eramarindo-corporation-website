@@ -4,6 +4,7 @@
  const prefix=String(cfg.apiPrefix||"/api/v1/oceansight").replace(/\/$/,"");
  const base=String(cfg.apiBaseUrl||"").replace(/\/$/,"");
  const timeout=Number(cfg.requestTimeoutMs)||10000;
+ let sessionAuthorized=false;
  const $=id=>document.getElementById(id);
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  const status=(label,kind)=>{const el=$("integrationStatus");if(el){el.textContent=label;el.dataset.state=kind||"neutral"}};
@@ -59,6 +60,7 @@
    const session=await request("/session");
    if(!session.authenticated){renderSession(session);status("LOGIN DIPERLUKAN","warning");set("integrationMessage","Sesi tidak aktif. Autentikasi harus dilakukan melalui identity provider yang dikonfigurasi.");return}
    renderSession(session);
+   sessionAuthorized=true;
    const [kpis,audit]=await Promise.all([
     loadKpis(),
     request("/audit/events?resource=oceansight&limit=12")
@@ -76,6 +78,6 @@
  }
  document.addEventListener("DOMContentLoaded",function(){
   start();
-  ["period","region","segment"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{if(base&&$("sessionUser")&&$("sessionUser").textContent!=="Belum terverifikasi")loadKpis().catch(()=>set("liveKpiRows","Gagal memuat KPI untuk filter ini."))})});
+  ["period","region","segment"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{if(base&&sessionAuthorized)loadKpis().catch(()=>set("liveKpiRows","Gagal memuat KPI untuk filter ini."))})});
  });
 })();
