@@ -7,46 +7,11 @@
   var STYLE = ROOT + "assets/emap-permanent-brand.css";
   var LANGUAGE_CODES = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
   var RTL_LANGUAGES = ["ar", "iw"];
-  var STORAGE_KEY = "emap-language";
   var source = (document.documentElement.getAttribute("lang") || "id").toLowerCase().split("-")[0];
 
-  // Existing pages use Indonesian or English as their authored source language.
+  // GTranslate v5 manages its own language state. Do not write legacy
+  // googtrans cookies or override its internal language storage.
   if (source !== "en" && source !== "id") source = "id";
-
-  function setDocumentLanguage(language) {
-    document.documentElement.lang = language === "iw" ? "he" : language;
-    document.documentElement.dir = RTL_LANGUAGES.indexOf(language) !== -1 ? "rtl" : "ltr";
-  }
-
-  function clearTranslationCookie() {
-    var paths = ["/", ROOT];
-    var host = window.location.hostname;
-    paths.forEach(function (path) {
-      document.cookie = "googtrans=;path=" + path + ";max-age=0;SameSite=Lax";
-      if (host) {
-        document.cookie = "googtrans=;path=" + path + ";domain=" + host + ";max-age=0;SameSite=Lax";
-        document.cookie = "googtrans=;path=" + path + ";domain=." + host + ";max-age=0;SameSite=Lax";
-      }
-    });
-  }
-
-  function setTranslationCookie(target) {
-    if (!target || target === source) {
-      clearTranslationCookie();
-      return;
-    }
-    // Replace any stale translation cookie so Indonesian is not overridden
-    // by a previous language selection saved under another cookie path.
-    clearTranslationCookie();
-    document.cookie = "googtrans=/" + source + "/" + target + ";path=/;SameSite=Lax;Secure";
-    document.cookie = "googtrans=/" + source + "/" + target + ";path=" + ROOT + ";SameSite=Lax;Secure";
-  }
-
-  var remembered = "";
-  try { remembered = localStorage.getItem(STORAGE_KEY) || ""; } catch (error) {}
-  var initialLanguage = LANGUAGE_CODES.indexOf(remembered) !== -1 ? remembered : "id";
-  setTranslationCookie(initialLanguage);
-  setDocumentLanguage(initialLanguage);
 
   window.gtranslateSettings = {
     default_language: source,
@@ -160,16 +125,6 @@
     var header = document.querySelector("header") || document.body;
     var target = header.querySelector(".header-actions") || header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row") || header;
     target.appendChild(control);
-
-    control.addEventListener("change", function (event) {
-      var value = event.target && event.target.value;
-      if (!value) return;
-      var selected = String(value).split("|").pop();
-      if (LANGUAGE_CODES.indexOf(selected) === -1) return;
-      try { localStorage.setItem(STORAGE_KEY, selected); } catch (error) {}
-      setTranslationCookie(selected);
-      setDocumentLanguage(selected);
-    }, true);
 
     var script = document.createElement("script");
     script.src = "https://cdn.gtranslate.net/widgets/latest/dropdown.js";
