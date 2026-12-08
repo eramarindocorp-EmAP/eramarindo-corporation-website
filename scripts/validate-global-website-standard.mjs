@@ -113,7 +113,7 @@ if (!fs.existsSync(programPath)) {
   const imagesWithoutAlt = imageTags.filter((match) => !/\balt=["'][^"']*["']/i.test(match[1]));
   if (imagesWithoutAlt.length) failures.push("Human Capital page contains images without alt text: " + imagesWithoutAlt.length);
 
-  if (!program.includes("assets/emap-language-switcher.js") || !languageScript.includes('"ar"') || !languageScript.includes('"iw"')) {
+  if (!program.includes("assets/emap-language-switcher.js") || !languageScript.includes('"ar"') || !languageScript.includes('"iw"') || !languageScript.includes("applyLanguageDirection") || !languageScript.includes("ensureLanguageDirection")) {
     failures.push("Human Capital page must load the shared 13-language experience with Arabic and Hebrew support.");
   }
 }
