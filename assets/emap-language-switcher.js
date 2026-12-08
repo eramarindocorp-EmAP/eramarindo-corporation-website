@@ -21,21 +21,21 @@
 
   function ensureBrandStyles() {
     var head = document.head || document.documentElement;
-    if (!document.querySelector('link[data-emap-brand-style="true"]')) {
+    if (!document.querySelector('link[data-emap-brand-style="true"],link[href*="emap-permanent-brand.css"]')) {
       var link = document.createElement("link");
       link.rel = "stylesheet";
       link.href = STYLE;
       link.setAttribute("data-emap-brand-style", "true");
       head.appendChild(link);
     }
-    if (!document.querySelector('link[data-emap-theme-style="true"]')) {
+    if (!document.querySelector('link[data-emap-theme-style="true"],link[href*="emap-global-theme.css"]')) {
       var themeStyle = document.createElement("link");
       themeStyle.rel = "stylesheet";
       themeStyle.href = ROOT + "assets/emap-global-theme.css";
       themeStyle.setAttribute("data-emap-theme-style", "true");
       head.appendChild(themeStyle);
     }
-    if (!document.querySelector('script[data-emap-theme-manager="true"]')) {
+    if (!document.querySelector('script[data-emap-theme-manager="true"],script[src*="emap-theme-manager.js"]')) {
       var themeScript = document.createElement("script");
       themeScript.src = ROOT + "assets/emap-theme-manager.js";
       themeScript.defer = true;
