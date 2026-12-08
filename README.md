@@ -9,6 +9,7 @@ Public corporate website and static microsites for Eramarindo Corporation.
 - `learning/financial-governance/` — Financial Governance Learning Center.
 - `learning/yesaya-61-ebook/` — Yesaya 61 digital book.
 - `papua-strategic-initiative/` — Papua Strategic Initiative public strategy profile, appendices and supporting files.
+- `spr-sulabesi/` — Strategic Petroleum Reserve (SPR) Sulabesi island-wide site study, masterplan and pre-feasibility public online reading edition (18 chapters + 3 annexes; no document download links).
 - `preview.html` — Corporate website preview.
 
 ## Publishing
