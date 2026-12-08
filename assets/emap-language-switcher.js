@@ -189,11 +189,15 @@
   }
 
   function mount() {
-    if (document.getElementById("emap-language-control")) return;
+    // Branding must be enforced on every page load, even when a language
+    // selector was already rendered by the page template.
     ensureBrandStyles();
     ensurePermanentBranding();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
+
+    // Keep the language widget idempotent without skipping permanent branding.
+    if (document.getElementById("emap-language-control")) return;
 
     var control = document.createElement("div");
     control.id = "emap-language-control";
