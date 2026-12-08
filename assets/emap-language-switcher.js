@@ -154,10 +154,24 @@
     icon.href = LOGO;
   }
 
+  function ensureCodeOfConductNav() {
+    var path = window.location.pathname;
+    if (path !== ROOT && path !== ROOT + "index.html") return;
+    var nav = document.querySelector("#navLinks,.nav-links,.nav-links,nav");
+    if (!nav || nav.querySelector("[data-emap-coc-link]")) return;
+    var link = document.createElement("a");
+    link.href = ROOT + "corporate-code-of-conduct/";
+    link.textContent = "Code of Conduct";
+    link.setAttribute("data-emap-coc-link", "true");
+    link.setAttribute("aria-label", "Read Eramarindo Corporate Code of Conduct");
+    nav.appendChild(link);
+  }
+
   function mount() {
     if (document.getElementById("emap-language-control")) return;
     ensureBrandStyles();
     ensurePermanentBranding();
+    ensureCodeOfConductNav();
 
     var control = document.createElement("div");
     control.id = "emap-language-control";
