@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Renewable Energy 25,000 MW — online master library covering portfolio strategy, technology mix, roadmap, project development, finance, safeguards and G0 governance.">
+<title>Renewable Energy 25,000 MW | Eramarindo Corporation</title>
+<link rel="icon" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--line:rgba(201,169,106,.28);--copy:#c5ced9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--navy);color:#f6f3ec;font:15px/1.75 Inter,Arial,sans-serif}
+header.topbar{position:sticky;top:0;z-index:50;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:12px clamp(16px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.13em}.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.theme{border:1px solid var(--gold);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;cursor:pointer}
+.hero{text-align:center;padding:76px 20px 58px;background:radial-gradient(ellipse at 50% 0%,#1b4b69,#0b2037 52%,#071426 82%);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:.24em;font-weight:800;text-transform:uppercase}.hero h1{font:500 clamp(36px,6vw,64px)/1.1 Georgia,serif;color:#f4ead5;margin:16px auto;max-width:1000px}.hero p{max-width:900px;margin:auto;color:#c8d2df;font-size:14px}
+.hero-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-meta span{border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--gold2);font-size:10px;letter-spacing:.08em}
+.notice{max-width:1160px;margin:22px auto 0;padding:13px 17px;border:1px solid var(--line);background:#10243b;color:#dce4ed;font-size:12px;text-align:left}
+.layout{max-width:1450px;margin:auto;padding:34px clamp(14px,3vw,38px) 80px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;align-items:start}
+.sidebar{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0d1e31;padding:18px}
+.sidebar h2{font:500 21px Georgia,serif;color:var(--gold2);margin:0 0 12px}.sidebar .hint{font-size:10px;color:#9eabba;margin-bottom:12px}
+.sidebar a{display:block;padding:8px 9px;margin:2px 0;border-radius:4px;color:#c8d2df;text-decoration:none;font-size:11px;line-height:1.45;border-left:2px solid transparent}
+.sidebar a:hover,.sidebar a.active{background:rgba(201,169,106,.1);color:var(--gold2);border-left-color:var(--gold)}
+.content{min-width:0}
+.chapter{scroll-margin-top:105px;margin-bottom:18px;padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#12283f,#0b1b2d)}
+.chapter .chapter-no{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.chapter h2{font:500 clamp(25px,3vw,35px)/1.2 Georgia,serif;color:var(--gold2);margin:8px 0 14px}
+.chapter h3{font:500 20px Georgia,serif;color:#f0e4c9;margin:25px 0 8px}
+.chapter h4{font-size:14px;color:#e5d5b1;margin:18px 0 6px}
+.chapter p,.chapter li{font-size:13px;color:#c0ccda;line-height:1.85}
+.chapter ul,.chapter ol{padding-left:22px;margin:8px 0 16px}
+.chapter li{margin:5px 0}
+.chapter table{width:100%;border-collapse:collapse;margin:15px 0 20px;font-size:12px}
+.chapter th{background:rgba(201,169,106,.16);color:var(--gold2);text-align:left}
+.chapter td,.chapter th{border:1px solid var(--line);padding:10px;vertical-align:top}
+.chapter .callout{border-left:3px solid var(--gold);padding:13px 16px;background:rgba(201,169,106,.08);margin:17px 0;color:#e2d8c4;font-size:12px}
+.chapter .subnote{font-size:11px;color:#98a8bb}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kpi{padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:5px}
+.kpi b{display:block;font:500 22px Georgia,serif;color:var(--gold2)}.kpi span{font-size:10px;color:#aeb9c7}
+.backtop{display:inline-block;margin-top:12px;color:var(--gold2);font-size:11px;text-decoration:none}
+footer{text-align:center;padding:28px 16px;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}footer strong{display:block;color:var(--gold2);letter-spacing:.13em;margin-bottom:5px}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] header.topbar{background:rgba(255,255,255,.97)}
+body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d9e6ef,#f3f6fa 80%)}
+body[data-theme="light"] .hero h1{color:#203a55}body[data-theme="light"] .hero p{color:#53657a}
+body[data-theme="light"] .notice{background:#fff;color:#43566e}
+body[data-theme="light"] .sidebar{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .sidebar h2,body[data-theme="light"] .chapter h2{color:#263d56}
+body[data-theme="light"] .sidebar a{color:#465b73}body[data-theme="light"] .sidebar a:hover,body[data-theme="light"] .sidebar a.active{background:#edf2f7;color:#19324d}
+body[data-theme="light"] .chapter{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .chapter h3{color:#28415d}body[data-theme="light"] .chapter h4{color:#425b75}
+body[data-theme="light"] .chapter p,body[data-theme="light"] .chapter li{color:#4f6278}
+body[data-theme="light"] .chapter th{background:#edf2f7;color:#29435f}
+body[data-theme="light"] .chapter td,body[data-theme="light"] .chapter th{border-color:#d5dee8}
+body[data-theme="light"] .chapter .callout{background:#f7f3e9;color:#4c4b43}
+body[data-theme="light"] .kpi{background:#f7f9fb;border-color:#d6e0e9}
+body[data-theme="light"] .kpi b{color:#29435f}body[data-theme="light"] .kpi span{color:#5d6d80}
+body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}body[data-theme="light"] footer strong{color:#243b56}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.sidebar a{font-size:10px}}
+@media(max-width:560px){.sidebar nav{grid-template-columns:1fr}.chapter{padding:19px}.chapter table{display:block;overflow-x:auto;white-space:normal}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{position:relative}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="header-actions"><a href="/eramarindo-corporation-website/digital-library/" style="font-size:10px;color:var(--gold2);text-decoration:none">DIGITAL LIBRARY</a><button class="theme" id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+</header>
+<section class="hero">
+<div class="eyebrow">Strategic Energy Portfolio · Online Master Library</div>
+<h1>Renewable Energy<br>25,000 MW</h1>
+<p>Integrated strategic masterplan covering portfolio architecture, technology mix, development roadmap, project finance, project register, safeguards, G0 screening and Trinity Energy Command Center governance.</p>
+<div class="hero-meta"><span>2026–2040 DEVELOPMENT ROADMAP</span><span>38 PROVINCES · 10 CLUSTERS</span><span>51 DEVELOPMENT PACKAGES</span></div>
+<div class="notice"><strong>ONLINE READING EDITION.</strong> All chapters are presented directly on this website. No PDF, Word, spreadsheet download buttons or document download links are provided. The 13-language selector and global Day/Night Mode are available in the website header.</div>
+</section>
+<main class="layout">
+<aside class="sidebar">
+<h2>Chapter Navigation</h2><div class="hint">Pilih bab untuk membaca materi lengkap pada halaman ini.</div>
+<nav>
+<a href="#chapter-1">01 · Executive Overview</a><a href="#chapter-2">02 · Portfolio Baseline</a><a href="#chapter-3">03 · Technology Architecture</a><a href="#chapter-4">04 · Development Roadmap</a><a href="#chapter-5">05 · 38 Provinces & 10 Clusters</a><a href="#chapter-6">06 · Value Chain</a><a href="#chapter-7">07 · Financial Engineering</a><a href="#chapter-8">08 · Project Finance</a><a href="#chapter-9">09 · Development Register</a><a href="#chapter-10">10 · G0 Screening</a><a href="#chapter-11">11 · Safeguards & No-Go</a><a href="#chapter-12">12 · Governance & Trinity</a><a href="#chapter-13">13 · 90-Day Mobilization</a><a href="#chapter-14">14 · Definitions & Controls</a>
+</nav>
+</aside>
+<div class="content">
+<section class="chapter" id="chapter-1"><div class="chapter-no">Chapter 01 · Executive Overview</div><h2>Strategic Vision and Program Mandate</h2>
+<p>Eramarindo Renewable Energy 25,000 MW is a long-term portfolio development framework intended to identify, assess, structure and progressively develop renewable generation opportunities across Indonesia. It is designed as a phased program rather than a declaration that all projects have been selected, permitted, financed or built.</p>
+<p>The program links energy security, regional economic development, industrial demand, local workforce capability and responsible environmental and social management. Every project must pass defined evidence, feasibility, legal, safeguards, commercial and investment decision gates.</p>
+<div class="kpi-grid"><div class="kpi"><b>25,000 MW</b><span>Portfolio generation ambition</span></div><div class="kpi"><b>2026–2040</b><span>Strategic development horizon</span></div><div class="kpi"><b>One Gate</b><span>One Standard — One Command</span></div></div>
+<h3>Program objectives</h3><ul><li>Develop a diversified renewable energy portfolio with a balanced technology mix.</li><li>Establish a consistent development pipeline across provinces and regional clusters.</li><li>Apply disciplined technical, financial, legal, environmental and social due diligence.</li><li>Build bankable project structures only after project-specific evidence and offtake are validated.</li><li>Operate through Trinity Energy Command Center for governance, reporting and evidence traceability.</li></ul>
+<div class="callout"><strong>Status discipline:</strong> Portfolio ambition and planning envelopes are not evidence of project approval, available land, grid capacity, permits, secured PPA, committed financing or disbursed funds.</div></section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-no">Chapter 02 · Portfolio Baseline</div><h2>25,000 MW Portfolio Definition</h2>
+<p>The agreed Version 2.0 generation baseline is 25,000 MW. Energy storage, substations and transmission are enabling infrastructure and are accounted for separately; they are not added to generation capacity.</p>
+<table><thead><tr><th>Technology</th><th>Capacity</th><th>Share</th><th>Development focus</th></tr></thead><tbody>
+<tr><td>Solar PV</td><td>9,000 MW</td><td>36%</td><td>Utility-scale, distributed and hybrid solar subject to land, grid and resource review.</td></tr>
+<tr><td>Wind</td><td>3,000 MW</td><td>12%</td><td>Onshore wind resource measurement, micrositing and grid integration.</td></tr>
+<tr><td>Hydro</td><td>6,000 MW</td><td>24%</td><td>Run-of-river and other hydro concepts subject to hydrology, basin, biodiversity and dam-safety screening.</td></tr>
+<tr><td>Geothermal</td><td>4,500 MW</td><td>18%</td><td>Exploration, resource confirmation, drilling risk and staged development.</td></tr>
+<tr><td>Biomass & Biogas</td><td>1,500 MW</td><td>6%</td><td>Sustainable feedstock, logistics, land-use and lifecycle emissions assessment.</td></tr>
+<tr><td>Marine Energy</td><td>1,000 MW</td><td>4%</td><td>Tidal, wave and OTEC research, measurement and carefully staged pilots.</td></tr>
+<tr><th>Total generation</th><th>25,000 MW</th><th>100%</th><th>Portfolio baseline; subject to project-level validation.</th></tr>
+</tbody></table>
+<h3>Portfolio design principles</h3><ul><li>Technology diversification reduces concentration in a single resource or delivery pathway.</li><li>Grid readiness and demand matching are assessed alongside resource potential.</li><li>Storage and flexibility are planned as separate system infrastructure.</li><li>Technology allocations may be revised through formal governance when evidence supports a change.</li></ul></section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-no">Chapter 03 · Technology Architecture</div><h2>Technology Strategy and Development Requirements</h2>
+<h3>Solar photovoltaic — 9,000 MW</h3><p>Screen solar opportunities using irradiance, seasonal variability, topography, land status, biodiversity, community impacts, water needs, evacuation route and grid hosting capacity. Assess utility-scale and distributed configurations separately. Hybridization and storage are evaluated through system studies, not assumed to be automatically economic.</p>
+<h3>Wind — 3,000 MW</h3><p>Use long-term wind measurement, validated meteorological datasets, micrositing, wake analysis, geotechnical review, aviation and biodiversity screening, logistics assessment and grid integration studies. Desktop wind maps are not a substitute for bankable measurement campaigns.</p>
+<h3>Hydro — 6,000 MW</h3><p>Require hydrological series, climate resilience, sediment and watershed studies, ecological flow assessment, dam-safety review where applicable, resettlement and livelihood assessment, cumulative impact analysis and alternatives review. Large basin concepts require heightened safeguards.</p>
+<h3>Geothermal — 4,500 MW</h3><p>Development gates should reflect exploration uncertainty, surface studies, geoscience, drilling program, resource confirmation, steam-field management, reinjection, induced seismicity and community health and safety. Exploration risk must be transparently allocated.</p>
+<h3>Biomass & biogas — 1,500 MW</h3><p>Confirm sustainable feedstock volume, competing uses, traceability, seasonal availability, transport radius, land-use change, air emissions, digestate management and lifecycle greenhouse-gas profile. No feedstock availability is assumed without supplier and sustainability evidence.</p>
+<h3>Marine energy — 1,000 MW</h3><p>Apply a research-to-pilot pathway for tidal, wave and ocean thermal technologies. Require site-specific metocean measurement, marine spatial compatibility, navigational safety, ecological assessment, technology maturity, maintainability and credible cost-reduction evidence.</p></section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-no">Chapter 04 · Development Roadmap</div><h2>Phased Capacity Development 2026–2040</h2>
+<p>The program roadmap defines cumulative portfolio development envelopes by phase. Actual commissioning dates must be established package by package following site validation, permits, grid studies, offtake and financing.</p>
+<table><thead><tr><th>Phase</th><th>Period</th><th>Capacity envelope</th><th>Management emphasis</th></tr></thead><tbody>
+<tr><td>Phase I</td><td>2026–2028</td><td>2,000 MW</td><td>Pipeline validation, resource measurement, early pilots, grid and offtake screening, development organization.</td></tr>
+<tr><td>Phase II</td><td>2029–2032</td><td>6,000 MW</td><td>Scale proven technologies, execute priority projects, strengthen transmission and storage planning.</td></tr>
+<tr><td>Phase III</td><td>2033–2036</td><td>8,000 MW</td><td>Portfolio expansion, regional integration, industrial offtake and operating performance.</td></tr>
+<tr><td>Phase IV</td><td>2037–2040</td><td>9,000 MW</td><td>Complete the portfolio envelope subject to readiness, system demand and investment approvals.</td></tr>
+<tr><th>Total</th><th>2026–2040</th><th>25,000 MW</th><th>Strategic planning envelope, not a guaranteed delivery forecast.</th></tr>
+</tbody></table>
+<h3>Stage-gate discipline</h3><ol><li>G0 — strategic screening and prioritization.</li><li>G1 — authorize scoped feasibility and baseline studies.</li><li>G2 — confirm site, resource and technical concept.</li><li>G3 — complete feasibility, ESIA/ESMS and grid pathway.</li><li>G4 — commercial structure, offtake and financing readiness.</li><li>G5 — investment approval and controlled procurement mandate.</li><li>G6 — EPC execution and construction controls.</li><li>G7 — commissioning and performance acceptance.</li><li>G8 — operations, compliance and asset performance.</li><li>G9 — portfolio review, optimization and lifecycle management.</li></ol></section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-no">Chapter 05 · Provincial & Regional Architecture</div><h2>38 Provinces and 10 Development Clusters</h2>
+<p>The planning architecture uses 10 regional clusters to coordinate the national pipeline. The allocations below are indicative cluster envelopes from the strategic planning baseline. They are not verified provincial resource potential, selected sites, land parcels or approved projects.</p>
+<table><thead><tr><th>Cluster</th><th>Indicative capacity</th><th>Screening emphasis</th></tr></thead><tbody>
+<tr><td>Sumatera Utara</td><td>2,500 MW</td><td>Geothermal, hydro, solar; resource confirmation and watershed/community review.</td></tr>
+<tr><td>Sumatera Selatan–Bengkulu–Lampung</td><td>2,500 MW</td><td>Geothermal and solar; land, grid and resource evidence.</td></tr>
+<tr><td>Jawa Barat–Jawa Tengah–Jawa Timur</td><td>5,000 MW</td><td>Geothermal, hydro and solar; dense-grid interface, land constraints and cumulative impacts.</td></tr>
+<tr><td>Sulawesi Selatan</td><td>2,500 MW</td><td>Wind, hydro and solar; measurement and transmission studies.</td></tr>
+<tr><td>NTT</td><td>3,000 MW</td><td>Solar, wind, marine pilots and storage; island grids and local benefit planning.</td></tr>
+<tr><td>NTB</td><td>1,500 MW</td><td>Solar, wind and marine pilots; island grid and logistics.</td></tr>
+<tr><td>Sulawesi Utara</td><td>1,500 MW</td><td>Geothermal and hydro; exploration and environmental safeguards.</td></tr>
+<tr><td>Kalimantan Utara</td><td>3,000 MW</td><td>Hydro and other renewables; heightened biodiversity, Indigenous rights and basin safeguards.</td></tr>
+<tr><td>Maluku–Maluku Utara</td><td>1,500 MW</td><td>Island microgrids, solar, wind and marine pilots.</td></tr>
+<tr><td>Papua Region</td><td>2,000 MW</td><td>Solar, hydro and microgrids; rights-based consultation, biodiversity and conflict-sensitive planning.</td></tr>
+<tr><th>Total</th><th>25,000 MW</th><th>Cluster-level planning envelope only.</th></tr>
+</tbody></table>
+<div class="callout"><strong>Location caveat:</strong> Named corridors and resource areas in earlier screening work are search areas only. No location is represented here as selected, available, consented, permitted or grid-connected. Provincial package allocations require reconciliation against the controlled master register before any investment decision.</div>
+<h3>Cluster governance</h3><p>Each cluster requires a designated Cluster PMO, project owners, technical lead, legal and land lead, E&S and human-rights lead, commercial and finance lead, and a documented reporting cadence to the central program office.</p></section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-no">Chapter 06 · Integrated Value Chain</div><h2>Upstream, Midstream and Downstream</h2>
+<h3>Upstream — origination and de-risking</h3><ul><li>Resource mapping and data quality assessment.</li><li>Candidate area screening, spatial planning and land-tenure review.</li><li>Community mapping, rights-based engagement and early grievance channels.</li><li>Resource measurement, exploration and technical studies.</li><li>Permitting strategy, ESIA scoping, grid and offtake screening.</li><li>Development capital strategy and risk allocation.</li></ul>
+<h3>Midstream — engineering and delivery</h3><ul><li>Concept design, pre-feasibility and FEED.</li><li>EPC/EPCM strategy, procurement integrity and contract management.</li><li>Generation facilities, substations, transmission and storage infrastructure.</li><li>SCADA, metering, cybersecurity and control-room integration.</li><li>Construction HSE, quality assurance, commissioning and acceptance testing.</li></ul>
+<h3>Downstream — market and value realization</h3><ul><li>Power purchase agreements and other validated offtake structures.</li><li>Industrial supply, utility interface, microgrids and community energy access.</li><li>Renewable energy certificates and carbon accounting subject to applicable rules and verification.</li><li>Green hydrogen or ammonia only where technical feasibility, lifecycle integrity, offtake and economics are demonstrated.</li></ul>
+<div class="callout">No downstream revenue stream, certificate, carbon credit or hydrogen market is treated as secured until contract, eligibility and independent verification requirements are met.</div></section>
+
+<section class="chapter" id="chapter-7"><div class="chapter-no">Chapter 07 · Financial Engineering</div><h2>Portfolio Financial Model — Screening Basis</h2>
+<p>The earlier financial model is a screening-level engineering model with editable assumptions, technology-specific CAPEX, generation, revenue, O&M, build schedule, cash flow, debt service, DSCR, NPV and IRR formulas. It is not a bankable feasibility study, lender-approved model or final investment case.</p>
+<table><thead><tr><th>Technology</th><th>Global benchmark CAPEX reference</th><th>Global LCOE indicator</th></tr></thead><tbody>
+<tr><td>Solar PV</td><td>USD 667/kW</td><td>USD 44/MWh</td></tr><tr><td>Onshore wind</td><td>USD 976/kW</td><td>USD 33/MWh</td></tr><tr><td>Hydro</td><td>USD 2,079/kW</td><td>USD 62/MWh</td></tr><tr><td>Geothermal</td><td>USD 5,997/kW</td><td>USD 89/MWh</td></tr><tr><td>Bioenergy</td><td>USD 3,606/kW</td><td>USD 86/MWh</td></tr></tbody></table>
+<p class="subnote">Reference indicators previously incorporated from IRENA global 2025 cost benchmarks. They are not Indonesian EPC quotations or project-specific cost estimates. Marine technology requires separate technology- and site-specific costing.</p>
+<h3>Indicative portfolio model outputs</h3>
+<div class="kpi-grid"><div class="kpi"><b>USD 104.96bn</b><span>Indicative total CAPEX envelope</span></div><div class="kpi"><b>93.03 TWh</b><span>Indicative annual generation at full buildout</span></div><div class="kpi"><b>USD 8.49bn</b><span>Indicative annual revenue at full buildout</span></div></div>
+<p>The prior model also indicated annual O&M of approximately USD 3.18bn and EBITDA of approximately USD 5.30bn at full buildout, based on editable assumptions. At the model's illustrative FX of IDR 16,000/USD, the envelope corresponds to approximately IDR 1,679 trillion.</p>
+<h3>Financing assumptions used for initial screening</h3><ul><li>Debt/equity: 65% / 35%.</li><li>Illustrative USD interest rate: 8.5%.</li><li>Tenor: 15 years; grace period: 2 years per tranche.</li><li>Portfolio allowance: 28% for grid, storage and contingency within the earlier model envelope.</li></ul>
+<div class="callout"><strong>Critical model warning:</strong> The earlier model showed DSCR falling below 1.0x in later forecast years, with a low point around 0.48x. This signals that the financing structure, cash-flow timing, tariff/offtake assumptions, tenor and debt sculpting require redesign. It is not, by itself, a conclusion that the projects are unviable.</div>
+<p>NPV horizon excludes terminal value and horizon IRR may not be meaningful. All model outputs must be refreshed with verified site-specific yield, CAPEX, OPEX, tariff/PPA, taxes, FX, construction schedule, grid costs and financing terms.</p></section>
+
+<section class="chapter" id="chapter-8"><div class="chapter-no">Chapter 08 · Project Finance Architecture</div><h2>10-Cluster Project Finance Masterplan</h2>
+<p>The project finance framework groups the 25,000 MW portfolio into regional investment clusters and envisages project-specific SPVs where appropriate. Cluster CAPEX allocations in the earlier masterplan were distributed pro rata to MW from the indicative USD 104.96bn portfolio envelope; they are not bottom-up project estimates.</p>
+<h3>Finance and governance principles</h3><ul><li>Ring-fence project risks, contracts, assets, cash flows and liabilities at SPV level where appropriate.</li><li>Use independent technical, market, legal, tax, insurance, environmental and social due diligence.</li><li>Match debt tenor and amortization to construction schedule, asset life and contracted cash flows.</li><li>Do not treat letters of interest, indicative term sheets or preliminary discussions as committed financing.</li><li>Establish lender data rooms, conditions precedent, drawdown controls and ongoing covenant monitoring.</li></ul>
+<h3>Project finance data room checklist</h3><ol><li>Corporate structure, ownership, UBO, board approvals and governance.</li><li>Land tenure, spatial conformity, permits and legal opinions.</li><li>Resource assessment, technical design, yield and independent engineer reports.</li><li>Grid connection, transmission, dispatch and curtailment studies.</li><li>ESIA/ESMS, stakeholder engagement, human-rights due diligence and grievance records.</li><li>EPC/O&M contracts, insurance, HSE and construction schedule.</li><li>PPA/offtake, tariff model, financial model, tax and sensitivity analysis.</li><li>Financing documents, security package, DSCR and covenant model.</li><li>Integrity due diligence, procurement records and audit trail.</li></ol>
+<div class="callout">No project financing is represented as committed, available or disbursed. Each SPV financing case requires its own approvals and evidence.</div></section>
+
+<section class="chapter" id="chapter-9"><div class="chapter-no">Chapter 09 · Project Development Register</div><h2>51 Development Packages — Controlled Pipeline</h2>
+<p>The Project Development Master Register organizes 51 development packages across 10 clusters and reconciles the technology allocation to the portfolio baseline. The register is a pipeline management tool, not a list of selected or approved projects.</p>
+<table><thead><tr><th>Register control</th><th>Required treatment</th></tr></thead><tbody>
+<tr><td>Package identity</td><td>Unique package ID, cluster, technology and candidate area placeholder.</td></tr>
+<tr><td>Ownership</td><td>Appointed project owner and Cluster PMO; role-based until names are formally assigned.</td></tr>
+<tr><td>Gate tracking</td><td>G0–G9 stage, status, evidence reference, reviewer, decision and date.</td></tr>
+<tr><td>Technical data</td><td>Capacity, coordinates, resource data, yield, design basis and grid pathway.</td></tr>
+<tr><td>Commercial data</td><td>Offtaker, PPA status, tariff assumptions, CAPEX/OPEX and financing status.</td></tr>
+<tr><td>Safeguards</td><td>Land, customary rights, community engagement, biodiversity, water, HSE and human rights.</td></tr>
+</tbody></table>
+<h3>Baseline data discipline</h3><ul><li>All 51 packages remain pipeline placeholders until individually verified.</li><li>Candidate locations and coordinates are not selected or validated sites.</li><li>Land, grid, permits, community status and PPA remain unconfirmed unless evidence is recorded.</li><li>Funding is not committed or disbursed unless independently documented and approved.</li><li>Risk and safeguards register must retain unresolved issues, action owners and release conditions.</li></ul></section>
+
+<section class="chapter" id="chapter-10"><div class="chapter-no">Chapter 10 · G0 Strategic Screening</div><h2>Project Prioritization and Weighted Assessment</h2>
+<p>G0 is the first formal evidence-led screening gate. Its purpose is to decide whether a package may proceed to G1 studies, must be held for remediation, should be redesigned/rejected, or requires escalation. A score is not a substitute for a documented decision.</p>
+<table><thead><tr><th>Screening criterion</th><th>Weight</th><th>Evidence focus</th></tr></thead><tbody>
+<tr><td>Resource quality and evidence</td><td>25%</td><td>Measurement quality, resource yield, seasonality, methodology and independent validation.</td></tr>
+<tr><td>Grid and offtake feasibility</td><td>20%</td><td>Interconnection route, hosting capacity, system study, load profile and credible offtaker pathway.</td></tr>
+<tr><td>Land, spatial and legal readiness</td><td>15%</td><td>Spatial conformity, tenure, land rights, legal pathway and dispute status.</td></tr>
+<tr><td>Environment, social and human rights</td><td>20%</td><td>Biodiversity, water, critical habitat, community impacts, rights, consultation and mitigation.</td></tr>
+<tr><td>Commercial and financial plausibility</td><td>10%</td><td>CAPEX/OPEX basis, revenue logic, sensitivity, FX exposure and financing plausibility.</td></tr>
+<tr><td>Delivery and logistics readiness</td><td>10%</td><td>Access, supply chain, EPC capability, constructability, workforce and schedule.</td></tr>
+</tbody></table>
+<h3>Scoring method</h3><p>Each criterion is scored from 1 to 5 only after evidence review. Weighted score = Σ(score × weight) ÷ 5. All six criteria must be scored to calculate the overall score. A blank score means Not assessed, not zero and not a positive assumption.</p>
+<table><thead><tr><th>Score band</th><th>Screening interpretation</th><th>Indicative treatment</th></tr></thead><tbody>
+<tr><td>80–100</td><td>Strong screening case</td><td>May be considered for G1, subject to hard overrides and approvals.</td></tr><tr><td>65–79</td><td>Conditional</td><td>Define evidence gaps, conditions, owners and release requirements.</td></tr><tr><td>50–64</td><td>Weak / redesign</td><td>Hold or redesign; no automatic progression.</td></tr><tr><td>Below 50</td><td>Very weak</td><td>Do not advance without material remediation and fresh review.</td></tr></tbody></table>
+<div class="callout"><strong>Hard override:</strong> Any unresolved critical No-Go or red flag blocks automatic progression regardless of score. G0 decisions must be approved by the Investment Committee or formally delegated authority.</div></section>
+
+<section class="chapter" id="chapter-11"><div class="chapter-no">Chapter 11 · Safeguards & No-Go Protocol</div><h2>Environmental, Social, Human Rights and Integrity Controls</h2>
+<p>Safeguards are integral project selection criteria and continue through design, construction, operation and closure. The mitigation hierarchy is applied: avoid, minimize, restore and, only where appropriate, offset residual impacts. Legal compliance is a minimum requirement, not the full standard of responsible project development.</p>
+<h3>Hard No-Go / critical red flags</h3><table><thead><tr><th>Trigger</th><th>Immediate control</th><th>Required resolution pathway</th></tr></thead><tbody>
+<tr><td>Protected or prohibited area</td><td>Stop site-specific advancement.</td><td>Official spatial overlay, legal review and alternatives assessment.</td></tr>
+<tr><td>Critical habitat or irreversible biodiversity impact</td><td>Hold and commission independent assessment.</td><td>Biodiversity baseline, alternatives and mitigation hierarchy.</td></tr>
+<tr><td>Customary rights or unresolved land conflict</td><td>Hold land access; prohibit coercion.</td><td>Tenure mapping, rights review and meaningful consultation; FPIC where applicable.</td></tr>
+<tr><td>Coercion, retaliation or credible human-rights abuse</td><td>Escalate immediately; protect affected people and suspend implicated activity.</td><td>Independent investigation, remedy plan and grievance evidence.</td></tr>
+<tr><td>No credible grid or offtake route</td><td>Hold pending alternative or system solution.</td><td>Interconnection study, load and offtaker evidence.</td></tr>
+<tr><td>Unmitigable material E&S impact</td><td>Reject or redesign.</td><td>ESIA, alternatives analysis and specialist review.</td></tr>
+<tr><td>Serious integrity or sanctions concern</td><td>Freeze procurement/engagement and preserve records.</td><td>KYC/UBO, sanctions screening, conflict declarations and investigation.</td></tr>
+<tr><td>Critical safety, dam or geothermal hazard</td><td>Hold affected design or field activity.</td><td>Independent technical safety assessment and emergency plan.</td></tr>
+</tbody></table>
+<h3>Community and Indigenous rights principles</h3><ul><li>Engagement must be early, informed, culturally appropriate, accessible and free from intimidation.</li><li>Identify affected groups, customary tenure, vulnerable households and livelihood dependencies.</li><li>Document consultation, concerns, response commitments and grievance resolution.</li><li>Where FPIC is applicable under the relevant standards and context, follow a credible, rights-respecting process.</li><li>Security arrangements must respect human rights, be proportionate and subject to oversight.</li></ul>
+<div class="callout">No community consent, land access agreement or environmental clearance is implied by the existence of a package in the portfolio register.</div></section>
+
+<section class="chapter" id="chapter-12"><div class="chapter-no">Chapter 12 · Governance & Trinity</div><h2>One Gate — One Standard — One Command</h2>
+<p>Trinity Energy Command Center is the proposed digital governance and reporting layer for the renewable energy portfolio. It should connect project identity, gate status, evidence, risks, financial assumptions, decisions and performance indicators while preserving role-based access and a clear audit trail.</p>
+<h3>Core governance functions</h3><ul><li>Portfolio dashboard: MW by technology, cluster, stage, readiness and risk.</li><li>Project register: unique package identity and controlled master data.</li><li>Gate management: G0–G9 status, decision authority, conditions and evidence.</li><li>Evidence management: version, source, owner, reviewer, verification and expiry.</li><li>Risk and safeguards: risk owner, severity, mitigation, grievance and incident status.</li><li>Finance monitoring: CAPEX, OPEX, forecast, funding status, DSCR and covenants.</li><li>Executive reporting: decisions required, exceptions, overdue actions and portfolio variance.</li></ul>
+<h3>Minimum control architecture</h3><table><thead><tr><th>Control</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>Identity and access</td><td>Role-based access, least privilege, MFA and periodic access review.</td></tr><tr><td>Approval workflow</td><td>Maker-checker, delegated authority and separation of duties.</td></tr><tr><td>Audit trail</td><td>Immutable or tamper-evident record of material edits, approvals and evidence changes.</td></tr><tr><td>Data governance</td><td>Unique IDs, controlled definitions, data quality checks and source lineage.</td></tr><tr><td>Security</td><td>Encryption in transit and at rest, secure key management, backups and incident response.</td></tr><tr><td>Reporting</td><td>Dashboard values reconcile to approved source registers and controlled assumptions.</td></tr></tbody></table>
+<p>AI may assist with document classification, anomaly detection, translation and reporting. Authorized human officers remain responsible for legal, financial, safeguards and investment decisions.</p></section>
+
+<section class="chapter" id="chapter-13"><div class="chapter-no">Chapter 13 · 90-Day Mobilization</div><h2>Operational Mobilization Plan</h2>
+<table><thead><tr><th>Period</th><th>Workstream</th><th>Required outputs</th></tr></thead><tbody>
+<tr><td>Days 1–15</td><td>Mandate and organization</td><td>Appoint program sponsor, central PMO, cluster PMO roles, technical authority and safeguards leads; approve terms of reference and decision rights.</td></tr>
+<tr><td>Days 16–30</td><td>Pipeline and evidence setup</td><td>Validate 51 package IDs, assign accountable owners, create evidence repository, data dictionary and evidence request list.</td></tr>
+<tr><td>Days 31–45</td><td>Desktop screening</td><td>Resource, grid, land, legal, E&S, human-rights, commercial and logistics gap assessment; identify critical red flags.</td></tr>
+<tr><td>Days 46–60</td><td>Specialist review</td><td>Conduct independent review of material claims, verify source data and record unresolved risks and dissent.</td></tr>
+<tr><td>Days 61–75</td><td>G0 scoring and recommendation</td><td>Complete evidence-backed scores where possible, prepare proceed/hold/reject/escalate recommendations and conditions.</td></tr>
+<tr><td>Days 76–90</td><td>Investment Committee decision</td><td>Submit decision papers, define G1 study scopes and budget requests, record approvals and publish controlled dashboard status.</td></tr>
+</tbody></table>
+<h3>Management KPIs</h3><ul><li>Percentage of packages with an appointed accountable owner.</li><li>Percentage of material evidence items received, reviewed and verified.</li><li>Percentage of packages with all six G0 criteria assessed.</li><li>Number of unresolved critical red flags and overdue remediation actions.</li><li>Percentage of packages with land, grid, E&S and offtake gap assessments completed.</li><li>Decision turnaround time and percentage of decisions with complete audit records.</li></ul>
+<div class="callout">The 90-day plan is a proposed mobilization sequence. Start dates, staffing, study budgets and procurement commitments require formal approval.</div></section>
+
+<section class="chapter" id="chapter-14"><div class="chapter-no">Chapter 14 · Definitions & Controls</div><h2>Document Control, Assumptions and Limitations</h2>
+<h3>Key definitions</h3><ul><li><strong>MW:</strong> megawatt, a unit of power capacity.</li><li><strong>MWh:</strong> megawatt-hour, a unit of electrical energy.</li><li><strong>GWh / TWh:</strong> gigawatt-hour / terawatt-hour.</li><li><strong>CAPEX / OPEX:</strong> capital expenditure / operating expenditure.</li><li><strong>PPA:</strong> power purchase agreement.</li><li><strong>DSCR:</strong> debt service coverage ratio.</li><li><strong>ESIA / ESMS:</strong> environmental and social impact assessment / management system.</li><li><strong>FPIC:</strong> free, prior and informed consent, where applicable.</li><li><strong>SPV:</strong> special purpose vehicle.</li><li><strong>FEED:</strong> front-end engineering design.</li></ul>
+<h3>Document governance</h3><p>Publication ID: ER-RE-ONLINE-MASTER-001 · Version: 1.0 · Classification: Public-facing strategic overview, subject to corporate approval · Status: Online reading edition. Detailed financial models, land records, personal data, security-sensitive information and confidential counterpart documents must remain in controlled repositories and must not be exposed through public web pages.</p>
+<h3>Assumption register and limitations</h3><ul><li>Portfolio capacities, cluster envelopes and roadmap phases are strategic planning baselines.</li><li>Global cost benchmarks are screening references, not local quotations.</li><li>Generation, revenue, EBITDA, CAPEX and financing figures are indicative model outputs dependent on editable assumptions.</li><li>All site, grid, land, permits, community, PPA and funding statuses require project-specific evidence.</li><li>Marine energy cost and performance assumptions require dedicated technical assessment.</li><li>All financial and technical conclusions must be refreshed before an investment decision.</li></ul>
+<div class="callout"><strong>Corporate control statement:</strong> One Gate — One Standard — One Command. Evidence Before Status. Authorized Human Decides. No project advances solely because it appears in this masterplan.</div>
+<a class="backtop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to top</a></section>
+</div>
+</main>
+<footer><strong>ERAMARINDO CORPORATION</strong>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND<br>Online reading edition · No document download facility</footer>
+<script>
+(function(){
+var btn=document.getElementById("emap-theme-toggle");
+var key="emap-theme";
+function paint(t){document.body.setAttribute("data-theme",t);document.documentElement.setAttribute("data-theme",t);if(btn){btn.textContent=t==="light"?"☾ NIGHT MODE":"☀ DAY MODE";btn.setAttribute("aria-pressed",String(t==="light"));}}
+try{paint(localStorage.getItem(key)==="light"?"light":"dark");}catch(e){paint("dark");}
+if(btn&&!btn.dataset.localFallback){btn.dataset.localFallback="true";btn.addEventListener("click",function(){var next=document.body.getAttribute("data-theme")==="light"?"dark":"light";try{localStorage.setItem(key,next);}catch(e){}paint(next);});}
+var links=[...document.querySelectorAll(".sidebar a")],sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if("IntersectionObserver"in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-18% 0px -70% 0px"});sections.forEach(function(s){io.observe(s);});}
+})();
+</script>
+</body></html>
