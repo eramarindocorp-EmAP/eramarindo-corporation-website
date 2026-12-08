@@ -31,6 +31,18 @@ a{color:inherit}
 .notice{max-width:1320px;margin:22px auto 0;padding:14px 17px;border:1px solid var(--line);background:#10243b;color:#dce4ed;font-size:12px}
 .notice strong{color:var(--gold2)}
 .metrics{max-width:1320px;margin:26px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.spr-gallery{max-width:1320px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.spr-gallery figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#10243b;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.spr-gallery img{display:block;width:100%;height:auto;aspect-ratio:2.5/1;object-fit:cover;background:#152b42}
+.spr-gallery figcaption{padding:12px 14px;color:#c5d0dc;font-size:11px;line-height:1.55}
+.spr-gallery figcaption strong{display:block;color:var(--gold2);font-size:12px;margin-bottom:3px}
+.spr-gallery-label{margin:24px auto 0;max-width:1320px;color:#d9e2ed;font:500 23px Georgia,serif}
+.spr-gallery-note{max-width:1320px;margin:8px auto 0;color:#aebccc;font-size:10px;line-height:1.6}
+body[data-theme="light"] .spr-gallery figure{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .spr-gallery figcaption{color:#53657a}
+body[data-theme="light"] .spr-gallery figcaption strong{color:#293f58}
+body[data-theme="light"] .spr-gallery-label{color:#243c57}
+body[data-theme="light"] .spr-gallery-note{color:#607286}
 .metric{padding:18px;border:1px solid var(--line);background:#10243b;border-radius:7px}
 .metric b{display:block;font:500 27px Georgia,serif;color:var(--gold2)}
 .metric span{display:block;color:#b5c1cf;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
@@ -102,8 +114,8 @@ body[data-theme="light"] td{color:#465c73}
 body[data-theme="light"] .formula{background:#f2f6f9;color:#29435e}
 body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}
 body[data-theme="light"] footer strong{color:#243b56}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:440px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.topbar{position:relative}.hero{padding:48px 17px 32px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{padding:22px 12px 55px}.chapter-list{grid-template-columns:1fr}.reader-toolbar{align-items:stretch}.reader-progress{order:2;flex-basis:100%}.chapter{padding:23px 17px}.chapter h2{font-size:25px}.header-actions{width:100%;justify-content:flex-start}}
+@media(max-width:980px){.spr-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:440px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.spr-gallery{grid-template-columns:1fr}.spr-gallery img{aspect-ratio:2.1/1}.topbar{position:relative}.hero{padding:48px 17px 32px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{padding:22px 12px 55px}.chapter-list{grid-template-columns:1fr}.reader-toolbar{align-items:stretch}.reader-progress{order:2;flex-basis:100%}.chapter{padding:23px 17px}.chapter h2{font-size:25px}.header-actions{width:100%;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -124,6 +136,22 @@ body[data-theme="light"] footer strong{color:#243b56}
 <div class="metric"><b>42</b><span>Desa · baseline BPS 2025</span></div>
 <div class="metric"><b>62.299</b><span>Penduduk · agregat Semester I 2026</span></div>
 <div class="metric"><b>18.828</b><span>Rumah tangga · agregat Semester I 2026</span></div>
+</div>
+<h2 class="spr-gallery-label">Visual Konseptual Fasilitas SPR</h2>
+<p class="spr-gallery-note">Ilustrasi konseptual untuk membantu memahami komponen sistem SPR. Gambar bukan foto kondisi aktual Pulau Sulabesi, bukan hasil survei, dan bukan desain fasilitas yang telah disetujui.</p>
+<div class="spr-gallery" aria-label="Galeri ilustrasi konseptual fasilitas Strategic Petroleum Reserve">
+  <figure>
+    <img src="/eramarindo-corporation-website/assets/spr-sulabesi/spr-tank-farm.webp" alt="Ilustrasi konseptual kompleks tangki penyimpanan minyak strategis dan area bundwall">
+    <figcaption><strong>Tank Farm & Strategic Storage</strong>Ilustrasi tangki penyimpanan, bundwall, jalur akses dan area operasi.</figcaption>
+  </figure>
+  <figure>
+    <img src="/eramarindo-corporation-website/assets/spr-sulabesi/spr-marine-terminal.webp" alt="Ilustrasi konseptual kapal tanker sedang melakukan transfer di terminal laut">
+    <figcaption><strong>Marine Terminal & Tanker Receiving</strong>Ilustrasi fasilitas tambat, kapal tanker dan sistem penerimaan kargo.</figcaption>
+  </figure>
+  <figure>
+    <img src="/eramarindo-corporation-website/assets/spr-sulabesi/spr-operations-control.webp" alt="Ilustrasi konseptual ruang kendali operasi dan pemantauan digital SPR">
+    <figcaption><strong>Operations Control & Digital Monitoring</strong>Ilustrasi pengawasan persediaan, keselamatan dan operasi terintegrasi.</figcaption>
+  </figure>
 </div>
 </div>
 </section>
