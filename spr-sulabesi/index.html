@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Corporation — online reading edition of the Sulabesi Island-wide Strategic Petroleum Reserve pilot site screening and pre-feasibility masterplan.">
+<title>SPR Sulabesi | Eramarindo Corporation</title>
+<link rel="icon" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--line:rgba(201,169,106,.28);--copy:#c5ced9;--panel:#0d1d31;--ink:#172940}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:#f6f3ec;font:15px/1.75 Inter,Arial,sans-serif}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:80;background:rgba(4,13,25,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:11px clamp(15px,4vw,54px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-size:11px;font-weight:800;letter-spacing:.13em}
+.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}
+.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.header-actions a,.theme{border:1px solid var(--gold);border-radius:999px;padding:8px 12px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.08em;text-decoration:none}
+.theme{cursor:pointer}
+.hero{padding:70px clamp(18px,5vw,70px) 46px;background:radial-gradient(ellipse at 50% 0%,#204a63,#0b2037 56%,#071426 88%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1320px;margin:auto}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:.24em;font-weight:800;text-transform:uppercase}
+.hero h1{font:500 clamp(37px,6vw,66px)/1.08 Georgia,serif;color:#f4ead5;margin:16px 0 14px;max-width:980px}
+.hero p{max-width:900px;color:#c8d2df;font-size:14px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.meta-pill{border:1px solid rgba(201,169,106,.35);border-radius:999px;padding:7px 12px;font-size:10px;letter-spacing:.05em;color:#eadfca;background:#ffffff08}
+.notice{max-width:1320px;margin:22px auto 0;padding:14px 17px;border:1px solid var(--line);background:#10243b;color:#dce4ed;font-size:12px}
+.notice strong{color:var(--gold2)}
+.metrics{max-width:1320px;margin:26px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{padding:18px;border:1px solid var(--line);background:#10243b;border-radius:7px}
+.metric b{display:block;font:500 27px Georgia,serif;color:var(--gold2)}
+.metric span{display:block;color:#b5c1cf;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.layout{max-width:1440px;margin:auto;padding:34px clamp(14px,3vw,36px) 76px;display:grid;grid-template-columns:292px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:92px;max-height:calc(100vh - 112px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0c1c2e;padding:17px}
+.sidebar h2{font:500 21px Georgia,serif;color:var(--gold2);margin:0 0 12px}
+.reader-search{width:100%;min-height:42px;padding:10px 12px;border:1px solid #40536a;border-radius:4px;background:#071426;color:#f6f3ec;margin-bottom:12px}
+.reader-count{font-size:10px;color:#9fadc0;margin:0 0 10px}
+.chapter-list{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.chapter-list a{display:block;padding:7px 9px;border-radius:4px;text-decoration:none;color:#c3cedb;font-size:11px;line-height:1.45;border-left:2px solid transparent}
+.chapter-list a:hover,.chapter-list a.active{background:#1a3049;color:var(--gold2);border-left-color:var(--gold)}
+.sidebar-note{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:#92a1b4;font-size:10px}
+.reader-main{min-width:0}
+.reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 15px;border:1px solid var(--line);border-radius:7px;background:#0e2034}
+.reader-progress{height:5px;background:#273a50;border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.reader-progress span{display:block;width:0;height:100%;background:var(--gold);transition:width .15s}
+.reader-actions{display:flex;gap:6px;align-items:center}
+.reader-actions button{border:1px solid var(--line);background:#10243b;color:var(--gold2);border-radius:4px;padding:6px 10px;font-size:11px;cursor:pointer}
+.reader-status{font-size:10px;color:#aeb9c7;white-space:nowrap}
+.chapter{padding:28px clamp(17px,3vw,34px);margin-bottom:16px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#10243b,#0b1b2d);scroll-margin-top:100px}
+.chapter[hidden]{display:none}
+.chapter-no{font-size:10px;font-weight:800;letter-spacing:.19em;color:var(--gold);text-transform:uppercase}
+.chapter h2{font:500 clamp(25px,3vw,35px)/1.18 Georgia,serif;color:var(--gold2);margin:10px 0 18px}
+.chapter h3{font:600 16px/1.35 Inter,Arial,sans-serif;color:#f1dfbd;margin:24px 0 9px}
+.chapter h4{font-size:13px;color:#e3d2b1;margin:18px 0 6px}
+.chapter p,.chapter li{font-size:13px;color:#c1ccd8}
+.chapter ul,.chapter ol{padding-left:22px}
+.chapter li{margin:5px 0}
+.chapter strong{color:#f0dfc1}
+.chapter .callout{margin:17px 0;padding:14px 16px;border-left:3px solid var(--gold);background:#ffffff08;color:#d7e0e9;font-size:12px}
+.chapter .small-note{font-size:11px;color:#9fafbf}
+.table-wrap{overflow-x:auto;margin:14px 0 18px}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:11px}
+th,td{border:1px solid rgba(201,169,106,.24);padding:9px 10px;vertical-align:top;text-align:left}
+th{background:#1b3048;color:var(--gold2);font-weight:800}
+td{color:#c3cedb}
+.formula{padding:15px 18px;text-align:center;background:#071426;border:1px solid var(--line);border-radius:5px;color:var(--gold2);font:500 19px Georgia,serif;margin:15px 0}
+.chapter-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:20px 0;color:#8798ad;font-size:10px}
+footer{text-align:center;padding:29px 15px;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}
+footer strong{display:block;color:var(--gold2);letter-spacing:.13em;margin-bottom:5px}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .topbar{background:rgba(255,255,255,.97)}
+body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 0%,#d9e6ef,#f3f6fa 82%)}
+body[data-theme="light"] .hero h1{color:#203a55}
+body[data-theme="light"] .hero p{color:#53657a}
+body[data-theme="light"] .meta-pill{color:#334a61;background:#ffffffaa;border-color:#d2dce6}
+body[data-theme="light"] .notice{background:#fff;color:#43566e}
+body[data-theme="light"] .metric{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .metric b{color:#2a425c}
+body[data-theme="light"] .metric span{color:#63758a}
+body[data-theme="light"] .sidebar,body[data-theme="light"] .reader-toolbar{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .sidebar h2{color:#293f58}
+body[data-theme="light"] .reader-search{background:#f7f9fb;border-color:#cbd5e1;color:#172940}
+body[data-theme="light"] .reader-count,body[data-theme="light"] .sidebar-note,body[data-theme="light"] .reader-status{color:#607286}
+body[data-theme="light"] .chapter-list a{color:#465c73}
+body[data-theme="light"] .chapter-list a:hover,body[data-theme="light"] .chapter-list a.active{background:#edf2f7;color:#263c55}
+body[data-theme="light"] .reader-progress{background:#dce4ec}
+body[data-theme="light"] .reader-actions button{background:#f8fafc;color:#344b63;border-color:#d1dbe6}
+body[data-theme="light"] .chapter{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .chapter h2{color:#243c57}
+body[data-theme="light"] .chapter h3{color:#2e4a66}
+body[data-theme="light"] .chapter h4{color:#4b5e74}
+body[data-theme="light"] .chapter p,body[data-theme="light"] .chapter li{color:#4d6076}
+body[data-theme="light"] .chapter strong{color:#243d57}
+body[data-theme="light"] .chapter .callout{background:#f4f7fa;color:#42576d}
+body[data-theme="light"] th{background:#eaf0f5;color:#29435e}
+body[data-theme="light"] td{color:#465c73}
+body[data-theme="light"] .formula{background:#f2f6f9;color:#29435e}
+body[data-theme="light"] footer{background:#e7edf3;color:#5d6d80}
+body[data-theme="light"] footer strong{color:#243b56}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:440px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topbar{position:relative}.hero{padding:48px 17px 32px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{padding:22px 12px 55px}.chapter-list{grid-template-columns:1fr}.reader-toolbar{align-items:stretch}.reader-progress{order:2;flex-basis:100%}.chapter{padding:23px 17px}.chapter h2{font-size:25px}.header-actions{width:100%;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="header-actions"><a href="/eramarindo-corporation-website/digital-library/">DIGITAL LIBRARY</a><a href="/eramarindo-corporation-website/">HOME</a><button class="theme" id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">ENERGY RESILIENCE · ONLINE READING EDITION</div>
+<h1>Strategic Petroleum Reserve (SPR)<br>Island-wide Site Study — Sulabesi</h1>
+<p>Masterplan, site screening and pre-feasibility framework for the proposed SPR pilot study across the entire Pulau Sulabesi, Kabupaten Kepulauan Sula, Maluku Utara. This public reading edition presents the methodology, governance, safeguards and decision framework.</p>
+<div class="hero-meta"><span class="meta-pill">PROGRAM ID · PSN-ES-SPR-PM2OPR-2026-001</span><span class="meta-pill">PM2OPR · 2026–2045</span><span class="meta-pill">18 BAB + 3 LAMPIRAN</span><span class="meta-pill">READER-ONLY</span></div>
+<div class="notice"><strong>STATUS & BATASAN PUBLIKASI.</strong> Cakupan kajian seluruh Pulau Sulabesi telah ditetapkan untuk studi internal Eramarindo. Halaman ini bukan persetujuan pemerintah, penetapan lokasi CPE/SPR negara, izin pembangunan, hasil survei geoteknik atau marine, komitmen investasi, maupun bukti pendanaan. Lokasi, kapasitas, titik jetty, koridor pipa dan desain final belum ditetapkan. Materi dibaca langsung pada website; tidak disediakan tombol unduh atau lampiran file dokumen. Browser tetap dapat memiliki fungsi salin/cetak/simpan, sehingga informasi rahasia tidak boleh dimuat di halaman publik.</div>
+<div class="metrics">
+<div class="metric"><b>6</b><span>Kecamatan</span></div>
+<div class="metric"><b>42</b><span>Desa · baseline BPS 2025</span></div>
+<div class="metric"><b>62.299</b><span>Penduduk · agregat Semester I 2026</span></div>
+<div class="metric"><b>18.828</b><span>Rumah tangga · agregat Semester I 2026</span></div>
+</div>
+</div>
+</section>
+<main class="layout">
+<aside class="sidebar">
+<h2>Indeks Bab</h2>
+<input class="reader-search" id="chapterSearch" type="search" placeholder="Cari bab atau kata kunci…" aria-label="Cari isi bab">
+<p class="reader-count" id="readerCount" aria-live="polite">21 bagian</p>
+<nav aria-label="Daftar bab">
+<ol class="chapter-list" id="chapterLinks">
+<li><a href="#bab-01">01 · Ringkasan eksekutif</a></li>
+<li><a href="#bab-02">02 · Baseline wilayah</a></li>
+<li><a href="#bab-03">03 · Tujuan dan cakupan</a></li>
+<li><a href="#bab-04">04 · Seleksi lokasi</a></li>
+<li><a href="#bab-05">05 · Data room dan GIS</a></li>
+<li><a href="#bab-06">06 · Investigasi teknis</a></li>
+<li><a href="#bab-07">07 · Lingkungan, sosial dan HAM</a></li>
+<li><a href="#bab-08">08 · Hukum dan kewenangan</a></li>
+<li><a href="#bab-09">09 · Konsep teknis fasilitas</a></li>
+<li><a href="#bab-10">10 · Kapasitas dan operasi</a></li>
+<li><a href="#bab-11">11 · TOR dan pengadaan</a></li>
+<li><a href="#bab-12">12 · RAB dan biaya</a></li>
+<li><a href="#bab-13">13 · Organisasi dan RACI</a></li>
+<li><a href="#bab-14">14 · Jadwal dan decision gates</a></li>
+<li><a href="#bab-15">15 · Risiko dan assurance</a></li>
+<li><a href="#bab-16">16 · Trinity digital control</a></li>
+<li><a href="#bab-17">17 · Deliverables</a></li>
+<li><a href="#bab-18">18 · Mandat 30 hari pertama</a></li>
+<li><a href="#lampiran-a">Lampiran A · Surat permintaan data</a></li>
+<li><a href="#lampiran-b">Lampiran B · Standar laporan survei</a></li>
+<li><a href="#lampiran-c">Lampiran C · Sumber baseline</a></li>
+</ol>
+</nav>
+<div class="sidebar-note">Gunakan pencarian untuk memfilter bab. Seluruh bab ditampilkan sebagai materi baca dalam halaman ini.</div>
+</aside>
+
+<div class="reader-main">
+<div class="reader-toolbar">
+<span class="reader-status" id="activeChapter">BAB 01 / 18</span>
+<div class="reader-progress" aria-label="Reading progress"><span id="readerProgress"></span></div>
+<div class="reader-actions"><button type="button" id="fontSmaller" aria-label="Perkecil teks">A−</button><button type="button" id="fontLarger" aria-label="Perbesar teks">A+</button></div>
+</div>
+
+<section class="chapter" id="bab-01">
+<div class="chapter-no">BAB 01 · EXECUTIVE BASIS</div>
+<h2>Ringkasan Eksekutif dan Keputusan Kerja</h2>
+<p>PM2OPR menetapkan seluruh Pulau Sulabesi sebagai cakupan studi Pilot Project Strategic Petroleum Reserve. Pendekatan yang digunakan adalah <strong>island-wide screening</strong>: seluruh kecamatan diperiksa dengan metodologi yang sama, pembatas hukum dan lingkungan dipetakan, kandidat melewati mandatory gates, kemudian kandidat yang lolos dibandingkan melalui penilaian berbobot dan pre-feasibility.</p>
+<p>Tahap saat ini adalah persiapan terstruktur untuk memperoleh data resmi, menunjuk konsultan melalui pengadaan yang sah, melakukan reconnaissance, dan menyusun rancangan survei. Belum ada bidang tanah, koridor pipa, titik jetty, kapasitas tangki, ukuran kapal desain atau investasi konstruksi yang disetujui.</p>
+<h3>1.1 Sasaran akhir studi</h3>
+<ul><li>Menghasilkan Island-wide Baseline & Constraints Atlas dengan sistem koordinat, metadata dan sumber yang dapat diaudit.</li><li>Mengidentifikasi longlist, shortlist, preferred candidate dan reserve candidate tanpa preselection berdasarkan asumsi.</li><li>Memverifikasi tata ruang, konservasi, pertanahan, geoteknik, bencana, marine access, lingkungan dan sosial.</li><li>Membandingkan opsi konfigurasi fasilitas dan rantai pasok secara teknis dan ekonomi.</li><li>Menghasilkan rekomendasi Proceed, Proceed with Conditions, Defer/Reassess atau No-Go yang didukung independent review.</li></ul>
+<h3>1.2 Prinsip no-preselection</h3>
+<p>Sanana adalah simpul infrastruktur yang wajib diperiksa. RTRW Provinsi Maluku Utara 2024–2043 mencantumkan Pelabuhan Sanana sebagai pelabuhan pengumpul, pelabuhan penyeberangan dan Terminal Khusus Fuel Terminal Sanana. Klasifikasi tersebut tidak membuktikan kedalaman, kapasitas dermaga, kemampuan menerima tanker, kapasitas tank farm, ataupun ruang pengembangan. Semua parameter tersebut tetap memerlukan data pemegang fasilitas, inspeksi dan survei teknis.</p>
+<div class="table-wrap"><table><thead><tr><th>Keputusan kerja</th><th>Status</th><th>Konsekuensi</th></tr></thead><tbody>
+<tr><td>Cakupan seluruh Pulau Sulabesi</td><td>Ditetapkan</td><td>Enam kecamatan menjadi baseline.</td></tr><tr><td>Enam kecamatan / 42 desa</td><td>Baseline administratif awal</td><td>Daftar desa dicocokkan dengan data terbaru.</td></tr><tr><td>Sanana sebagai simpul logistik</td><td>Objek kajian</td><td>Tidak otomatis menjadi lokasi tangki atau terminal.</td></tr><tr><td>Inland, coastal dan hybrid</td><td>Wajib dibandingkan</td><td>Hybrid hanya hipotesis desain.</td></tr><tr><td>Lokasi dan kapasitas SPR</td><td>Belum ditetapkan</td><td>Menunggu bukti dan mandat kebutuhan.</td></tr><tr><td>Pendanaan, tanah dan konstruksi</td><td>Belum diasumsikan</td><td>Tidak termasuk keputusan studi ini.</td></tr></tbody></table></div>
+</section>
+
+<section class="chapter" id="bab-02">
+<div class="chapter-no">BAB 02 · REGIONAL BASELINE</div>
+<h2>Baseline Administratif, Demografi dan Infrastruktur</h2>
+<h3>2.1 Enam kecamatan dan 42 desa</h3>
+<p>Jumlah desa menggunakan tabel BPS Kabupaten Kepulauan Sula tahun 2025, diperbarui 10 Februari 2026. Terdapat perbedaan penulisan “Sula Besi Tengah/Barat” dan “Sulabesi Tengah/Barat” di sumber administrasi. Nomenklatur dan kode wilayah wajib diselaraskan sebelum survei.</p>
+<div class="table-wrap"><table><thead><tr><th>Kecamatan</th><th>Jumlah desa</th></tr></thead><tbody><tr><td>Sanana</td><td>11</td></tr><tr><td>Sanana Utara</td><td>7</td></tr><tr><td>Sulabesi Tengah</td><td>7</td></tr><tr><td>Sulabesi Barat</td><td>6</td></tr><tr><td>Sulabesi Selatan</td><td>5</td></tr><tr><td>Sulabesi Timur</td><td>6</td></tr><tr><th>Total</th><th>42</th></tr></tbody></table></div>
+<h3>2.2 Baseline penduduk dan rumah tangga</h3>
+<p>Angka berikut merupakan agregasi enam kecamatan dari portal BAKUDAPA/Dukcapil Provinsi Maluku Utara Semester I 2026. Angka agregat digunakan untuk perencanaan awal konsultasi, bukan untuk menggantikan sensus dampak per desa atau pemetaan kelompok terdampak.</p>
+<div class="table-wrap"><table><thead><tr><th>Kecamatan</th><th>Penduduk</th><th>Rumah tangga</th></tr></thead><tbody><tr><td>Sanana</td><td>31.796</td><td>10.000</td></tr><tr><td>Sanana Utara</td><td>8.275</td><td>2.405</td></tr><tr><td>Sulabesi Tengah</td><td>7.300</td><td>2.169</td></tr><tr><td>Sulabesi Barat</td><td>5.610</td><td>1.591</td></tr><tr><td>Sulabesi Selatan</td><td>5.321</td><td>1.458</td></tr><tr><td>Sulabesi Timur</td><td>3.997</td><td>1.205</td></tr><tr><th>Total</th><th>62.299</th><th>18.828</th></tr></tbody></table></div>
+<h3>2.3 Infrastruktur yang perlu diverifikasi</h3>
+<div class="table-wrap"><table><thead><tr><th>Simpul</th><th>Baseline</th><th>Belum diperiksa</th></tr></thead><tbody>
+<tr><td>Pelabuhan Sanana</td><td>Dicantumkan dalam RTRW Provinsi sebagai pelabuhan pengumpul dan penyeberangan.</td><td>RIP, batas aset/konsesi, kondisi dermaga, kedalaman, alur, kapasitas dan keselamatan.</td></tr>
+<tr><td>Fuel Terminal Sanana</td><td>Dicantumkan sebagai terminal khusus.</td><td>Pemegang izin, batas fasilitas, kapasitas yang dapat dibagikan, interface operasi dan keselamatan.</td></tr>
+<tr><td>Alur pelayaran regional</td><td>RTRW provinsi mencatat lintas yang melewati Sanana.</td><td>Rute tanker, kedalaman, traffic, navigasi, cuaca dan risiko gangguan.</td></tr>
+<tr><td>Jalan dan utilitas</td><td>Inventaris teknis rinci belum diterima.</td><td>Kondisi jalan/jembatan, listrik, air, telekomunikasi dan backup.</td></tr>
+<tr><td>Bandara dan layanan darurat</td><td>Kinerja untuk kebutuhan proyek belum diverifikasi.</td><td>Akses medis, SAR, pemadam dan waktu respons.</td></tr>
+</tbody></table></div>
+<div class="callout">Baseline administratif dan demografi adalah titik awal pengumpulan data. Tidak ada kesimpulan bahwa seluruh lahan, pesisir atau infrastruktur tersedia untuk proyek.</div>
+</section>
+
+<section class="chapter" id="bab-03">
+<div class="chapter-no">BAB 03 · SCOPE & BOUNDARIES</div>
+<h2>Tujuan, Ruang Lingkup dan Batasan Studi</h2>
+<h3>3.1 Wilayah cakupan</h3>
+<p>Cakupan darat meliputi enam kecamatan dan seluruh desa Pulau Sulabesi. Cakupan laut meliputi perairan yang secara teknis relevan bagi alternatif terminal, alur pelayaran, area tambat, jalur pipa bawah laut jika dipertimbangkan, serta area pengaruh lingkungan dan sosial. Batas kajian laut tidak ditetapkan secara arbitrer; batasnya harus mengikuti kewenangan, rencana zonasi dan persetujuan instansi berwenang.</p>
+<h3>3.2 Tujuan teknis</h3>
+<ul><li>Menyaring kesesuaian pola ruang darat dan laut.</li><li>Mengidentifikasi kawasan konservasi, kawasan hutan, area lindung dan receptor sensitif.</li><li>Memeriksa topografi, geologi, geoteknik, hidrologi dan geohazard.</li><li>Memeriksa batimetri, metocean, navigasi, sedimentasi dan opsi terminal laut.</li><li>Menilai akses konstruksi, logistik, utilitas dan layanan darurat.</li><li>Menilai dampak sosial, penggunaan ruang laut, nelayan, hak tanah, budaya dan HAM.</li><li>Menyusun konsep fasilitas, estimasi biaya berbasis kuantitas dan analisis keekonomian.</li></ul>
+<h3>3.3 Batasan studi</h3>
+<ul><li>Studi tidak menetapkan lokasi CPE atau cadangan strategis negara.</li><li>Studi tidak memutuskan kepemilikan persediaan, kewenangan pelepasan stok atau penugasan operator.</li><li>Studi belum mencakup FEED/detail engineering atau desain konstruksi final, kecuali menjadi pekerjaan lanjutan yang disetujui.</li><li>Studi tidak memberikan hak atas tanah, izin lingkungan, izin pelabuhan, KKPR atau persetujuan teknis.</li><li>Pengadaan minyak, pembebasan tanah dan konstruksi tidak dimasukkan dalam RAB studi.</li></ul>
+</section>
+
+<section class="chapter" id="bab-04">
+<div class="chapter-no">BAB 04 · SITE SELECTION</div>
+<h2>Strategi Pencarian dan Seleksi Lokasi</h2>
+<h3>4.1 Tahapan kandidat</h3>
+<div class="table-wrap"><table><thead><tr><th>Tahap</th><th>Definisi</th><th>Keluaran</th></tr></thead><tbody>
+<tr><td>Longlist</td><td>Area hasil desk screening GIS dan reconnaissance.</td><td>Peta area potensial, sumber dan gap data.</td></tr>
+<tr><td>Candidate register</td><td>Area/koridor yang memiliki identitas geospasial setelah verifikasi.</td><td>ID kandidat, kecamatan, desa, koordinat, fungsi dan bukti.</td></tr>
+<tr><td>Shortlist</td><td>Kandidat yang lulus mandatory gates awal.</td><td>Matriks pass/hold/fail dan kebutuhan investigasi.</td></tr>
+<tr><td>Preferred candidate</td><td>Kandidat dengan bukti teknis, legal, sosial, lingkungan dan skor terkuat.</td><td>Rekomendasi utama, alasan dan syarat.</td></tr>
+<tr><td>Reserve candidate</td><td>Alternatif layak jika kandidat utama tidak dapat dilanjutkan.</td><td>Kandidat cadangan dan kondisi aktivasi.</td></tr>
+<tr><td>No-Go</td><td>Area yang gagal memenuhi ketentuan atau tidak dapat dimitigasi.</td><td>Alasan eksklusi terdokumentasi.</td></tr>
+</tbody></table></div>
+<h3>4.2 Konfigurasi yang dibandingkan</h3>
+<div class="table-wrap"><table><thead><tr><th>Opsi</th><th>Konfigurasi</th><th>Pertanyaan kunci</th></tr></thead><tbody>
+<tr><td>A – Inland storage</td><td>Tank farm di daratan, terhubung ke fasilitas laut melalui pipa/jalur transfer.</td><td>Kelayakan lahan dan geoteknik; legalitas, keselamatan dan ekonomi koridor pipa.</td></tr>
+<tr><td>B – Coastal terminal</td><td>Penyimpanan dan penerimaan kapal pada kompleks pesisir.</td><td>Risiko tsunami, gelombang, abrasi, konservasi dan tumpahan dapat diterima?</td></tr>
+<tr><td>C – Hybrid</td><td>Storage di darat yang aman; terminal laut terpisah.</td><td>Kelayakan koneksi pipa, hak lintas, biaya dan proteksi sistem.</td></tr>
+</tbody></table></div>
+<p>Alternatif C merupakan hipotesis desain awal untuk diuji, bukan rekomendasi lokasi atau keputusan pembangunan. Semua opsi harus memakai basis kebutuhan dan asumsi desain yang konsisten.</p>
+<h3>4.3 Mandatory exclusion gates</h3>
+<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Gate wajib</th><th>Bukti minimum</th><th>Jika gagal</th></tr></thead><tbody>
+<tr><td>G-01</td><td>Tata ruang/legal</td><td>RTRW/RDTR, zonasi, telaah KKPR dan konfirmasi tertulis.</td><td>Exclude atau hold.</td></tr>
+<tr><td>G-02</td><td>Konservasi/kawasan lindung</td><td>Peta resmi koordinat, zona, kegiatan yang diizinkan, konfirmasi pengelola.</td><td>No-Go jika kegiatan tidak diizinkan.</td></tr>
+<tr><td>G-03</td><td>Pertanahan</td><td>Identitas bidang, hak, penguasaan, klaim dan sengketa.</td><td>Hold sampai status sah.</td></tr>
+<tr><td>G-04</td><td>Geoteknik/bencana</td><td>Ground model, investigasi tanah, bahaya dan mitigasi.</td><td>No-Go atau redesign.</td></tr>
+<tr><td>G-05</td><td>Marine access</td><td>Batimetri, metocean, navigasi dan analisis kapal desain.</td><td>No-Go atau konfigurasi alternatif.</td></tr>
+<tr><td>G-06</td><td>Lingkungan/sosial</td><td>Baseline, dampak, konsultasi dan rencana mitigasi.</td><td>Hold atau No-Go jika dampak tak dapat diterima.</td></tr>
+</tbody></table></div>
+<h3>4.4 Weighted scoring</h3>
+<p>Kandidat yang lolos mandatory gates dinilai menggunakan skala 1–5. Skor hanya membantu membandingkan kandidat yang memenuhi syarat wajib; skor tidak dapat menggantikan legalitas atau keselamatan.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Bobot</th></tr></thead><tbody>
+<tr><td>Legalitas dan tata ruang</td><td>15%</td></tr><tr><td>Geologi, geoteknik dan keselamatan bencana</td><td>15%</td></tr><tr><td>Marine access dan pelabuhan</td><td>15%</td></tr><tr><td>Lingkungan dan konservasi</td><td>15%</td></tr><tr><td>Logistik dan konektivitas</td><td>10%</td></tr><tr><td>Ketersediaan lahan dan ekspansi</td><td>10%</td></tr><tr><td>Utilitas</td><td>5%</td></tr><tr><td>Sosial dan penerimaan masyarakat</td><td>5%</td></tr><tr><td>Ekonomi dan biaya investasi</td><td>10%</td></tr><tr><th>Total</th><th>100%</th></tr></tbody></table></div>
+<div class="formula">Skor = Σ (nilai parameter ÷ 5 × bobot parameter)</div>
+<div class="table-wrap"><table><thead><tr><th>Skor</th><th>Kategori</th><th>Arahan</th></tr></thead><tbody><tr><td>80–100</td><td>Sangat menjanjikan</td><td>Prioritas studi lanjutan, tetap tunduk pada gate dan review.</td></tr><tr><td>70–79</td><td>Menjanjikan dengan syarat</td><td>Mitigasi dan verifikasi tambahan.</td></tr><tr><td>60–69</td><td>Risiko tinggi</td><td>Evaluasi ulang dan investigasi tambahan.</td></tr><tr><td>&lt;60</td><td>Tidak direkomendasikan</td><td>Tidak dilanjutkan.</td></tr></tbody></table></div>
+<p>Setiap nilai wajib mempunyai evidence ID, sumber, tanggal, metode, pemeriksa dan tingkat keyakinan.</p>
+</section>
+
+<section class="chapter" id="bab-05">
+<div class="chapter-no">BAB 05 · DATA GOVERNANCE</div>
+<h2>Data Room, Data Request dan GIS Constraints Atlas</h2>
+<h3>5.1 Struktur data room</h3>
+<p>Data room digunakan untuk mengumpulkan dokumen sumber, metadata, data GIS, log permintaan data, bukti penerimaan, gap register dan keputusan. Data asli bersifat read-only setelah diterima; hasil olahan disimpan sebagai versi baru dengan jejak perubahan.</p>
+<h3>5.2 Data resmi prioritas P0</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Data wajib</th><th>Sumber target</th></tr></thead><tbody>
+<tr><td>DR-001</td><td>RTRW Kabupaten terbaru, perubahan dan RDTR jika ada.</td><td>Pemkab/Bappeda/PUPR.</td></tr><tr><td>DR-002</td><td>RTRW Provinsi 2024–2043 dan lampiran peta final.</td><td>SIMTARU/PUPR Provinsi.</td></tr><tr><td>DR-003</td><td>Kepmen KP 68/2020 dan batas/zonasi konservasi.</td><td>KKP/pengelola kawasan.</td></tr><tr><td>DR-004</td><td>Peta kawasan hutan dan status penggunaan.</td><td>Instansi kehutanan/BPKH.</td></tr><tr><td>DR-005</td><td>Status bidang tanah, hak, aset dan sengketa.</td><td>ATR/BPN/pemilik/pemda.</td></tr><tr><td>DR-006</td><td>Rencana Induk Pelabuhan dan data Pelabuhan Sanana.</td><td>Kemenhub/UPP/KSOP.</td></tr><tr><td>DR-007</td><td>Detail Fuel Terminal Sanana yang dapat dibagikan secara sah.</td><td>Pemegang izin/operator.</td></tr><tr><td>DR-008</td><td>ENC, batimetri, alur dan keselamatan navigasi.</td><td>Pushidrosal/Kemenhub.</td></tr><tr><td>DR-009</td><td>Data gempa, tsunami, banjir, abrasi dan cuaca ekstrem.</td><td>BMKG/BNPB/BPBD.</td></tr><tr><td>DR-010</td><td>Ekosistem laut dan pesisir.</td><td>KKP/instansi/akademisi.</td></tr><tr><td>DR-011</td><td>Data nelayan dan fishing grounds.</td><td>DKP/KKP/desa/kelompok nelayan.</td></tr><tr><td>DR-012</td><td>Akses jalan, jembatan, listrik, air dan telekomunikasi.</td><td>PUPR/PLN/operator utilitas.</td></tr>
+</tbody></table></div>
+<h3>5.3 GIS layer register</h3>
+<ul><li><strong>Administrasi:</strong> batas kabupaten, kecamatan, desa, kode wilayah dan sumber resmi.</li><li><strong>Tata ruang:</strong> RTRW provinsi/kabupaten, RDTR, kawasan strategis, lindung dan KKPR jika tersedia.</li><li><strong>Konservasi/kehutanan:</strong> batas keputusan, zona, habitat sensitif, kawasan hutan dan status pengelolaan.</li><li><strong>Fisik darat:</strong> garis pantai, DEM, kontur, lereng, geologi, sungai, DAS, banjir dan penggunaan lahan.</li><li><strong>Fisik laut:</strong> batimetri, kontur dasar laut, pasang surut, arus, gelombang, alur dan area labuh.</li><li><strong>Infrastruktur:</strong> pelabuhan, terminal khusus, jalan, jembatan, listrik, air, komunikasi, kesehatan dan SAR.</li><li><strong>Sosial:</strong> permukiman, fasilitas publik, penggunaan lahan, lokasi pendaratan ikan, fishing grounds dan receptor sensitif.</li></ul>
+<div class="callout">Jangan menggabungkan data dari datum, skala atau tahun berbeda tanpa metadata dan transformasi terdokumentasi. Peta indikatif tidak boleh diberi label peta resmi atau digunakan sebagai dasar pembebasan tanah.</div>
+</section>
+
+<section class="chapter" id="bab-06">
+<div class="chapter-no">BAB 06 · FIELD INVESTIGATION</div>
+<h2>Program Investigasi Teknis Lapangan</h2>
+<h3>6.1 Urutan investigasi</h3>
+<div class="table-wrap"><table><thead><tr><th>Tahap</th><th>Metode</th><th>Tujuan/keluaran</th></tr></thead><tbody>
+<tr><td>Desk study</td><td>GIS, citra, RTRW, data geologi, hazard dan infrastruktur.</td><td>Constraint dan kebutuhan reconnaissance.</td></tr><tr><td>Reconnaissance</td><td>Walkover, foto geotag, wawancara dan pemeriksaan akses.</td><td>Longlist dan rencana investigasi awal.</td></tr><tr><td>Preliminary survey</td><td>Topografi, geologi, hidrologi, marine screening dan baseline sosial.</td><td>Shortlist dan basis investigasi rinci.</td></tr><tr><td>Detailed investigation</td><td>CPTu/SPT/borehole, lab tests, batimetri, metocean dan ekologi rinci.</td><td>Bukti teknis untuk ranking dan konsep desain.</td></tr><tr><td>Pre-feasibility</td><td>Layout, design basis, BoQ, biaya, operasi dan risiko.</td><td>Rekomendasi internal dan syarat tahap lanjut.</td></tr>
+</tbody></table></div>
+<h3>6.2 Topografi dan geodesi</h3>
+<ul><li>Tetapkan sistem referensi koordinat, datum horizontal dan datum vertikal sebelum survei.</li><li>Bangun titik kontrol GNSS dan benchmark yang dapat diverifikasi.</li><li>Petakan kontur, elevasi, lereng, drainase, garis pantai, akses dan receptor.</li><li>Gunakan drone/LiDAR hanya bila diperlukan, memiliki izin, dan spesifikasi akurasi disetujui.</li><li>Serahkan data mentah/olahan, DTM/DEM, kontur, metadata, titik kontrol dan laporan QA/QC.</li></ul>
+<h3>6.3 Geologi dan geoteknik</h3>
+<p>Jumlah titik bor, kedalaman, jumlah CPTu dan jenis uji tidak ditentukan secara generik. Ahli geoteknik menyusun Ground Investigation Plan berdasarkan luasan kandidat, ground model, beban tangki, struktur, pipa dan hasil penyaringan awal.</p>
+<div class="table-wrap"><table><thead><tr><th>Tahap pemeriksaan</th><th>Komponen</th><th>Keluaran</th></tr></thead><tbody>
+<tr><td>Desk geology</td><td>Litologi, struktur, sesar, geomorfologi, sejarah geologi.</td><td>Geological constraints map.</td></tr><tr><td>Reconnaissance</td><td>Singkapan, tanah, lereng, erosi, rembesan dan drainase.</td><td>Field mapping dan photo log.</td></tr><tr><td>Soil investigation</td><td>CPTu, SPT, borehole dan test pit sesuai rencana.</td><td>Stratigrafi dan parameter tanah.</td></tr><tr><td>Laboratory tests</td><td>Index, strength, consolidation, permeability dan uji kimia sesuai kebutuhan.</td><td>Hasil laboratorium terverifikasi.</td></tr><tr><td>Geohazard</td><td>Respons seismik, likuefaksi, settlement, stabilitas lereng dan lateral spreading.</td><td>Rekomendasi teknis spesifik lokasi.</td></tr>
+</tbody></table></div>
+<h3>6.4 Hidrologi dan geohazard</h3>
+<ul><li>Analisis DAS, debit rencana, aliran, genangan, drainase dan perubahan akibat platform/fasilitas.</li><li>Analisis gempa memakai parameter resmi dan site response sesuai kategori fasilitas.</li><li>Analisis tsunami mencakup sumber skenario, elevasi genangan, run-up, arus, debris dan evakuasi.</li><li>Analisis abrasi, perubahan garis pantai, gelombang ekstrem dan sedimentasi.</li><li>Analisis iklim dan ketahanan fasilitas terhadap kondisi ekstrem serta perubahan iklim.</li></ul>
+<h3>6.5 Marine engineering</h3>
+<ul><li>Batimetri pada area terminal, approach channel, turning basin dan area tambat yang diusulkan.</li><li>Pengukuran pasang surut, arus, gelombang, angin, visibilitas dan kondisi ekstrem.</li><li>Analisis dasar laut: sedimen, batuan, karang, obstruksi dan potensi pengerukan.</li><li>Kajian navigasi, traffic, kapal desain, manuver, tug/pilot support, mooring dan emergency departure.</li><li>Kajian struktur dermaga, loading arms, flexible hoses, fender, bollard dan sistem transfer pada tahap konsep.</li><li>Kajian jalur pipa darat/laut, koridor, crossing dan perlindungan lingkungan jika konfigurasi hybrid dipilih.</li></ul>
+<div class="callout">Jangan menyatakan Pelabuhan Sanana atau kandidat pesisir lain mampu menerima tanker SPR sebelum batimetri, metocean, navigasi, batas fasilitas, izin dan analisis kapal desain selesai.</div>
+</section>
+
+<section class="chapter" id="bab-07">
+<div class="chapter-no">BAB 07 · ENVIRONMENT · SOCIAL · HUMAN RIGHTS</div>
+<h2>Lingkungan, Sosial, HAM dan Konsultasi Masyarakat</h2>
+<h3>7.1 Prinsip pengelolaan dampak</h3>
+<p>Studi memakai urutan <strong>avoid – minimize – restore – compensate</strong>. Area sensitif harus dihindari sebelum mitigasi dipertimbangkan. Penilaian harus mengidentifikasi pengguna ruang, pemilik/penggarap tanah, nelayan, kelompok rentan, layanan publik, warisan budaya, akses pantai dan mata pencaharian.</p>
+<h3>7.2 Baseline lingkungan</h3>
+<ul><li>Ekosistem pesisir: mangrove, lamun, terumbu karang, pantai, estuari dan habitat penting.</li><li>Lingkungan darat: tutupan lahan, flora/fauna, hidrologi, tanah, air permukaan dan air tanah.</li><li>Kualitas lingkungan: air laut, air tawar, sedimen, udara, kebisingan dan limbah sesuai kebutuhan.</li><li>Penggunaan ruang dan tekanan kumulatif: permukiman, perikanan, pariwisata, pelabuhan dan fasilitas eksisting.</li><li>Keberlanjutan: perubahan iklim, kenaikan muka laut, abrasi dan ketahanan habitat.</li></ul>
+<h3>7.3 Baseline sosial dan HAM</h3>
+<ul><li>Pemetaan desa dan kelompok pemangku kepentingan di area pengaruh.</li><li>Pemetaan pemilik, pengguna, penggarap dan klaim atas tanah; tidak hanya sertifikat formal.</li><li>Pemetaan nelayan, lokasi pendaratan ikan, fishing grounds, musim tangkap dan jalur perahu.</li><li>Analisis dampak pada akses pantai, keselamatan, usaha lokal, perempuan, pemuda dan kelompok rentan.</li><li>Identifikasi risiko penggusuran, relokasi, kehilangan mata pencaharian atau pembatasan akses.</li><li>Mekanisme pengaduan yang aman, mudah diakses, memiliki nomor tiket dan batas waktu respons.</li></ul>
+<h3>7.4 Protokol konsultasi</h3>
+<div class="table-wrap"><table><thead><tr><th>Langkah</th><th>Standar minimum</th></tr></thead><tbody>
+<tr><td>Persiapan</td><td>Stakeholder map, bahasa mudah dipahami, jadwal dan materi netral.</td></tr><tr><td>Pengumuman</td><td>Tujuan studi, sifat belum final dan ruang lingkup disampaikan.</td></tr><tr><td>Pelaksanaan</td><td>Forum terpisah bila kelompok memiliki kepentingan/akses berbeda; fasilitator netral.</td></tr><tr><td>Pencatatan</td><td>Tanggal, lokasi, peserta agregat, pertanyaan, aspirasi, jawaban dan isu terbuka.</td></tr><tr><td>Tindak lanjut</td><td>Response matrix, grievance log, PIC dan status penyelesaian.</td></tr><tr><td>Pelaporan</td><td>Ringkasan dapat diakses masyarakat tanpa membuka data pribadi.</td></tr></tbody></table></div>
+<div class="callout">Konsultasi bukan tanda persetujuan otomatis. Tidak boleh ada tekanan, pembayaran untuk memperoleh persetujuan atau klaim dukungan yang tidak didukung dokumentasi.</div>
+</section>
+
+<section class="chapter" id="bab-08">
+<div class="chapter-no">BAB 08 · LEGAL & REGULATORY</div>
+<h2>Kerangka Hukum, Tata Ruang dan Kewenangan CPE</h2>
+<h3>8.1 RTRW Provinsi Maluku Utara</h3>
+<p>Perda Provinsi Maluku Utara Nomor 6 Tahun 2024 tentang RTRW 2024–2043 beserta lampiran peta mencantumkan Sanana sebagai pelabuhan pengumpul, Pelabuhan Penyeberangan Sanana, Terminal Khusus Fuel Terminal Sanana, dan beberapa alur pelayaran yang melewati Sanana. Tim wajib menggunakan lampiran peta final serta layer digital terverifikasi, bukan hanya kutipan daftar infrastruktur.</p>
+<h3>8.2 RTRW Kabupaten Kepulauan Sula</h3>
+<p>JDIH BPK mencatat Perda Kabupaten Kepulauan Sula Nomor 3 Tahun 2011 tentang RTRW 2011–2031. Karena dokumen tersebut lama, Legal harus memperoleh konfirmasi tertulis dari Pemkab mengenai perubahan, revisi, peninjauan kembali, RDTR dan kesesuaian dengan RTRW Provinsi 2024–2043.</p>
+<h3>8.3 Kawasan konservasi</h3>
+<p>Kepmen KP Nomor 68/KEPMEN-KP/2020 menetapkan Kawasan Konservasi Pesisir dan Pulau-Pulau Kecil Kepulauan Sula dan perairan sekitarnya. Terdapat perbedaan luas yang ditemukan antara naskah keputusan/lampiran dan laporan kinerja KKP 2024. Perbedaan harus diselesaikan dengan geometri resmi dan konfirmasi pengelola sebelum overlay; angka luas agregat tidak menunjukkan apakah bidang atau jalur pipa masuk zona tertentu.</p>
+<h3>8.4 Kewenangan Cadangan Penyangga Energi</h3>
+<p>Perpres Nomor 96 Tahun 2024 mengatur jenis dan pengelolaan CPE. Menteri bertanggung jawab atas pengelolaan CPE; pengelolaan dapat mengikutsertakan BUMN energi, badan usaha dan/atau bentuk usaha tetap yang memiliki perizinan di bidang energi. Persyaratan lokasi mencakup geologi, akses distribusi, tata ruang, geopolitik/hukum/pertahanan/keamanan, sosial-budaya, lingkungan, infrastruktur, pendanaan, mitigasi risiko dan potensi krisis. Penentuan lokasi CPE diputuskan dalam Sidang Anggota DEN sesuai ketentuan Perpres.</p>
+<h3>8.5 Regulatory Status Memorandum</h3>
+<p>Legal wajib membuat memo yang memuat nomor dan status dokumen, tanggal berlaku, perubahan, instansi penerbit, peta lampiran, persyaratan, kewenangan, jalur persetujuan dan isu yang belum terjawab.</p>
+<div class="callout">PM2OPR mengelola studi dan menyiapkan rekomendasi teknis internal. PM2OPR tidak menetapkan lokasi CPE negara, tidak mengotorisasi pelepasan stok pemerintah dan tidak menggantikan penugasan atau perizinan yang diwajibkan hukum.</div>
+</section>
+
+<section class="chapter" id="bab-09">
+<div class="chapter-no">BAB 09 · CONCEPT ENGINEERING</div>
+<h2>Konsep Teknis Fasilitas SPR dan Design Basis</h2>
+<h3>9.1 Area fungsional</h3>
+<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Area</th><th>Komponen konsep</th></tr></thead><tbody>
+<tr><td>SPR-01</td><td>Marine receiving</td><td>Jetty/mooring, transfer, metering, sampling, ESD dan marine control.</td></tr>
+<tr><td>SPR-02</td><td>Crude storage</td><td>Tangki crude, bund, fire protection, pump dan manifold.</td></tr>
+<tr><td>SPR-03</td><td>Product storage</td><td>Tangki produk tersegregasi, bund dan sistem transfer.</td></tr>
+<tr><td>SPR-04</td><td>Transfer system</td><td>Pompa, manifold, metering, valve dan custody transfer.</td></tr>
+<tr><td>SPR-05</td><td>Pipeline</td><td>Pipa darat/laut, valve station, leak detection dan crossing.</td></tr>
+<tr><td>SPR-06</td><td>Utilities</td><td>Listrik, air, instrument air, backup dan utilitas penunjang.</td></tr>
+<tr><td>SPR-07</td><td>Fire & emergency</td><td>Firewater, foam, fire station, alarm dan response equipment.</td></tr>
+<tr><td>SPR-08</td><td>Control & digital</td><td>Control room, SCADA, OT security, telekomunikasi dan monitoring.</td></tr>
+<tr><td>SPR-09</td><td>Laboratory</td><td>Sampling, quality assurance dan pengujian produk.</td></tr>
+<tr><td>SPR-10</td><td>Maintenance</td><td>Workshop, warehouse, spare parts dan asset integrity.</td></tr>
+<tr><td>SPR-11</td><td>Security</td><td>Perimeter, access control, CCTV dan security operation.</td></tr>
+<tr><td>SPR-12</td><td>Environmental</td><td>Oil-water separation, limbah, containment dan spill response.</td></tr>
+<tr><td>SPR-13</td><td>Administration</td><td>Kantor, training, fasilitas personel dan layanan medis.</td></tr<tr><td>SPR-14</td><td>Expansion reserve</td><td>Lahan pengembangan yang dibatasi hasil studi dan izin.</td></tr>
+</tbody></table></div>
+<h3>9.2 Design philosophy</h3>
+<ul><li>Segregasi crude oil dan refined products serta pencegahan cross-contamination.</li><li>Secondary containment tangki, drainase terpisah dan pencegahan tumpahan.</li><li>Process safety: HAZID, HAZOP, LOPA/QRA bila relevan, SIS/SIL assessment sesuai kebutuhan.</li><li>Fire protection berdasarkan fire hazard analysis dan standar yang diadopsi.</li><li>Asset integrity, corrosion management, inspection strategy dan maintenance philosophy.</li><li>Proteksi gempa, tsunami, banjir, gelombang dan kondisi tanah berdasarkan design basis spesifik lokasi.</li><li>Cybersecurity OT dengan IEC 62443 sebagai rujukan yang dievaluasi terhadap regulasi dan desain aktual.</li></ul>
+<h3>9.3 Standards register</h3>
+<p>Lead Consultant wajib menyusun Standards Register dan memverifikasi edisi/keberlakuan setiap standar, konflik antarstandar, penerimaan regulator dan alasan pemilihan. Referensi yang perlu dievaluasi mencakup API 650/653, ASME, ASME B31.4 untuk liquid pipeline jika relevan, OCIMF, NFPA yang sesuai, IEC 62443, serta peraturan teknis dan K3 Indonesia. Daftar ini bukan izin dan tidak berarti semua standar otomatis berlaku.</p>
+</section>
+
+<section class="chapter" id="bab-10">
+<div class="chapter-no">BAB 10 · CAPACITY & OPERATIONS</div>
+<h2>Kapasitas, Persediaan dan Model Operasi</h2>
+<h3>10.1 Dasar kapasitas</h3>
+<p>Kapasitas pilot belum ditetapkan. Tim memerlukan demand basis yang disetujui, profil pasokan, jenis persediaan, skenario gangguan dan durasi perlindungan. Angka screening nasional atau alokasi regional dari pemodelan pendahuluan tidak boleh langsung dipindahkan menjadi kapasitas Sulabesi.</p>
+<div class="formula">V<sub>working,i</sub> = D<sub>i</sub> × T<sub>i</sub> × F<sub>i</sub></div>
+<p>D adalah kebutuhan harian atau kebutuhan penyaluran yang relevan; T adalah durasi perlindungan yang disahkan; F adalah faktor cakupan sesuai skenario. Kapasitas nominal tangki memperhitungkan ullage, heel, segregasi, kebutuhan pemeliharaan, batas operasi dan operating envelope.</p>
+<h3>10.2 Klasifikasi inventory</h3>
+<div class="table-wrap"><table><thead><tr><th>Jenis persediaan</th><th>Fungsi</th><th>Pengendalian</th></tr></thead><tbody>
+<tr><td>Cadangan strategis negara</td><td>Ketahanan energi nasional.</td><td>Kewenangan dan kepemilikan sesuai hukum/penugasan negara.</td></tr>
+<tr><td>Cadangan Penyangga Energi (CPE)</td><td>Jenis cadangan yang diatur pemerintah.</td><td>Sesuai Perpres dan keputusan pemerintah.</td></tr>
+<tr><td>Persediaan operasional</td><td>Kontinuitas operasi fasilitas dan distribusi.</td><td>Operator/pemilik sesuai kontrak.</td></tr>
+<tr><td>Persediaan komersial</td><td>Kegiatan perdagangan/pasokan.</td><td>Pemilik komersial dan aturan yang berlaku.</td></tr>
+</tbody></table></div>
+<h3>10.3 Model operasi</h3>
+<ol><li>Perencanaan cargo dan penjadwalan kapal.</li><li>Pre-arrival checks, vetting dan kesiapan terminal.</li><li>Penerimaan, pengukuran, sampling dan quality verification.</li><li>Penyimpanan, segregasi, monitoring level, temperatur dan kualitas.</li><li>Release berdasarkan otorisasi pemilik stok dan kewenangan yang sah.</li><li>Penyaluran, custody transfer, rekonsiliasi dan audit inventori.</li><li>Pemulihan stok, maintenance, emergency readiness dan pelaporan.</li></ol>
+</section>
+
+<section class="chapter" id="bab-11">
+<div class="chapter-no">BAB 11 · CONSULTANT TOR & PROCUREMENT</div>
+<h2>TOR Paket Konsultan dan Pengadaan</h2>
+<p>Pengadaan jasa studi dipisahkan dalam paket kompetensi yang jelas dan menggunakan TOR, spesifikasi, kriteria penerimaan serta kontrol konflik kepentingan.</p>
+<div class="table-wrap"><table><thead><tr><th>Paket</th><th>Nama paket</th><th>Ruang lingkup minimum</th></tr></thead><tbody>
+<tr><td>PKG-01</td><td>Lead Consultant & Integrated Pre-FS</td><td>Integrasi studi, site screening, design basis, pre-feasibility dan project controls.</td></tr>
+<tr><td>PKG-02</td><td>GIS, Topography & Geodesy</td><td>Data geospasial, kontrol survey, topografi dan constraints atlas.</td></tr>
+<tr><td>PKG-03</td><td>Geology & Geotechnical</td><td>Geologi teknik, ground investigation, laboratorium dan geohazard.</td></tr>
+<tr><td>PKG-04</td><td>Marine & Port Engineering</td><td>Batimetri, metocean, navigasi, terminal dan sistem tambat.</td></tr>
+<tr><td>PKG-05</td><td>Environmental & Social/HAM</td><td>Baseline, konservasi, nelayan, konsultasi, grievance dan safeguards.</td></tr>
+<tr><td>PKG-06</td><td>Legal, Land & Spatial Planning</td><td>RTRW/RDTR, ruang laut, pertanahan, perizinan dan regulatory pathway.</td></tr>
+<tr><td>PKG-07</td><td>Financial & Commercial Advisory</td><td>RAB, CAPEX/OPEX, model keuangan, sensitivitas dan komersial.</td></tr>
+<tr><td>PKG-08</td><td>Independent Technical Review</td><td>Review independen terhadap data, metode, biaya, risiko dan rekomendasi.</td></tr>
+</tbody></table></div>
+<h3>11.1 Dokumen pengadaan wajib</h3>
+<ul><li>Request for Proposal (RFP) dan Instructions to Bidders.</li><li>Terms of Reference (TOR) dan Scope of Services.</li><li>Employer’s Requirements, technical specifications dan survey standards.</li><li>Deliverables schedule dan acceptance criteria.</li><li>Bill of Quantities/pricing schedule dengan kuantitas yang disetujui.</li><li>HSE plan, marine safety plan, environmental safeguards dan community protocol.</li><li>Data ownership, confidentiality, cybersecurity dan privacy clauses.</li><li>Conflict of interest, beneficial ownership dan anti-bribery undertakings.</li><li>Quality plan, calibration certificates, field logs dan audit rights.</li><li>Contract conditions, variation control, payment milestones dan defect correction.</li></ul>
+<h3>11.2 Evaluasi penawaran indikatif</h3>
+<p>Metodologi dan pemahaman ruang lingkup, kompetensi ahli, pengalaman pekerjaan sejenis, rencana survei dan mutu, HSE serta harga dinilai sesuai bobot yang diumumkan dalam dokumen tender. Ambang teknis, metode evaluasi, pembuktian pengalaman dan ketentuan negosiasi harus diputuskan sebelum tender diterbitkan. Harga termurah tidak otomatis menjadi pemenang.</p>
+</section>
+
+<section class="chapter" id="bab-12">
+<div class="chapter-no">BAB 12 · STUDY BUDGET CONTROL</div>
+<h2>RAB Studi dan Pengendalian Biaya</h2>
+<p>RAB studi dipisahkan dari CAPEX pembangunan fasilitas, pembelian minyak, pembebasan tanah dan OPEX fasilitas. Nilai biaya belum diisi karena kuantitas survei, jumlah titik bor, luasan batimetri, durasi pengukuran, jumlah sampel, metode mobilisasi dan harga penawaran belum diverifikasi.</p>
+<h3>12.1 Work Breakdown Structure RAB</h3>
+<div class="table-wrap"><table><thead><tr><th>WBS</th><th>Paket biaya</th><th>Basis kuantitas</th><th>Status</th></tr></thead><tbody>
+<tr><td>1.0</td><td>Project management & mobilisasi</td><td>Person-month, perjalanan, operasional.</td><td>TBD</td></tr>
+<tr><td>2.0</td><td>GIS, desk study dan pengumpulan data</td><td>Layer, peta dan analisis.</td><td>TBD</td></tr>
+<tr><td>3.0</td><td>Topografi dan geodesi</td><td>Titik, hektare dan kilometer.</td><td>TBD</td></tr>
+<tr><td>4.0</td><td>Geologi dan geoteknik</td><td>Titik, meter, CPTu dan uji lab.</td><td>TBD</td></tr>
+<tr><td>5.0</td><td>Batimetri, metocean dan marine survey</td><td>Hektare, lintasan dan stasiun-bulan.</td><td>TBD</td></tr>
+<tr><td>6.0</td><td>Hidrologi dan geohazard</td><td>Paket, DAS dan skenario.</td><td>TBD</td></tr>
+<tr><td>7.0</td><td>Baseline lingkungan dan biodiversitas</td><td>Sampel, transek dan stasiun.</td><td>TBD</td></tr>
+<tr><td>8.0</td><td>Sosial, HAM, konsultasi dan pemetaan nelayan</td><td>Desa dan kegiatan.</td><td>TBD</td></tr>
+<tr><td>9.0</td><td>Legal, tata ruang dan land due diligence</td><td>Paket dan bidang.</td><td>TBD</td></tr>
+<tr><td>10.0</td><td>Concept engineering dan financial pre-FS</td><td>Paket.</td><td>TBD</td></tr>
+<tr><td>11.0</td><td>Independent technical review</td><td>Paket/person-day.</td><td>TBD</td></tr>
+<tr><td>12.0</td><td>Contingency</td><td>Persen berbasis risiko.</td><td>TBD</td></tr>
+</tbody></table></div>
+<h3>12.2 Aturan pengisian RAB</h3>
+<ul><li>Setiap baris memiliki basis kuantitas dan sumber harga.</li><li>Volume survei ditandatangani Lead Consultant teknis.</li><li>Harga satuan mencakup mobilisasi, alat, personel, keselamatan, pengolahan data, pajak dan overhead sesuai struktur biaya.</li><li>Pisahkan biaya tetap, variabel, reimbursable, pajak dan contingency.</li><li>Perubahan volume melalui variation request dan persetujuan pejabat berwenang.</li><li>RAB final diperiksa cost engineer atau independent reviewer.</li></ul>
+<div class="callout">Tidak ada angka total RAB studi atau CAPEX konstruksi yang dinyatakan pada halaman ini karena kuantitas dan harga belum tervalidasi. RAB studi juga tidak mencakup pembelian minyak, pembebasan tanah atau pembangunan fasilitas.</div>
+</section>
+
+<section class="chapter" id="bab-13">
+<div class="chapter-no">BAB 13 · ORGANIZATION & GOVERNANCE</div>
+<h2>Organisasi, RACI dan Governance</h2>
+<h3>13.1 Fungsi utama</h3>
+<div class="table-wrap"><table><thead><tr><th>Fungsi</th><th>Tanggung jawab</th></tr></thead><tbody>
+<tr><td>Steering Committee</td><td>Mandat, keputusan internal antar-gate, persetujuan studi dan penerimaan rekomendasi.</td></tr>
+<tr><td>PM2OPR Program Director</td><td>Integrasi, schedule, cost, risk, deliverables dan koordinasi pemangku kepentingan.</td></tr>
+<tr><td>Engineering & Site Selection</td><td>Screening teknis, design basis, ground model dan alternative layouts.</td></tr>
+<tr><td>Marine & Logistics</td><td>Port, vessel access, metocean, marine terminal dan supply chain.</td></tr>
+<tr><td>Environment & Social/HAM</td><td>Biodiversity, conservation, social baseline, consultation dan grievance.</td></tr>
+<tr><td>Legal & Land</td><td>Regulatory register, RTRW/RDTR, KKPR pathway, land dan permit due diligence.</td></tr>
+<tr><td>Finance & Investment</td><td>RAB, CAPEX/OPEX, model finansial, sensitivitas dan komersial.</td></tr>
+<tr><td>HSSE & Security</td><td>Survey HSE, process safety, emergency response, security dan assurance.</td></tr>
+<tr><td>Digital & Data Governance</td><td>GIS, document control, access management, backup dan audit trail.</td></tr>
+<tr><td>Procurement & Contract</td><td>TOR, RFP, evaluation, contract administration dan vendor performance.</td></tr>
+<tr><td>Independent Reviewer / Internal Audit</td><td>Review independen metodologi, data, procurement controls, biaya dan rekomendasi.</td></tr>
+</tbody></table></div>
+<h3>13.2 RACI ringkas</h3>
+<p>R = Responsible, A = Accountable, C = Consulted, I = Informed.</p>
+<div class="table-wrap"><table><thead><tr><th>Aktivitas</th><th>Steering</th><th>PM2OPR</th><th>Konsultan</th><th>Legal/HSSE</th><th>Reviewer</th></tr></thead><tbody>
+<tr><td>Mandat dan scope</td><td>A</td><td>R</td><td>I</td><td>C</td><td>I</td></tr><tr><td>TOR dan RFP</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>C</td></tr><tr><td>Desk study</td><td>I</td><td>A</td><td>R</td><td>C</td><td>I</td></tr><tr><td>Survei lapangan</td><td>I</td><td>A</td><td>R</td><td>C</td><td>I</td></tr><tr><td>Legal due diligence</td><td>I</td><td>A</td><td>C</td><td>R</td><td>C</td></tr><tr><td>Baseline sosial/lingkungan</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Site scoring</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Pre-FS</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Independent review</td><td>I</td><td>C</td><td>C</td><td>C</td><td>A/R</td></tr><tr><td>Keputusan lokasi internal</td><td>A</td><td>R</td><td>C</td><td>C</td><td>C</td></tr>
+</tbody></table></div>
+<p>RACI berlaku untuk tata kelola internal. Persetujuan pemerintah, penetapan lokasi CPE dan izin tetap mengikuti kewenangan formal instansi terkait.</p>
+</section>
+
+<section class="chapter" id="bab-14">
+<div class="chapter-no">BAB 14 · DELIVERY ROADMAP</div>
+<h2>Jadwal 12 Bulan dan Decision Gates</h2>
+<p>Jadwal adalah baseline indikatif 12 bulan sejak kontrak dan mobilisasi efektif. Durasi aktual dipengaruhi musim cuaca/gelombang, izin survei, ketersediaan kapal survei, waktu respons instansi, procurement lead time dan temuan lapangan.</p>
+<div class="table-wrap"><table><thead><tr><th>Fase</th><th>Bulan</th><th>Kegiatan utama</th><th>Milestone</th></tr></thead><tbody>
+<tr><td>Mobilisasi</td><td>1</td><td>Project Charter, PMO, RFP/TOR, data room dan kick-off.</td><td>Gate 0</td></tr><tr><td>Desk study</td><td>1–2</td><td>Data request, GIS, legal review dan constraint awal.</td><td>Baseline v1</td></tr><tr><td>Reconnaissance</td><td>2–3</td><td>Survei awal enam kecamatan, foto, akses dan stakeholder mapping.</td><td>Longlist</td></tr><tr><td>Preliminary screening</td><td>3–5</td><td>Peta constraint, hazard screening, lingkungan dan sosial awal.</td><td>Gate 1–2</td></tr><tr><td>Detailed investigation</td><td>4–7</td><td>Topografi, geoteknik, marine, hidrologi dan baseline rinci.</td><td>Gate 3</td></tr><tr><td>Legal/social due diligence</td><td>4–8</td><td>Land register, zonasi, konsultasi dan grievance.</td><td>Legal/social pack</td></tr><tr><td>Site scoring</td><td>8–9</td><td>Mandatory gates, ranking dan shortlist.</td><td>Gate 4</td></tr><tr><td>Concept design</td><td>9–10</td><td>Alternatif layout, design basis dan technical risk.</td><td>Concept masterplan</td></tr><tr><td>Financial pre-FS</td><td>10–11</td><td>CAPEX/OPEX, lifecycle, revenue scenarios dan sensitivitas.</td><td>Gate 5</td></tr><tr><td>Independent review</td><td>11–12</td><td>Audit data, metode, biaya, risiko dan rekomendasi.</td><td>Gate 6</td></tr>
+</tbody></table></div>
+<h3>14.1 Definisi decision gates</h3>
+<div class="table-wrap"><table><thead><tr><th>Gate</th><th>Syarat lulus</th></tr></thead><tbody>
+<tr><td>Gate 0 – Mobilization Approval</td><td>Mandat internal, TOR, RFP, budget studi dan governance disetujui.</td></tr><tr><td>Gate 1 – Baseline Acceptance</td><td>Sumber data, boundary, tata ruang, konservasi dan infrastruktur baseline diterima.</td></tr><tr><td>Gate 2 – Preliminary Site Screening</td><td>Longlist, exclusion map dan reconnaissance dapat ditelusuri.</td></tr><tr><td>Gate 3 – Technical Due Diligence</td><td>Data geoteknik, hazard, marine dan lingkungan/sosial cukup untuk penilaian.</td></tr><tr><td>Gate 4 – Preferred Candidate</td><td>Mandatory gates, ranking, reserve candidate dan evidence review selesai.</td></tr><tr><td>Gate 5 – Pre-FS Approval</td><td>Alternatif desain, kebutuhan, biaya, risiko dan model komersial selesai.</td></tr><tr><td>Gate 6 – Final Internal Recommendation</td><td>Independent review ditutup dan keputusan Proceed/Conditional/Defer/No-Go dibuat.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" id="bab-15">
+<div class="chapter-no">BAB 15 · RISK & ASSURANCE</div>
+<h2>Risk Register dan Assurance</h2>
+<p>Probabilitas dan severity harus dinilai ulang oleh risk owner setelah evidence tersedia. Rating “belum dinilai” bukan berarti risiko rendah. Kriteria no-go berlaku apabila terdapat pelanggaran hukum atau risiko residual yang tidak dapat diterima.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Risiko</th><th>Dampak utama</th><th>Mitigasi utama</th></tr></thead><tbody>
+<tr><td>R-001</td><td>Status RTRW/RDTR dan KKPR belum diverifikasi.</td><td>Lokasi tidak sesuai ruang atau izin tidak tersedia.</td><td>Memo legal, peta resmi dan konfirmasi tertulis.</td></tr><tr><td>R-002</td><td>Perbedaan batas/luas kawasan konservasi.</td><td>Salah overlay dan klasifikasi area.</td><td>Rekonsiliasi geometri resmi dan konfirmasi pengelola.</td></tr><tr><td>R-003</td><td>Hak tanah/klaim komunitas belum jelas.</td><td>Sengketa, penundaan dan dampak sosial.</td><td>Land due diligence dan community mapping.</td></tr><tr><td>R-004</td><td>Tanah lemah, likuefaksi, settlement atau lereng.</td><td>Kegagalan fondasi dan keselamatan.</td><td>Investigasi tanah dan mitigasi spesifik lokasi.</td></tr><tr><td>R-005</td><td>Gempa, tsunami, banjir, abrasi dan gelombang.</td><td>Kerusakan aset, korban dan pencemaran.</td><td>Hazard study, siting criteria dan design envelope.</td></tr><tr><td>R-006</td><td>Kedalaman/navigasi tidak sesuai kapal desain.</td><td>Operasi kapal dan transfer tidak aman.</td><td>Batimetri, metocean dan navigational assessment.</td></tr><tr><td>R-007</td><td>Dampak habitat dan mata pencaharian.</td><td>Risiko lingkungan, legal dan reputasi.</td><td>Avoid/minimize, baseline, konsultasi dan grievance.</td></tr><tr><td>R-008</td><td>Akses logistik/utilitas terbatas.</td><td>CAPEX/OPEX dan jadwal meningkat.</td><td>Road/utility assessment dan opsi redundansi.</td></tr><tr><td>R-009</td><td>Data tidak konsisten atau tidak dapat diaudit.</td><td>Kesimpulan lokasi tidak andal.</td><td>Metadata, QA/QC, evidence ID dan audit trail.</td></tr><tr><td>R-010</td><td>Rancu antara stok pemerintah dan komersial.</td><td>Risiko hukum, pencatatan dan pembiayaan.</td><td>Pisahkan ownership, custody, accounts dan release authority.</td></tr><tr><td>R-011</td><td>Biaya studi/konstruksi melampaui baseline.</td><td>Funding gap dan keputusan salah.</td><td>Estimate berbasis kuantitas, risk allowance dan review.</td></tr><tr><td>R-012</td><td>Keterlambatan pengadaan/survei/cuaca.</td><td>Jadwal bergeser dan biaya bertambah.</td><td>Weather window, procurement plan dan schedule contingency.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" id="bab-16">
+<div class="chapter-no">BAB 16 · TRINITY DIGITAL CONTROL</div>
+<h2>Trinity Digital Control dan Manajemen Data</h2>
+<h3>16.1 Modul kendali</h3>
+<div class="table-wrap"><table><thead><tr><th>Modul</th><th>Fungsi kontrol</th><th>Data utama</th></tr></thead><tbody>
+<tr><td>Project Dashboard</td><td>Milestone, progress, cost, risk dan gate.</td><td>Schedule, deliverable, status dan RAG.</td></tr><tr><td>GIS Site Atlas</td><td>Baseline, constraint, kandidat dan bukti.</td><td>GeoPackage, shapefile, GeoTIFF dan metadata.</td></tr><tr><td>Document Control</td><td>Versi, review, approval dan distribusi.</td><td>Document ID, revision, status dan approver.</td></tr><tr><td>Survey Register</td><td>Titik survei, log, chain of custody dan hasil.</td><td>Koordinat, field log, lab result dan foto.</td></tr><tr><td>Land Register</td><td>Status lahan dan due diligence.</td><td>Parcel ID, hak dan klaim; akses dibatasi.</td></tr><tr><td>Environment/Social Register</td><td>Habitat, konsultasi, grievance dan tindakan.</td><td>Survey, consultation log dan grievance ticket.</td></tr><tr><td>Procurement & Cost</td><td>Tender, kontrak, komitmen dan pembayaran.</td><td>RFP, bid evaluation, BoQ dan invoice.</td></tr><tr><td>Risk & Decision Log</td><td>Risiko, mitigasi, keputusan dan audit trail.</td><td>Risk ID, owner, action dan decision ID.</td></tr>
+</tbody></table></div>
+<h3>16.2 Kode dokumen</h3>
+<div class="table-wrap"><table><thead><tr><th>Prefix</th><th>Kategori</th><th>Contoh</th></tr></thead><tbody>
+<tr><td>SPR-SLB-GIS</td><td>Geospasial</td><td>SPR-SLB-GIS-001-REV00</td></tr><tr><td>SPR-SLB-GEO</td><td>Geologi/geoteknik</td><td>SPR-SLB-GEO-001-REV00</td></tr><tr><td>SPR-SLB-MAR</td><td>Marine</td><td>SPR-SLB-MAR-001-REV00</td></tr><tr><td>SPR-SLB-ENV</td><td>Lingkungan</td><td>SPR-SLB-ENV-001-REV00</td></tr><tr><td>SPR-SLB-SOC</td><td>Sosial/HAM</td><td>SPR-SLB-SOC-001-REV00</td></tr><tr><td>SPR-SLB-LGL</td><td>Legal/pertanahan</td><td>SPR-SLB-LGL-001-REV00</td></tr><tr><td>SPR-SLB-ENG</td><td>Engineering</td><td>SPR-SLB-ENG-001-REV00</td></tr><tr><td>SPR-SLB-FIN</td><td>Finance</td><td>SPR-SLB-FIN-001-REV00</td></tr><tr><td>SPR-SLB-RSK</td><td>Risiko</td><td>SPR-SLB-RSK-001-REV00</td></tr><tr><td>SPR-SLB-DEC</td><td>Keputusan</td><td>SPR-SLB-DEC-001-REV00</td></tr>
+</tbody></table></div>
+<h3>16.3 Aturan data</h3>
+<ul><li>Data sumber asli read-only setelah diterima; revisi menjadi versi baru.</li><li>Setiap layer memiliki CRS, datum, skala, resolusi, tahun, pemilik dan lisensi.</li><li>Foto lapangan memiliki waktu, lokasi, ID survei dan persetujuan pemotretan bila diperlukan.</li><li>Data personal/sensitif masyarakat menggunakan pembatasan akses dan minimisasi data.</li><li>Hasil laboratorium dan sampel memiliki chain of custody.</li><li>Backup, disaster recovery dan audit akses diuji berkala.</li><li>Setiap rekomendasi dapat ditelusuri ke dokumen dan data sumber.</li></ul>
+</section>
+
+<section class="chapter" id="bab-17">
+<div class="chapter-no">BAB 17 · DELIVERABLES & ACCEPTANCE</div>
+<h2>Deliverables dan Acceptance Criteria</h2>
+<p>Setiap deliverable wajib memiliki laporan utama, lampiran teknis, data digital, daftar asumsi, daftar keterbatasan, sumber, status review dan berita acara penerimaan pekerjaan.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Deliverable</th><th>Kriteria penerimaan minimum</th></tr></thead><tbody>
+<tr><td>001</td><td>Project Charter & Governance</td><td>Scope, RACI, risk, schedule dan gates disetujui.</td></tr><tr><td>002</td><td>Baseline Data Register</td><td>Sumber, kualitas, tanggal, pemilik dan gap terdaftar.</td></tr><tr><td>003</td><td>Island-wide GIS Constraints Atlas</td><td>Boundary, layers, metadata, exclusion dan data-gap map.</td></tr><tr><td>004</td><td>Spatial & Regulatory Memorandum</td><td>Status RTRW/RDTR, konservasi, hutan, KKPR dan jalur hukum.</td></tr><tr><td>005</td><td>Infrastructure & Logistics Inventory</td><td>Fasilitas, status, atribut dan kapasitas diverifikasi.</td></tr><tr><td>006</td><td>Topographic/Geodetic Report</td><td>Datum, control points, accuracy dan data mentah/olahan.</td></tr><tr><td>007</td><td>Geological/Geotechnical Report</td><td>Log borehole/CPTu, hasil lab, ground model dan rekomendasi.</td></tr><tr><td>008</td><td>Hydrology/Geohazard Report</td><td>Model, skenario, keterbatasan dan mitigasi.</td></tr><tr><td>009</td><td>Marine/Port Feasibility</td><td>Batimetri, metocean, navigasi, seabed dan konsep terminal.</td></tr><tr><td>010</td><td>Environmental/Biodiversity Baseline</td><td>Metode, sampling, seasonality, habitat dan peta sensitivitas.</td></tr><tr><td>011</td><td>Social/HAM/Fisheries Baseline</td><td>Stakeholder, livelihood, land use, fishing grounds dan grievance.</td></tr><tr><td>012</td><td>Land Due Diligence Register</td><td>Bukti bidang, hak, klaim dan pembatasan.</td></tr><tr><td>013</td><td>Longlist/Shortlist Register</td><td>Candidate ID, koordinat, bukti dan alasan eksklusi.</td></tr><tr><td>014</td><td>Site Scoring Matrix</td><td>Bobot, skor, gate, evidence, confidence dan reviewer.</td></tr><tr><td>015</td><td>Conceptual Masterplan/Design Basis</td><td>Alternatif, batas sistem, kriteria desain dan interface.</td></tr><tr><td>016</td><td>CAPEX/OPEX Estimate</td><td>Kuantitas, rates, basis estimasi, exclusions dan risk allowance.</td></tr><tr><td>017</td><td>Financial/Commercial Pre-FS</td><td>Model asumsi tertelusur, sensitivitas dan kasus pembiayaan.</td></tr><tr><td>018</td><td>Integrated Risk Register</td><td>Owner, mitigasi, residual rating dan action close-out.</td></tr><tr><td>019</td><td>Independent Technical Review</td><td>Review plan, findings dan bukti penutupan.</td></tr><tr><td>020</td><td>Final Site Recommendation</td><td>Proceed/conditional/defer/no-go dengan bukti pendukung.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" id="bab-18">
+<div class="chapter-no">BAB 18 · FIRST 30 DAYS</div>
+<h2>Mandat Kerja 30 Hari Pertama</h2>
+<div class="table-wrap"><table><thead><tr><th>Minggu</th><th>Pekerjaan</th><th>Output</th><th>PIC</th></tr></thead><tbody>
+<tr><td>1</td><td>Terbitkan Project Charter, governance, RACI, data room dan document numbering.</td><td>Charter, RACI, register dan access matrix.</td><td>PM2OPR</td></tr>
+<tr><td>1–2</td><td>Ajukan permintaan data formal kepada Pemkab, provinsi, ATR/BPN, KKP, Kemenhub, BMKG/BNPB dan operator terkait.</td><td>Data Request letters dan tracking log.</td><td>Legal/Planning/GIS</td></tr>
+<tr><td>2</td><td>Peroleh dan georeference RTRW Provinsi 2024–2043, RTRW kabupaten, peta konservasi dan layer administrasi.</td><td>GIS Baseline v0.1 dan gap register.</td><td>GIS Lead</td></tr>
+<tr><td>2–3</td><td>Stakeholder mapping dan protokol konsultasi enam kecamatan.</td><td>Stakeholder register dan consultation plan.</td><td>Social/HAM Lead</td></tr>
+<tr><td>3</td><td>Susun reconnaissance plan, HSE plan dan candidate observation protocol.</td><td>Fieldwork plan dan risk assessment.</td><td>Lead Consultant/HSSE</td></tr>
+<tr><td>3–4</td><td>Finalisasi TOR dan BoQ awal delapan paket konsultan.</td><td>TOR/RFP pack dan procurement schedule.</td><td>Procurement/PM2OPR</td></tr>
+<tr><td>4</td><td>Review internal Gate 0 dan persetujuan proses pengadaan jasa studi.</td><td>Gate 0 decision record.</td><td>Steering Committee</td></tr>
+</tbody></table></div>
+<div class="callout">Keputusan yang dibutuhkan dari Steering Committee: persetujuan Project Charter, penunjukan pemilik paket kerja, otorisasi penyusunan RFP serta pagu studi. Belum ada angka pagu yang ditetapkan pada dokumen masterplan.</div>
+</section>
+
+<section class="chapter" id="lampiran-a">
+<div class="chapter-no">LAMPIRAN A · DATA REQUEST LETTER</div>
+<h2>Template Surat Permintaan Data</h2>
+<p><strong>Nomor:</strong> [diisi oleh sekretariat]<br><strong>Lampiran:</strong> [daftar data yang diminta]<br><strong>Perihal:</strong> Permohonan Data dan Informasi untuk Studi Awal Lokasi Pilot Strategic Petroleum Reserve di Pulau Sulabesi</p>
+<p>Kepada Yth.<br>[Pimpinan Instansi/Perangkat Daerah]<br>[Alamat Instansi]</p>
+<p>Dengan hormat,</p>
+<p>Dalam rangka penyusunan studi awal dan penilaian kelayakan lokasi Pilot Strategic Petroleum Reserve (SPR) dengan cakupan kajian seluruh Pulau Sulabesi, Kabupaten Kepulauan Sula, PT Eramarindo Anugerah Pratama (EmAP) melalui Program Management Office of Petroleum Reserves (PM2OPR) bermaksud meminta data dan informasi yang relevan sesuai kewenangan dan ketentuan akses data pada instansi Bapak/Ibu.</p>
+<p>Data yang dimohonkan tercantum dalam lampiran, antara lain dokumen tata ruang dan peta digital, batas administrasi, data infrastruktur, data lingkungan dan konservasi, data pelabuhan/transportasi, data kebencanaan serta informasi teknis lain yang dapat dibagikan secara sah.</p>
+<p>Data akan digunakan terbatas untuk kepentingan studi, dengan tetap mematuhi ketentuan kerahasiaan, lisensi, perlindungan data pribadi dan peraturan perundang-undangan. Permohonan ini tidak dimaksudkan sebagai permohonan persetujuan lokasi, izin pembangunan, penguasaan lahan atau penetapan proyek pemerintah.</p>
+<p>Kami berharap memperoleh arahan mengenai format, prosedur, biaya resmi (bila ada), pejabat penghubung dan batasan penggunaan data. Untuk data yang tidak dapat diberikan, kami mohon informasi prosedur atau sumber resmi alternatif yang dapat diakses.</p>
+<p>Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>
+<p>Hormat kami,<br>[Nama pejabat berwenang]<br>[Jabatan]<br>[Identitas badan usaha dan kontak resmi]</p>
+</section>
+
+<section class="chapter" id="lampiran-b">
+<div class="chapter-no">LAMPIRAN B · SURVEY REPORT STANDARD</div>
+<h2>Standar Minimum Laporan Survei</h2>
+<div class="table-wrap"><table><thead><tr><th>Komponen</th><th>Isi wajib</th></tr></thead><tbody>
+<tr><td>Executive summary</td><td>Tujuan, ruang lingkup, hasil utama, keterbatasan dan tindakan.</td></tr>
+<tr><td>Method statement</td><td>Metode, standar, alat, kalibrasi, personel dan tanggal survei.</td></tr>
+<tr><td>Survey control</td><td>CRS, datum, benchmark, control points, toleransi dan akurasi.</td></tr>
+<tr><td>Raw data</td><td>File asli, logs, sensor output, lab certificate dan field sheets.</td></tr>
+<tr><td>Processed data</td><td>Data tervalidasi, model, peta, interpretasi dan format interoperable.</td></tr>
+<tr><td>QA/QC</td><td>Checks, calibration, duplicate/repeat tests, exceptions dan corrective action.</td></tr>
+<tr><td>HSE & environmental</td><td>Induction, permit-to-work, toolbox, incident dan environmental controls.</td></tr>
+<tr><td>Photos and evidence</td><td>Geo-tagged photos, sample IDs, station IDs dan chain of custody.</td></tr>
+<tr><td>Assumptions/limitations</td><td>Data gap, seasonal constraints, uncertainty dan confidence class.</td></tr>
+<tr><td>Recommendations</td><td>Implikasi desain, no-go/hold flags dan investigasi lanjutan.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" id="lampiran-c">
+<div class="chapter-no">LAMPIRAN C · BASELINE SOURCE REGISTER</div>
+<h2>Sumber Baseline Resmi</h2>
+<ol>
+<li>BPS Kabupaten Kepulauan Sula — Jumlah Desa/Kelurahan Menurut Kecamatan, 2025; pembaruan 10 Februari 2026.</li>
+<li>BAKUDAPA/Dukcapil Provinsi Maluku Utara — Statistik kependudukan Kabupaten Kepulauan Sula, Semester I 2026.</li>
+<li>SIMTARU Provinsi Maluku Utara — Perda Provinsi Maluku Utara Nomor 6 Tahun 2024 tentang RTRW Provinsi 2024–2043 beserta lampiran.</li>
+<li>JDIH BPK — Perda Kabupaten Kepulauan Sula Nomor 3 Tahun 2011 tentang RTRW 2011–2031.</li>
+<li>JDIH KKP — Kepmen KP Nomor 68/KEPMEN-KP/2020 tentang Kawasan Konservasi Pesisir dan Pulau-Pulau Kecil Kepulauan Sula dan Perairan Sekitarnya.</li>
+<li>Laporan Kinerja Direktorat Jenderal Pengelolaan Kelautan dan Ruang Laut Tahun 2024 — daftar luas kawasan konservasi.</li>
+<li>JDIH BPK — Perpres Nomor 96 Tahun 2024 tentang Cadangan Penyangga Energi.</li>
+<li>InaRISK BNPB — WebGIS risiko bencana dan profil wilayah.</li>
+</ol>
+<p class="small-note">Tanggal pemeriksaan sumber dalam dokumen masterplan: 8 Desember 2026. Sumber daring dapat berubah. Legal dan GIS wajib menyimpan salinan, metadata, tanggal unduh, versi dan hash file yang digunakan dalam studi.</p>
+</section>
+
+<section class="chapter" id="status">
+<div class="chapter-no">DOCUMENT STATUS · PUBLIC READING EDITION</div>
+<h2>Pernyataan Status dan Batasan</h2>
+<p>Halaman ini merupakan edisi baca publik dari paket masterplan dan persiapan studi. Penyusunan register dan TOR tidak berarti permintaan data telah dikirim, konsultan telah dipilih, survei telah berlangsung, dokumen telah disetujui pemerintah, pendanaan telah disediakan atau lokasi telah ditetapkan. Seluruh kegiatan hanya dapat dinyatakan selesai setelah terdapat bukti pelaksanaan, dokumen penerimaan, persetujuan dan/atau kontrak yang sah.</p>
+<p>Dokumen rinci, data survei, data personal, informasi keamanan, penawaran vendor, model finansial internal dan file kerja tidak ditempatkan pada halaman publik ini. Halaman hanya memuat informasi yang ditujukan untuk pembacaan umum dan tidak menyediakan fasilitas unduh dokumen.</p>
+<div class="callout"><strong>ERAMARINDO CORPORATION</strong><br>COMMITMENT – EXCELLENT – TRUSTED<br>ONE GATE — ONE STANDARD — ONE COMMAND</div>
+</section>
+
+</div>
+</main>
+<footer><strong>ERAMARINDO CORPORATION</strong>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND<br>SPR SULABESI · ONLINE READING EDITION · NO DOCUMENT DOWNLOADS</footer>
+<script>
+(function(){
+ const chapters=[...document.querySelectorAll('.chapter')];
+ const links=[...document.querySelectorAll('#chapterLinks a')];
+ const search=document.getElementById('chapterSearch');
+ const count=document.getElementById('readerCount');
+ const progress=document.getElementById('readerProgress');
+ const activeLabel=document.getElementById('activeChapter');
+ let fontSize=13;
+ function setActive(i){
+  links.forEach((a,j)=>a.classList.toggle('active',j===i));
+  const chapter=chapters[i];
+  if(chapter){const label=chapter.querySelector('.chapter-no')?.textContent||('BAB '+String(i+1));activeLabel.textContent=label.toUpperCase();}
+ }
+ function filter(){
+  const q=search.value.toLocaleLowerCase().trim();let n=0;
+  chapters.forEach((c,i)=>{
+   const ok=!q||c.innerText.toLocaleLowerCase().includes(q);
+   c.hidden=!ok;links[i].parentElement.hidden=!ok;if(ok)n++;
+  });
+  count.textContent=n+' dari '+chapters.length+' bagian ditampilkan';
+ }
+ search.addEventListener('input',filter);
+ links.forEach((a,i)=>a.addEventListener('click',()=>setActive(i)));
+ document.getElementById('fontSmaller').addEventListener('click',()=>{
+  fontSize=Math.max(11,fontSize-1);document.querySelectorAll('.chapter p,.chapter li,.chapter td').forEach(e=>e.style.fontSize=fontSize+'px');
+ });
+ document.getElementById('fontLarger').addEventListener('click',()=>{
+  fontSize=Math.min(19,fontSize+1);document.querySelectorAll('.chapter p,.chapter li,.chapter td').forEach(e=>e.style.fontSize=fontSize+'px');
+ });
+ function updateProgress(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';
+ }
+ window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(e=>{if(e.isIntersecting){const i=chapters.indexOf(e.target);if(i>=0)setActive(i);}});
+  },{rootMargin:'-18% 0px -68% 0px'});
+  chapters.forEach(c=>observer.observe(c));
+ }
+ filter();setActive(0);
+})();
+</script>
+</body>
+</html>
