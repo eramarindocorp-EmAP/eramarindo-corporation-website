@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Ocean Protein Industry — integrated marine fisheries and aquaculture strategy 2025–2045, Eramarindo Corporation.">
+<title>Ocean Protein Industry | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-ocean" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261209-ocean" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--panel:#10243b;--panel2:#142d49;--gold:#c9a96a;--gold2:#ead7ae;--emerald:#087b62;--copy:#c4ceda;--muted:#9eacbd;--line:rgba(201,169,106,.28);--paper:#f3f6fa;--ink:#172940}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.75 Inter,"Segoe UI",Arial,sans-serif}a{color:var(--gold2)}button{font:inherit}
+.top{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.top-inner{max-width:1500px;margin:auto;padding:10px clamp(16px,4vw,55px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em}.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--gold)}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions a{font-size:10px;text-decoration:none}.home-link{color:var(--gold2);letter-spacing:.1em}
+#emap-theme-toggle{border:1px solid var(--gold);border-radius:999px;padding:8px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+.hero{position:relative;min-height:500px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:#061426}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,13,25,.96),rgba(4,13,25,.78) 45%,rgba(4,13,25,.25)),linear-gradient(0deg,rgba(4,13,25,.5),transparent 65%),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2200&q=85') center 52%/cover no-repeat}
+.hero-inner{position:relative;z-index:1;max-width:1500px;width:100%;margin:auto;padding:76px clamp(18px,6vw,88px)}
+.kicker{font-size:10px;letter-spacing:.26em;color:var(--gold2);font-weight:800;text-transform:uppercase}
+h1{max-width:1050px;font:500 clamp(38px,6vw,76px)/1.04 Georgia,serif;letter-spacing:-.035em;color:#fff;margin:17px 0}h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:850px;color:#d2dbe5;font-size:15px;line-height:1.85}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid #c9a96a88;background:#07142699;color:#f0dfbb;padding:6px 10px;border-radius:999px;font-size:10px;letter-spacing:.07em}
+.wrap{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,58px) 80px}
+.notice{padding:16px 19px;border:1px solid #c9a96a77;background:#c9a96a12;border-radius:7px;color:#d7dfeb;margin:20px 0;font-size:12px}.notice strong{color:var(--gold2)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 32px}.metric{padding:17px;background:linear-gradient(145deg,var(--panel),#0b1a2c);border:1px solid var(--line);border-radius:6px}.metric b{display:block;font:500 25px Georgia,serif;color:var(--gold2)}.metric span{font-size:10px;color:var(--muted);letter-spacing:.06em}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:26px;align-items:start}
+.sidebar{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;padding:17px;background:#0b1b2e;border:1px solid var(--line);border-radius:8px}
+.sidebar strong{display:block;color:var(--gold2);font:500 19px Georgia,serif;margin:2px 8px 12px}.sidebar a{display:block;padding:7px 9px;border-radius:4px;color:#bdc9d7;text-decoration:none;font-size:11px;line-height:1.45;border-left:2px solid transparent}.sidebar a:hover,.sidebar a.active{background:#c9a96a15;color:#f2dfb9;border-left-color:var(--gold)}
+main{min-width:0}.chapter{scroll-margin-top:100px;padding:27px;margin-bottom:18px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.chapter-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:17px}.chapter-no{flex:0 0 42px;height:42px;display:grid;place-items:center;background:#c9a96a1b;border:1px solid #c9a96a88;color:var(--gold2);font:500 17px Georgia,serif;border-radius:5px}
+.chapter h2{font:500 clamp(23px,3vw,32px)/1.2 Georgia,serif;color:#f6ead2;margin:0 0 5px}.chapter .sub{font-size:10px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}.chapter p{color:#bfcbda;font-size:13px;line-height:1.85;margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.info{padding:15px;background:#10243b;border:1px solid #c9a96a33;border-radius:5px}.info b{display:block;color:var(--gold2);font:500 17px Georgia,serif;margin-bottom:5px}.info span,.info p{font-size:11px;color:#b8c5d4}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid #c9a96a3b;border-radius:5px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}th{background:#17314e;color:#f0dfbb;text-align:left;font-weight:700}th,td{padding:10px 12px;border-bottom:1px solid #c9a96a25;vertical-align:top}td{color:#c2cddb}tbody tr:nth-child(even){background:#ffffff08}
+.figure{margin:15px 0;padding:13px;background:#0a1a2c;border:1px solid #c9a96a33;border-radius:6px}.figure img{width:100%;max-height:260px;object-fit:cover;border-radius:4px;display:block}.caption{font-size:10px;color:#9eacbd;margin-top:7px}
+.bars{display:grid;gap:11px;margin:14px 0}.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 65px;align-items:center;gap:10px;font-size:11px;color:#c6d0dc}.bar-track{height:12px;background:#23364b;border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:99px}
+#facilityMap{height:420px;width:100%;border-radius:6px;border:1px solid #c9a96a55;z-index:1}.map-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10px;color:#c4ceda;margin:10px 0}.map-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:6px}
+.callout{padding:14px 16px;margin:14px 0;background:#087b621b;border-left:3px solid var(--emerald);color:#c9d8d3;font-size:12px}
+.footer{border-top:1px solid var(--line);padding:28px clamp(18px,5vw,60px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#040c17;color:#93a2b5;font-size:10px}.footer a{color:var(--gold2)}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}body[data-theme="light"] .top{background:#f9fbfded}body[data-theme="light"] .brand{color:#172940}body[data-theme="light"] .sidebar{background:#fff;border-color:#d6dfeb}body[data-theme="light"] .sidebar a{color:#41536a}body[data-theme="light"] .sidebar a:hover,body[data-theme="light"] .sidebar a.active{background:#f7f0e3;color:#6f531f}body[data-theme="light"] .chapter{background:#fff;border-color:#d8e0e9}body[data-theme="light"] .chapter h2{color:#172940}body[data-theme="light"] .chapter p,body[data-theme="light"] td{color:#45586e}body[data-theme="light"] .info{background:#f5f8fb;border-color:#dce4ed}body[data-theme="light"] .info span,body[data-theme="light"] .info p{color:#52657b}body[data-theme="light"] th{background:#e8edf3;color:#634d25}body[data-theme="light"] tbody tr:nth-child(even){background:#f6f8fa}body[data-theme="light"] .figure{background:#f7f9fb;border-color:#d8e0e9}body[data-theme="light"] .bar-row,body[data-theme="light"] .map-legend{color:#42566e}body[data-theme="light"] .footer{background:#e7edf3;color:#53647a}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:300px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hero-inner{padding:60px 20px}.wrap{padding:20px 13px 55px}.chapter{padding:17px}.grid2,.grid3{grid-template-columns:1fr}.metrics{gap:8px}.metric{padding:12px}.metric b{font-size:21px}.bar-row{grid-template-columns:105px minmax(0,1fr) 48px;font-size:10px}#facilityMap{height:340px}.top-inner{padding:9px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="actions"><a class="home-link" href="/eramarindo-corporation-website/">← CORPORATE HOME</a><button id="emap-theme-toggle" type="button">DAY / NIGHT</button><div id="emap-language-control" class="emap-language-control"><span class="emap-language-label">BAHASA / LANGUAGE</span><div id="emap-language-switcher" class="gtranslate_wrapper"></div></div></div>
+</div></header>
+<section class="hero"><div class="hero-inner">
+<div class="kicker">ERAMARINDO CORPORATION · STRATEGIC INDUSTRY PLATFORM</div>
+<h1>OCEAN <em>PROTEIN</em> INDUSTRY</h1>
+<p>Integrated Marine Fisheries & Aquaculture Roadmap 2025–2045. Kerangka pengembangan perikanan tangkap laut, budidaya, infrastruktur, industri pengolahan, rantai dingin, perdagangan, teknologi, sumber daya manusia, pembiayaan dan tata kelola yang terhubung dalam satu arsitektur operasional.</p>
+<div class="pills"><span class="pill">MARINE FISHERIES</span><span class="pill">AQUACULTURE</span><span class="pill">PROCESSING & EXPORT</span><span class="pill">BLUE ECONOMY</span><span class="pill">TRINITY INTEGRATION</span></div>
+</div></section>
+<div class="wrap">
+<div class="notice"><strong>Catatan perencanaan:</strong> seluruh angka investasi, kapasitas, target produksi, lokasi dan proyeksi pada halaman ini merupakan asumsi indikatif dari rancangan awal untuk studi kelayakan. Bukan komitmen pendanaan, realisasi proyek, izin, kontrak, atau target pemerintah. Validasi melalui data dasar, survei lokasi, AMDAL, kajian teknis, pasar, dan financial model wajib dilakukan sebelum keputusan investasi.</div>
+<div class="metrics">
+<div class="metric"><b>2025–2045</b><span>HORIZON PERENCANAAN</span></div><div class="metric"><b>20 Bab</b><span>MASTER STRATEGY LIBRARY</span></div><div class="metric"><b>Hulu–Hilir</b><span>INTEGRATED VALUE CHAIN</span></div><div class="metric"><b>13 Bahasa</b><span>GLOBAL READING ACCESS</span></div>
+</div>
+<div class="layout">
+<aside class="sidebar" aria-label="Navigasi bab"><strong>Master Chapter</strong><nav id="chapterNav">
+<a href="#ch01">01 · Executive Summary</a><a href="#ch02">02 · Marine Fisheries</a><a href="#ch03">03 · Aquaculture</a><a href="#ch04">04 · Commodity & Production</a><a href="#ch05">05 · Roadmap 2025–2045</a><a href="#ch06">06 · SOP Matrix</a><a href="#ch07">07 · Human Capital & Resources</a><a href="#ch08">08 · Equipment & Tools</a><a href="#ch09">09 · Engineering Matrix</a><a href="#ch10">10 · Facility Design</a><a href="#ch11">11 · Facility Locations</a><a href="#ch12">12 · CAPEX & OPEX</a><a href="#ch13">13 · Financing Structure</a><a href="#ch14">14 · Risk Analysis</a><a href="#ch15">15 · BCP & DRP</a><a href="#ch16">16 · Crisis Communication</a><a href="#ch17">17 · Recovery & Reputation</a><a href="#ch18">18 · Exit & Legacy</a><a href="#ch19">19 · Knowledge & Succession</a><a href="#ch20">20 · Trinity Integration</a>
+</nav></aside>
+<main id="chapters">
+<section class="chapter" id="ch01"><div class="chapter-head"><span class="chapter-no">01</span><div><div class="sub">Strategic foundation</div><h2>Executive Summary & Strategic Vision</h2></div></div>
+<p>Ocean Protein Industry dirancang sebagai ekosistem pangan laut terpadu yang menghubungkan sumber daya perikanan tangkap yang dikelola secara bertanggung jawab dengan budidaya berbasis daya dukung, pengolahan bernilai tambah, cold chain, pasar domestik dan ekspor. Orientasinya adalah ketahanan pangan, kesejahteraan masyarakat pesisir, produktivitas, kualitas produk, dan kelestarian ekosistem.</p>
+<div class="grid3"><div class="info"><b>Productive Ocean</b><span>Perikanan tangkap legal, berbasis sains, kuota dan pengendalian upaya tangkap.</span></div><div class="info"><b>Responsible Aquaculture</b><span>Budidaya sesuai daya dukung, biosecurity, efisiensi pakan dan air.</span></div><div class="info"><b>Integrated Value Chain</b><span>Hatchery, produksi, processing, cold chain, traceability dan pasar.</span></div></div>
+<div class="figure"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1500&q=80" alt="Lanskap laut dan gelombang pesisir"><div class="caption">Laut dan pesisir sebagai basis pengembangan ekonomi biru yang bertanggung jawab.</div></div>
+<div class="callout">Prinsip desain: ecological carrying capacity first; legal and traceable sourcing; food safety by design; worker and community safety; commercially viable projects; transparent governance.</div></section>
+
+<section class="chapter" id="ch02"><div class="chapter-head"><span class="chapter-no">02</span><div><div class="sub">Upstream · Capture fisheries</div><h2>National Marine Fisheries Strategy</h2></div></div>
+<p>Pengembangan perikanan tangkap harus didasarkan pada status stok, rekomendasi ilmiah, pengendalian kapasitas armada, kepatuhan perizinan, keselamatan pelayaran, perlindungan awak kapal, dan pencegahan IUU fishing. Modernisasi armada dilakukan bertahap berdasarkan kebutuhan komoditas dan kelayakan usaha, bukan sekadar penambahan kapal.</p>
+<div class="table-wrap"><table><thead><tr><th>Workstream</th><th>Strategi</th><th>Kontrol utama</th><th>Indikator</th></tr></thead><tbody>
+<tr><td>Stock & harvest management</td><td>Penilaian stok, pengaturan upaya tangkap dan musim</td><td>Data ilmiah, izin, logbook, monitoring</td><td>CPUE, status stok, kepatuhan</td></tr>
+<tr><td>Fleet modernization</td><td>Efisiensi kapal, alat tangkap selektif, keselamatan</td><td>Survey kapal, sea trial, sertifikasi</td><td>Fuel/ton, downtime, safety</td></tr>
+<tr><td>Landing & traceability</td><td>Pendaratan terdata dan rantai penguasaan produk</td><td>Digital landing record, timbang terkalibrasi</td><td>Traceability coverage</td></tr>
+<tr><td>Small-scale fisheries</td><td>Koperasi, akses es, pembiayaan dan harga transparan</td><td>Partisipasi komunitas dan audit manfaat</td><td>Pendapatan bersih nelayan</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch03"><div class="chapter-head"><span class="chapter-no">03</span><div><div class="sub">Upstream · Aquaculture</div><h2>Integrated Aquaculture Strategy</h2></div></div>
+<p>Budidaya dikembangkan menurut kesesuaian lahan/perairan dan daya dukung ekosistem. Sistem tambak, keramba jaring apung, hatchery, biofloc dan recirculating aquaculture system (RAS) dipilih melalui kajian teknis, ekonomi, energi, air dan biosecurity. Spesies dan kepadatan tebar wajib mengikuti izin serta rekomendasi teknis yang berlaku.</p>
+<div class="grid2"><div class="info"><b>Land-based systems</b><span>Tambak tradisional hingga intensif, biofloc dan RAS; fokus kualitas air, sludge, pakan, energi dan pengolahan limbah.</span></div><div class="info"><b>Marine & brackish systems</b><span>Keramba laut, longline rumput laut dan tambak payau; fokus daya dukung, arus, penyakit dan konflik ruang.</span></div><div class="info"><b>Hatchery & nursery</b><span>Induk/benih legal, kualitas genetik, karantina, biosecurity dan pencatatan batch.</span></div><div class="info"><b>Farm assurance</b><span>Good aquaculture practices, food safety, kesejahteraan pekerja dan pemantauan lingkungan.</span></div></div>
+<div class="figure"><img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1500&q=80" alt="Budidaya perairan dan tambak"><div class="caption">Ilustrasi perairan budidaya; desain setiap lokasi harus mengikuti survei dan daya dukung setempat.</div></div></section>
+
+<section class="chapter" id="ch04"><div class="chapter-head"><span class="chapter-no">04</span><div><div class="sub">Portfolio & production planning</div><h2>Commodity & Production Masterplan</h2></div></div>
+<p>Portofolio komoditas ditentukan melalui kombinasi potensi stok/budidaya, kesesuaian wilayah, permintaan pasar, risiko penyakit, kebutuhan pakan, nilai tambah dan dampak sosial-lingkungan. Contoh komoditas untuk studi awal berikut bukan penetapan kuota atau rekomendasi penebaran.</p>
+<div class="table-wrap"><table><thead><tr><th>Kelompok komoditas</th><th>Contoh</th><th>Rantai nilai</th><th>Faktor kelayakan</th></tr></thead><tbody>
+<tr><td>Pelagis & tuna</td><td>Tuna, cakalang, tongkol</td><td>Landing, loin, fillet, frozen, canned</td><td>Stok, alat tangkap, suhu, akses pasar</td></tr>
+<tr><td>Demersal & reef-associated</td><td>Kakap, kerapu dan spesies lokal</td><td>Fresh/chilled, fillet, live-fish where permitted</td><td>Habitat, selektivitas, legal sourcing</td></tr>
+<tr><td>Crustaceans</td><td>Udang, kepiting</td><td>Hatchery, farm, processing, frozen</td><td>Biosecurity, penyakit, air, pakan</td></tr>
+<tr><td>Seaweed</td><td>Rumput laut merah/cokelat</td><td>Drying, carrageenan, agar, extracts</td><td>Mutu bibit, lokasi, pengeringan, buyer specs</td></tr>
+<tr><td>Freshwater & brackish</td><td>Nila, bandeng dan spesies lokal</td><td>Fresh/frozen, fillet, value-added</td><td>Feed conversion, water quality, market depth</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch05"><div class="chapter-head"><span class="chapter-no">05</span><div><div class="sub">Strategic deployment</div><h2>National Industry Roadmap 2025–2045</h2></div></div>
+<p>Roadmap dibagi dalam empat gelombang. Tahapan aktual harus mengikuti hasil feasibility study, perizinan, kesiapan pendanaan, kesiapan masyarakat dan pencapaian gerbang proyek.</p>
+<div class="table-wrap"><table><thead><tr><th>Wave</th><th>Periode</th><th>Fokus</th><th>Gerbang keputusan</th></tr></thead><tbody>
+<tr><td>I · Foundation</td><td>2025–2027</td><td>Pilot terpilih, data dasar, fasilitas prioritas, Blue Academy awal</td><td>FS, izin, kontrak pasar, pembiayaan dan safeguards</td></tr>
+<tr><td>II · National integration</td><td>2028–2032</td><td>Marine hubs, cold chain corridor, standar traceability</td><td>Utilisasi pilot, unit economics, audit dan kesiapan operator</td></tr>
+<tr><td>III · Global expansion</td><td>2033–2040</td><td>Hilirisasi, biotech, pasar ekspor dan digital twin</td><td>Ekspor kompetitif, compliance, cash flow dan ESG</td></tr>
+<tr><td>IV · Long-term legacy</td><td>2041–2045</td><td>Efisiensi aset, inovasi, regenerasi SDM dan keberlanjutan</td><td>Independent evaluation, renewal dan legacy governance</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch06"><div class="chapter-head"><span class="chapter-no">06</span><div><div class="sub">Operational control</div><h2>SOP Master Matrix</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Rantai proses</th><th>Prosedur minimum</th><th>Rekaman wajib</th><th>Owner</th></tr></thead><tbody>
+<tr><td>Fishing operations</td><td>Pre-departure check, permits, safety briefing, catch handling, landing</td><td>Vessel checklist, logbook, catch/landing record</td><td>Fleet & fishing operations</td></tr>
+<tr><td>Farm operations</td><td>Water checks, feeding, biomass sampling, mortality and biosecurity</td><td>Daily farm log, treatment and batch records</td><td>Farm manager</td></tr>
+<tr><td>Hatchery</td><td>Broodstock control, quarantine, sanitation, seed grading</td><td>Broodstock, health, batch and dispatch records</td><td>Hatchery manager</td></tr>
+<tr><td>Cold chain</td><td>Receiving temperature, pre-cooling, storage, dispatch validation</td><td>Temperature logger, calibration and deviation report</td><td>Cold-chain manager</td></tr>
+<tr><td>Processing & QC</td><td>HACCP-based controls, sanitation, allergen and lot control</td><td>CCP records, lab results, release and recall records</td><td>QA/QC manager</td></tr>
+<tr><td>Export & trade</td><td>Buyer specs, health certificates, customs and traceability</td><td>Export dossier, certificates, shipping and settlement</td><td>Trade compliance</td></tr>
+</tbody></table></div>
+<p>Seluruh SOP memerlukan nomor dokumen, pemilik proses, versi, tanggal berlaku, persetujuan, kompetensi pelaksana, formulir bukti, audit trail dan jadwal review. Penerapan standar mengikuti ruang lingkup sertifikasi dan ketentuan regulator yang berlaku.</p></section>
+
+<section class="chapter" id="ch07"><div class="chapter-head"><span class="chapter-no">07</span><div><div class="sub">People, skills & capacity</div><h2>Human Capital & Resources Matrix</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Kelompok SDM</th><th>Kompetensi</th><th>Program pengembangan</th><th>KPI</th></tr></thead><tbody>
+<tr><td>Nelayan & awak kapal</td><td>Keselamatan, navigasi, penanganan ikan, legal fishing</td><td>Sertifikasi, refresh training, koperasi</td><td>Safety compliance, quality loss, income</td></tr>
+<tr><td>Farm & hatchery workforce</td><td>Biosecurity, water quality, feed, animal health</td><td>Farm school, practical assessment</td><td>Survival rate, FCR, disease incidence</td></tr>
+<tr><td>Engineers & technicians</td><td>Marine, civil, mechanical, electrical, refrigeration, automation</td><td>Apprenticeship and OEM training</td><td>Availability, MTBF, energy intensity</td></tr>
+<tr><td>QA, QC & HSE</td><td>Food safety, laboratory, occupational safety, environment</td><td>HACCP, ISO-related competence, audits</td><td>Nonconformity, incidents, release quality</td></tr>
+<tr><td>Digital & data teams</td><td>IoT, OT cybersecurity, data engineering, analytics</td><td>Role-based technical academy</td><td>Data uptime, integrity, response time</td></tr>
+</tbody></table></div>
+<div class="callout">Angka kebutuhan tenaga kerja ditetapkan setelah masterplan lokasi, desain kapasitas, shift pattern, produktivitas, dan local-content assessment selesai.</div></section>
+
+<section class="chapter" id="ch08"><div class="chapter-head"><span class="chapter-no">08</span><div><div class="sub">Asset & procurement planning</div><h2>Equipment & Tools Matrix</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Equipment & tools utama</th><th>Spesifikasi desain yang harus ditentukan</th><th>Kontrol aset</th></tr></thead><tbody>
+<tr><td>Marine fleet</td><td>Fishing vessel, navigation, AIS, sonar, VHF/GMDSS as applicable, safety equipment</td><td>Vessel class, fishing method, range, hold capacity, fuel and safety case</td><td>Asset register, class/flag compliance, maintenance plan</td></tr>
+<tr><td>Aquaculture</td><td>Aerator, pumps, feeders, DO/pH/salinity sensors, filtration, UV</td><td>Species, stocking density, water balance, redundancy and energy</td><td>Calibration, preventive maintenance, critical spares</td></tr>
+<tr><td>Hatchery & laboratory</td><td>Incubation, quarantine, PCR/lab instruments, water treatment</td><td>Biosecurity zoning, throughput, lab accreditation scope</td><td>Calibration, validation, biosafety records</td></tr>
+<tr><td>Cold chain</td><td>Ice plant, blast freezer, cold room, reefer truck/container</td><td>Product core temperature, pull-down time, insulation and backup power</td><td>Temperature logs, refrigerant management, service history</td></tr>
+<tr><td>Processing</td><td>Grading, filleting, IQF, packing, metal detection, wastewater treatment</td><td>Product mix, line capacity, hygienic design, yield and utility loads</td><td>OEE, sanitation, spare parts and QC verification</td></tr>
+<tr><td>Digital & security</td><td>IoT gateways, servers, network, CCTV, drones where lawful</td><td>Coverage, data retention, cyber segmentation and failover</td><td>Access control, patching, backup and audit trail</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch09"><div class="chapter-head"><span class="chapter-no">09</span><div><div class="sub">Engineering & technical assurance</div><h2>Engineering Master Matrix</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Disiplin</th><th>Engineering deliverables</th><th>Design basis / standards</th><th>Gate review</th></tr></thead><tbody>
+<tr><td>Marine & naval</td><td>Vessel specification, port layout, berth and navigation study</td><td>Applicable IMO, class, flag, port and national rules</td><td>Concept, basic design, class review, commissioning</td></tr>
+<tr><td>Civil & coastal</td><td>Topographic/bathymetric survey, geotechnical, coastal process, drainage</td><td>Site-specific codes, climate and hazard design criteria</td><td>Survey acceptance, design review, constructability</td></tr>
+<tr><td>Mechanical & refrigeration</td><td>Pumps, piping, process, refrigeration and fire protection</td><td>Applicable ASME, API, ISO, SNI and manufacturer requirements</td><td>HAZID/HAZOP, FAT/SAT, performance test</td></tr>
+<tr><td>Electrical & utilities</td><td>Load list, single-line diagrams, water, power and wastewater</td><td>Applicable IEC, SNI, environmental discharge rules</td><td>Load flow, protection, commissioning</td></tr>
+<tr><td>Process & food safety</td><td>Process flow, hygienic zoning, HACCP plan, wastewater/by-product</td><td>Codex, HACCP, applicable food regulations</td><td>Design hygiene review, validation, audit</td></tr>
+<tr><td>Digital & OT</td><td>SCADA, IoT, MES, data architecture, cyber controls</td><td>IEC 62443 where applicable, ISO 27001 controls</td><td>FAT/SAT, penetration test, disaster recovery drill</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch10"><div class="chapter-head"><span class="chapter-no">10</span><div><div class="sub">Facility architecture</div><h2>Facility Design Matrix</h2></div></div>
+<div class="grid2"><div class="info"><b>Marine hub & landing centre</b><span>Berth, landing hall, ice, chilled holding, fuel/service interfaces, waste reception, administration and safety zones.</span></div><div class="info"><b>Aquaculture estate</b><span>Farm blocks, intake/outfall, treatment, hatchery, quarantine, feed store, harvest handling and emergency pond/tank.</span></div><div class="info"><b>Processing complex</b><span>Raw receiving, hygienic zoning, processing, packaging, finished goods, laboratory, wastewater and by-product recovery.</span></div><div class="info"><b>Cold-chain logistics centre</b><span>Pre-cooling, blast freezing, cold rooms, loading docks, reefer plug-in, backup power and temperature monitoring.</span></div><div class="info"><b>Blue Academy</b><span>Classrooms, practical workshop, simulator, laboratory, LMS and competency assessment.</span></div><div class="info"><b>Command & data centre</b><span>Operations dashboard, security, network redundancy, data governance, backup and crisis coordination.</span></div></div>
+<p>Setiap fasilitas wajib memiliki design basis, plot plan, process flow, utility balance, HSE studies, environmental assessment, constructability review, commissioning plan dan asset integrity plan.</p></section>
+
+<section class="chapter" id="ch11"><div class="chapter-head"><span class="chapter-no">11</span><div><div class="sub">Geospatial deployment</div><h2>Facility Location Matrix</h2></div></div>
+<p>Peta berikut menunjukkan kandidat klaster untuk screening awal, bukan lokasi proyek yang telah disetujui. Penetapan akhir memerlukan survei, status ruang laut/pesisir, hak lahan, akses pelabuhan, utilitas, risiko bencana, AMDAL, konsultasi masyarakat dan uji kelayakan.</p>
+<div id="facilityMap" role="img" aria-label="Peta kandidat klaster fasilitas perikanan Indonesia"></div>
+<div class="map-legend"><span>Marine hub / port</span><span>Processing / cold chain</span><span>Aquaculture / hatchery</span><span>Training / command</span></div>
+<div class="table-wrap"><table><thead><tr><th>Kandidat klaster</th><th>Provinsi</th><th>Peran untuk studi</th><th>Status</th></tr></thead><tbody>
+<tr><td>Bitung</td><td>Sulawesi Utara</td><td>Marine hub, tuna processing, cold chain</td><td>Screening kandidat; validasi kapasitas dan kebutuhan</td></tr>
+<tr><td>Batam</td><td>Kepulauan Riau</td><td>Logistics, processing, export interface</td><td>Screening kandidat; cek tata ruang dan fasilitas existing</td></tr>
+<tr><td>Sorong</td><td>Papua Barat Daya</td><td>Eastern marine logistics, processing, training</td><td>Screening kandidat; safeguards komunitas dan lingkungan</td></tr>
+<tr><td>Ambon</td><td>Maluku</td><td>Marine landing, cold chain, training</td><td>Screening kandidat</td></tr>
+<tr><td>Benoa / Denpasar</td><td>Bali</td><td>Logistics, services, premium market interface</td><td>Screening kandidat</td></tr>
+<tr><td>Maumere / Kupang</td><td>NTT</td><td>Seaweed, aquaculture, cold chain</td><td>Screening kandidat</td></tr>
+<tr><td>Belawan / Medan</td><td>Sumatera Utara</td><td>Indian Ocean trade and processing</td><td>Screening kandidat</td></tr>
+<tr><td>Makassar</td><td>Sulawesi Selatan</td><td>Regional distribution and processing</td><td>Screening kandidat</td></tr>
+<tr><td>Jepara</td><td>Jawa Tengah</td><td>Hatchery and aquaculture support</td><td>Screening kandidat</td></tr>
+<tr><td>Tarakan</td><td>Kalimantan Utara</td><td>Shrimp and coastal aquaculture</td><td>Screening kandidat</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch12"><div class="chapter-head"><span class="chapter-no">12</span><div><div class="sub">Investment planning</div><h2>CAPEX & OPEX Matrix</h2></div></div>
+<p>Estimasi awal dalam rancangan sebelumnya menggunakan total CAPEX indikatif Rp1.270 triliun untuk keseluruhan horizon. Angka ini bukan anggaran yang disetujui dan harus dipecah menjadi proyek, paket, tahun belanja, mata uang, pajak, contingency dan sumber pembiayaan.</p>
+<div class="table-wrap"><table><thead><tr><th>Wave</th><th>Periode</th><th>CAPEX indikatif</th><th>Fokus utama</th></tr></thead><tbody><tr><td>I · Foundation</td><td>2025–2027</td><td>Rp120 T</td><td>Pilot marine hub, cold chain, armada prioritas, pelatihan</td></tr><tr><td>II · Integration</td><td>2028–2032</td><td>Rp250 T</td><td>Hub regional, budidaya, processing dan logistik</td></tr><tr><td>III · Expansion</td><td>2033–2040</td><td>Rp400 T</td><td>Hilirisasi, biotech, ekspansi pasar dan digital</td></tr><tr><td>IV · Legacy</td><td>2041–2045</td><td>Rp500 T</td><td>Modernisasi, resilience, replacement dan legacy</td></tr><tr><th colspan="2">TOTAL INDIKATIF</th><th>Rp1.270 T</th><th>Perlu validasi bottom-up</th></tr></tbody></table></div>
+<div class="bars"><div class="bar-row"><span>Marine hubs & shorebase</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><b>25%</b></div><div class="bar-row"><span>Aquaculture & hatchery</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><b>20%</b></div><div class="bar-row"><span>Processing industry</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><b>20%</b></div><div class="bar-row"><span>Logistics & cold chain</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><b>15%</b></div><div class="bar-row"><span>Digital & command</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><b>10%</b></div><div class="bar-row"><span>Energy & utilities</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><b>10%</b></div></div>
+<div class="callout">Kontrol model: OPEX harus dihitung per ton produk dan per fasilitas, termasuk feed, fuel, labour, energy, ice/refrigeration, packaging, maintenance, insurance, compliance, logistics, finance cost dan working capital. Jangan gunakan angka OPEX nasional sebagai pengganti model unit economics.</div></section>
+
+<section class="chapter" id="ch13"><div class="chapter-head"><span class="chapter-no">13</span><div><div class="sub">Capital architecture</div><h2>Financing Structure Matrix</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Sumber / instrumen</th><th>Alokasi indikatif awal</th><th>Penggunaan yang sesuai</th><th>Prasyarat</th></tr></thead><tbody>
+<tr><td>Government / public infrastructure</td><td>30% · Rp381 T</td><td>Public goods, enabling infrastructure, research and skills</td><td>Mandat, APBN/aturan, appraisal dan audit</td></tr>
+<tr><td>Marine investment fund</td><td>30% · Rp381 T</td><td>Equity/quasi-equity and long-term investment</td><td>Fund legally established, capital verified, governance and mandate</td></tr>
+<tr><td>Blue bonds / sukuk</td><td>20% · Rp254 T</td><td>Eligible assets with measurable use of proceeds</td><td>Issuer capacity, framework, external review, disclosure and debt capacity</td></tr>
+<tr><td>Private equity / JV</td><td>15% · Rp190.5 T</td><td>Commercial facilities, processing and logistics</td><td>Due diligence, shareholder agreement, returns and exit rights</td></tr>
+<tr><td>ESG-linked finance</td><td>5% · Rp63.5 T</td><td>Verified sustainability-linked assets and outcomes</td><td>Baseline, KPI, verification and anti-greenwashing controls</td></tr>
+</tbody></table></div>
+<p>Alokasi di atas merupakan ilustrasi struktur 100% atas envelope Rp1.270 T, bukan komitmen pemerintah, investor, bank, atau fund. Sumber dana harus dibuktikan melalui dokumen legal, komitmen tertulis dan verifikasi ketersediaan dana sebelum dicatat sebagai financing secured.</p></section>
+
+<section class="chapter" id="ch14"><div class="chapter-head"><span class="chapter-no">14</span><div><div class="sub">Enterprise risk management</div><h2>Risk Analysis Matrix</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Risiko</th><th>Probabilitas awal</th><th>Dampak</th><th>Kontrol / mitigasi</th><th>Risk owner</th></tr></thead><tbody>
+<tr><td>Overfishing / IUU</td><td>Medium–High</td><td>Critical</td><td>Legal sourcing, monitoring, stock science, traceability and enforcement coordination</td><td>Marine operations & compliance</td></tr>
+<tr><td>Climate & coastal hazards</td><td>High</td><td>High</td><td>Climate screening, resilient siting, early warning, insurance and continuity</td><td>Engineering & risk</td></tr>
+<tr><td>Disease / biosecurity</td><td>Medium–High</td><td>High</td><td>Quarantine, health surveillance, seed quality, contingency protocols</td><td>Aquaculture & veterinary</td></tr>
+<tr><td>Market / price / FX</td><td>Medium–High</td><td>High</td><td>Buyer diversification, contract discipline, stress testing and hedging policy</td><td>Commercial & treasury</td></tr>
+<tr><td>Food safety / recall</td><td>Medium</td><td>Critical</td><td>HACCP, lot traceability, release authority, recall drills</td><td>QA/QC</td></tr>
+<tr><td>Cyber / OT outage</td><td>Medium</td><td>High</td><td>Segmentation, access controls, backups, monitoring and DR exercises</td><td>IT/OT security</td></tr>
+<tr><td>Social / land / marine space conflict</td><td>Medium</td><td>High</td><td>Consultation, grievance mechanism, land/space due diligence and benefit sharing</td><td>Legal & social safeguards</td></tr>
+</tbody></table></div>
+<p>Risk rating harus ditentukan dengan metodologi yang disetujui, definisi likelihood/impact, inherent dan residual risk, risk appetite, key risk indicators, owner, due date dan bukti mitigasi.</p></section>
+
+<section class="chapter" id="ch15"><div class="chapter-head"><span class="chapter-no">15</span><div><div class="sub">Business continuity & disaster recovery</div><h2>BCP / DRP Contingency Plan</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Skenario</th><th>Respons BCP</th><th>Pemulihan DRP</th><th>Target awal untuk diuji</th></tr></thead><tbody>
+<tr><td>Cuaca ekstrem / bencana pesisir</td><td>Stop-work, evakuasi, lindungi manusia, aktifkan lokasi alternatif</td><td>Damage assessment, insurance, rebuild and restart approval</td><td>Site-specific; safety before recovery</td></tr>
+<tr><td>Wabah penyakit budidaya</td><td>Isolasi unit, batasi perpindahan, notifikasi otoritas dan tracing</td><td>Sanitation, fallowing where required, restocking after clearance</td><td>Response per biosecurity plan</td></tr>
+<tr><td>Cold-chain failure</td><td>Alarm, hold product, transfer to validated backup storage</td><td>Repair, calibration, product disposition by QA</td><td>RTO/RPO ditetapkan per fasilitas</td></tr>
+<tr><td>Power / water outage</td><td>Backup utilities, load prioritization, emergency supply</td><td>Restore utility, verify water/product safety</td><td>Critical-load autonomy test</td></tr>
+<tr><td>Cyber incident</td><td>Isolate affected network, activate manual procedures and incident team</td><td>Restore clean backups, validate integrity, phased reconnection</td><td>RTO/RPO from BIA, tested quarterly</td></tr>
+<tr><td>Liquidity shock</td><td>Cash control, protect payroll/safety-critical suppliers</td><td>Restructure only after covenant and viability review</td><td>13-week cash forecast</td></tr>
+</tbody></table></div>
+<p>RTO dan RPO tidak boleh ditetapkan seragam tanpa Business Impact Analysis. Setiap sistem/fasilitas memiliki criticality tier, dependency map, recovery owner, backup location, test evidence dan approval untuk kembali beroperasi.</p></section>
+
+<section class="chapter" id="ch16"><div class="chapter-head"><span class="chapter-no">16</span><div><div class="sub">Stakeholder communication</div><h2>Crisis Communication Plan</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Contoh</th><th>Komunikasi</th><th>Otorisasi</th></tr></thead><tbody>
+<tr><td>1 · Site</td><td>Gangguan operasi lokal</td><td>Internal alert, operator, supplier and affected community as needed</td><td>Site incident lead</td></tr>
+<tr><td>2 · Regional</td><td>Bencana/wabah berdampak multi-site</td><td>Regional update, regulator notification, verified public statement</td><td>Regional crisis lead + corporate comms</td></tr>
+<tr><td>3 · Corporate / national</td><td>Material financial, safety or reputational incident</td><td>Stakeholder briefing, regulator and investor disclosure as required</td><td>Authorized corporate spokesperson</td></tr>
+<tr><td>4 · Cross-border</td><td>Recall, trade restriction, international incident</td><td>Buyer, competent authority, diplomatic/market channel as applicable</td><td>Executive crisis committee and competent authority</td></tr>
+</tbody></table></div>
+<div class="callout">Pesan awal harus menyatakan apa yang diketahui, apa yang belum diketahui, tindakan keselamatan yang dilakukan, sumber update berikutnya dan contact point. Hindari spekulasi, klaim yang belum diverifikasi dan pengungkapan data pribadi.</div></section>
+
+<section class="chapter" id="ch17"><div class="chapter-head"><span class="chapter-no">17</span><div><div class="sub">Post-incident recovery</div><h2>Recovery & Reputation Management</h2></div></div>
+<div class="grid2"><div class="info"><b>Operational recovery</b><span>Restart bertahap berdasarkan inspeksi keselamatan, kualitas, kapasitas, tenaga kerja dan persetujuan regulator bila diwajibkan.</span></div><div class="info"><b>Financial recovery</b><span>Cash flow reforecast, klaim asuransi, supplier settlement, covenant review dan validasi kelayakan proyek.</span></div><div class="info"><b>Community recovery</b><span>Grievance handling, pemulihan mata pencaharian, konsultasi dan transparansi manfaat.</span></div><div class="info"><b>Reputation recovery</b><span>Fakta terverifikasi, corrective action, audit independen dan pelaporan kemajuan.</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>Horizon</th><th>Deliverable</th><th>KPI</th></tr></thead><tbody><tr><td>0–30 hari</td><td>Incident review, immediate corrective action, stakeholder update</td><td>Actions closed, safety status, product disposition</td></tr><tr><td>31–90 hari</td><td>Recovery plan, root-cause analysis, assurance review</td><td>Capacity restored, repeat incidents</td></tr><tr><td>91–180 hari</td><td>Independent verification and lessons learned</td><td>Corrective action effectiveness, trust indicators</td></tr><tr><td>6–12 bulan</td><td>Resilience investment and policy/SOP refresh</td><td>Audit closure, BCP test pass rate</td></tr></tbody></table></div></section>
+
+<section class="chapter" id="ch18"><div class="chapter-head"><span class="chapter-no">18</span><div><div class="sub">Investor transition & institutional legacy</div><h2>Exit Strategy & Legacy Planning</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Exit pathway</th><th>Mekanisme</th><th>Prasyarat</th><th>Perlindungan</th></tr></thead><tbody>
+<tr><td>IPO / partial listing</td><td>Listing anak usaha yang matang dan layak</td><td>Audited financials, governance, legal readiness, market window</td><td>Minority shareholder and disclosure protections</td></tr>
+<tr><td>Strategic sale / M&A</td><td>Penjualan saham atau aset sesuai valuasi dan persetujuan</td><td>Due diligence, competition and regulatory approvals</td><td>Fair process and stakeholder continuity</td></tr>
+<tr><td>Refinancing / bond redemption</td><td>Pelunasan atau refinancing sesuai dokumen pembiayaan</td><td>Debt capacity, cash flow, covenants</td><td>No reliance on uncommitted fund guarantees</td></tr>
+<tr><td>Long-term ownership</td><td>Dividen dan reinvestasi berkelanjutan</td><td>Positive free cash flow and asset integrity</td><td>Independent valuation and board oversight</td></tr>
+</tbody></table></div>
+<p>Legacy berfokus pada aset produktif yang terawat, ekosistem sehat, komunitas pesisir yang memperoleh manfaat, data dan pengetahuan yang dapat diaudit, serta institusi yang memiliki tata kelola dan pendanaan berkelanjutan.</p></section>
+
+<section class="chapter" id="ch19"><div class="chapter-head"><span class="chapter-no">19</span><div><div class="sub">Institutional knowledge & leadership</div><h2>Knowledge Transfer & Succession Planning</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Program</th><th>Metode</th><th>Output</th><th>Indikator</th></tr></thead><tbody>
+<tr><td>Digital knowledge library</td><td>Controlled documents, lessons learned, technical records</td><td>Searchable, version-controlled knowledge base</td><td>Coverage, review currency, usage</td></tr>
+<tr><td>Blue Academy</td><td>Role-based learning, practical assessment, certification</td><td>Competency records and qualified operators</td><td>Competency pass rate, skill gaps closed</td></tr>
+<tr><td>Mentorship & shadow roles</td><td>Structured mentoring and supervised delegation</td><td>Leadership readiness profiles</td><td>Successor coverage, readiness assessment</td></tr>
+<tr><td>After Action Review</td><td>Project close-out, incident and exercise reviews</td><td>Corrective action and reusable lessons</td><td>Actions implemented and verified</td></tr>
+<tr><td>Succession governance</td><td>Talent review, emergency successor and planned transition</td><td>Board-approved succession plans</td><td>Critical role coverage and continuity</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="ch20"><div class="chapter-head"><span class="chapter-no">20</span><div><div class="sub">Digital operating architecture</div><h2>Trinity Command Center Integration</h2></div></div>
+<p>Trinity berfungsi sebagai lapisan integrasi dan pengawasan, bukan pengganti kewenangan regulator, keputusan teknis lapangan atau sistem keselamatan. Data operasional harus memiliki pemilik, definisi, sumber, frekuensi, kualitas, klasifikasi dan hak akses.</p>
+<div class="grid3"><div class="info"><b>OceanSight</b><span>Fleet, landing, production, farm, inventory and cold-chain visibility.</span></div><div class="info"><b>AquaSense</b><span>Water quality, feed, biomass, health events and farm performance.</span></div><div class="info"><b>BlueFactory</b><span>Processing, yield, quality, maintenance and production planning.</span></div><div class="info"><b>BlueChain</b><span>Traceability, supplier due diligence, batch genealogy and export records.</span></div><div class="info"><b>Finance Command</b><span>Budget, CAPEX, OPEX, cash flow, project gates and covenant monitoring.</span></div><div class="info"><b>People Governance</b><span>Competency, training, role authorization, HSE and succession.</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>Data domain</th><th>Minimum control</th><th>Executive dashboard KPI</th></tr></thead><tbody>
+<tr><td>Production</td><td>Batch/lot ID, site, species, quantity, date, legal source</td><td>Harvest, yield, survival, catch per unit effort</td></tr>
+<tr><td>Quality & food safety</td><td>Sampling, lab, critical limits, release and recall</td><td>Reject rate, deviation, recall readiness</td></tr>
+<tr><td>Asset & maintenance</td><td>Asset ID, criticality, maintenance and calibration history</td><td>Availability, MTBF, MTTR, maintenance backlog</td></tr>
+<tr><td>Finance & project</td><td>Approved budget, commitments, invoices, evidence, authorization</td><td>CAPEX variance, OPEX/ton, cash runway, project gate status</td></tr>
+<tr><td>ESG & community</td><td>Environmental monitoring, grievance, consultation and benefit records</td><td>Compliance, resource intensity, grievances closed</td></tr>
+</tbody></table></div>
+<div class="callout">Security baseline: role-based access, least privilege, MFA, encryption, immutable audit logging, OT/IT segmentation, tested backups, incident response and independent assurance. Blockchain digunakan hanya jika ada kebutuhan multi-party trust yang jelas; bukan kewajiban untuk setiap data.</div></section>
+</main></div></div>
+<footer class="footer"><span>© <span id="year"></span> ERAMARINDO CORPORATION · OCEAN PROTEIN INDUSTRY</span><span>Reader-only strategic library · <a href="/eramarindo-corporation-website/">Corporate Home</a></span></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ document.getElementById('year').textContent=new Date().getFullYear();
+ var nav=document.getElementById('chapterNav'),links=nav.querySelectorAll('a');
+ var sections=Array.from(document.querySelectorAll('.chapter'));
+ if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id)})}})},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(function(s){observer.observe(s)})}
+ if(window.L && document.getElementById('facilityMap')){
+  var map=L.map('facilityMap',{scrollWheelZoom:false}).setView([-2.2,118.0],4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:10,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  var sites=[
+   {n:'Bitung',p:'Sulawesi Utara',c:[1.44,125.19],t:'Marine hub · processing · cold chain'},
+   {n:'Batam',p:'Kepulauan Riau',c:[1.13,104.05],t:'Logistics · processing · export interface'},
+   {n:'Sorong',p:'Papua Barat Daya',c:[-0.88,131.25],t:'Eastern hub · marine logistics · training'},
+   {n:'Ambon',p:'Maluku',c:[-3.70,128.18],t:'Landing · cold chain · training'},
+   {n:'Benoa',p:'Bali',c:[-8.75,115.21],t:'Port services · market interface'},
+   {n:'Maumere',p:'NTT',c:[-8.62,122.21],t:'Seaweed · aquaculture screening'},
+   {n:'Kupang',p:'NTT',c:[-10.17,123.61],t:'Aquaculture · logistics screening'},
+   {n:'Belawan',p:'Sumatera Utara',c:[3.78,98.68],t:'Processing · cold-chain screening'},
+   {n:'Makassar',p:'Sulawesi Selatan',c:[-5.14,119.41],t:'Regional distribution · processing'},
+   {n:'Jepara',p:'Jawa Tengah',c:[-6.59,110.67],t:'Hatchery · aquaculture support'},
+   {n:'Tarakan',p:'Kalimantan Utara',c:[3.30,117.63],t:'Shrimp and coastal aquaculture screening'}
+  ];
+  sites.forEach(function(s){L.marker(s.c).addTo(map).bindPopup('<strong>'+s.n+'</strong><br>'+s.p+'<br>'+s.t+'<br><em>Candidate for feasibility screening only</em>')});
+ }
+})();
+</script>
+</body></html>
