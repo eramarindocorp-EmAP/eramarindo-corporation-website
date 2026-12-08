@@ -291,7 +291,7 @@ body[data-theme="light"] .footer-meta{color:#5d6d80}
   const remove = [];
   let node;
   while ((node = walker.nextNode())) {
-    if (node.nodeValue && /^\\\\n$/.test(node.nodeValue.trim())) remove.push(node);
+    if (node.nodeValue && node.nodeValue.trim() === String.fromCharCode(92) + 'n') remove.push(node);
   }
   remove.forEach(item => item.parentNode && item.parentNode.removeChild(item));
 })();
