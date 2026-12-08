@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Corporation Land Management Department — land acquisition, land security, ERP, GIS and document governance.">
+<title>Land Management Department | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-landmanagement" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#102943;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--line:rgba(201,169,106,.28);--panel:#10243a;--muted:#aebdcd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.75 Inter,"Segoe UI",Arial,sans-serif}a{color:var(--gold2);text-decoration:none}button{font:inherit}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.header-inner{max-width:1440px;margin:auto;padding:11px clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;min-width:0}.brand img{width:50px;height:50px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--gold)}.brand strong{display:block;font-size:11px;letter-spacing:.15em}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.menu-toggle{display:none;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:99px;padding:8px 13px;font-size:10px;font-weight:800}
+.main-nav{display:flex;justify-content:center;gap:9px 17px;flex-wrap:wrap;max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,58px) 12px}.main-nav a{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#d7e0e9}.main-nav a:hover{color:var(--gold2)}
+.hero{min-height:570px;display:flex;align-items:center;position:relative;overflow:hidden;background:#071426}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,11,22,.97),rgba(3,11,22,.79) 48%,rgba(3,11,22,.25)),linear-gradient(0deg,rgba(3,11,22,.72),transparent 60%),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=85") center 52%/cover no-repeat}
+.hero-inner{position:relative;max-width:1440px;width:100%;margin:auto;padding:95px clamp(22px,7vw,100px)}.eyebrow,.kicker{font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2)}
+.hero h1{font:500 clamp(42px,6.3vw,78px)/1.05 Georgia,serif;letter-spacing:-.035em;max-width:980px;margin:18px 0;color:#fff}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{max-width:850px;color:#d3dce6;font-size:15px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.pills span{border:1px solid rgba(231,210,166,.42);border-radius:99px;padding:7px 11px;color:#f2e8d4;font-size:10px}
+.container{max-width:1440px;margin:auto;padding:0 clamp(18px,4vw,58px)}.quick-grid{position:relative;z-index:2;margin-top:-35px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.quick-card{padding:19px;background:#10243a;border:1px solid var(--line);box-shadow:0 12px 32px #0003}.quick-card b{display:block;font:500 26px Georgia,serif;color:var(--gold2)}.quick-card span{font-size:11px;color:#bac7d5}
+.section{padding:75px 0;border-bottom:1px solid rgba(201,169,106,.15)}.section.alt{background:#09192b}.section h2{font:500 clamp(30px,4vw,48px)/1.12 Georgia,serif;color:var(--gold2);margin:9px 0 16px}.section h3{font:500 22px Georgia,serif;color:var(--gold2);margin:0 0 9px}.lead{max-width:970px;color:#bdc9d6}.sublead{font-size:12px;color:#aebdcd;max-width:950px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.card{padding:22px;background:linear-gradient(145deg,#122943,#0b1b2d);border:1px solid var(--line);border-radius:8px;min-width:0}.card p,.card li{font-size:12px;color:#bdc9d6}.card ul,.card ol{padding-left:19px}.card li{margin:5px 0}.idx{font-size:10px;color:var(--gold);letter-spacing:.16em;font-weight:800}.card h3{margin:11px 0 8px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.photo{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#10243a}.photo img{width:100%;height:220px;object-fit:cover;display:block}.photo figcaption{padding:12px;color:#bdc9d6;font-size:10px}.photo figcaption b{display:block;color:var(--gold2);font-size:12px}
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:7px}table{width:100%;border-collapse:collapse;min-width:760px;background:#0d2034;font-size:11px}th,td{padding:11px 12px;border-bottom:1px solid rgba(201,169,106,.17);text-align:left;vertical-align:top}th{background:#18324d;color:var(--gold2);font-size:10px;letter-spacing:.07em;text-transform:uppercase}td{color:#c6d1dc}tr:last-child td{border-bottom:0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}.chapter-nav a{padding:7px 10px;border:1px solid rgba(201,169,106,.35);border-radius:99px;font-size:10px;color:#e5d6b9}.chapter-nav a:hover{background:rgba(201,169,106,.12)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:20px}.step{position:relative;padding:15px 10px;text-align:center;border:1px solid var(--line);border-radius:7px;background:#10243a}.step b{display:block;color:var(--gold2);font-size:11px}.step span{display:block;color:#b7c5d2;font-size:10px;margin-top:5px}
+.org{padding:20px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#0c1e32,#091729);margin-top:20px}.org-top{max-width:600px;margin:auto;text-align:center;padding:15px;background:#173b56;border:1px solid rgba(231,210,166,.45);border-radius:8px}.org-line{height:24px;width:1px;background:var(--gold);margin:auto}.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.org-unit{padding:15px;border:1px solid var(--line);border-radius:7px;background:#10243a}.org-unit b{display:block;color:var(--gold2);font:500 15px Georgia,serif}.org-unit p{font-size:10px;color:#bbc7d4;margin:5px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.kpi{padding:18px;border-left:2px solid var(--gold);background:#10243a}.kpi b{display:block;color:var(--gold2);font:500 24px Georgia,serif}.kpi span{font-size:10px;color:#b5c2d0}
+.bars{display:grid;gap:13px;margin-top:18px}.bar{display:grid;grid-template-columns:190px 1fr 48px;gap:10px;align-items:center;font-size:11px;color:#c7d2de}.track{height:12px;background:#263b50;border-radius:30px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:30px}
+.map-panel{margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:9px;background:#10243a}#land-map{height:430px;width:100%;border-radius:6px;background:#dce6e8}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:10px;color:#d0d9e3;border:1px solid var(--line);border-radius:99px;padding:6px 9px}
+.notice{padding:15px 18px;border-left:3px solid var(--gold);background:rgba(201,169,106,.09);color:#d4deea;font-size:11px;margin:18px 0}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}.phase{padding:16px;border-top:3px solid var(--gold);background:#10243a;border-radius:5px}.phase b{font:500 21px Georgia,serif;color:var(--gold2)}.phase strong{display:block;color:#eee3cc;font-size:11px;margin:5px 0}.phase p{font-size:10px;color:#bac7d5}
+.footer{padding:28px clamp(18px,4vw,58px);border-top:1px solid var(--line);background:#040c17;color:#93a1b2;font-size:10px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}.footer-brand strong{display:block;color:var(--gold2);letter-spacing:.1em}
+body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] .site-header{background:rgba(248,250,252,.97)}body[data-theme=light] .brand strong{color:#172940}body[data-theme=light] .main-nav a{color:#344b63}body[data-theme=light] .section.alt{background:#e8eef4}body[data-theme=light] .section h2,body[data-theme=light] .section h3{color:#765a27}body[data-theme=light] .lead,body[data-theme=light] .sublead{color:#4d6278}body[data-theme=light] .quick-card,body[data-theme=light] .card,body[data-theme=light] .org,body[data-theme=light] .org-unit,body[data-theme=light] .kpi,body[data-theme=light] .map-panel,body[data-theme=light] .phase{background:#fff;border-color:#d6e0e9}body[data-theme=light] .card p,body[data-theme=light] .card li,body[data-theme=light] .org-unit p,body[data-theme=light] td,body[data-theme=light] .kpi span,body[data-theme=light] .phase p{color:#53677d}body[data-theme=light] .org-top{background:#e5edf4;color:#243b55}body[data-theme=light] .org-unit b,body[data-theme=light] .phase strong{color:#243b55}body[data-theme=light] table{background:#fff}body[data-theme=light] th{background:#e7edf3;color:#735622}body[data-theme=light] td,body[data-theme=light] .bar{color:#344b63}body[data-theme=light] .track{background:#dce5ed}body[data-theme=light] .legend span{color:#3f566e}body[data-theme=light] .notice{background:#fff;color:#40566d}body[data-theme=light] .footer{background:#e6edf3;color:#53677d}body[data-theme=light] .footer-brand strong{color:#344b63}
+@media(max-width:980px){.org-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.header-inner{flex-wrap:wrap;padding:10px 14px}.menu-toggle{display:inline-flex}.header-actions{width:100%;justify-content:flex-start}.main-nav{display:none;flex-direction:column;align-items:stretch;padding:6px 18px 14px}.main-nav.open{display:flex}.main-nav a{padding:8px 4px;border-top:1px solid rgba(201,169,106,.15)}.hero{min-height:500px}.hero-inner{padding:70px 22px}.quick-grid{grid-template-columns:repeat(2,1fr);margin-top:-24px}.grid2,.grid3,.photo-grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr}.section{padding:56px 0}.bar{grid-template-columns:125px 1fr 38px;font-size:10px}}
+@media(max-width:480px){.brand img{width:44px;height:44px}.brand strong{font-size:9px}.brand small{font-size:8px}.quick-card{padding:14px}.quick-card b{font-size:22px}.org-grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}#land-map{height:350px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><span><strong>ERAMARINDO CORPORATION</strong><small>LAND MANAGEMENT DEPARTMENT</small></span></a>
+  <div class="header-actions"><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false">MENU ☰</button></div>
+ </div>
+ <nav class="main-nav" id="mainNav" aria-label="Land Management navigation">
+  <a href="/eramarindo-corporation-website/">Home</a><a href="#mandate">Mandate</a><a href="#organization">Organization</a><a href="#acquisition">Acquisition</a><a href="#erp-gis">ERP & GIS</a><a href="#legal">Legal</a><a href="#security">Land Secure</a><a href="#roadmap">Roadmap</a>
+ </nav>
+</header>
+<main>
+<section class="hero" id="mandate"><div class="hero-inner">
+ <div class="eyebrow">LAND AS A STRATEGIC CORPORATE ASSET · ERAMARINDO CORPORATION</div>
+ <h1>Secure the Land.<br><em>Enable Sustainable Growth.</em></h1>
+ <p>Integrated governance for land identification, acquisition, compensation, legal assurance, territorial security and productive utilization — connected through ERP, GIS and controlled digital records.</p>
+ <div class="pills"><span>Land Compensation</span><span>Land Secure</span><span>GIS & Spatial Intelligence</span><span>Document Control</span><span>PDCA Governance</span></div>
+ <p class="sublead">Public corporate reading edition. Data pemilik, identitas, dokumen hak, koordinat persil sensitif, nilai negosiasi, anggaran, bukti pembayaran dan catatan sengketa individual tidak dipublikasikan.</p>
+</div></section>
+<div class="container"><div class="quick-grid">
+ <article class="quick-card"><b>03</b><span>Core functional sections</span></article><article class="quick-card"><b>ERP + GIS</b><span>Integrated land process and spatial control</span></article><article class="quick-card"><b>PDCA</b><span>Plan · Do · Check · Act</span></article><article class="quick-card"><b>13</b><span>Website language choices</span></article>
+</div></div>
+<div class="container"><nav class="chapter-nav" aria-label="Chapter navigation">
+ <a href="#mandate">01 Mandate</a><a href="#organization">02 Structure</a><a href="#strategy">03 Strategy</a><a href="#acquisition">04 Acquisition</a><a href="#due-diligence">05 Due diligence</a><a href="#valuation">06 Valuation</a><a href="#erp-gis">07 ERP–GIS</a><a href="#document-control">08 Documents</a><a href="#legal">09 Regulations</a><a href="#security">10 Security</a><a href="#disputes">11 Disputes</a><a href="#kpi">12 KPI</a><a href="#roadmap">13 Roadmap</a>
+</nav></div>
+
+<section class="section" id="organization"><div class="container">
+ <div class="kicker">02 / DEPARTMENT ORGANIZATION & ACCOUNTABILITY</div><h2>Three sections. One land governance mandate.</h2>
+ <p class="lead">Land Management menjalankan fungsi end-to-end untuk memperoleh, mengamankan, mendokumentasikan dan mengoptimalkan lahan perusahaan. Struktur final, jumlah personel dan kewenangan persetujuan ditetapkan melalui keputusan organisasi dan delegation of authority.</p>
+ <div class="org"><div class="org-top"><b>BOARD / EXECUTIVE SPONSOR</b><br><small>Strategic oversight and delegated authority</small></div><div class="org-line"></div><div class="org-top"><b>HEAD OF LAND MANAGEMENT</b><br><small>Department strategy · budget coordination · risk ownership · performance</small></div><div class="org-line"></div><div class="org-grid">
+  <article class="org-unit"><b>01 · Land Compensation</b><p>Land identification, registration, owner interview, field checks, measurement coordination, negotiation administration, transaction milestones and handover.</p></article>
+  <article class="org-unit"><b>02 · Land Secure</b><p>Territorial monitoring, boundary checks, patrol planning, incident response, land-use readiness, fire-risk coordination and community interface.</p></article>
+  <article class="org-unit"><b>03 · GIS & Document Control</b><p>Spatial database, map quality, geospatial analysis, legal-document repository, metadata, version control, access logs and records retention.</p></article>
+ </div></div>
+ <div class="grid3">
+  <article class="card"><h3>Cross-functional support</h3><p>Corporate Legal, Finance & Tax, Project/Operations, HSE/Environment, Community Relations, IT & Cybersecurity, Internal Audit and Procurement.</p></article>
+  <article class="card"><h3>Program Management Office</h3><p>PMO mengelola scope, schedule, cost, quality, risk, dependencies, decision log, change control, adoption dan benefits realization.</p></article>
+  <article class="card"><h3>Segregation of duties</h3><p>Petugas yang mengidentifikasi atau bernegosiasi tidak boleh menjadi satu-satunya pihak yang memverifikasi legalitas, menyetujui nilai, mengotorisasi pembayaran dan menutup transaksi.</p></article>
+ </div>
+</div></section>
+
+<section class="section alt" id="strategy"><div class="container">
+ <div class="kicker">03 / MANAGEMENT STRATEGY</div><h2>Protect, acquire, prove and put land to work.</h2>
+ <div class="grid3">
+  <article class="card"><div class="idx">PILLAR 01</div><h3>Acquisition excellence</h3><p>Prioritaskan lahan berdasarkan kebutuhan proyek, kesiapan legal, kesesuaian tata ruang, akses, risiko sosial-lingkungan dan kemampuan pendanaan.</p></article>
+  <article class="card"><div class="idx">PILLAR 02</div><h3>Legal certainty</h3><p>Bangun evidence chain dari identitas subjek, alas hak, riwayat peralihan, batas persil, persetujuan pasangan/ahli waris bila relevan, sampai akta dan pendaftaran hak.</p></article>
+  <article class="card"><div class="idx">PILLAR 03</div><h3>Territorial security</h3><p>Kelola penguasaan secara sah, proporsional dan menghormati hak masyarakat; patroli, pemeliharaan batas dan respons insiden berbasis bukti.</p></article>
+  <article class="card"><div class="idx">PILLAR 04</div><h3>Spatial intelligence</h3><p>Gunakan GIS sebagai sumber referensi spasial dengan standar koordinat, metadata, topology validation, data lineage dan status verifikasi.</p></article>
+  <article class="card"><div class="idx">PILLAR 05</div><h3>Document integrity</h3><p>Dokumen resmi memiliki klasifikasi, pemilik, versi, status persetujuan, masa retensi, checksum, log akses dan kontrol salinan.</p></article>
+  <article class="card"><div class="idx">PILLAR 06</div><h3>Responsible utilization</h3><p>Evaluasi land bank berdasarkan manfaat operasional, ekonomi, sosial, lingkungan, tata ruang, perizinan dan lifecycle cost.</p></article>
+ </div>
+ <div class="notice"><b>Strategic principle:</b> Land is a major corporate asset. Acquisition targets must never override lawful title verification, informed consent, fair process, environmental safeguards or community rights.</div>
+</div></section>
+
+<section class="section" id="acquisition"><div class="container">
+ <div class="kicker">04 / LAND ACQUISITION & COMPENSATION PROCESS</div><h2>Controlled land acquisition lifecycle.</h2>
+ <p class="lead">Alur berikut adalah standar internal untuk transaksi privat perusahaan. Jika kegiatan termasuk pengadaan tanah bagi pembangunan untuk kepentingan umum, prosedur khusus berdasarkan peraturan pengadaan tanah berlaku dan harus dipastikan oleh Legal sebelum proses dimulai.</p>
+ <div class="flow">
+  <div class="step"><b>01 · IDENTIFY</b><span>Need, location, screening</span></div><div class="step"><b>02 · REGISTER</b><span>Owner interview and parcel record</span></div><div class="step"><b>03 · VERIFY</b><span>Legal, physical and spatial checks</span></div><div class="step"><b>04 · AGREE</b><span>Independent valuation and negotiation</span></div><div class="step"><b>05 · CLOSE</b><span>Deed, payment, registration and handover</span></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Stage / Gate</th><th>Key activity</th><th>Minimum evidence</th><th>Accountable lead</th><th>ERP control</th></tr></thead><tbody>
+ <tr><td>G0 · Business need</td><td>Confirm project need, land area, alternatives and approved scope.</td><td>Land request, project approval, location brief</td><td>Project Sponsor + Land Manager</td><td>Request ID, budget envelope, approval log</td></tr>
+ <tr><td>G1 · Registration</td><td>Interview claimant/owner, identify parties and record parcel narrative.</td><td>Interview record, identity evidence, preliminary title documents, consent to data processing</td><td>Land Compensation</td><td>Unique case ID, required-field validation</td></tr>
+ <tr><td>G2 · Due diligence</td><td>Verify title chain, encumbrances, disputes, physical occupation and spatial overlap.</td><td>Legal DD report, field report, GIS validation, search evidence</td><td>Legal + GIS + Field Team</td><td>Hard-stop if critical checks incomplete</td></tr>
+ <tr><td>G3 · Valuation & negotiation</td><td>Set valuation basis, record offers/counteroffers and conflict declarations.</td><td>Independent appraisal where required, comparable evidence, negotiation minutes</td><td>Land + Finance</td><td>Budget variance, maker-checker approval</td></tr>
+ <tr><td>G4 · Contract & closing</td><td>Execute legally appropriate instrument before authorized official/PPAT as applicable.</td><td>Approved agreement, deed, tax evidence, payment instruction</td><td>Legal + Finance</td><td>Dual authorization and payment reconciliation</td></tr>
+ <tr><td>G5 · Registration & handover</td><td>Complete transfer/registration, update land inventory and hand over to custodian.</td><td>Registration evidence, handover minutes, updated GIS parcel record</td><td>Legal + Land Secure</td><td>Close only when mandatory evidence is attached</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="section alt" id="due-diligence"><div class="container">
+ <div class="kicker">05 / SUBJECT, OBJECT & DUE DILIGENCE</div><h2>Verify the person, the parcel and the rights.</h2>
+ <div class="grid2">
+  <article class="card"><h3>Subject verification</h3><ul><li>Identitas pihak dan kapasitas bertindak diverifikasi melalui jalur yang sah.</li><li>Pastikan pemegang hak, kuasa, pasangan, ahli waris atau pihak lain yang persetujuannya diwajibkan.</li><li>Periksa konsistensi nama, riwayat peralihan dan kewenangan penandatangan.</li><li>Catat potensi konflik kepentingan, perwakilan ganda atau indikasi pemalsuan.</li></ul></article>
+  <article class="card"><h3>Object verification</h3><ul><li>Periksa jenis hak/alas hak, nomor, luas, batas, penggunaan dan penguasaan fisik.</li><li>Telusuri beban hak tanggungan, sita, blokir, sengketa dan pembatasan pemanfaatan.</li><li>Bandingkan dokumen, hasil ukur, peta pendaftaran dan kondisi lapangan.</li><li>Pastikan akses, utilitas, kondisi lingkungan dan kesesuaian tata ruang.</li></ul></article>
+ </div>
+ <div class="notice">Data pribadi pemilik lahan termasuk data yang harus dilindungi. Pengumpulan harus memiliki dasar pemrosesan yang sah, tujuan terbatas, akses minimum, retensi yang ditentukan dan pengamanan sesuai UU Pelindungan Data Pribadi.</div>
+</div></section>
+
+<section class="section" id="valuation"><div class="container">
+ <div class="kicker">06 / LAND VALUATION, BUDGET & NEGOTIATION CONTROL</div><h2>Evidence-based valuation. Fair negotiation.</h2>
+ <p class="lead">Harga akhir merupakan hasil kesepakatan para pihak dalam kerangka hukum yang berlaku. Data historis internal membantu analisis, tetapi bukan pengganti penilaian independen atau pemeriksaan kondisi spesifik persil.</p>
+ <div class="grid3">
+  <article class="card"><h3>Comparable evidence</h3><p>Transaksi pembanding, lokasi, akses, luas, bentuk, penggunaan, kondisi fisik, status hak, waktu transaksi dan sumber bukti.</p></article>
+  <article class="card"><h3>Adjustment logic</h3><p>Penyesuaian faktor lokasi, frontage, topografi, risiko, utilitas, pembatasan tata ruang, beban dan biaya penyelesaian.</p></article>
+  <article class="card"><h3>Approval & integrity</h3><p>Declaration of interest, negotiation log, independent review, approval matrix, batas kewenangan dan audit trail.</p></article>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Cost component</th><th>Control evidence</th><th>System validation</th></tr></thead><tbody><tr><td>Land consideration</td><td>Agreed amount, valuation basis, minutes and approvals</td><td>Budget ceiling and variance alert</td></tr><tr><td>Tax and transaction charges</td><td>Tax calculation, payment proof, applicable local rules</td><td>Finance/Tax checklist</td></tr><tr><td>Survey, legal and notarial services</td><td>Scope, engagement, invoice and deliverable</td><td>Procurement and invoice matching</td></tr><tr><td>Relocation / livelihood measures (if applicable)</td><td>Eligibility, consultation, agreement and evidence</td><td>Separate controlled workflow</td></tr></tbody></table></div>
+</div></section>
+
+<section class="section alt" id="erp-gis"><div class="container">
+ <div class="kicker">07 / INTEGRATED ERP & GEOGRAPHIC INFORMATION SYSTEM</div><h2>One parcel record. One verified spatial reference.</h2>
+ <p class="lead">ERP mengendalikan transaksi dan workflow; GIS mengendalikan geometri, lokasi dan analisis spasial; keduanya bertukar ID referensi, status dan metadata secara terkendali.</p>
+ <div class="org"><div class="org-grid">
+  <article class="org-unit"><b>ERP · Land Compensation</b><p>Case registration, interviews, field orders, approvals, budget, negotiation milestones, payment status and progress.</p></article>
+  <article class="org-unit"><b>GIS · Spatial Repository</b><p>Parcel geometry, coordinate reference system, survey source, topology, overlap checks, land-use layers and risk analysis.</p></article>
+  <article class="org-unit"><b>Document Control</b><p>Title evidence, deeds, maps, permits, reports, version history, approval status and retention.</p></article>
+ </div><div class="org-line"></div><div class="org-top"><b>TRINITY COMMAND CENTER · LAND GOVERNANCE DASHBOARD</b><br><small>Portfolio progress · legal readiness · spatial alerts · document completeness · risk and KPI</small></div></div>
+ <div class="grid2">
+  <article class="card"><h3>ERP → GIS</h3><p>Approved case ID, parcel reference, survey request, project/site code and status trigger GIS work queue. Geometry is not accepted as final until reviewed and validated by authorized GIS/survey personnel.</p></article>
+  <article class="card"><h3>GIS → ERP</h3><p>Survey status, geometry version, area calculation, overlap result, coordinate reference system and validation status return to ERP as evidence-linked attributes.</p></article>
+  <article class="card"><h3>Document Control → both</h3><p>Stable document IDs and controlled links attach approved evidence to the relevant case and parcel. Do not duplicate uncontrolled files across systems.</p></article>
+  <article class="card"><h3>Security & audit</h3><p>SSO/MFA where available, least privilege, role/attribute access, encryption, audit logs, backup tests, retention and incident response.</p></article>
+ </div>
+ <h3 style="margin-top:28px">Illustrative national GIS context map</h3>
+ <div class="map-panel"><div id="land-map" role="img" aria-label="Peta konteks Indonesia untuk demonstrasi lapisan GIS, bukan batas persil atau lokasi akuisisi terverifikasi"></div><div class="legend"><span>▦ Parcel inventory layer</span><span>◎ Survey / control point layer</span><span>▤ RTRW & permit layer</span><span>△ Risk & land-use layer</span></div><p class="sublead">Peta ini hanya menunjukkan konteks geografis Indonesia. Tidak ada batas persil, titik kepemilikan, lokasi target atau koordinat proyek Eramarindo yang ditampilkan. Data aktual harus berasal dari survei dan sumber resmi yang tervalidasi.</p></div>
+ <div class="photo-grid">
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80" alt="Aerial forest and land cover reference"><figcaption><b>Land cover & environmental context</b>Foto referensi untuk memahami tutupan lahan dan sensitivitas lingkungan.</figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Wide terrain and landscape reference"><figcaption><b>Terrain & site context</b>Foto ilustrasi untuk penilaian awal kondisi wilayah.</figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80" alt="Agricultural land landscape"><figcaption><b>Land-use planning</b>Foto referensi untuk perencanaan pemanfaatan lahan yang bertanggung jawab.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="section" id="document-control"><div class="container">
+ <div class="kicker">08 / GIS & DOCUMENT CONTROL</div><h2>Controlled records from creation to archive.</h2>
+ <p class="lead">Document Control memastikan setiap dokumen memiliki identitas, status, versi, pemilik, persetujuan, klasifikasi akses, masa retensi dan riwayat perubahan. Data spasial dan dokumen harus saling tertaut tanpa mengaburkan sumber aslinya.</p>
+ <div class="flow"><div class="step"><b>CREATE</b><span>Register and classify</span></div><div class="step"><b>REVIEW</b><span>Technical and legal check</span></div><div class="step"><b>APPROVE</b><span>Authorized sign-off</span></div><div class="step"><b>DISTRIBUTE</b><span>Controlled access</span></div><div class="step"><b>ARCHIVE</b><span>Retention and retrieval</span></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Document class</th><th>Examples</th><th>Control requirements</th><th>Access class</th></tr></thead><tbody><tr><td>Title & transaction</td><td>Certificates, deeds, transfer evidence, agreements</td><td>Original custody, authenticity checks, legal hold, version and chain of custody</td><td>Restricted</td></tr><tr><td>Survey & spatial</td><td>Survey notes, coordinates, CAD/GIS, maps, control points</td><td>CRS, datum, survey date, instrument/method, QA status and geometry version</td><td>Role-based</td></tr><tr><td>Permits & planning</td><td>RTRW extracts, approvals, environmental and sector permits</td><td>Issuing authority, validity, scope, conditions, expiry alerts</td><td>Role-based</td></tr><tr><td>Field & security</td><td>Patrol reports, incident records, photographs, handover minutes</td><td>Timestamp, responsible officer, location accuracy and evidence integrity</td><td>Restricted as needed</td></tr></tbody></table></div>
+ <div class="notice">Digital copies support retrieval and continuity but do not automatically replace legally required originals, certified copies, deeds or official records. The governing legal instrument and retention schedule determine the authoritative record.</div>
+</div></section>
+
+<section class="section alt" id="legal"><div class="container">
+ <div class="kicker">09 / REGULATORY & LEGAL COMPLIANCE MATRIX</div><h2>Regulatory applicability by process gate.</h2>
+ <p class="lead">Daftar berikut merupakan regulatory register awal untuk diverifikasi Legal terhadap jenis hak, lokasi, kegiatan, status transaksi, ketentuan daerah dan perubahan regulasi terbaru sebelum dijadikan checklist transaksi.</p>
+ <div class="table-wrap"><table><thead><tr><th>Process stage</th><th>Legal framework / reference</th><th>Compliance focus</th><th>Evidence / system gate</th><th>Owner</th></tr></thead><tbody>
+ <tr><td>Identification & title review</td><td>UU 5/1960 (UUPA); PP 18/2021; PP 24/1997 beserta perubahan/ketentuan pelaksana yang berlaku</td><td>Jenis hak, subjek, objek, pendaftaran, data fisik/yuridis dan pembatasan</td><td>Title search, legal due diligence, land book evidence</td><td>Legal + Land</td></tr>
+ <tr><td>Public-interest land procurement (only if applicable)</td><td>UU 2/2012 sebagaimana diubah; PP 19/2021 sebagaimana diubah antara lain dengan PP 39/2023</td><td>Prosedur khusus pengadaan tanah untuk pembangunan bagi kepentingan umum</td><td>Applicability memo and statutory process checklist</td><td>Legal</td></tr>
+ <tr><td>Survey & registration</td><td>PP 24/1997; PP 18/2021; applicable ATR/BPN technical regulations</td><td>Measurement, cadastral data, registration and transfer requirements</td><td>Survey report, official map, registration receipt</td><td>GIS + Legal</td></tr>
+ <tr><td>Deed, contract & transfer</td><td>KUH Perdata; applicable land registration rules; PPAT/notarial legislation and professional rules</td><td>Valid consent, authority, deed form, execution and registration</td><td>Approved deed/agreement and authorized official evidence</td><td>Legal</td></tr>
+ <tr><td>Tax & closing</td><td>Applicable PPh, BPHTB and local tax legislation, including current amendments</td><td>Tax subject, timing, basis, exemption and local rates</td><td>Tax calculation and proof of payment/valid exemption</td><td>Finance & Tax</td></tr>
+ <tr><td>Land utilization & permits</td><td>UU 26/2007 as amended; PP 21/2021; risk-based licensing framework and sector-specific rules</td><td>Spatial conformity, land-use rights, business approvals and technical permits</td><td>KKPR / applicable spatial approval and permit checklist</td><td>Legal + Project</td></tr>
+ <tr><td>Environmental safeguards</td><td>UU 32/2009 as amended; PP 22/2021 and applicable environmental approvals</td><td>Environmental approval, impact controls, protected areas and restoration duties</td><td>Environmental screening and approval evidence</td><td>HSE/Environment</td></tr>
+ <tr><td>Digital records & personal data</td><td>UU 27/2022 (PDP); UU ITE as amended including UU 1/2024; PP 71/2019 where applicable</td><td>Lawful processing, electronic evidence, security and system governance</td><td>Access log, processing record, retention and security control</td><td>IT + Legal + DCC</td></tr>
+ </tbody></table></div>
+ <div class="notice"><b>Legal review required:</b> Regulatory citations are a starting register, not a legal opinion. Do not assume UU 2/2012 applies to every private land purchase. Legal must confirm the latest consolidated text, implementing rules, local regulations, land status and transaction route before ERP approval gates are configured.</div>
+</div></section>
+
+<section class="section" id="security"><div class="container">
+ <div class="kicker">10 / LAND SECURE & RESPONSIBLE UTILIZATION</div><h2>Secure lawful possession. Maintain operational readiness.</h2>
+ <div class="grid3">
+  <article class="card"><h3>Boundary & asset watch</h3><p>Maintain verified boundary references, signboards where lawful, scheduled inspections, photo evidence and escalation for encroachment indicators.</p></article>
+  <article class="card"><h3>Patrol & incident workflow</h3><p>Plan patrol routes using risk and access information; record time, authorized GPS location, observations, evidence and corrective actions.</p></article>
+  <article class="card"><h3>Land-use readiness</h3><p>Before site handover, verify title/rights, permits, access, environmental conditions, safety risks, community commitments and project readiness.</p></article>
+ </div>
+ <div class="flow"><div class="step"><b>PLAN</b><span>Risk-based patrol</span></div><div class="step"><b>OBSERVE</b><span>Record factual evidence</span></div><div class="step"><b>ASSESS</b><span>GIS risk and priority</span></div><div class="step"><b>RESPOND</b><span>Authorized safe action</span></div><div class="step"><b>LEARN</b><span>Update route and controls</span></div></div>
+ <div class="notice">Pengamanan tidak boleh menggunakan intimidasi, kekerasan, pengusiran paksa atau tindakan di luar kewenangan hukum. Klaim masyarakat, akses tradisional, hak adat, batas yang diperselisihkan dan potensi konflik harus ditangani melalui verifikasi, konsultasi yang bermakna dan mekanisme penyelesaian yang sah.</div>
+</div></section>
+
+<section class="section alt" id="disputes"><div class="container">
+ <div class="kicker">11 / DISPUTE, BREACH & GRIEVANCE ESCALATION</div><h2>Detect early. Preserve evidence. Resolve lawfully.</h2>
+ <div class="flow"><div class="step"><b>LEVEL 1</b><span>Detect, protect people, register incident</span></div><div class="step"><b>LEVEL 2</b><span>Freeze affected transaction and investigate</span></div><div class="step"><b>LEVEL 3</b><span>Correct administrative/process defects</span></div><div class="step"><b>LEVEL 4</b><span>Legal-led negotiation, mediation or proceedings</span></div><div class="step"><b>LEVEL 5</b><span>Audit, remedy, close and prevent recurrence</span></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Level</th><th>Trigger / action</th><th>Responsible lead</th><th>Required record</th><th>Escalation rule</th></tr></thead><tbody>
+ <tr><td>1 · Operational alert</td><td>Overlap, third-party claim, suspected forged document, boundary incident, permit issue or community grievance. Protect persons and preserve evidence; no unilateral enforcement.</td><td>Field Supervisor / Section Manager</td><td>Incident ID, time, source, photos, witness notes and initial GIS reference</td><td>Immediate notification for safety threat, violence, alleged fraud or active transaction risk</td></tr>
+ <tr><td>2 · Internal investigation</td><td>Legal, GIS, Land and relevant site owner review documents, geometry, history and stakeholder statements.</td><td>Legal & Compliance Lead</td><td>Investigation plan, evidence register, chronology, conflict check and preliminary risk rating</td><td>Escalate material/high-risk case to Head of Department and executive sponsor</td></tr>
+ <tr><td>3 · Corrective action</td><td>Place hold on affected case, correct data/procedure where justified, notify relevant control owners and assess reporting duties.</td><td>Land Manager + Process Owner</td><td>Corrective action plan, approval, revised version and verification</td><td>Do not resume transaction until legal hold is formally released</td></tr>
+ <tr><td>4 · Formal resolution</td><td>Legal selects appropriate channel: direct engagement, grievance mechanism, mediation, administrative process, court or arbitration only where a valid arbitration agreement and arbitrability exist.</td><td>Corporate Legal</td><td>Legal opinion, authority matrix, submissions, settlement or decision</td><td>Board/executive escalation for material exposure, injunction, criminal allegation or reputational risk</td></tr>
+ <tr><td>5 · Closure & prevention</td><td>Verify remedy, update ERP/GIS/documents, communicate outcome to authorized parties and conduct lessons-learned review.</td><td>Head of Land Management + Internal Audit</td><td>Closure report, updated register, root-cause analysis and control test</td><td>Close only after evidence, obligations and residual risk owner are recorded</td></tr>
+ </tbody></table></div>
+ <p class="sublead">Indicative internal service levels may be established after baseline assessment. The timelines do not replace statutory deadlines, court orders or legal limitation periods.</p>
+</div></section>
+
+<section class="section" id="kpi"><div class="container">
+ <div class="kicker">12 / KPI, DASHBOARD & PDCA</div><h2>Manage outcomes with verified evidence.</h2>
+ <p class="lead">Target angka di bawah merupakan usulan awal untuk dikalibrasi setelah pengukuran baseline dan segmentasi kompleksitas proyek. Bukan klaim kinerja aktual.</p>
+ <div class="kpis"><div class="kpi"><b>≥98%</b><span>Spatial data QA pass — proposed</span></div><div class="kpi"><b>100%</b><span>Critical legal gates evidenced</span></div><div class="kpi"><b>≤2 min</b><span>Controlled document retrieval target</span></div><div class="kpi"><b>100%</b><span>High-risk alerts assigned an owner</span></div></div>
+ <div class="card" style="margin-top:18px"><h3>Illustrative KPI profile — target, not actual result</h3><div class="bars">
+  <div class="bar"><span>Document completeness</span><div class="track"><div class="fill" style="width:100%"></div></div><b>100%</b></div>
+  <div class="bar"><span>Legal gate evidence</span><div class="track"><div class="fill" style="width:100%"></div></div><b>100%</b></div>
+  <div class="bar"><span>GIS QA pass</span><div class="track"><div class="fill" style="width:98%"></div></div><b>98%</b></div>
+  <div class="bar"><span>Patrol plan completion</span><div class="track"><div class="fill" style="width:95%"></div></div><b>95%</b></div>
+ </div></div>
+ <div class="table-wrap"><table><thead><tr><th>KPI</th><th>Definition</th><th>Review</th><th>Evidence owner</th></tr></thead><tbody>
+ <tr><td>Acquisition cycle time</td><td>Elapsed days by case complexity and process stage; exclude documented external holds separately.</td><td>Monthly</td><td>Land Compensation</td></tr>
+ <tr><td>Legal due diligence completeness</td><td>Required checks completed and approved / checks applicable.</td><td>Per case</td><td>Legal</td></tr>
+ <tr><td>Spatial QA pass rate</td><td>Parcel datasets passing geometry, topology, CRS and metadata validation.</td><td>Monthly</td><td>GIS</td></tr>
+ <tr><td>Document retrieval SLA</td><td>Time to retrieve current authorized version from indexed repository.</td><td>Monthly</td><td>Document Control</td></tr>
+ <tr><td>Land incident response</td><td>Incidents acknowledged, risk-assessed and assigned within approved SLA.</td><td>Monthly</td><td>Land Secure</td></tr>
+ <tr><td>Utilization readiness</td><td>Land parcels meeting legal, permit, social, environment and project readiness gates.</td><td>Quarterly</td><td>Land + Project + Legal</td></tr>
+ </tbody></table></div>
+ <div class="notice"><b>PDCA:</b> Plan — set parcel and portfolio objectives; Do — execute controlled work orders; Check — review evidence, KPI, audit and stakeholder feedback; Act — correct root causes, revise controls and train users.</div>
+</div></section>
+
+<section class="section alt" id="roadmap"><div class="container">
+ <div class="kicker">13 / IMPLEMENTATION ROADMAP & PMO</div><h2>Build the operating system in controlled stages.</h2>
+ <p class="lead">Roadmap indikatif 36 bulan. Jadwal aktual ditetapkan setelah assessment, penentuan pilot, kesiapan data, pengadaan sistem, anggaran dan kapasitas organisasi.</p>
+ <div class="timeline">
+  <article class="phase"><b>01</b><strong>Foundation · Months 1–3</strong><p>Process mapping, legal baseline, data inventory, target architecture, SOP, RACI and security classification.</p></article>
+  <article class="phase"><b>02</b><strong>Build · Months 4–8</strong><p>ERP case workflow, GIS schema, document metadata, role matrix, API contracts and dashboard prototype.</p></article>
+  <article class="phase"><b>03</b><strong>Pilot · Months 9–12</strong><p>One controlled pilot area, data cleansing, field training, UAT, security testing and lessons learned.</p></article>
+  <article class="phase"><b>04</b><strong>Scale · Year 2</strong><p>Phased rollout, Finance/Legal/Project integration, records migration and operational support.</p></article>
+  <article class="phase"><b>05</b><strong>Optimize · Year 3</strong><p>Advanced spatial analytics, risk forecasting, portfolio planning and benefits realization review.</p></article>
+ </div>
+ <div class="org"><div class="org-top"><b>LAND MANAGEMENT PROGRAM STEERING COMMITTEE</b><br><small>Executive sponsor · Land Head · Legal · Finance · IT · Project/Operations</small></div><div class="org-line"></div><div class="org-top"><b>PROGRAM MANAGEMENT OFFICE</b><br><small>Program Manager · PMO Planner · ERP Product Owner · GIS Lead · Data/Document Lead · Change & Training Lead · QA/Security Lead</small></div><div class="org-line"></div><div class="org-grid">
+  <article class="org-unit"><b>Workstream A · Process & Legal</b><p>Business process, regulatory register, SOP, approval gates and legal assurance.</p></article><article class="org-unit"><b>Workstream B · ERP & Integration</b><p>Workflow, master data, API, finance integration, role and audit controls.</p></article><article class="org-unit"><b>Workstream C · GIS & Records</b><p>Spatial model, survey QA, document taxonomy, migration and data stewardship.</p></article>
+ </div></div>
+ <div class="table-wrap"><table><thead><tr><th>PMO control</th><th>Cadence</th><th>Output</th><th>Decision owner</th></tr></thead><tbody><tr><td>Workstream stand-up</td><td>Weekly</td><td>Action log, blockers, field progress and decisions needed</td><td>Program Manager</td></tr><tr><td>Integrated schedule & risk review</td><td>Biweekly</td><td>Critical path, RAID log, dependencies and recovery actions</td><td>PMO + Workstream Leads</td></tr><tr><td>Steering committee</td><td>Monthly</td><td>Stage-gate decision, scope/budget change, risk acceptance</td><td>Executive Sponsor</td></tr><tr><td>Assurance & benefits review</td><td>Quarterly</td><td>Control test, adoption, KPI baseline and benefits tracking</td><td>Internal Audit / Management</td></tr></tbody></table></div>
+ <div class="notice">System go-live is conditional on data quality, user acceptance, security testing, legal approval of workflow gates, documented operating ownership, backup/restore test and support readiness.</div>
+</div></section>
+</main>
+<footer class="footer"><div class="footer-brand"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><div><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></div></div><div>© <span id="year"></span> Eramarindo Corporation · Land Management Department · Online reading edition</div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+ const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE ✕':'MENU ☰'});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU ☰'}));
+ document.getElementById('year').textContent=new Date().getFullYear();
+ if(window.L&&document.getElementById('land-map')){
+  const map=L.map('land-map',{scrollWheelZoom:false}).setView([-2.2,118],4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+ }
+})();
+</script>
+</body></html>
