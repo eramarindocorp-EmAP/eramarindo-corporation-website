@@ -67,7 +67,7 @@ if (!dashboard.includes('id="emap-language-control"') || !dashboard.includes('id
 if (!dashboard.includes('id="oceanMapFallback"') || !library.includes('id="facilityMapFallback"')) fail("Marine maps must provide a readable fallback when map tiles or the map library fail.");
 const requiredLanguages = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
 for (const language of requiredLanguages) {
-  if (!languageSwitcher.includes('"' + language + '"'')) fail("Global language switcher is missing configured language: " + language + ".");
+  if (!languageSwitcher.includes('"' + language + '"' )) fail("Global language switcher is missing configured language: " + language + ".");
 }
 if (!languageSwitcher.includes('var RTL_LANGUAGES = ["ar", "iw"]') || !languageSwitcher.includes("ensureLanguageDirection")) {
   fail("Global language switcher must retain Arabic/Hebrew right-to-left direction handling.");
