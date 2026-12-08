@@ -218,6 +218,21 @@
     row.appendChild(link);
   }
 
+  function ensureTrinityHumanCapitalNav() {
+    var path = window.location.pathname;
+    if (path !== ROOT && path !== ROOT + "index.html") return;
+    var nav = document.querySelector("#navLinks,.nav-links,nav");
+    if (!nav) return;
+    var href = ROOT + "trinity-human-capital-command-center/";
+    if (nav.querySelector('a[href="' + href + '"]')) return;
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = "Trinity Human Capital Command Center";
+    link.setAttribute("aria-label", "Read the Trinity Human Capital Command Center architecture blueprint");
+    var row = nav.querySelector(".nav-row") || nav;
+    row.appendChild(link);
+  }
+
   function ensureSumpahKorsaNav() {
     var nav = document.querySelector("#resourcePanel,.nav-resource-panel,.nav-secondary");
     if (!nav) return;
@@ -237,6 +252,7 @@
     ensureSpiritualCultureNav();
     ensureEducationNav();
     ensureHumanCapitalNav();
+    ensureTrinityHumanCapitalNav();
     ensureSumpahKorsaNav();
 
     var control = document.getElementById("emap-language-control");
