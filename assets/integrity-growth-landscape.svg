@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="t d">
+<title id="t">From integrity seed to a flourishing generation</title><desc id="d">A natural landscape with seedling, mature tree, sunrise and sustainable learning campus.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b263d"/><stop offset=".58" stop-color="#25605c"/><stop offset="1" stop-color="#d7a96c"/></linearGradient><linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#b7d77b"/><stop offset=".55" stop-color="#2c8c60"/><stop offset="1" stop-color="#124b3e"/></linearGradient><linearGradient id="earth" x2="0" y2="1"><stop stop-color="#58744d"/><stop offset="1" stop-color="#152e2b"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="900" height="680" rx="28" fill="url(#sky)"/><circle cx="700" cy="160" r="86" fill="#f6d49a" opacity=".8" filter="url(#soft)"/><circle cx="700" cy="160" r="52" fill="#f6d49a" opacity=".8"/>
+<path d="M0 400 Q180 335 360 390 T720 365 T900 380 V680 H0Z" fill="#21493e"/><path d="M0 470 Q200 420 400 460 T900 430 V680 H0Z" fill="url(#earth)"/>
+<!-- distant learning campus -->
+<g opacity=".78"><path d="M630 390 L760 345 L850 380 V465 H630Z" fill="#16394a" stroke="#d7c49a" stroke-width="3"/><path d="M650 395 H830 V455 H650Z" fill="#79aaa0" opacity=".45"/><path d="M690 395 V455 M745 395 V455 M800 395 V455" stroke="#d6e5d9" stroke-width="4" opacity=".65"/></g>
+<!-- mature tree -->
+<path d="M450 550 C440 450 468 365 450 285 C440 235 470 190 500 145" fill="none" stroke="#8d633e" stroke-width="30" stroke-linecap="round"/>
+<path d="M455 375 Q370 325 320 255 M460 320 Q550 275 595 210 M452 435 Q365 410 300 355 M462 370 Q550 375 625 325" fill="none" stroke="#8d633e" stroke-width="17" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#c3d78c" stroke-opacity=".24" stroke-width="3"><ellipse cx="310" cy="245" rx="110" ry="52" transform="rotate(26 310 245)"/><ellipse cx="400" cy="170" rx="125" ry="60" transform="rotate(-15 400 170)"/><ellipse cx="515" cy="135" rx="120" ry="58" transform="rotate(12 515 135)"/><ellipse cx="610" cy="220" rx="115" ry="54" transform="rotate(-25 610 220)"/><ellipse cx="625" cy="325" rx="105" ry="48" transform="rotate(18 625 325)"/><ellipse cx="315" cy="355" rx="105" ry="48" transform="rotate(12 315 355)"/><ellipse cx="475" cy="270" rx="125" ry="58" transform="rotate(-8 475 270)"/></g>
+<!-- seedling -->
+<path d="M165 560 Q170 510 175 465" stroke="#d7bd7c" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M174 510 Q120 480 105 445 M176 495 Q225 465 250 430" stroke="#25845d" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="440" rx="47" ry="22" fill="url(#leaf)" transform="rotate(25 100 440)"/><ellipse cx="258" cy="425" rx="52" ry="24" fill="url(#leaf)" transform="rotate(-25 258 425)"/><path d="M165 560 Q135 582 115 592 M165 560 Q190 585 215 594 M165 560 V600" stroke="#d7bd7c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- seed -->
+<ellipse cx="340" cy="570" rx="26" ry="15" fill="#d6b675" transform="rotate(-25 340 570)"/><path d="M330 565 Q342 552 355 554" stroke="#fff0c8" stroke-width="3" fill="none"/>
+<ellipse cx="480" cy="610" rx="350" ry="28" fill="#071b1b" opacity=".28"/>
+</svg>
