@@ -172,36 +172,17 @@ body[data-theme=light] .bar-row label{color:#344b65}
 /* INTERACTIVE ENGINEERING PORTAL — REV.02 */
 .interactive-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;padding:13px 15px;border:1px solid var(--line);border-radius:9px;background:#10243a}
 .toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar-group>strong{font-size:10px;letter-spacing:.12em;color:var(--g2);margin-right:5px}
-.tool-btn,.scenario-buttons button,.facility-buttons button,.zone-chip-list button{border:1px solid #c9a96a66;border-radius:6px;padding:8px 11px;background:#0a1a2c;color:#d9e4ef;font-size:11px;cursor:pointer}
-.tool-btn:hover,.scenario-buttons button:hover,.facility-buttons button:hover,.zone-chip-list button:hover{border-color:var(--g);color:var(--g2)}
 .layer-toggles label{display:flex;align-items:center;gap:5px;color:#bdc9d7;font-size:10px;white-space:nowrap}.layer-toggles input{accent-color:#c9a96a}
 .plan-scroll{overflow:auto;max-height:720px;scrollbar-color:#c9a96a #10243a}#estateMasterplanSvg{width:100%;min-width:820px;transform-origin:top left;transition:width .18s ease}
 .zone-selectable{cursor:pointer;stroke-width:2.5;transition:stroke-width .15s,filter .15s}.zone-selectable:hover,.zone-selectable:focus{stroke:#fff!important;stroke-width:5!important;filter:brightness(1.2);outline:none}.zone-selectable.is-selected{stroke:#fff!important;stroke-width:6!important;filter:drop-shadow(0 0 8px rgba(231,210,166,.9))}
 .utility-layer{display:none}.utility-layer.is-visible{display:block}
 .zone-inspector{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(100px,.55fr));gap:15px;align-items:center;margin:14px 0 10px;padding:19px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(130deg,#102b42,#0a1a2d)}
-.inspector-kicker{font-size:9px;letter-spacing:.2em;font-weight:900;color:var(--g)}.zone-inspector h3,.facility-explorer h3,.scenario-explorer h3{font:500 22px Georgia,serif;color:var(--g2);margin:5px 0 7px}
-.zone-inspector p,.facility-detail p,.scenario-head p{font-size:12px;line-height:1.75;color:#bdc9d7;margin:0}
 .zone-inspector-metrics{padding-left:13px;border-left:1px solid var(--line)}.zone-inspector-metrics b{display:block;color:var(--g2);font:500 19px Georgia,serif}.zone-inspector-metrics span{display:block;color:#95a6b9;font-size:9px}
 .zone-tags,.facility-facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.zone-tags span,.facility-facts span{border:1px solid #c9a96a55;border-radius:99px;padding:4px 8px;color:#e5d8bc;font-size:9px}
-.zone-chip-list{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 22px}.zone-chip-list button.active,.facility-buttons button.active,.scenario-buttons button.active{background:#c9a96a;color:#101b2a;border-color:#c9a96a;font-weight:900}
-.facility-explorer,.scenario-explorer{margin:18px 0 22px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#10243a,#0b1b2d);padding:20px}
-.facility-explorer-head,.scenario-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .facility-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.facility-buttons button{text-align:left;min-height:39px}
 .facility-detail{margin-top:13px;padding:17px;border:1px solid #c9a96a55;border-radius:7px;background:#091a2c}.facility-detail h4{font:500 19px Georgia,serif;color:var(--g2);margin:5px 0 7px}
-.scenario-buttons{display:flex;gap:7px;flex-wrap:wrap}.scenario-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.scenario-values>div{padding:15px;border:1px solid #c9a96a44;border-radius:7px;background:#0a1a2c}.scenario-values span,.scenario-values small{display:block;color:#aeb9c7;font-size:10px}
-.scenario-values b{display:block;margin:7px 0;color:var(--g2);font:500 clamp(19px,2.5vw,28px) Georgia,serif}
-.scenario-bars{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:17px 0}.scenario-bars label{display:block;color:#bdc9d7;font-size:10px;margin-bottom:6px}
-.scenario-track{height:13px;background:#1d3550;border-radius:30px;overflow:hidden}.scenario-track i{display:block;height:100%;border-radius:30px;background:linear-gradient(90deg,#087b62,#c9a96a);transition:width .25s}
-body[data-theme=light] .interactive-toolbar,body[data-theme=light] .zone-inspector,body[data-theme=light] .facility-explorer,body[data-theme=light] .scenario-explorer{background:#fff;border-color:#d8e0e9}
-body[data-theme=light] .toolbar-group label,body[data-theme=light] .zone-inspector p,body[data-theme=light] .facility-detail p,body[data-theme=light] .scenario-head p,body[data-theme=light] .scenario-bars label{color:#53657a}
-body[data-theme=light] .tool-btn,body[data-theme=light] .scenario-buttons button,body[data-theme=light] .facility-buttons button,body[data-theme=light] .zone-chip-list button{background:#f5f8fb;color:#344b65;border-color:#d8e0e9}
-body[data-theme=light] .zone-inspector h3,body[data-theme=light] .facility-explorer h3,body[data-theme=light] .scenario-explorer h3,body[data-theme=light] .facility-detail h4,body[data-theme=light] .zone-inspector-metrics b,body[data-theme=light] .scenario-values b{color:#795a22}
-body[data-theme=light] .facility-detail,body[data-theme=light] .scenario-values>div{background:#f5f8fb;border-color:#d8e0e9}
 body[data-theme=light] .zone-tags span,body[data-theme=light] .facility-facts span{color:#53657a;border-color:#d8e0e9}
-body[data-theme=light] .scenario-track{background:#e4eaf1}
 @media(max-width:900px){.zone-inspector{grid-template-columns:1fr 1fr}.zone-inspector-main{grid-column:1/-1}.facility-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.zone-inspector{grid-template-columns:1fr 1fr;padding:14px}.zone-inspector-metrics{padding-left:0;border-left:0}.facility-explorer,.scenario-explorer{padding:14px}.scenario-values,.scenario-bars{grid-template-columns:1fr}.facility-buttons{grid-template-columns:1fr 1fr}.interactive-toolbar{padding:10px}.toolbar-group>strong{width:100%}}
 
 </style>
 </head>
@@ -246,7 +227,7 @@ body[data-theme=light] .scenario-track{background:#e4eaf1}
   <nav class="chapter-nav">
    <a href="#overview">01 · Project Overview</a><a href="#masterplan">02 · Masterplan 200 Ha</a><a href="#site-map">03 · Lokasi & Peta</a><a href="#core">04 · Core Shorebase 12 Ha</a><a href="#marine">05 · Marine & Jetty</a><a href="#fuel">06 · Fuel Terminal</a>
    <a href="#industry">07 · Oilfield & Petrochemical</a><a href="#logistics">08 · Logistics & Equipment</a><a href="#people">09 · People & Accommodation</a><a href="#power">10 · Power & Energy</a><a href="#water">11 · Water Management</a><a href="#hse">12 · HSE & Emergency</a>
-   <a href="#digital">13 · Digital & Telecom</a><a href="#standards">14 · Standards & Permits</a><a href="#investment">15 · CAPEX & OPEX</a><a href="#delivery">16 · Implementation</a><a href="#risk">17 · Risk Register</a><a href="#governance">18 · Project Governance</a><a href="#next-steps">19 · Next Engineering Gate</a>
+   <a href="#digital">13 · Digital & Telecom</a><a href="#standards">14 · Standards & Permits</a><a href="#investment">15 · Investment Governance</a><a href="#delivery">16 · Implementation</a><a href="#risk">17 · Risk Register</a><a href="#governance">18 · Project Governance</a><a href="#next-steps">19 · Next Engineering Gate</a>
   </nav>
  </div>
 </section>
@@ -597,54 +578,22 @@ body[data-theme=light] .scenario-track{background:#e4eaf1}
 </section>
 
 <section class="section chapter-section" id="investment">
- <div class="section-head chapter-section"><div class="eyebrow">Investment Planning · Concept Stage</div><h2 class="title">CAPEX and annual OPEX screening.</h2><p class="lead">The following numbers are preliminary investment-model inputs based on the previously established project basis. They are not contractor quotations, certified estimates, a financing commitment or an approved project budget.</p></div>
- <div class="kpi-grid">
-  <div class="kpi"><b>USD 790 M</b><span>Base CAPEX including 25% contingency</span></div>
-  <div class="kpi"><b>Rp14,53 T</b><span>IDR equivalent at Rp18.390/USD assumption</span></div>
-  <div class="kpi"><b>USD 52,73 M</b><span>Base annual OPEX</span></div>
-  <div class="kpi"><b>Rp0,97 T</b><span>Indicative annual OPEX equivalent</span></div>
- </div>
-
- <div class="scenario-explorer" id="scenarioExplorer">
-  <div class="scenario-head"><div><div class="eyebrow">Interactive Cost Scenario</div><h3>Compare investment and operating cases</h3><p>Pilih Low, Base atau High untuk melihat perbandingan indikatif.</p></div><div class="scenario-buttons" role="group" aria-label="CAPEX and OPEX scenario"><button type="button" data-scenario="low">Low</button><button type="button" data-scenario="base" class="active">Base</button><button type="button" data-scenario="high">High</button></div></div>
-  <div class="scenario-values"><div><span>CAPEX incl. contingency</span><b id="scenarioCapex">USD 790,0 M</b><small id="scenarioCapexIdr">± Rp14,53 triliun</small></div><div><span>Annual OPEX</span><b id="scenarioOpex">USD 52,73 M</b><small id="scenarioOpexIdr">± Rp0,97 triliun / year</small></div><div><span>Estimate basis</span><b id="scenarioBasis">Base case</b><small>Screening estimate · not EPC quotation</small></div></div>
-  <div class="scenario-bars"><div><label>CAPEX relative to high case</label><div class="scenario-track"><i id="scenarioCapexBar" style="width:68.2%"></i></div></div><div><label>OPEX relative to high case</label><div class="scenario-track"><i id="scenarioOpexBar" style="width:65.3%"></i></div></div></div>
-  <p class="small">IDR equivalent uses the planning assumption Rp18.390/USD. Screening values are not tender prices or approved budgets.</p>
- </div>
- <h3>CAPEX package breakdown</h3>
- <div class="bar-list">
-  <div class="bar-row"><label>Studies / FEED / permits</label><div class="bar"><i style="width:13.3%"></i></div><strong>$22 M</strong></div>
-  <div class="bar-row"><label>Land development</label><div class="bar"><i style="width:30.3%"></i></div><strong>$50 M</strong></div>
-  <div class="bar-row"><label>Coastal / dredging</label><div class="bar"><i style="width:42.4%"></i></div><strong>$70 M</strong></div>
-  <div class="bar-row"><label>Jetty & marine</label><div class="bar"><i style="width:54.5%"></i></div><strong>$90 M</strong></div>
-  <div class="bar-row"><label>Core civil / yard</label><div class="bar"><i style="width:24.2%"></i></div><strong>$40 M</strong></div>
-  <div class="bar-row"><label>Buildings / workshop</label><div class="bar"><i style="width:29.1%"></i></div><strong>$48 M</strong></div>
-  <div class="bar-row"><label>Equipment fleet</label><div class="bar"><i style="width:19.4%"></i></div><strong>$32 M</strong></div>
-  <div class="bar-row"><label>Fuel terminal</label><div class="bar"><i style="width:100%"></i></div><strong>$165 M</strong></div>
-  <div class="bar-row"><label>Power / solar / BESS</label><div class="bar"><i style="width:21.2%"></i></div><strong>$35 M</strong></div>
-  <div class="bar-row"><label>Water / RO</label><div class="bar"><i style="width:9.7%"></i></div><strong>$16 M</strong></div>
-  <div class="bar-row"><label>Waste management</label><div class="bar"><i style="width:5.5%"></i></div><strong>$9 M</strong></div>
-  <div class="bar-row"><label>Fire / HSE</label><div class="bar"><i style="width:9.1%"></i></div><strong>$15 M</strong></div>
-  <div class="bar-row"><label>Data / telecom</label><div class="bar"><i style="width:5.5%"></i></div><strong>$9 M</strong></div>
-  <div class="bar-row"><label>Clinic / aviation</label><div class="bar"><i style="width:5.5%"></i></div><strong>$9 M</strong></div>
-  <div class="bar-row"><label>Owner / commissioning</label><div class="bar"><i style="width:13.3%"></i></div><strong>$22 M</strong></div>
-  <div class="bar-row"><label>Contingency 25%</label><div class="bar"><i style="width:95.8%"></i></div><strong>$158 M</strong></div>
- </div>
- <div class="table-wrap"><table><thead><tr><th>CAPEX component</th><th class="num">Base (USD M)</th></tr></thead><tbody>
-  <tr><td>Studies, survey, FEED and permitting</td><td class="num">22</td></tr><tr><td>Land development and ground improvement</td><td class="num">50</td></tr><tr><td>Coastal protection, dredging and navigation</td><td class="num">70</td></tr><tr><td>Jetty, berths, fenders and mooring</td><td class="num">90</td></tr><tr><td>Core shorebase civil and yard infrastructure</td><td class="num">40</td></tr><tr><td>Warehouse, offices, workshops and accommodation</td><td class="num">48</td></tr><tr><td>Cargo handling fleet and marine equipment</td><td class="num">32</td></tr><tr><td>Fuel terminal 150.000 KL</td><td class="num">165</td></tr><tr><td>Power, solar PV, BESS and generation</td><td class="num">35</td></tr><tr><td>Water intake, RO and storage</td><td class="num">16</td></tr><tr><td>Wastewater and waste management</td><td class="num">9</td></tr><tr><td>Fire protection, ESD and HSE</td><td class="num">15</td></tr><tr><td>Data centre, telecom and cybersecurity</td><td class="num">9</td></tr><tr><td>Helipad, clinic and crew terminal</td><td class="num">9</td></tr><tr><td>Owner's cost, commissioning and training</td><td class="num">22</td></tr>
-  <tr><th>Direct & indirect CAPEX</th><th class="num">632</th></tr><tr><th>Contingency 25%</th><th class="num">158</th></tr><tr><th>TOTAL BASE CAPEX</th><th class="num">790</th></tr>
- </tbody></table></div>
- <h3>Annual OPEX operating cost</h3>
- <div class="table-wrap"><table><thead><tr><th>Operating cost centre</th><th class="num">USD M/year</th></tr></thead><tbody>
-  <tr><td>Personnel and benefits</td><td class="num">12,00</td></tr><tr><td>Maintenance and asset integrity</td><td class="num">12,64</td></tr><tr><td>Energy and utilities</td><td class="num">4,50</td></tr><tr><td>Marine and port operations</td><td class="num">6,00</td></tr><tr><td>Security and access control</td><td class="num">2,20</td></tr><tr><td>HSE and environmental management</td><td class="num">2,40</td></tr><tr><td>Water and waste services</td><td class="num">1,70</td></tr><tr><td>IT, telecom and cybersecurity</td><td class="num">1,00</td></tr><tr><td>Insurance</td><td class="num">3,79</td></tr><tr><td>Administration and commercial</td><td class="num">3,00</td></tr><tr><td>Consumables and operating spares</td><td class="num">3,50</td></tr>
-  <tr><th>TOTAL BASE ANNUAL OPEX</th><th class="num">52,73</th></tr>
- </tbody></table></div>
+ <div class="section-head chapter-section"><div class="eyebrow">Investment Governance · Public Overview</div><h2 class="title">Disciplined investment oversight and commercial governance.</h2><p class="lead">Eramarindo applies a controlled investment process covering feasibility, technical assurance, risk assessment, procurement governance, cost control, contract management and operational performance. Detailed financial information is maintained through restricted internal governance channels.</p></div>
  <div class="grid grid-3">
-  <article class="card"><h3>Low scenario</h3><p><b>USD 537,6 M</b> CAPEX screening; annual OPEX USD 31,55 M. Requires scope efficiencies and favorable site conditions.</p></article>
-  <article class="card"><h3>Base scenario</h3><p><b>USD 790,0 M</b> CAPEX screening; annual OPEX USD 52,73 M. Current working planning basis.</p></article>
-  <article class="card"><h3>High scenario</h3><p><b>USD 1.158,3 M</b> CAPEX screening; annual OPEX USD 80,70 M. Represents higher ground, marine, scope and market costs.</p></article>
+  <article class="card"><span class="tag">01 · Authorization</span><h3>Investment Decision Gates</h3><p>Project proposals progress through documented feasibility, technical, legal, risk and management approvals before any financial commitment or release of funds.</p></article>
+  <article class="card"><span class="tag">02 · Commercial Control</span><h3>Procurement & Contract Governance</h3><p>Procurement planning, competitive evaluation, contract review, variation control, supplier due diligence and independent verification support accountable execution.</p></article>
+  <article class="card"><span class="tag">03 · Assurance</span><h3>Financial Oversight & Audit</h3><p>Budget monitoring, expenditure authorization, cash-flow controls, audit trails, risk reporting and management review are governed through restricted corporate processes.</p></article>
  </div>
- <div class="callout"><b>Major exclusions / unresolved items:</b> land acquisition and compensation; tax, duties and financing costs; initial fuel/product inventory and working capital; full petrochemical process plant; special radioactive/explosive facilities; offsite infrastructure; final dredging quantities; and any scope changes from FEED. OPEX excludes product purchases, volume-variable cargo costs, depreciation, financing and offsite distribution.</div>
+ <h3>Public project information</h3>
+ <div class="table-wrap"><table><thead><tr><th>Public information category</th><th>Publication approach</th></tr></thead><tbody>
+  <tr><td>Project purpose and development scope</td><td>Published in this project portal.</td></tr>
+  <tr><td>Facility capacities and technical planning basis</td><td>Published as conceptual planning information, subject to validation.</td></tr>
+  <tr><td>Implementation phases and regulatory pathway</td><td>Published at summary level.</td></tr>
+  <tr><td>Detailed CAPEX, OPEX and financial model</td><td>Confidential — not published on the public website.</td></tr>
+  <tr><td>Cash-flow forecasts, unit rates and cost breakdowns</td><td>Confidential — restricted internal access.</td></tr>
+  <tr><td>Pricing, commercial offers and financing terms</td><td>Confidential — released only through authorized corporate channels.</td></tr>
+ </tbody></table></div>
+ <div class="callout"><b>Confidentiality notice:</b> This public page does not disclose project budgets, financial calculations, cost estimates, scenario values, cash-flow projections, unit rates, pricing, financing assumptions or commercially sensitive terms. Authorized internal financial information is subject to Eramarindo Corporation's access-control and document-governance procedures.</div>
 </section>
 
 <section class="section chapter-section" id="delivery">
@@ -667,7 +616,7 @@ body[data-theme=light] .scenario-track{background:#e4eaf1}
    <tr><td>Raw-water demand and RO balance</td><td class="risk-med">Medium</td><td>Water balance, source yield, intake permit and brine management plan.</td></tr>
    <tr><td>Power reliability and energy cost</td><td class="risk-med">Medium</td><td>Load study, N+1 design, generation sizing and BESS autonomy assessment.</td></tr>
    <tr><td>Environmental and community impacts</td><td class="risk-high">High</td><td>Baseline study, AMDAL screening, consultation and mitigation hierarchy.</td></tr>
-   <tr><td>CAPEX escalation and scope growth</td><td class="risk-high">High</td><td>FEED, quantity survey, market testing, contingency and change control.</td></tr>
+   <tr><td>Cost escalation and scope growth</td><td class="risk-high">High</td><td>FEED, quantity survey, market testing, contingency and change control.</td></tr>
    <tr><td>Customer demand and utilization</td><td class="risk-med">Medium</td><td>Anchor customer pipeline, LOIs, service agreements and scenario model.</td></tr>
   </tbody></table></div>
  </div>
@@ -691,7 +640,7 @@ body[data-theme=light] .scenario-track{background:#e4eaf1}
   </svg>
  </div>
  <div class="grid grid-3">
-  <article class="card"><h3>Investment control</h3><p>Stage-gate approvals, CAPEX authorization, cash flow control, independent cost review and audit trail.</p></article>
+  <article class="card"><h3>Investment control</h3><p>Stage-gate approvals, expenditure authorization, cash-flow control, independent review and audit trail.</p></article>
   <article class="card"><h3>Engineering assurance</h3><p>Design reviews, technical authority, HAZID/HAZOP closure, interface management and change control.</p></article>
   <article class="card"><h3>Operational governance</h3><p>Permit to Work, asset integrity, HSE KPIs, emergency drills, maintenance and customer performance.</p></article>
  </div>
@@ -756,7 +705,7 @@ body[data-theme=light] .scenario-track{background:#e4eaf1}
  var zoneData={
   'Z-A':{name:'Core Shorebase Operations',area:'12 Ha',phase:'Phase 1',status:'Concept',description:'Operational nucleus for marine logistics, cargo handling, warehouse, container operations, fabrication, workforce support, utilities and emergency services.',tags:['Marine logistics','Yard & warehouse','Personnel','HSE & utilities']},
   'Z-B':{name:'Oil & Gas Industrial Support',area:'30 Ha',phase:'Phase 2',status:'Reserved',description:'Industrial support plots for oilfield service companies, equipment staging, inspection, tubular services, maintenance and project support.',tags:['Oilfield services','Equipment staging','Inspection','Service companies']},
-  'Z-C':{name:'Petrochemical & Energy Industry Reserve',area:'35 Ha',phase:'Phase 4–5',status:'Future reserve',description:'Reserved industrial land for future petrochemical and energy facilities. Process plants are excluded from current CAPEX until a market and process feasibility case is approved.',tags:['Process industry reserve','Utilities interface','Process safety','Future investment']},
+  'Z-C':{name:'Petrochemical & Energy Industry Reserve',area:'35 Ha',phase:'Phase 4–5',status:'Future reserve',description:'Reserved industrial land for future petrochemical and energy facilities. Process plants remain subject to market and process feasibility, separate authorization and investment approval.',tags:['Process industry reserve','Utilities interface','Process safety','Future investment']},
   'Z-D':{name:'Fuel Storage Terminal',area:'20 Ha',phase:'Phase 3–4',status:'Study required',description:'Dedicated fuel terminal planning area with 150,000 KL aggregate storage target. Tank spacing, bunds, firewater, product segregation and offsite risk require QRA and detailed engineering.',tags:['150,000 KL target','API 650 / 653','Fire & foam','QRA required']},
   'Z-E':{name:'Warehouse & Distribution',area:'20 Ha',phase:'Phase 2',status:'Reserved',description:'Regional distribution and warehousing plots for general cargo, oilfield equipment, spare parts, inventory control, reefer support and bonded-logistics consideration.',tags:['Warehouse','Distribution','PLB subject to approval','Inventory']},
   'Z-F':{name:'Fabrication & Heavy Equipment',area:'15 Ha',phase:'Phase 2',status:'Reserved',description:'Fabrication, mechanical workshop, heavy equipment staging, crane operations, inspection, repair and equipment rental services.',tags:['Fabrication','5–10 t gantry target','Heavy equipment','Inspection']},
@@ -819,21 +768,7 @@ body[data-theme=light] .scenario-track{background:#e4eaf1}
  document.querySelectorAll('[data-facility]').forEach(function(b){b.addEventListener('click',function(){selectFacility(b.getAttribute('data-facility'));});});
  selectFacility('marine');
 
- var scenarios={low:{capex:537.6,opex:31.55,label:'Low case'},base:{capex:790,opex:52.73,label:'Base case'},high:{capex:1158.3,opex:80.70,label:'High case'}};
- function selectScenario(key){
-  var d=scenarios[key];if(!d)return;
-  var cap=document.getElementById('scenarioCapex'),op=document.getElementById('scenarioOpex'),ci=document.getElementById('scenarioCapexIdr'),oi=document.getElementById('scenarioOpexIdr'),basis=document.getElementById('scenarioBasis');
-  if(cap)cap.textContent='USD '+d.capex.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' M';
-  if(op)op.textContent='USD '+d.opex.toFixed(2)+' M';
-  if(ci)ci.textContent='± Rp'+(d.capex*18.39/1000).toFixed(2).replace('.',',')+' triliun';
-  if(oi)oi.textContent='± Rp'+(d.opex*18.39/1000).toFixed(2).replace('.',',')+' triliun / year';
-  if(basis)basis.textContent=d.label;
-  var cb=document.getElementById('scenarioCapexBar'),ob=document.getElementById('scenarioOpexBar');
-  if(cb)cb.style.width=(d.capex/1158.3*100)+'%';if(ob)ob.style.width=(d.opex/80.7*100)+'%';
-  document.querySelectorAll('[data-scenario]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-scenario')===key);});
- }
- document.querySelectorAll('[data-scenario]').forEach(function(b){b.addEventListener('click',function(){selectScenario(b.getAttribute('data-scenario'));});});
- selectScenario('base');
+
 })();
 </script>
 </body>
