@@ -5,22 +5,26 @@ on:
     branches: [main]
     paths:
       - "**/*.html"
+      - "ocean-protein-industry/**"
       - "assets/emap-language-switcher.js"
       - "assets/emap-theme-manager.js"
       - "assets/emap-global-theme.css"
       - "assets/emap-permanent-brand.css"
       - "assets/emap-official-logo.jpg"
       - "scripts/validate-global-website-standard.mjs"
+      - "scripts/validate-ocean-protein-experience.mjs"
       - ".github/workflows/website-experience-standard.yml"
   pull_request:
     paths:
       - "**/*.html"
+      - "ocean-protein-industry/**"
       - "assets/emap-language-switcher.js"
       - "assets/emap-theme-manager.js"
       - "assets/emap-global-theme.css"
       - "assets/emap-permanent-brand.css"
       - "assets/emap-official-logo.jpg"
       - "scripts/validate-global-website-standard.mjs"
+      - "scripts/validate-ocean-protein-experience.mjs"
       - ".github/workflows/website-experience-standard.yml"
   workflow_dispatch:
 
@@ -40,7 +44,11 @@ jobs:
           node-version: "20"
       - name: Validate all website pages
         run: node scripts/validate-global-website-standard.mjs
-      - name: Check global JavaScript syntax
+      - name: Validate Ocean Protein and OceanSight experience
+        run: node scripts/validate-ocean-protein-experience.mjs
+      - name: Check global and OceanSight JavaScript syntax
         run: |
           node --check assets/emap-language-switcher.js
           node --check assets/emap-theme-manager.js
+          node --check ocean-protein-industry/oceansight-dashboard/oceansight-config.js
+          node --check ocean-protein-industry/oceansight-dashboard/oceansight-integration.js
