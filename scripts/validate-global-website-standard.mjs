@@ -66,6 +66,58 @@ for (const file of htmlFiles) {
   if (visible.length < 120) failures.push(relative + ": page body appears empty or incomplete (" + visible.length + " visible characters).");
 }
 
+
+const programPath = path.join(root, "human-capital-sdm-1-juta/index.html");
+if (!fs.existsSync(programPath)) {
+  failures.push("Missing Human Capital SDM 1 Juta program page.");
+} else {
+  const program = fs.readFileSync(programPath, "utf8");
+  const chapterSections = [...program.matchAll(/<section\\b([^>]*)>([\\s\\S]*?)<\\/section>/gi)]
+    .filter((match) => /\\bclass=["'][^"']*\\bchapter\\b/.test(match[1]));
+  const chapterNumbers = chapterSections
+    .map((match) => {
+      const kicker = match[2].match(/<div class=["']kicker["']>\\s*BAB\\s+(\\d+)/i);
+      return kicker ? Number(kicker[1]) : null;
+    })
+    .filter((number) => number !== null);
+  const expectedChapters = Array.from({ length: 36 }, (_, index) => index + 1);
+  if (chapterNumbers.length !== 36 || chapterNumbers.some((number, index) => number !== expectedChapters[index])) {
+    failures.push("Human Capital program must contain BAB 01–36 in exact sequence; found " + chapterNumbers.join(",") + ".");
+  }
+
+  const ids = [...program.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  if (duplicateIds.length) failures.push("Human Capital program has duplicate HTML IDs: " + duplicateIds.join(", "));
+
+  const idSet = new Set(ids);
+  const brokenAnchors = [...new Set([...program.matchAll(/href=["']#([^"']+)["']/g)]
+    .map((match) => match[1]).filter((id) => !idSet.has(id)))];
+  if (brokenAnchors.length) failures.push("Human Capital program has broken in-page anchors: " + brokenAnchors.join(", "));
+
+  for (const required of [
+    'href="#change-control"',
+    'value="#change-control"',
+    'href="#compensation"',
+    'value="#compensation"',
+    'id="programNavMobile"',
+    'id="themeToggle"'
+  ]) {
+    if (!program.includes(required)) failures.push("Human Capital program missing required navigation/control marker: " + required);
+  }
+
+  if (/<a\\b[^>]*\\bdownload(?:\\s|=|>)/i.test(program) || /<button\\b[^>]*>[\\s\\S]{0,100}(?:download|unduh)/i.test(program)) {
+    failures.push("Human Capital public page must not expose document download controls.");
+  }
+
+  const imageTags = [...program.matchAll(/<img\\b([^>]*)>/gi)];
+  const imagesWithoutAlt = imageTags.filter((match) => !/\\balt=["'][^"']*["']/i.test(match[1]));
+  if (imagesWithoutAlt.length) failures.push("Human Capital page contains images without alt text: " + imagesWithoutAlt.length);
+
+  if (!program.includes("assets/emap-language-switcher.js") || !languageScript.includes('"ar"') || !languageScript.includes('"iw"')) {
+    failures.push("Human Capital page must load the shared 13-language experience with Arabic and Hebrew support.");
+  }
+}
+
 console.log("Eramarindo global website standard");
 console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
