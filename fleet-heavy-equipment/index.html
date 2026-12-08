@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Fleet & Heavy Equipment Department Manual — Eramarindo Corporation. Online reading edition.">
+<title>Fleet & Heavy Equipment | Eramarindo Corporation</title>
+<link rel="icon" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--emerald:#087b62;--gold:#c9a96a;--gold2:#e7d2a6;--paper:#f3f6fa;--ink:#172940;--muted:#aeb9c7;--line:rgba(201,169,106,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.75 Inter,Arial,sans-serif}
+a{color:var(--gold2);text-decoration:none}button,input{font:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.header-inner{max-width:1440px;margin:auto;padding:12px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff}.brand strong{display:block;font-size:11px;letter-spacing:.16em}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.12em}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.back,.theme{border:1px solid var(--gold);border-radius:999px;padding:8px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.08em}
+.hero{padding:70px clamp(18px,6vw,90px) 58px;background:linear-gradient(115deg,#071426,#102c43 70%,#075b4c);border-bottom:1px solid var(--line)}
+.kicker{color:var(--gold2);font-size:10px;letter-spacing:.28em;font-weight:800;text-transform:uppercase}.hero h1{font:500 clamp(38px,6vw,68px)/1.05 Georgia,serif;max-width:900px;margin:18px 0}.hero p{max-width:850px;color:#d0d9e3;margin:0}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.meta span{border:1px solid rgba(231,210,166,.35);padding:6px 10px;border-radius:999px;color:#eadbbd;font-size:10px}
+.layout{max-width:1440px;margin:auto;padding:34px clamp(16px,4vw,56px) 80px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0c1c30;padding:18px}
+.sidebar h2{font:500 20px Georgia,serif;color:var(--gold2);margin:0 0 12px}.search{width:100%;padding:10px 12px;border:1px solid #41536a;border-radius:6px;background:#071426;color:#fff;margin-bottom:14px}
+.chapter-nav{display:grid;gap:5px}.chapter-nav button{text-align:left;border:1px solid transparent;border-radius:6px;background:transparent;color:#c3cedb;padding:9px 10px;cursor:pointer;font-size:12px}.chapter-nav button:hover,.chapter-nav button.active{background:#142b43;border-color:var(--gold);color:var(--gold2)}
+.content{min-width:0}.reader-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.reader-tools p{margin:0;color:var(--muted);font-size:11px}
+.chapter{display:none;border:1px solid var(--line);border-radius:10px;background:#0d2037;padding:clamp(20px,4vw,42px);box-shadow:0 16px 50px #0002}.chapter.active{display:block}
+.chapter .chapter-no{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:800}.chapter h2{font:500 clamp(28px,4vw,42px)/1.15 Georgia,serif;color:#f4ead5;margin:8px 0 14px}.chapter h3{font:500 22px Georgia,serif;color:var(--gold2);margin:30px 0 10px}.chapter h4{font-size:15px;color:#e5d3ae;margin:20px 0 7px}.chapter p,.chapter li{color:#c1ccd8}.chapter ul,.chapter ol{padding-left:22px}.chapter li{margin:5px 0}
+.note{border-left:3px solid var(--gold);padding:13px 16px;background:rgba(201,169,106,.08);color:#e4d8c1;margin:18px 0}
+.table-wrap{overflow-x:auto;margin:15px 0 22px;border:1px solid var(--line);border-radius:7px}table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(201,169,106,.16)}th{background:#172e48;color:var(--gold2);font-weight:800}td{color:#c5d0dc}tr:last-child td{border-bottom:0}.total td{font-weight:800;color:#f2dfb7;background:rgba(201,169,106,.07)}
+.flow{padding:15px;border:1px dashed rgba(201,169,106,.5);border-radius:7px;background:#09192b;color:#e4d8c1;font-size:12px;overflow-wrap:anywhere}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.kpi{padding:16px;border:1px solid var(--line);border-radius:7px;background:#112943}.kpi b{display:block;color:var(--gold2);font:500 25px Georgia,serif}.kpi span{font-size:10px;color:#b7c4d2}
+.footer{max-width:1440px;margin:auto;padding:25px clamp(16px,4vw,56px);border-top:1px solid var(--line);color:#93a2b4;font-size:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.empty{display:none;color:#e6cfa0;font-size:12px;padding:10px}
+body[data-theme=light]{background:#f3f6fa;color:#172940}
+body[data-theme=light] header{background:rgba(255,255,255,.96)}
+body[data-theme=light] .brand strong{color:#172940}
+body[data-theme=light] .hero{background:linear-gradient(115deg,#10243d,#e6edf4 100%);color:#172940}
+body[data-theme=light] .hero p{color:#43566e}
+body[data-theme=light] .meta span{color:#59451f;border-color:#c6b17f}
+body[data-theme=light] .sidebar,body[data-theme=light] .chapter{background:#fff;color:#172940;border-color:#d7e0e9}
+body[data-theme=light] .sidebar h2,body[data-theme=light] .chapter h2{color:#172940}
+body[data-theme=light] .chapter h3,body[data-theme=light] .chapter h4{color:#795a22}
+body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] td{color:#43566e}
+body[data-theme=light] .chapter-nav button{color:#344b65}
+body[data-theme=light] .chapter-nav button.active,body[data-theme=light] .chapter-nav button:hover{background:#edf2f7;color:#72531e;border-color:#c6b17f}
+body[data-theme=light] .search{background:#fff;color:#172940;border-color:#cbd5e1}
+body[data-theme=light] th{background:#e9eff5;color:#344b65}
+body[data-theme=light] .flow{background:#f5f8fb;color:#344b65}
+body[data-theme=light] .note{background:#fbf7ec;color:#5b4b2b}
+body[data-theme=light] .kpi{background:#f5f8fb}
+body[data-theme=light] .kpi span{color:#53657a}
+body[data-theme=light] .kpi b{color:#795a22}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.header-inner{align-items:flex-start}.actions{width:100%}.hero{padding-top:48px}.chapter-nav{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+<div class="actions"><a class="back" href="/eramarindo-corporation-website/">← CORPORATE HOME</a><button id="emap-theme-toggle" class="theme" type="button">☀ DAY MODE</button></div>
+</div></header>
+<section class="hero">
+<div class="kicker">Digital Department Manual · Operations & Asset Governance</div>
+<h1>Fleet & Heavy Equipment</h1>
+<p>Pedoman tata kelola kendaraan operasional, alat berat, workshop, suku cadang, pemantauan digital, keselamatan, kinerja, serta perencanaan sumber daya dan biaya. Edisi baca online Eramarindo Corporation.</p>
+<div class="meta"><span>DOCUMENT CODE: EMAP-FHE-MAN-001</span><span>EDITION: 1.0 · WORKING DRAFT</span><span>ONE GATE · ONE STANDARD · ONE COMMAND</span></div>
+</section>
+<main class="layout">
+<aside class="sidebar">
+<h2>Daftar Isi</h2>
+<input class="search" id="chapterSearch" type="search" placeholder="Cari bab atau topik…" aria-label="Cari bab">
+<nav class="chapter-nav" id="chapterNav">
+<button class="active" data-target="ch1">01 · Pendahuluan</button>
+<button data-target="ch2">02 · Organisasi & Job Description</button>
+<button data-target="ch3">03 · SOP Sub-Divisi</button>
+<button data-target="ch4">04 · HSE & Compliance</button>
+<button data-target="ch5">05 · KPI & Audit</button>
+<button data-target="ch6">06 · Lampiran & Form</button>
+<button data-target="ch7">07 · Resource Planning</button>
+<button data-target="ch8">08 · Equipment & Tools Matrix</button>
+<button data-target="ch9">09 · CAPEX & OPEX Planning</button>
+</nav><p class="empty" id="emptySearch">Tidak ada bab yang cocok.</p>
+</aside>
+<div class="content">
+<div class="reader-tools"><p id="chapterStatus">Bab 1 dari 9 · Pendahuluan</p><p>Mode baca online · Tidak tersedia unduhan dokumen</p></div>
+<section class="chapter active" id="ch1">
+<span class="chapter-no">BAB 01</span><h2>Pendahuluan</h2>
+<p>Departemen Fleet & Heavy Equipment merupakan fungsi operasional yang mengelola kendaraan, alat berat, fasilitas workshop, persediaan suku cadang, serta sistem pemantauan armada. Departemen memastikan aset tersedia, laik operasi, aman, efisien, dan digunakan sesuai kebutuhan proyek serta kebijakan korporasi.</p>
+<h3>1.1 Tujuan</h3><ul><li>Menetapkan tata kelola siklus hidup aset sejak perencanaan, pengadaan, penerimaan, operasi, pemeliharaan hingga disposal.</li><li>Menjamin keselamatan pengemudi, operator, mekanik, pengguna jalan dan masyarakat.</li><li>Mengendalikan utilisasi, downtime, konsumsi bahan bakar, biaya pemeliharaan dan ketersediaan suku cadang.</li><li>Menyediakan data operasional yang dapat ditelusuri melalui ERP Fleet dan Trinity Command Center.</li><li>Menjamin kepatuhan hukum, kontrak, lingkungan, serta standar manajemen yang relevan.</li></ul>
+<h3>1.2 Ruang Lingkup</h3><ul><li>Fleet Management: kendaraan ringan (LV) dan kendaraan berat (HV).</li><li>Heavy Equipment Management: excavator, bulldozer, crane, loader, forklift, drilling rig dan plant unit.</li><li>Workshop & Spare Part Management: inspeksi, perbaikan, overhaul, gudang suku cadang dan tire management.</li><li>Digital Fleet & Safety Monitoring: GPS, RFID, IoT, fuel monitoring, engine-hour monitoring dan dashboard.</li><li>HSE, compliance, audit, pengendalian biaya, perencanaan SDM dan pengembangan kompetensi.</li></ul>
+<h3>1.3 Prinsip Pengelolaan</h3><p><b>Safety First</b> · <b>Asset Integrity</b> · <b>Operational Readiness</b> · <b>Cost Discipline</b> · <b>Evidence-Based Control</b> · <b>Environmental Responsibility</b>.</p>
+<h3>1.4 Acuan dan Kepatuhan</h3><p>Pelaksanaan wajib mengacu pada peraturan Indonesia yang berlaku untuk K3, kendaraan, lalu lintas, pesawat angkat-angkut, operator alat, lingkungan, limbah B3, ketenagakerjaan, serta persyaratan sektoral proyek. Kerangka sistem manajemen dapat mencakup ISO 9001, ISO 45001, ISO 14001, ISO 55001 dan ISO/IEC 27001 sesuai ruang lingkup sertifikasi yang benar-benar diterapkan.</p>
+<div class="note">Status dokumen: working draft untuk validasi Legal, HSE, Procurement, Finance, Operations dan pemilik proyek sebelum disahkan. Nomor revisi, tanggal berlaku, pejabat pengesah dan daftar regulasi wajib dikunci pada proses Document Control.</div>
+</section>
+<section class="chapter" id="ch2">
+<span class="chapter-no">BAB 02</span><h2>Struktur Organisasi & Job Description</h2>
+<p>Struktur berikut merupakan rancangan fungsi minimum. Jumlah posisi aktual ditetapkan melalui workload analysis, jumlah aset, lokasi proyek, pola shift, kebutuhan kontrak dan risk assessment.</p>
+<h3>2.1 Struktur Fungsi</h3><div class="flow">Board / Direksi → Head of Fleet & Heavy Equipment → Fleet Manager · Heavy Equipment Manager · Workshop & Spare Part Manager · Digital Fleet & Safety Supervisor → Supervisor → Staff / Driver / Operator / Mechanic</div>
+<h3>2.2 Tanggung Jawab Utama</h3>
+<div class="table-wrap"><table><thead><tr><th>Jabatan</th><th>Tanggung jawab inti</th><th>Akuntabilitas</th></tr></thead><tbody>
+<tr><td>Head of Department</td><td>Strategi aset, anggaran, kebijakan, risiko, kinerja dan koordinasi lintas departemen.</td><td>Kesiapan aset, kepatuhan, biaya dan pencapaian KPI departemen.</td></tr>
+<tr><td>Fleet Manager</td><td>Perencanaan armada, penugasan, perjalanan, konsumsi BBM dan administrasi kendaraan.</td><td>Uptime kendaraan, efisiensi, keselamatan perjalanan dan utilisasi.</td></tr>
+<tr><td>Heavy Equipment Manager</td><td>Penjadwalan alat, produktivitas, inspeksi, jam operasi dan pemeliharaan.</td><td>Availability, utilization, maintenance compliance dan biaya alat.</td></tr>
+<tr><td>Workshop & Spare Part Manager</td><td>Job order, diagnosa, perbaikan, overhaul, stok kritis dan vendor teknis.</td><td>Lead time perbaikan, kualitas pekerjaan dan inventory accuracy.</td></tr>
+<tr><td>Digital Fleet & Safety Supervisor</td><td>Integrasi data GPS/IoT/ERP, dashboard, alert dan kualitas data.</td><td>Akurasi data, keamanan akses dan ketepatan pelaporan.</td></tr>
+<tr><td>Supervisor</td><td>Kontrol pekerjaan harian, toolbox meeting, verifikasi checklist dan laporan.</td><td>Kepatuhan SOP dan tindak lanjut penyimpangan.</td></tr>
+<tr><td>Driver / Operator / Mechanic</td><td>Melaksanakan pekerjaan sesuai kompetensi, otorisasi dan SOP.</td><td>Pemeriksaan, penggunaan aman, pelaporan kondisi dan perlindungan aset.</td></tr>
+</tbody></table></div>
+<h3>2.3 Matriks Wewenang</h3><ul><li>Operator/driver berwenang menghentikan pekerjaan jika ditemukan kondisi tidak aman.</li><li>Supervisor dapat menahan unit untuk inspeksi atau perbaikan.</li><li>Manager menyetujui penugasan dan pekerjaan sesuai limit otorisasi tertulis.</li><li>Pengadaan, penggantian aset, disposal dan komitmen anggaran mengikuti Delegation of Authority (DoA) perusahaan.</li><li>Perubahan data aset, jam operasi dan transaksi BBM wajib memiliki jejak audit.</li></ul>
+<div class="note">RACI, batas nilai persetujuan, jumlah personel per lokasi dan job grading harus diselaraskan dengan struktur organisasi final serta kebijakan HR dan Finance.</div>
+</section>
+<section class="chapter" id="ch3">
+<span class="chapter-no">BAB 03</span><h2>SOP Sub-Divisi</h2>
+<h3>3.1 Fleet Management (LV/HV)</h3><h4>Perencanaan dan penugasan</h4><ol><li>Unit kerja mengajukan kebutuhan kendaraan berdasarkan rencana kerja, jumlah penumpang/muatan, jarak, kondisi jalan dan durasi penggunaan.</li><li>Fleet Supervisor memeriksa ketersediaan, kelayakan unit, dokumen, pengemudi dan kebutuhan izin.</li><li>Fleet Manager menyetujui alokasi sesuai prioritas dan kewenangan.</li></ol>
+<h4>Pre-trip dan operasi</h4><ul><li>Driver memeriksa ban, rem, lampu, kemudi, cairan, kaca, sabuk keselamatan, APAR, P3K dan dokumen kendaraan.</li><li>Temuan kritis menyebabkan unit berstatus <b>DO NOT OPERATE</b> sampai dinyatakan laik oleh personel berwenang.</li><li>Perjalanan mengikuti rute, batas kecepatan, ketentuan muatan, jam kerja dan prosedur fatigue management.</li><li>Perubahan rute, insiden, keterlambatan dan konsumsi BBM abnormal dilaporkan melalui kanal resmi.</li></ul>
+<h4>Post-trip dan pelaporan</h4><p>Driver menyerahkan logbook, odometer, bukti BBM, kondisi unit dan laporan kerusakan. Supervisor memverifikasi dan mengirimkan data ke ERP Fleet.</p>
+<div class="flow">Permintaan unit → Verifikasi kebutuhan → Persetujuan → Pre-trip inspection → Penugasan/perjalanan → Post-trip inspection → Logbook & verifikasi → Pemeliharaan / penutupan</div>
+<h3>3.2 Heavy Equipment Management</h3><ul><li>Rencana operasi disusun berdasarkan kebutuhan proyek, kapasitas unit, kondisi lahan, lifting plan dan kompetensi operator.</li><li>Operator mengisi pre-start checklist: engine oil, coolant, hydraulic, brake, undercarriage/tyre, alarm, beacon, attachment dan safety device.</li><li>Unit tidak boleh dioperasikan bila ada defect kritis, sertifikat/izin tidak berlaku, atau operator tidak memiliki kompetensi/otorisasi.</li><li>Engine hours dicatat dan diverifikasi. Jadwal servis mengikuti manual OEM, severity pekerjaan dan kondisi operasi; interval 250/500/1.000 jam hanya dipakai bila sesuai rekomendasi pabrikan.</li><li>Breakdown ditangani melalui work order, isolasi energi, LOTO bila relevan, diagnosa, perbaikan, uji fungsi dan release-to-service.</li></ul>
+<div class="flow">Rencana kerja → Pre-start inspection → Toolbox meeting → Operasi & monitoring → Maintenance / breakdown → Function test → Release unit → Logbook & review</div>
+<h3>3.3 Workshop & Spare Part Management</h3><ol><li>Kerusakan dilaporkan dan dibuatkan Job Order (JO) bernomor unik.</li><li>Mekanik melakukan diagnosa, estimasi tenaga kerja, waktu dan part yang dibutuhkan.</li><li>Supervisor menyetujui scope pekerjaan; pengeluaran spare part melalui issue voucher dan pencatatan ERP.</li><li>Part kritis, serial number, batch, garansi, vendor dan asal pengadaan ditelusuri.</li><li>Setelah perbaikan dilakukan inspeksi mutu, uji fungsi dan penandatanganan release unit.</li><li>Part bekas, oli, filter, ban dan limbah dikelola menurut klasifikasi dan aturan lingkungan.</li></ol>
+<h4>Inventory control</h4><p>Tetapkan minimum/maximum stock, reorder point, criticality class, lead time vendor, cycle count, stock opname dan segregasi part serviceable/non-serviceable. FIFO/FEFO digunakan sesuai karakteristik barang; LIFO tidak menjadi metode default pengendalian suku cadang.</p>
+<h3>3.4 Digital Fleet & Safety Monitoring</h3><ul><li>Data GPS, RFID, fuel sensor dan engine-hour dikirim melalui perangkat terdaftar ke ERP Fleet.</li><li>Dashboard menampilkan status unit, lokasi sesuai kebijakan, utilisasi, idle, konsumsi, maintenance due dan insiden.</li><li>Alert digital harus diverifikasi oleh petugas sebelum menjadi temuan atau dasar tindakan disiplin.</li><li>Akses data berbasis role, prinsip least privilege, retensi terdefinisi dan audit trail.</li><li>Penggunaan kamera/AI wajib memiliki dasar hukum, pemberitahuan, tujuan proporsional, kontrol akses dan prosedur penanganan data pribadi.</li></ul>
+<div class="note">Angka ambang seperti idle 10 menit atau alert overspeed harus dikonfigurasi menurut jenis unit, risiko lokasi, aturan jalan, kontrak dan hasil uji lapangan—bukan diberlakukan seragam tanpa validasi.</div>
+</section>
+<section class="chapter" id="ch4">
+<span class="chapter-no">BAB 04</span><h2>HSE & Compliance</h2>
+<h3>4.1 Kebijakan Keselamatan</h3><p>Perusahaan menetapkan pencegahan fatality dan cedera serius sebagai prioritas. Tidak ada target produktivitas yang membenarkan pengabaian prosedur keselamatan. Setiap pekerja berhak dan wajib menghentikan pekerjaan tidak aman tanpa pembalasan.</p>
+<h3>4.2 Kontrol Wajib</h3><ul><li>Induksi lokasi, toolbox meeting dan Job Safety Analysis (JSA) sebelum pekerjaan sesuai risiko.</li><li>Pre-use inspection kendaraan, alat berat, lifting gear dan tools.</li><li>Kompetensi, lisensi/sertifikat dan otorisasi operator diverifikasi sebelum penugasan.</li><li>Seatbelt, batas kecepatan, spotter, pedestrian segregation, exclusion zone dan komunikasi radio diterapkan sesuai risk assessment.</li><li>Fatigue management mencakup jam kerja/istirahat sesuai peraturan, fit-to-work dan pengendalian perjalanan jauh.</li><li>LOTO, hot-work permit, confined-space permit dan lifting permit diterapkan bila aktivitas memerlukannya.</li></ul>
+<h3>4.3 APD</h3><p>APD ditentukan dari hazard assessment dan standar lokasi: helm, sepatu keselamatan, rompi reflektif, pelindung mata/wajah, sarung tangan, pelindung pendengaran dan respiratory protection bila diperlukan. APD harus sesuai standar, ukuran, kondisi dan masa pakai.</p>
+<h3>4.4 Tanggap Darurat</h3>
+<div class="table-wrap"><table><thead><tr><th>Kejadian</th><th>Tindakan awal</th><th>Dokumentasi</th></tr></thead><tbody>
+<tr><td>Kecelakaan kendaraan/alat</td><td>Hentikan operasi, amankan lokasi, hubungi emergency response, berikan pertolongan oleh personel kompeten dan jangan memindahkan bukti kecuali untuk menyelamatkan jiwa.</td><td>HSE-01, investigasi dan CAPA.</td></tr>
+<tr><td>Kebakaran</td><td>Aktifkan alarm, isolasi energi bila aman, evakuasi dan gunakan APAR hanya oleh personel terlatih pada api tahap awal.</td><td>HSE-02, pemeriksaan pascakejadian.</td></tr>
+<tr><td>Tumpahan BBM/oli</td><td>Hentikan sumber bila aman, cegah masuk drainase, gunakan spill kit dan laporkan sesuai prosedur limbah.</td><td>HSE-03, catatan limbah dan remediasi.</td></tr>
+<tr><td>Cuaca ekstrem / kondisi geoteknik</td><td>Hentikan pekerjaan sesuai trigger site, parkir unit di area aman dan aktifkan rencana darurat proyek.</td><td>Log operasi dan HSE-01 bila terjadi insiden.</td></tr>
+</tbody></table></div>
+<h3>4.5 Lingkungan</h3><ul><li>Pengendalian emisi, kebocoran, kebisingan, debu dan konsumsi energi.</li><li>Penyimpanan oli/BBM dan bahan kimia dengan secondary containment.</li><li>Pengelolaan limbah B3/non-B3 oleh pihak berizin dan disertai manifest/bukti yang diwajibkan.</li><li>Ban, baterai, filter, oli bekas dan komponen rusak tidak dibuang ke lingkungan.</li></ul>
+<h3>4.6 Audit Kepatuhan</h3><p>Temuan diklasifikasikan berdasarkan tingkat risiko, pemilik tindakan, tenggat, bukti penutupan dan verifikasi efektivitas. Target penyelesaian CAPA ditentukan berdasarkan tingkat risiko; tenggat 14 hari kerja hanya menjadi target administrasi awal, bukan pengganti tindakan segera atas bahaya kritis.</p>
+</section>
+<section class="chapter" id="ch5">
+<span class="chapter-no">BAB 05</span><h2>KPI & Audit</h2>
+<p>Target di bawah merupakan target awal untuk baseline dan kalibrasi. Definisi formula, periode pengukuran, pengecualian, sumber data dan pemilik KPI harus ditetapkan sebelum dipakai untuk evaluasi kinerja.</p>
+<div class="table-wrap"><table><thead><tr><th>Sub-divisi</th><th>KPI</th><th>Target indikatif</th><th>Sumber data</th></tr></thead><tbody>
+<tr><td>Fleet</td><td>Vehicle availability / uptime</td><td>≥95%</td><td>ERP, maintenance log</td></tr><tr><td>Fleet</td><td>On-time delivery / trip completion</td><td>≥95%</td><td>Dispatch, GPS, POD</td></tr><tr><td>Fleet</td><td>Idle time ratio</td><td>≤8%</td><td>Telematics</td></tr>
+<tr><td>Heavy Equipment</td><td>Utilization rate</td><td>≥85%</td><td>Engine hours, work order</td></tr><tr><td>Heavy Equipment</td><td>Downtime ratio</td><td>≤10%</td><td>Maintenance system</td></tr><tr><td>Heavy Equipment</td><td>Preventive maintenance compliance</td><td>≥95%</td><td>PM schedule</td></tr>
+<tr><td>Workshop</td><td>Critical spare availability</td><td>≥95%</td><td>Inventory ERP</td></tr><tr><td>Workshop</td><td>Repair turnaround time</td><td>Baseline per kelas kerusakan</td><td>Job order timestamps</td></tr><tr><td>Workshop</td><td>Inventory accuracy</td><td>≥98% (target awal)</td><td>Cycle count</td></tr>
+<tr><td>Digital</td><td>Data completeness/accuracy</td><td>≥98%</td><td>Data quality checks</td></tr><tr><td>Digital</td><td>Fuel variance/loss</td><td>≤3% (setelah kalibrasi)</td><td>Fuel issue vs sensor</td></tr><tr><td>HSE</td><td>Fatality</td><td>0</td><td>Incident register</td></tr>
+</tbody></table></div>
+<h3>5.1 Formula Pengukuran</h3><ul><li>Availability = (planned operating time − downtime) ÷ planned operating time × 100%.</li><li>Utilization = actual productive operating hours ÷ available operating hours × 100%.</li><li>PM compliance = PM completed on or before due date ÷ PM due × 100%.</li><li>Idle ratio = engine-on idle hours ÷ engine-on hours × 100%.</li><li>Inventory accuracy = matched counted quantity ÷ total counted line items × 100%.</li></ul>
+<h3>5.2 Siklus Pelaporan</h3><p>Harian: status operasi dan safety alert. Mingguan: utilisasi, downtime, fuel variance dan backlog work order. Bulanan: KPI, biaya, risiko dan CAPA. Triwulanan: review manajemen, vendor, lifecycle cost dan rencana aset. Tahunan: audit independen/sertifikasi sesuai kebutuhan.</p>
+<h3>5.3 Audit & CAPA</h3><ol><li>Susun audit plan berbasis risiko dan ruang lingkup.</li><li>Uji bukti, observasi lapangan, wawancara dan rekonsiliasi data sistem.</li><li>Catat temuan dengan kriteria, bukti, dampak, akar penyebab dan pemilik.</li><li>Terapkan containment segera untuk risiko kritis.</li><li>Verifikasi penyelesaian dan efektivitas tindakan sebelum menutup temuan.</li></ol>
+</section>
+<section class="chapter" id="ch6">
+<span class="chapter-no">BAB 06</span><h2>Lampiran, Form & Checklist</h2>
+<h3>6.1 Register Formulir</h3>
+<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama dokumen</th><th>Pemilik</th></tr></thead><tbody>
+<tr><td>FLEET-01</td><td>Jadwal Operasi Kendaraan</td><td>Fleet Supervisor</td></tr><tr><td>FLEET-02</td><td>Pre-Trip Inspection</td><td>Driver / Fleet</td></tr><tr><td>FLEET-03</td><td>Laporan BBM</td><td>Fleet Admin</td></tr><tr><td>FLEET-04</td><td>Logbook Harian Driver</td><td>Driver</td></tr><tr><td>FLEET-05</td><td>Incident Report Kendaraan</td><td>Fleet / HSE</td></tr>
+<tr><td>HE-01</td><td>Jadwal Operasi Alat Berat</td><td>HE Supervisor</td></tr><tr><td>HE-02</td><td>Pre-Start Checklist</td><td>Operator</td></tr><tr><td>HE-03</td><td>Maintenance Log</td><td>Workshop</td></tr><tr><td>HE-04</td><td>Job Order Perbaikan</td><td>Workshop</td></tr><tr><td>HE-05</td><td>Logbook Operator</td><td>Operator</td></tr><tr><td>HE-06</td><td>Incident Report Alat Berat</td><td>HE / HSE</td></tr>
+<tr><td>JO-WS-01</td><td>Workshop Job Order</td><td>Workshop</td></tr><tr><td>SP-WS-02</td><td>Spare Part Issue / Distribution</td><td>Storekeeper</td></tr><tr><td>TIRE-WS-03</td><td>Tire Rotation & Disposal</td><td>Fleet / Workshop</td></tr><tr><td>WS-04</td><td>Downtime & O&M Cost Report</td><td>Workshop Manager</td></tr>
+<tr><td>DFSM-01</td><td>Data Validation Harian</td><td>Digital Supervisor</td></tr><tr><td>DFSM-02</td><td>Laporan Harian Unit Digital</td><td>Digital Staff</td></tr><tr><td>DFSM-03</td><td>Laporan Anomali BBM</td><td>Fleet / Digital</td></tr><tr><td>DFSM-04</td><td>Safety Violation Report</td><td>HSE / Digital</td></tr>
+<tr><td>HSE-01–05</td><td>Incident, Fire, Spill, Environmental & Audit Checklist</td><td>HSE</td></tr><tr><td>AUD-01</td><td>Internal Audit Report</td><td>Internal Audit</td></tr><tr><td>AUD-02</td><td>Corrective & Preventive Action</td><td>Process Owner</td></tr>
+</tbody></table></div>
+<h3>6.2 Checklist Minimum</h3><ul><li>LV/HV: ban, rem, lampu, kemudi, kaca, sabuk, APAR, P3K, kebocoran dan dokumen.</li><li>Heavy Equipment: engine oil, coolant, hydraulic, brake, track/tyre, attachment, alarm, beacon dan emergency stop.</li><li>Workshop: housekeeping, guarding, ventilasi, APAR, alat angkat, kalibrasi tools, LOTO dan penyimpanan bahan kimia.</li><li>Digital: GPS online, sensor terkalibrasi, sinkronisasi waktu, kelengkapan data, hak akses dan audit log.</li></ul>
+<h3>6.3 Alur Pengendalian Dokumen</h3><div class="flow">Draft → Review Process Owner → HSE/Legal/Finance review sesuai materi → Approval sesuai DoA → Publish controlled version → Training & acknowledgement → Periodic review → Revision / withdrawal</div>
+</section>
+<section class="chapter" id="ch7">
+<span class="chapter-no">BAB 07</span><h2>Resource Planning</h2>
+<p>Estimasi berikut adalah skenario perencanaan awal yang harus divalidasi dengan jumlah proyek aktif, utilisasi, shift, lokasi, make-or-buy decision dan strategi rental vs ownership.</p>
+<h3>7.1 Human Resources</h3>
+<div class="table-wrap"><table><thead><tr><th>Posisi</th><th>Rencana awal</th><th>Proyeksi 2030</th></tr></thead><tbody>
+<tr><td>Head of Department</td><td>1</td><td>1</td></tr><tr><td>Manager</td><td>4</td><td>5</td></tr><tr><td>Supervisor</td><td>10</td><td>15</td></tr><tr><td>Staff administrasi & monitoring</td><td>15</td><td>20</td></tr><tr><td>Driver LV/HV</td><td>100</td><td>130</td></tr><tr><td>Operator alat berat</td><td>80</td><td>100</td></tr><tr><td>Mekanik & helper</td><td>50</td><td>60</td></tr><tr><td>Staff digital & safety</td><td>10</td><td>15</td></tr><tr class="total"><td>Total</td><td>270</td><td>346</td></tr>
+</tbody></table></div>
+<div class="note">Koreksi aritmetika: rincian angka rencana awal yang tercantum berjumlah 270 orang, bukan 260 orang. Total wajib dikonfirmasi melalui manpower plan sebelum anggaran SDM disahkan.</div>
+<h3>7.2 Equipment Deployment</h3>
+<div class="table-wrap"><table><thead><tr><th>Kategori</th><th>Rencana awal</th><th>Proyeksi 2030</th></tr></thead><tbody>
+<tr><td>Light Vehicle</td><td>50 unit</td><td>70 unit</td></tr><tr><td>Heavy Vehicle</td><td>80 unit</td><td>110 unit</td></tr><tr><td>Excavator</td><td>25 unit</td><td>35 unit</td></tr><tr><td>Bulldozer</td><td>15 unit</td><td>20 unit</td></tr><tr><td>Crane</td><td>10 unit</td><td>15 unit</td></tr><tr><td>Loader</td><td>10 unit</td><td>15 unit</td></tr><tr><td>Forklift</td><td>8 unit</td><td>12 unit</td></tr><tr><td>Drilling Rig</td><td>5 unit</td><td>7 unit</td></tr><tr><td>Plant Unit</td><td>6 unit</td><td>10 unit</td></tr></tbody></table></div>
+<h3>7.3 Fasilitas, Workshop & Gudang</h3><ul><li>Central Workshop: 1 fasilitas utama.</li><li>Workshop satelit: 3 fasilitas awal, proyeksi 5 fasilitas.</li><li>Gudang spare part: 1 pusat, proyeksi 2 pusat + 5 site store.</li><li>Master inventory: 1.000 SKU awal, proyeksi 1.500 SKU berdasarkan criticality dan installed base.</li><li>Diagnostic tools: OBD/diagnostic scanner, hydraulic tester, thermal camera, vibration analyzer dan calibrated torque tools.</li></ul>
+<h3>7.4 Kompetensi</h3><p>SIM sesuai golongan dan peruntukan, sertifikat/izin operator sesuai ketentuan, kompetensi lifting/rigger/signalman bila relevan, defensive driving, first aid, fire safety, LOTO, OEM maintenance, diagnostic skills dan ERP literacy. Validitas dokumen diverifikasi sebelum mobilisasi.</p>
+<h3>7.5 Roadmap</h3><ul><li>Fase 1: validasi demand, baseline aset, manpower plan, standar inspeksi, vendor strategy dan ERP master data.</li><li>Fase 2: procurement bertahap, central workshop, pilot telematics, critical spares dan training.</li><li>Fase 3: ekspansi satelit, integrasi dashboard, predictive maintenance dan lifecycle replacement.</li></ul>
+</section>
+<section class="chapter" id="ch8">
+<span class="chapter-no">BAB 08</span><h2>Equipment & Tools Matrix</h2>
+<h3>8.1 Fleet Management</h3><div class="table-wrap"><table><thead><tr><th>Kategori</th><th>Equipment / Tools</th><th>Rencana awal</th><th>Proyeksi</th></tr></thead><tbody>
+<tr><td>Light Vehicle</td><td>SUV, minibus, double cabin</td><td>50 unit</td><td>70 unit</td></tr><tr><td>Heavy Vehicle</td><td>Dump truck, trailer, container carrier</td><td>80 unit</td><td>110 unit</td></tr><tr><td>Fuel</td><td>Fuel monitoring / fuel card</td><td>120 perangkat (validasi cakupan)</td><td>250 perangkat</td></tr><tr><td>Tracking</td><td>GPS + driver identification</td><td>Seluruh unit yang relevan</td><td>Seluruh unit yang relevan</td></tr><tr><td>Safety</td><td>Camera / telematics safety system</td><td>50 unit</td><td>150 unit</td></tr></tbody></table></div>
+<h3>8.2 Heavy Equipment</h3><div class="table-wrap"><table><thead><tr><th>Jenis</th><th>Spesifikasi indikatif</th><th>Awal</th><th>2030</th></tr></thead><tbody>
+<tr><td>Excavator</td><td>20–50 ton</td><td>25</td><td>35</td></tr><tr><td>Bulldozer</td><td>Kelas D6–D9 atau setara sesuai proyek</td><td>15</td><td>20</td></tr><tr><td>Crane</td><td>Mobile / crawler 50–200 ton sesuai lifting study</td><td>10</td><td>15</td></tr><tr><td>Wheel Loader</td><td>Bucket dan payload sesuai material</td><td>10</td><td>15</td></tr><tr><td>Forklift</td><td>3–10 ton</td><td>8</td><td>12</td></tr><tr><td>Drilling Rig</td><td>Medium class sesuai metode kerja</td><td>5</td><td>7</td></tr><tr><td>Plant</td><td>Batching, asphalt, crushing plant</td><td>6 unit plant</td><td>10 unit plant</td></tr></tbody></table></div>
+<h3>8.3 Workshop & Diagnostic Tools</h3><ul><li>Diagnostic scanner OEM/multibrand dan laptop servis dengan lisensi resmi.</li><li>Hydraulic pressure/flow tester, electrical multimeter dan insulation tester.</li><li>Thermal camera, vibration analyzer, oil sampling kit dan condition monitoring tools.</li><li>Torque wrench terkalibrasi, lifting jack, axle stands, hoist dan certified lifting accessories.</li><li>Tire changer, wheel balancer, inflation cage dan tire pressure monitoring equipment.</li><li>Welding equipment, gas detector, ventilation dan fire protection sesuai standar kerja.</li></ul>
+<h3>8.4 Digital & HSE Equipment</h3><ul><li>GPS, RFID/driver identification, engine-hour sensor dan fuel-level sensor sesuai kompatibilitas unit.</li><li>ERP Fleet module, asset register, work order, inventory, telematics API dan Trinity Command Center dashboard.</li><li>APD, APAR, spill kit, P3K, AED dan emergency communication sesuai penilaian risiko site.</li><li>Server/cloud, backup dan disaster recovery mengikuti klasifikasi data serta kebijakan keamanan korporasi.</li></ul>
+<div class="note">Jumlah sensor dan kamera pada tabel perencanaan merupakan estimasi awal. Final bill of quantity harus dihitung berdasarkan asset register unik agar tidak terjadi penghitungan ganda antar kategori.</div>
+</section>
+<section class="chapter" id="ch9">
+<span class="chapter-no">BAB 09</span><h2>CAPEX & OPEX Planning – Model Dua Tahun</h2>
+<p>Angka berikut mereproduksi model indikatif yang disusun pada pembahasan perencanaan dua tahun. Ini bukan penawaran vendor, hasil tender, komitmen pendanaan atau anggaran yang telah disetujui. Perlu re-baseline terhadap tahun anggaran aktif, harga pasar, pajak, kurs, biaya impor, lokasi dan jumlah unit final.</p>
+<h3>9.1 Capital Expenditure (CAPEX)</h3><div class="table-wrap"><table><thead><tr><th>Kategori</th><th>Item utama</th><th>2025 (Rp miliar)</th><th>2026 (Rp miliar)</th></tr></thead><tbody>
+<tr><td>Fleet kendaraan</td><td>Pengadaan LV/HV</td><td>350</td><td>400</td></tr><tr><td>Heavy Equipment</td><td>Excavator, dozer, crane, loader dan unit terkait</td><td>500</td><td>600</td></tr><tr><td>Workshop & Spare Part</td><td>Central workshop, gudang, tire system</td><td>150</td><td>200</td></tr><tr><td>Digital & IoT</td><td>GPS, RFID, fuel sensor, camera, telematics</td><td>100</td><td>150</td></tr><tr><td>IT & Infrastruktur</td><td>Server, cloud, DRP dan keamanan</td><td>50</td><td>70</td></tr><tr class="total"><td colspan="2">TOTAL CAPEX</td><td>1.150</td><td>1.420</td></tr></tbody></table></div>
+<h3>9.2 Operating Expenditure (OPEX)</h3><div class="table-wrap"><table><thead><tr><th>Kategori</th><th>Item utama</th><th>2025 (Rp miliar)</th><th>2026 (Rp miliar)</th></tr></thead><tbody>
+<tr><td>BBM & pelumas</td><td>Konsumsi armada dan alat sesuai utilisasi</td><td>500</td><td>550</td></tr><tr><td>Maintenance & Spare Part</td><td>Preventive, corrective, overhaul</td><td>250</td><td>300</td></tr><tr><td>SDM & Training</td><td>Gaji, pelatihan, sertifikasi</td><td>150</td><td>180</td></tr><tr><td>IT & Data</td><td>ERP, cloud, telematics dan dukungan sistem</td><td>50</td><td>60</td></tr><tr><td>HSE & Compliance</td><td>APD, emergency equipment, inspeksi dan program HSE</td><td>30</td><td>40</td></tr><tr class="total"><td colspan="2">TOTAL OPEX</td><td>980</td><td>1.130</td></tr></tbody></table></div>
+<h3>9.3 Ringkasan Dua Tahun</h3><div class="kpi-grid"><div class="kpi"><b>Rp 2,57 T</b><span>Total CAPEX 2 tahun</span></div><div class="kpi"><b>Rp 2,11 T</b><span>Total OPEX 2 tahun</span></div><div class="kpi"><b>Rp 4,68 T</b><span>CAPEX + OPEX indikatif</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>Tahun</th><th>CAPEX</th><th>OPEX</th><th>Total</th></tr></thead><tbody><tr><td>2025</td><td>Rp 1,15 T</td><td>Rp 0,98 T</td><td>Rp 2,13 T</td></tr><tr><td>2026</td><td>Rp 1,42 T</td><td>Rp 1,13 T</td><td>Rp 2,55 T</td></tr><tr class="total"><td>Jumlah</td><td>Rp 2,57 T</td><td>Rp 2,11 T</td><td>Rp 4,68 T</td></tr></tbody></table></div>
+<h3>9.4 Kontrol Anggaran</h3><ul><li>CAPEX harus didukung business case, lifecycle cost, make-or-buy/rental analysis, NPV/IRR bila relevan, procurement plan dan persetujuan DoA.</li><li>OPEX harus memiliki cost center, budget owner, unit rate, volume driver dan mekanisme accrual.</li><li>Setiap pengadaan wajib memiliki spesifikasi, evaluasi teknis-komersial, vendor due diligence dan penerimaan aset.</li><li>Pengendalian perubahan anggaran melalui variance analysis dan change approval.</li><li>Rekonsiliasi aset, depresiasi, asuransi, pajak, biaya operasi dan disposal dilakukan bersama Finance/Asset Accounting.</li></ul>
+<div class="note">Penting: periode 2025–2026 telah berjalan/berakhir pada saat publikasi edisi ini. Angka ini dipertahankan sebagai baseline historis dari draft perencanaan; sebelum menjadi budget forward, Finance wajib melakukan reforecast untuk dua tahun anggaran berikutnya.</div>
+<h3>9.5 Persetujuan dan Status</h3><p>Status: <b>Indicative Planning Model – Not Yet Approved Budget</b>. Pengesahan memerlukan validasi Finance, Procurement, Operations, HSE, Legal, Project Owner dan persetujuan Direksi sesuai limit kewenangan.</p>
+</section>
+</div>
+</main>
+<footer class="footer"><span>© Eramarindo Corporation · Fleet & Heavy Equipment Department Manual</span><span>Controlled online reading edition · Version 1.0 · No document download facility</span></footer>
+<script>
+(function(){
+ const buttons=[...document.querySelectorAll('#chapterNav button')], chapters=[...document.querySelectorAll('.chapter')], status=document.getElementById('chapterStatus');
+ function show(id){chapters.forEach(c=>c.classList.toggle('active',c.id===id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===id));const i=chapters.findIndex(c=>c.id===id);status.textContent='Bab '+(i+1)+' dari '+chapters.length+' · '+chapters[i].querySelector('h2').textContent;history.replaceState(null,'','#'+id);window.scrollTo({top:document.querySelector('.layout').offsetTop-75,behavior:'smooth'});}
+ buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));
+ const search=document.getElementById('chapterSearch'),empty=document.getElementById('emptySearch');
+ search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let count=0;buttons.forEach(b=>{const c=document.getElementById(b.dataset.target);const match=!q||(b.textContent+' '+c.innerText).toLowerCase().includes(q);b.hidden=!match;if(match)count++;});empty.style.display=count?'none':'block';if(q&&count===1){const b=buttons.find(x=>!x.hidden);show(b.dataset.target);}});
+ const initial=location.hash.slice(1);if(chapters.some(c=>c.id===initial))show(initial);
+})();
+</script>
+</body></html>
