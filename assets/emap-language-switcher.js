@@ -188,11 +188,27 @@
     nav.appendChild(link);
   }
 
+  function ensureEducationNav() {
+    var path = window.location.pathname;
+    if (path !== ROOT && path !== ROOT + "index.html") return;
+    var nav = document.querySelector("#navLinks,.nav-links,nav");
+    if (!nav) return;
+    var href = ROOT + "education-department/";
+    if (nav.querySelector('a[href="' + href + '"]')) return;
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = "Education & Academic Network";
+    link.setAttribute("aria-label", "Explore Eramarindo Education and Academic Network");
+    var row = nav.querySelector(".nav-row") || nav;
+    row.appendChild(link);
+  }
+
   function mount() {
     ensureBrandStyles();
     ensurePermanentBranding();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
+    ensureEducationNav();
 
     var control = document.getElementById("emap-language-control");
     if (!control) {
