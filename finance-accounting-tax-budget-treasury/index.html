@@ -146,7 +146,8 @@ function googleTranslateElementInit(){
   new google.translate.TranslateElement({
     pageLanguage:SOURCE_LANGUAGE,
     includedLanguages:'id,en,de,fr,es,pt,ar,iw,zh-CN,ja,ko,ru,hi',
-    autoDisplay:false
+    autoDisplay:false,
+    layout:google.translate.TranslateElement.InlineLayout.SIMPLE
   },'google_translate_element');
   const target=currentLanguage();
   const picker=document.getElementById('language');
@@ -159,15 +160,13 @@ function googleTranslateElementInit(){
 }
 // Keep Google's injected translation frame from shifting the page layout.
 const removeTranslateOverlay=()=>{
-  document.querySelectorAll('iframe.goog-te-banner-frame,.goog-te-banner-frame').forEach(frame=>{
-    frame.style.setProperty('display','none','important');
-    frame.style.setProperty('visibility','hidden','important');
-    frame.style.setProperty('height','0','important');
-  });
+  document.querySelectorAll('iframe.goog-te-banner-frame,iframe[class*="goog-te-banner"],.goog-te-banner-frame,.goog-te-banner').forEach(frame=>frame.remove());
+  document.querySelectorAll('body > .skiptranslate').forEach(node=>{if(!node.querySelector('#google_translate_element'))node.remove();});
   document.documentElement.style.setProperty('margin-top','0','important');
   document.body.style.setProperty('top','0','important');
+  document.body.style.setProperty('position','static','important');
 };
-new MutationObserver(removeTranslateOverlay).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(removeTranslateOverlay).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
 removeTranslateOverlay();
 const languagePicker=document.getElementById('language');
 languagePicker.value=currentLanguage();
