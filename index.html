@@ -149,6 +149,80 @@ body[data-theme="light"] .footer-meta{color:#5d6d80}
   .trust-strip { padding-inline:14px; }
 }
 
+
+/* ERAMARINDO HEADER REFINEMENT — compact primary navigation + resource dropdown */
+.nav-links{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:clamp(8px,1vw,16px);padding:9px 0 2px;position:relative;
+}
+.nav-primary{
+  flex:0 1 auto;flex-wrap:nowrap;align-items:center;justify-content:center;
+  column-gap:clamp(7px,.9vw,14px);row-gap:0;
+}
+.nav-primary a{min-height:34px;padding:7px 5px;font-size:10px;letter-spacing:.055em}
+.nav-resource-menu{position:relative;flex:0 0 auto}
+.nav-resource-menu>summary{
+  list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:34px;padding:7px 13px;border:1px solid rgba(201,169,106,.58);
+  border-radius:999px;color:var(--gold2);font-size:10px;font-weight:800;
+  letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.nav-resource-menu>summary::-webkit-details-marker{display:none}
+.nav-resource-menu>summary:hover,.nav-resource-menu[open]>summary{
+  border-color:var(--gold2);background:rgba(201,169,106,.1);color:var(--gold2)
+}
+.nav-resource-menu>summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.nav-resource-panel{
+  position:absolute;z-index:120;top:calc(100% + 10px);right:0;
+  width:min(900px,calc(100vw - 48px));max-height:min(68vh,580px);overflow:auto;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;
+  padding:14px;background:rgba(5,16,30,.98);
+  border:1px solid rgba(201,169,106,.42);border-radius:10px;
+  box-shadow:0 22px 60px rgba(0,0,0,.42);backdrop-filter:blur(18px);
+}
+.nav-resource-panel a{
+  display:flex;align-items:center;min-width:0;min-height:38px;padding:8px 10px;
+  border:1px solid transparent;border-radius:5px;white-space:normal;
+  overflow-wrap:anywhere;font-size:10px;line-height:1.45;letter-spacing:.045em;
+}
+.nav-resource-panel a:hover,.nav-resource-panel a:focus-visible{
+  background:rgba(201,169,106,.1);border-color:rgba(201,169,106,.28);color:var(--gold2)
+}
+body[data-theme="light"] .nav-resource-menu>summary{color:#73551f;border-color:#b8a06e}
+body[data-theme="light"] .nav-resource-menu>summary:hover,
+body[data-theme="light"] .nav-resource-menu[open]>summary{background:#f4ead5;color:#624719}
+body[data-theme="light"] .nav-resource-panel{
+  background:rgba(255,255,255,.99);border-color:#d5c49d;box-shadow:0 22px 60px rgba(23,41,64,.18)
+}
+body[data-theme="light"] .nav-resource-panel a{color:#35455a}
+body[data-theme="light"] .nav-resource-panel a:hover,
+body[data-theme="light"] .nav-resource-panel a:focus-visible{background:#f7f1e5;color:#73551f;border-color:#e6d7b7}
+@media(max-width:1100px){
+  .header-inner{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 18px}
+  .header-top{width:100%;flex-wrap:wrap;gap:12px}
+  .header-actions{width:auto;margin-left:auto;justify-content:flex-end}
+  .header-actions .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{display:none;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:10px 0 4px}
+  .nav-links.open{display:flex}
+  .nav-primary{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .nav-primary a{display:flex;width:100%;min-height:40px;padding:9px 10px;white-space:normal;text-align:left}
+  .nav-resource-menu{width:100%}
+  .nav-resource-menu>summary{display:flex;width:100%;min-height:42px;justify-content:space-between;border-radius:6px;padding:9px 10px}
+  .nav-resource-panel{
+    position:static;width:100%;max-height:none;grid-template-columns:1fr;
+    margin-top:8px;padding:8px;border-radius:6px;box-shadow:none
+  }
+  .nav-resource-panel a{width:100%;min-height:40px;padding:9px 10px;font-size:11px}
+}
+@media(max-width:640px){
+  .header-inner{padding:10px 14px}
+  .header-actions{width:100%;margin-left:0;justify-content:flex-start}
+  .brand-logo{width:46px;height:46px}
+  .brand-copy strong{font-size:10px}
+  .brand-copy small{font-size:8px;letter-spacing:.1em}
+}
+
 </style>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
@@ -170,9 +244,12 @@ body[data-theme="light"] .footer-meta{color:#5d6d80}
    <div class="nav-row nav-primary" aria-label="Main pages">
     <a class="active" href="#home">Home</a><a href="#about">About</a><a href="/eramarindo-corporation-website/digital-library/">Digital Library</a><a href="#business">Business</a><a href="#initiatives">Initiatives</a><a href="#governance">Governance</a><a href="/eramarindo-corporation-website/hse-waste-medical-security-dpa/">HSE & Safety</a><a href="#access">Insights</a><a href="#contact">Contact</a>
    </div>
-   <div class="nav-row nav-secondary" aria-label="Strategic resources">
+   <details class="nav-resource-menu" id="resourceMenu">
+    <summary aria-label="Open strategic resources">Strategic Resources <span aria-hidden="true">⌄</span></summary>
+    <div class="nav-resource-panel nav-secondary" id="resourcePanel" aria-label="Strategic resources">
     <a href="/eramarindo-corporation-website/icor-optimization/">ICOR Optimization</a><a href="/eramarindo-corporation-website/insurance-department/">Insurance Department</a><a href="/eramarindo-corporation-website/rare-earth-elements/">Rare Earth Elements</a><a href="/eramarindo-corporation-website/steelworks/">Eramarindo Steelworks</a><a href="/eramarindo-corporation-website/trinity-command-center/">Trinity Command Center</a><a href="/eramarindo-corporation-website/corporate-identity/">Corporate Identity</a><a href="/eramarindo-corporation-website/team-eramarindo-emblem/">Team Emblem</a><a href="/eramarindo-corporation-website/white-orchid-culture/">Culture Framework</a><a href="/eramarindo-corporation-website/golden-re-people/">Golden RE People</a><a href="/eramarindo-corporation-website/global-paradigm/">Global Paradigm eBook</a><a href="/eramarindo-corporation-website/paradigma-4t1b/">Paradigma 4T1B</a><a href="/eramarindo-corporation-website/eramarindo-20-years/">Eramarindo 20 Years</a><a href="/eramarindo-corporation-website/corporate-video-heritage-center/">Video & Heritage Center</a><a href="/eramarindo-corporation-website/benih-iman-integritas/">Benih, Iman & Integritas</a><a href="/eramarindo-corporation-website/corporate-integrity/">Corporate Integrity Manual</a><a href="/eramarindo-corporation-website/spr-sulabesi/">Strategic Petroleum Reserve · Sulabesi</a><a href="/eramarindo-corporation-website/galanti-international-shorebase/">Galanti International Shorebase</a><a href="/eramarindo-corporation-website/human-capital-master-system/">Human Capital Master System</a><a href="/eramarindo-corporation-website/fleet-heavy-equipment/">Fleet & Heavy Equipment Manual</a><a href="/eramarindo-corporation-website/supply-chain-procurement/">SCM & Procurement Management</a><a href="/eramarindo-corporation-website/general-affair/">General Affair Department</a>
    </div>
+   </details>
   </nav>
  </div>
 </header>
