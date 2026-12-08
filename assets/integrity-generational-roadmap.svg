@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">Integrity and Generational Excellence Roadmap 2025–2045</title>
+<desc id="desc">A realistic landscape illustration showing a seed, young plant, mature tree and a sustainable learning campus across four development phases.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0c2940"/><stop offset=".55" stop-color="#245d61"/><stop offset="1" stop-color="#e2ad68"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#405d43"/><stop offset="1" stop-color="#142d2c"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f4d79c"/><stop offset="1" stop-color="#a97935"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#9acb6b"/><stop offset=".5" stop-color="#25845b"/><stop offset="1" stop-color="#0c4c42"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#d8f1eb" stop-opacity=".8"/><stop offset="1" stop-color="#448c8a" stop-opacity=".4"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="4" cy="7" r="1" fill="#fff" opacity=".08"/><circle cx="26" cy="23" r="1.2" fill="#fff" opacity=".05"/></pattern>
+</defs>
+<rect width="1600" height="980" rx="28" fill="#071426"/>
+<rect x="22" y="22" width="1556" height="936" rx="24" fill="#0d2237" stroke="#c9a96a" stroke-opacity=".6" stroke-width="2"/>
+<rect x="40" y="40" width="1520" height="900" rx="18" fill="url(#sky)"/>
+<circle cx="1290" cy="235" r="115" fill="#f6d59b" opacity=".75" filter="url(#blur)"/>
+<circle cx="1290" cy="235" r="68" fill="#f4d8a4" opacity=".72"/>
+<path d="M40 475 Q250 410 430 455 T820 440 T1200 435 T1560 390 V690 H40Z" fill="#163c3a" opacity=".72"/>
+<path d="M40 540 Q280 470 520 530 T980 500 T1560 485 V730 H40Z" fill="#1b4b40" opacity=".78"/>
+<path d="M40 615 Q340 565 650 610 T1200 580 T1560 575 V940 H40Z" fill="url(#ground)"/>
+<path d="M40 615 Q340 565 650 610 T1200 580 T1560 575 V940 H40Z" fill="url(#grain)"/>
+<!-- distant campus -->
+<g opacity=".92">
+ <path d="M1120 510 L1370 440 L1510 500 L1510 620 L1120 620Z" fill="#19384a" stroke="#d5bd8c" stroke-opacity=".55" stroke-width="3"/>
+ <path d="M1145 500 L1370 420 L1490 478" fill="none" stroke="#e5d3ad" stroke-width="8"/>
+ <path d="M1165 520 H1470 V608 H1165Z" fill="url(#glass)" stroke="#d6d4bb" stroke-opacity=".6"/>
+ <g stroke="#d6e4d9" stroke-opacity=".6" stroke-width="4"><path d="M1225 520 V608 M1290 520 V608 M1355 520 V608 M1420 520 V608"/></g>
+ <path d="M1110 625 Q1320 595 1530 630" fill="none" stroke="#d2b77b" stroke-width="6"/>
+ <g fill="#b4c97d"><circle cx="1160" cy="590" r="15"/><circle cx="1490" cy="590" r="18"/><circle cx="1085" cy="610" r="12"/></g>
+</g>
+<!-- central mature tree -->
+<ellipse cx="870" cy="710" rx="245" ry="35" fill="#061c1c" opacity=".42" filter="url(#shadow)"/>
+<path d="M850 705 C838 620 864 535 846 440 C835 380 865 318 900 270" fill="none" stroke="#8b633b" stroke-width="38" stroke-linecap="round"/>
+<path d="M853 525 C790 470 730 430 676 365 M855 455 C927 420 984 360 1015 300 M849 590 C765 575 705 535 650 480 M859 480 C935 485 1010 465 1080 410" fill="none" stroke="#8b633b" stroke-width="22" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#b2d17c" stroke-opacity=".22" stroke-width="3">
+ <ellipse cx="670" cy="350" rx="115" ry="58" transform="rotate(28 670 350)"/><ellipse cx="760" cy="290" rx="130" ry="66" transform="rotate(-15 760 290)"/>
+ <ellipse cx="900" cy="250" rx="135" ry="70" transform="rotate(12 900 250)"/><ellipse cx="1035" cy="320" rx="128" ry="62" transform="rotate(-30 1035 320)"/>
+ <ellipse cx="1080" cy="420" rx="112" ry="55" transform="rotate(18 1080 420)"/><ellipse cx="690" cy="475" rx="112" ry="52" transform="rotate(12 690 475)"/>
+ <ellipse cx="835" cy="380" rx="130" ry="62" transform="rotate(-8 835 380)"/><ellipse cx="965" cy="390" rx="125" ry="62" transform="rotate(24 965 390)"/>
+</g>
+<!-- foreground seedling -->
+<path d="M250 730 Q255 675 260 620" fill="none" stroke="#d8bd7c" stroke-width="13" stroke-linecap="round"/>
+<path d="M258 675 Q190 640 170 595 M260 650 Q315 610 350 570" fill="none" stroke="#26845d" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="165" cy="590" rx="55" ry="25" fill="url(#leaf)" transform="rotate(25 165 590)"/>
+<ellipse cx="360" cy="565" rx="60" ry="27" fill="url(#leaf)" transform="rotate(-25 360 565)"/>
+<path d="M258 730 Q210 755 190 775 M258 730 Q300 760 330 775 M258 730 V785" fill="none" stroke="#d6b879" stroke-width="7" stroke-linecap="round"/>
+<!-- seed -->
+<ellipse cx="490" cy="760" rx="38" ry="22" fill="url(#gold)" transform="rotate(-28 490 760)"/>
+<path d="M478 751 Q493 731 512 735" fill="none" stroke="#fff1c8" stroke-width="4" stroke-linecap="round"/>
+<!-- foreground ground details -->
+<g fill="#c7b17a" opacity=".65"><circle cx="120" cy="830" r="3"/><circle cx="405" cy="820" r="4"/><circle cx="580" cy="850" r="3"/><circle cx="1000" cy="825" r="4"/><circle cx="1430" cy="800" r="3"/></g>
+<!-- roadmap overlay -->
+<rect x="65" y="770" width="1470" height="145" rx="18" fill="#071426" fill-opacity=".88" stroke="#c9a96a" stroke-opacity=".85" stroke-width="2"/>
+<path d="M155 832 H1440" stroke="#c9a96a" stroke-width="4" stroke-linecap="round"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+ <g fill="#087b62" stroke="#e7d2a6" stroke-width="4"><circle cx="200" cy="832" r="18"/><circle cx="600" cy="832" r="18"/><circle cx="1000" cy="832" r="18"/><circle cx="1400" cy="832" r="18"/></g>
+ <g fill="#f0d9a8" font-size="24" font-weight="700"><text x="200" y="805">01 · BENIH</text><text x="600" y="805">02 · AKAR &amp; BATANG</text><text x="1000" y="805">03 · POHON BERBUAH</text><text x="1400" y="805">04 · WARISAN</text></g>
+ <g fill="#fff" font-size="19"><text x="200" y="878">2025–2027</text><text x="600" y="878">2028–2032</text><text x="1000" y="878">2033–2040</text><text x="1400" y="878">2041–2045</text></g>
+ <g fill="#b9c8d3" font-size="14"><text x="200" y="900">Internalisasi nilai</text><text x="600" y="900">Sistem &amp; institusi</text><text x="1000" y="900">Perluasan dampak</text><text x="1400" y="900">Keberlanjutan</text></g>
+</g>
+</svg>
