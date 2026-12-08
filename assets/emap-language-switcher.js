@@ -157,14 +157,15 @@
   function ensureCodeOfConductNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
-    var nav = document.querySelector("#navLinks,.nav-links,.nav-links,nav");
+    var nav = document.querySelector("#navLinks,.nav-links,nav");
     if (!nav || nav.querySelector("[data-emap-coc-link]")) return;
+    var target = nav.querySelector(".nav-resource-panel") || nav.querySelector(".nav-secondary") || nav;
     var link = document.createElement("a");
     link.href = ROOT + "corporate-code-of-conduct/";
     link.textContent = "Code of Conduct";
     link.setAttribute("data-emap-coc-link", "true");
     link.setAttribute("aria-label", "Read Eramarindo Corporate Code of Conduct");
-    nav.appendChild(link);
+    target.appendChild(link);
   }
 
   function mount() {
