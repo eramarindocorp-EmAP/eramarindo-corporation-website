@@ -11,7 +11,7 @@
 header{position:sticky;top:0;z-index:20;background:#061323ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.13em;font-weight:800}.brand img{width:42px;height:42px;object-fit:contain;background:white;border-radius:50%}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{font:inherit}.control{border:1px solid var(--gold);background:transparent;color:#f2dfb7;padding:8px 12px;border-radius:4px;font-size:11px;cursor:pointer}.control option{color:#17263b}.nav{display:flex;gap:14px;overflow:auto;padding:0 0 12px;white-space:nowrap}.nav a{font-size:10px;color:#c4ceda;letter-spacing:.07em;text-transform:uppercase}.hero{min-height:470px;display:flex;align-items:center;background:linear-gradient(90deg,#061323 4%,#061323df 48%,#06132350),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center/cover}.hero .wrap{padding-top:80px;padding-bottom:80px}.eyebrow{color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-size:10px;font-weight:800}.hero h1{font:500 clamp(38px,6vw,72px)/1.05 Georgia,serif;max-width:900px;margin:20px 0}.hero p{max-width:760px;color:#c4ceda}.hero .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.pill{border:1px solid var(--line);padding:7px 12px;color:#ead9b5;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 main section{padding:76px 0;border-bottom:1px solid #c9a96a20}.kicker{color:var(--gold);font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:800}.title{font:500 clamp(30px,4vw,48px)/1.12 Georgia,serif;margin:12px 0 18px}.lead{max-width:900px;color:#b8c4d2}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.card{background:linear-gradient(145deg,#122943,#0c1b2e);border:1px solid var(--line);padding:22px;border-radius:6px}.card h3{color:#ead9b5;font:500 21px Georgia,serif;margin:0 0 10px}.card p,.card li{font-size:13px;color:#b8c4d2}.num{color:var(--gold);font-size:11px;letter-spacing:.15em}.table-wrap{overflow:auto;margin-top:24px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:720px;background:#0d1d31}th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #c9a96a26;font-size:12px;vertical-align:top}th{background:#142b45;color:#ead9b5;font-size:10px;letter-spacing:.1em;text-transform:uppercase}td{color:#c4ceda}.chart{background:#0d1d31;border:1px solid var(--line);padding:22px;border-radius:6px;margin-top:22px}.chart svg{width:100%;height:auto;display:block}.diagram{margin-top:24px;background:#0d1d31;border:1px solid var(--line);padding:18px;overflow:auto}.diagram svg{min-width:700px;width:100%;height:auto}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.chapter{padding:18px;border:1px solid var(--line);background:#0e2035}.chapter b{display:block;color:#ead9b5;margin-bottom:6px}.chapter span{font-size:12px;color:#b8c4d2}.callout{border-left:3px solid var(--emerald);padding:15px 20px;background:#087b6217;color:#c5d2dd;margin-top:24px}.light{background:var(--paper);color:var(--ink)}.light header{background:#f8fafced}.light .brand{color:#14243a}.light .nav a{color:#42546b}.light .control{color:#654c1c}.light main section{border-color:#d8dfE8}.light .lead,.light .card p,.light .card li,.light td,.light .chapter span{color:#52647a}.light .card,.light .chapter,.light .chart,.light .diagram{background:#fff;border-color:#d6dfE8}.light .card h3,.light .chapter b{color:#28405c}.light th{background:#e9eef4;color:#334c68}.light table{background:#fff}.light .callout{color:#31516a;background:#e6f3ee}.light .hero{background-image:linear-gradient(90deg,#f3f6fa 4%,#f3f6fada 48%,#f3f6fa65),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85')}.light .hero p{color:#465b73}.light .pill{color:#72551e}.light .eyebrow,.light .kicker{color:#8a6729}
 footer{padding:30px 0;color:#92a0b1;font-size:11px}.back{color:var(--gold);font-size:11px}
-.goog-te-banner-frame,.skiptranslate{display:none!important}body{top:0!important}#google_translate_element{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.goog-te-banner-frame{display:none!important}body{top:0!important}#google_translate_element{position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-list{grid-template-columns:1fr}.head{padding:12px 0;align-items:flex-start;flex-direction:column}.hero{min-height:430px}}@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:0 17px}.hero .wrap{padding-top:60px;padding-bottom:60px}main section{padding:58px 0}}
 </style></head>
 <body>
@@ -119,19 +119,28 @@ footer{padding:30px 0;color:#92a0b1;font-size:11px}.back{color:var(--gold);font-
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const theme=document.getElementById('theme');function setTheme(v){document.body.classList.toggle('light',v==='light');theme.textContent=v==='light'?'☾ NIGHT MODE':'☀ DAY MODE';localStorage.setItem('emap-fat-theme',v)}setTheme(localStorage.getItem('emap-fat-theme')||'dark');theme.addEventListener('click',()=>setTheme(document.body.classList.contains('light')?'dark':'light'));
-// The authored page content is English. Google Translate must use English as its source.
+// Authored content is English; selected language is applied by Google's widget.
 const SOURCE_LANGUAGE='en';
 const LANGUAGE_COOKIE='googtrans';
-function setTranslationCookie(target){
-  const value='/'+SOURCE_LANGUAGE+'/'+target;
-  const cookie=LANGUAGE_COOKIE+'='+value+'; path=/; SameSite=Lax';
-  document.cookie=cookie;
-  // Also set the project sub-path cookie for GitHub Pages deployments.
-  document.cookie=LANGUAGE_COOKIE+'='+value+'; path=/eramarindo-corporation-website/; SameSite=Lax';
+const LANGUAGE_PATH='/eramarindo-corporation-website/';
+function writeLanguageCookie(target){
+  const value=SOURCE_LANGUAGE+'/'+target;
+  document.cookie=LANGUAGE_COOKIE+'='+value+';path=/;SameSite=Lax';
+  document.cookie=LANGUAGE_COOKIE+'='+value+';path='+LANGUAGE_PATH+';SameSite=Lax';
 }
-function readTranslationCookie(){
-  const match=document.cookie.match(/(?:^|;\\s*)googtrans=\\/en\\/([^;]+)/);
-  return match?decodeURIComponent(match[1]):'id';
+function currentLanguage(){
+  const cookies=document.cookie.split(';').map(v=>v.trim());
+  const found=cookies.find(v=>v.startsWith(LANGUAGE_COOKIE+'='));
+  if(!found)return 'id';
+  const parts=decodeURIComponent(found.substring(LANGUAGE_COOKIE.length+1)).split('/');
+  return parts.length===2&&parts[0]==='en'?parts[1]:'id';
+}
+function applyLanguage(target){
+  const combo=document.querySelector('.goog-te-combo');
+  if(!combo)return false;
+  combo.value=target;
+  combo.dispatchEvent(new Event('change',{bubbles:true}));
+  return true;
 }
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({
@@ -139,17 +148,24 @@ function googleTranslateElementInit(){
     includedLanguages:'id,en,de,fr,es,pt,ar,iw,zh-CN,ja,ko,ru,hi',
     autoDisplay:false
   },'google_translate_element');
-  const active=readTranslationCookie();
-  const language=document.getElementById('language');
-  if(language) language.value=active;
+  const target=currentLanguage();
+  const picker=document.getElementById('language');
+  if(picker)picker.value=target;
+  let attempts=0;
+  const waitForWidget=setInterval(()=>{
+    attempts++;
+    if(applyLanguage(target)||attempts>=30)clearInterval(waitForWidget);
+  },300);
 }
 const languagePicker=document.getElementById('language');
-languagePicker.value=readTranslationCookie();
+languagePicker.value=currentLanguage();
 languagePicker.addEventListener('change',event=>{
   const target=event.target.value||'id';
-  setTranslationCookie(target);
-  // Reload lets the translation widget apply the selected language consistently.
-  location.reload();
-});
-</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  writeLanguageCookie(target);
+  let attempts=0;
+  const waitForWidget=setInterval(()=>{
+    attempts++;
+    if(applyLanguage(target)||attempts>=30)clearInterval(waitForWidget);
+  },300);
+});</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body></html>
