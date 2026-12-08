@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#071426">
 <meta name="description" content="Eramarindo Corporation — Finance, Accounting, Tax, Budget, Treasury & Casana Department Master Framework.">
 <title>Finance, Accounting, Tax, Budget & Treasury | Eramarindo Corporation</title>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-global" defer></script>
 <link rel="icon" href="../assets/emap-official-logo.jpg">
 <style>
 :root{--navy:#071426;--navy2:#10243b;--emerald:#087b62;--gold:#c9a96a;--paper:#f4f6f8;--ink:#17263b;--muted:#9eacbd;--line:rgba(201,169,106,.28);--panel:#102139}
@@ -18,7 +19,7 @@ iframe.goog-te-banner-frame,.goog-te-banner-frame,.goog-te-banner-frame.skiptran
 <div id="google_translate_element"></div>
 <header><div class="wrap"><div class="head">
 <a class="brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Eramarindo logo"><span>ERAMARINDO CORPORATION<br><small style="color:#c9a96a;font-weight:500">FINANCIAL GOVERNANCE & MANAGEMENT</small></span></a>
-<div class="tools"><label for="language" class="eyebrow">Language</label><select id="language" class="control" aria-label="Select language"><option value="id">Bahasa Indonesia</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="he">עברית</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select><button class="control" id="theme">☀ DAY MODE</button></div>
+<div class="tools"><div class="emap-language-control" id="emap-language-control"><label for="language" class="emap-language-label">BAHASA / LANGUAGE</label><select id="language" class="control" aria-label="Select language"><option value="id">Bahasa Indonesia</option><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="iw">עברית</option><option value="es">Español</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="hi">हिन्दी</option></select></div><button class="control" id="themeToggle">☀ DAY MODE</button></div>
 </div><nav class="nav"><a href="#overview">Overview</a><a href="#organization">Organization</a><a href="#scope">Scope of Work</a><a href="#strategy">Strategy</a><a href="#kpi">KPI</a><a href="#sop">SOP</a><a href="#correlation">Correlation</a><a href="#resources">Resources</a><a href="#equipment">Equipment</a><a href="#it-facility">IT Facility</a><a href="#governance">Governance</a></nav></div></header>
 <div class="hero"><div class="wrap"><div class="eyebrow">Corporate Department Master Framework · FAT–TAM</div><h1>Finance, Accounting, Tax, Budget & Treasury</h1><p>Integrated financial governance framework for Eramarindo Corporation, connecting financial strategy, accounting integrity, tax compliance, budget discipline, treasury liquidity and physical cash controls.</p><div class="meta"><span class="pill">One Gate</span><span class="pill">One Standard</span><span class="pill">One Command</span><span class="pill">Reader Edition · No Downloads</span></div></div></div>
 <main>
@@ -145,7 +146,7 @@ function applyLanguage(target){
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({
     pageLanguage:SOURCE_LANGUAGE,
-    includedLanguages:'id,en,de,fr,es,pt,ar,iw,zh-CN,ja,ko,ru,hi',
+    includedLanguages:'id,en,ar,de,fr,zh-CN,ja,it,iw,es,ko,th,hi',
     autoDisplay:false,
     layout:google.translate.TranslateElement.InlineLayout.SIMPLE
   },'google_translate_element');
@@ -178,5 +179,12 @@ languagePicker.addEventListener('change',event=>{
     attempts++;
     if(applyLanguage(target)||attempts>=30)clearInterval(waitForWidget);
   },300);
-});</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+});</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"><script>
+/* Keep legacy light-surface selectors synchronized with the shared corporate theme manager. */
+(function(){
+ function sync(){document.body.classList.toggle("light",document.body.getAttribute("data-theme")==="light");}
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});
+ sync();
+})();
+</script>
 </body></html>
