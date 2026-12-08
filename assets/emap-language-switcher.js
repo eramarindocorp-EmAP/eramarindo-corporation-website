@@ -18,12 +18,28 @@
     document.documentElement.dir = RTL_LANGUAGES.indexOf(language) !== -1 ? "rtl" : "ltr";
   }
 
+  function clearTranslationCookie() {
+    var paths = ["/", ROOT];
+    var host = window.location.hostname;
+    paths.forEach(function (path) {
+      document.cookie = "googtrans=;path=" + path + ";max-age=0;SameSite=Lax";
+      if (host) {
+        document.cookie = "googtrans=;path=" + path + ";domain=" + host + ";max-age=0;SameSite=Lax";
+        document.cookie = "googtrans=;path=" + path + ";domain=." + host + ";max-age=0;SameSite=Lax";
+      }
+    });
+  }
+
   function setTranslationCookie(target) {
     if (!target || target === source) {
-      document.cookie = "googtrans=;path=/;max-age=0;SameSite=Lax";
+      clearTranslationCookie();
       return;
     }
-    document.cookie = "googtrans=/" + source + "/" + target + ";path=/;SameSite=Lax";
+    // Replace any stale translation cookie so Indonesian is not overridden
+    // by a previous language selection saved under another cookie path.
+    clearTranslationCookie();
+    document.cookie = "googtrans=/" + source + "/" + target + ";path=/;SameSite=Lax;Secure";
+    document.cookie = "googtrans=/" + source + "/" + target + ";path=" + ROOT + ";SameSite=Lax;Secure";
   }
 
   var remembered = "";
