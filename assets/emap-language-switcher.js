@@ -203,12 +203,24 @@
     row.appendChild(link);
   }
 
+  function ensureSumpahKorsaNav() {
+    var nav = document.querySelector("#resourcePanel,.nav-resource-panel,.nav-secondary");
+    if (!nav) return;
+    var href = ROOT + "sumpah-korsa-eramarindo/";
+    if (nav.querySelector('a[href="' + href + '"]')) return;
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = "Sumpah Korsa Eramarindo";
+    link.setAttribute("aria-label", "Read Sumpah Korsa Eramarindo");
+    nav.appendChild(link);
+  }
+
   function mount() {
     ensureBrandStyles();
     ensurePermanentBranding();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
-    ensureEducationNav();
+    ensureEducationNav();\n    ensureSumpahKorsaNav();
 
     var control = document.getElementById("emap-language-control");
     if (!control) {
