@@ -245,6 +245,46 @@
     nav.appendChild(link);
   }
 
+  function normalizeLanguageCode(value) {
+    var parts = String(value || "").trim().toLowerCase().split("|");
+    var code = (parts[parts.length - 1] || "id").split("-")[0];
+    return code === "he" ? "iw" : code;
+  }
+
+  function applyLanguageDirection(value) {
+    var code = normalizeLanguageCode(value);
+    var direction = RTL_LANGUAGES.indexOf(code) >= 0 ? "rtl" : "ltr";
+    document.documentElement.setAttribute("dir", direction);
+    if (document.body) document.body.setAttribute("dir", direction);
+  }
+
+  function ensureLanguageDirection() {
+    var wrapper = document.getElementById("emap-language-switcher");
+    if (!wrapper) return;
+
+    function syncDirection() {
+      var selector = wrapper.querySelector("select");
+      var selected = selector && selector.value
+        ? selector.value
+        : (document.documentElement.getAttribute("lang") || source);
+      applyLanguageDirection(selected);
+    }
+
+    if (!wrapper.dataset.emapDirectionBound) {
+      wrapper.dataset.emapDirectionBound = "true";
+      wrapper.addEventListener("change", syncDirection, true);
+      if (window.MutationObserver) {
+        var languageObserver = new MutationObserver(syncDirection);
+        languageObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["lang"]
+        });
+        wrapper.__emapDirectionObserver = languageObserver;
+      }
+    }
+    syncDirection();
+  }
+
   function mount() {
     ensureBrandStyles();
     ensurePermanentBranding();
@@ -274,6 +314,8 @@
       wrapper.setAttribute("aria-label", "Pilih bahasa situs / Choose website language");
       control.appendChild(wrapper);
     }
+
+    ensureLanguageDirection();
 
     if (!document.querySelector('script[data-emap-gtranslate="true"]')) {
       var script = document.createElement("script");
