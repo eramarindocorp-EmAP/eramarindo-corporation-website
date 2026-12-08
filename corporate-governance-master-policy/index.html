@@ -116,6 +116,37 @@ body[data-theme=light] .mini-card strong{color:#765722}
 body[data-theme=light] .risk-axis{color:#60738a}
 body[data-theme=light] .track{background:#e7edf3}
 body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
+
+/* MASTER EDITION 1.1 — chapter map, vector visuals and reader controls */
+.reader-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px auto 0;max-width:1480px;padding:0 clamp(16px,4vw,52px)}
+.reader-btn{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--panel);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.reader-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.policy-map{margin-top:18px}
+.policy-cluster{margin:18px 0 22px;padding:16px;border:1px solid var(--line);border-radius:8px;background:rgba(4,15,27,.28)}
+.policy-cluster h3{margin:0 0 12px;color:var(--gold2);font:600 17px/1.3 Georgia,serif}
+.policy-cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.policy-tile{display:flex;align-items:center;gap:10px;min-height:72px;padding:12px;border:1px solid rgba(201,169,106,.2);border-radius:7px;background:rgba(255,255,255,.025);color:var(--copy);text-decoration:none}
+.policy-tile:hover{border-color:var(--gold);background:rgba(201,169,106,.07)}
+.policy-tile svg{width:30px;height:30px;flex:0 0 auto;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.policy-tile small{display:block;color:var(--gold);font-size:9px;letter-spacing:.08em;font-weight:800}
+.policy-tile b{display:block;font-size:11px;line-height:1.35;color:inherit}
+.svg-library{position:absolute;width:0;height:0;overflow:hidden}
+.master-graphic{padding:14px;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:rgba(4,15,27,.42)}
+.master-graphic svg{display:block;width:100%;height:auto}
+.master-graphic figcaption{font-size:10px;color:var(--muted);margin-top:8px}
+.chapter-extra{margin-top:20px;padding-top:8px;border-top:1px solid rgba(201,169,106,.22)}
+.chapter-extra h3{margin-top:20px}
+.chapter-extra .callout{margin:12px 0}
+.chapter-extra .table-wrap{margin:12px 0}
+.chapter-extra td,.chapter-extra th{font-size:11px}
+.chapter-extra ul{padding-left:22px}
+@media(max-width:760px){.policy-cluster-grid{grid-template-columns:1fr}.policy-tile{min-height:60px}.reader-toolbar{padding-inline:16px}}
+body[data-theme=light] .policy-cluster,body[data-theme=light] .master-graphic{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .policy-tile{background:#f8fafc;border-color:#d8e0e9;color:#344b63}
+body[data-theme=light] .policy-tile svg{stroke:#795a22}
+body[data-theme=light] .reader-btn{background:#fff;color:#795a22;border-color:#cbd5e1}
+body[data-theme=light] .policy-cluster h3{color:#795a22}
+
 </style>
 </head>
 <body>
@@ -131,6 +162,7 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <div class="status"><strong>STATUS DOKUMEN: DRAFT — BELUM DISAHKAN.</strong><br>Halaman ini merupakan edisi baca publik untuk peninjauan dan pemahaman kerangka. Dokumen belum menjadi kebijakan resmi sebelum kajian Legal, persetujuan organ perusahaan yang berwenang, penetapan tanggal efektif, dan penerbitan versi terkendali. Kewenangan aktual tetap mengikuti hukum, Anggaran Dasar, keputusan RUPS, keputusan Direksi/Dewan Komisaris, Delegation of Authority (DoA), kontrak, dan regulasi yang berlaku. Rincian internal terbatas tidak dipublikasikan pada situs ini.</div>
 </div></section>
 <div class="quickbar"><input class="search" id="chapterSearch" type="search" placeholder="Cari bab, topik, istilah atau kata kunci…" aria-label="Cari isi kebijakan"><div class="hint" id="searchCount" aria-live="polite">12 bab tersedia · pilih judul bab untuk membaca</div></div>
+<div class="reader-toolbar"><button class="reader-btn" id="expandAllChapters" type="button">BUKA SEMUA BAB</button><button class="reader-btn" id="collapseAllChapters" type="button">TUTUP SEMUA BAB</button><span class="small-note">Semua materi dibaca langsung di halaman website.</span></div>
 <div class="shell">
 <aside class="toc" aria-label="Daftar isi">
 <strong>DAFTAR ISI · 12 BAB</strong>
@@ -146,7 +178,9 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <a href="#chapter-10">BAB X · Global & Systemic Risk</a>
 <a href="#chapter-11">BAB XI · Crisis & Continuity</a>
 <a href="#chapter-12">BAB XII · Digital Command & Data</a>
+<a href="#chapter-map">Peta 12 Bab</a>
 <a href="#architecture-map">Peta Arsitektur</a>
+<a href="#governance-cycle-map">Peta Siklus Akuntabilitas</a>
 <a href="#risk-matrix">Matriks Risiko</a>
 <a href="#kpi-framework">KPI & Akuntabilitas</a>
 <a href="#roadmap-90">Roadmap 90 Hari</a>
@@ -164,6 +198,68 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <div class="mini-card"><strong>Satu Komando</strong><p>Keputusan tetap dibuat oleh organ atau pejabat yang berwenang; koordinasi tidak menggantikan akuntabilitas hukum.</p></div>
 <div class="mini-card"><strong>Evidence Before Status</strong><p>Status pekerjaan, pembayaran, kelulusan gate, dan penutupan temuan harus didukung bukti yang dapat diuji.</p></div>
 </div>
+</section>
+
+
+<section class="panel policy-map" id="chapter-map" data-master-edition="rev-1.1">
+<div class="kicker">Policy Architecture Map</div>
+<h2>Peta 12 Pilar Kebijakan</h2>
+<p class="lead">Dua belas bab dikelompokkan ke dalam empat klaster agar pembaca dapat melihat hubungan antara mandat korporasi, pengelolaan modal, pengendalian, dan ketahanan usaha. Pilih salah satu pilar untuk membuka bab terkait.</p>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ico-gov" viewBox="0 0 32 32"><path d="M4 11h24M7 11l2-6h14l2 6M7 27h18M9 14v10m7-10v10m7-10v10M5 24h22"/></symbol>
+<symbol id="ico-org" viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="7" rx="1"/><rect x="2" y="22" width="9" height="7" rx="1"/><rect x="21" y="22" width="9" height="7" rx="1"/><path d="M16 10v6M6.5 22v-6H25v6"/></symbol>
+<symbol id="ico-risk" viewBox="0 0 32 32"><path d="M16 3 28 9v7c0 7-5 11-12 13C9 27 4 23 4 16V9z"/><path d="m10 17 4 4 8-9"/></symbol>
+<symbol id="ico-fin" viewBox="0 0 32 32"><path d="M4 27h24M7 23V14h5v9m4 0V7h5v16m4 0v-5h4v5"/></symbol>
+<symbol id="ico-capital" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 1v6m15 9h-6M16 31v-6M1 16h6"/></symbol>
+<symbol id="ico-project" viewBox="0 0 32 32"><rect x="3" y="5" width="8" height="7" rx="1"/><rect x="12" y="20" width="8" height="7" rx="1"/><rect x="22" y="5" width="8" height="7" rx="1"/><path d="M11 8h11M16 12v8"/></symbol>
+<symbol id="ico-legal" viewBox="0 0 32 32"><path d="m8 7 6-4 7 7-4 6zM18 14l7 7M5 27h22M11 21l-4 6m14-6 4 6"/></symbol>
+<symbol id="ico-audit" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M8 13l4 4 7-8"/></symbol>
+<symbol id="ico-proc" viewBox="0 0 32 32"><path d="M4 10h24l-2 18H6zM3 5h26v5H3zM12 15h8"/></symbol>
+<symbol id="ico-global" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c5 5 5 21 0 26M16 3c-5 5-5 21 0 26M6 8h20M6 24h20"/></symbol>
+<symbol id="ico-continuity" viewBox="0 0 32 32"><path d="M16 3 28 9v7c0 7-5 11-12 13C9 27 4 23 4 16V9z"/><path d="M16 9v8l5 3"/></symbol>
+<symbol id="ico-digital" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M11 27h10m-5-5v5M9 12h14M9 16h8"/><circle cx="23" cy="16" r="2"/></symbol>
+</svg>
+<div class="policy-cluster"><h3>01 · Arah, Mandat & Pengelolaan Risiko</h3><div class="policy-cluster-grid">
+<a class="policy-tile" href="#chapter-1" data-open-chapter="chapter-1"><svg><use href="#ico-gov"></use></svg><span><small>BAB I</small><b>Corporate Governance & Founder Authority</b></span></a>
+<a class="policy-tile" href="#chapter-2" data-open-chapter="chapter-2"><svg><use href="#ico-org"></use></svg><span><small>BAB II</small><b>Group Organization & Delegation of Authority</b></span></a>
+<a class="policy-tile" href="#chapter-3" data-open-chapter="chapter-3"><svg><use href="#ico-risk"></use></svg><span><small>BAB III</small><b>Enterprise Risk Management</b></span></a>
+</div></div>
+<div class="policy-cluster"><h3>02 · Keuangan, Investasi & Pelaksanaan</h3><div class="policy-cluster-grid">
+<a class="policy-tile" href="#chapter-4" data-open-chapter="chapter-4"><svg><use href="#ico-fin"></use></svg><span><small>BAB IV</small><b>Financial Governance & Treasury</b></span></a>
+<a class="policy-tile" href="#chapter-5" data-open-chapter="chapter-5"><svg><use href="#ico-capital"></use></svg><span><small>BAB V</small><b>Investment & Capital Management</b></span></a>
+<a class="policy-tile" href="#chapter-6" data-open-chapter="chapter-6"><svg><use href="#ico-project"></use></svg><span><small>BAB VI</small><b>Project Management & Investment Gate</b></span></a>
+</div></div>
+<div class="policy-cluster"><h3>03 · Legal, Assurance & Supply Chain</h3><div class="policy-cluster-grid">
+<a class="policy-tile" href="#chapter-7" data-open-chapter="chapter-7"><svg><use href="#ico-legal"></use></svg><span><small>BAB VII</small><b>Legal, Tax & Regulatory Compliance</b></span></a>
+<a class="policy-tile" href="#chapter-8" data-open-chapter="chapter-8"><svg><use href="#ico-audit"></use></svg><span><small>BAB VIII</small><b>Internal Control & Independent Audit</b></span></a>
+<a class="policy-tile" href="#chapter-9" data-open-chapter="chapter-9"><svg><use href="#ico-proc"></use></svg><span><small>BAB IX</small><b>Procurement & Contract Management</b></span></a>
+</div></div>
+<div class="policy-cluster"><h3>04 · Ketahanan Ekonomi, Krisis & Digitalisasi</h3><div class="policy-cluster-grid">
+<a class="policy-tile" href="#chapter-10" data-open-chapter="chapter-10"><svg><use href="#ico-global"></use></svg><span><small>BAB X</small><b>Global Economic & Systemic Risk</b></span></a>
+<a class="policy-tile" href="#chapter-11" data-open-chapter="chapter-11"><svg><use href="#ico-continuity"></use></svg><span><small>BAB XI</small><b>Crisis Management & Business Continuity</b></span></a>
+<a class="policy-tile" href="#chapter-12" data-open-chapter="chapter-12"><svg><use href="#ico-digital"></use></svg><span><small>BAB XII</small><b>Digital Command, Data Governance & Accountability</b></span></a>
+</div></div>
+<figure class="master-graphic" id="governance-cycle-map">
+<div class="visual-title">Peta siklus akuntabilitas terintegrasi</div>
+<svg viewBox="0 0 1120 210" role="img" aria-label="Siklus dari arah dan mandat menuju keputusan, pelaksanaan, bukti, monitoring, assurance, dan perbaikan">
+<defs><marker id="cycleArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#c9a96a"/></marker></defs>
+<path d="M105 92H1000" fill="none" stroke="#c9a96a" stroke-width="3" marker-end="url(#cycleArrow)"/>
+<g fill="#142d49" stroke="#c9a96a" stroke-width="1.6">
+<rect x="18" y="48" width="150" height="86" rx="8"/><rect x="202" y="48" width="150" height="86" rx="8"/><rect x="386" y="48" width="150" height="86" rx="8"/><rect x="570" y="48" width="150" height="86" rx="8"/><rect x="754" y="48" width="150" height="86" rx="8"/><rect x="938" y="48" width="164" height="86" rx="8"/>
+</g>
+<g fill="#ead7ae" text-anchor="middle" font-size="14" font-weight="700">
+<text x="93" y="82">MANDAT</text><text x="93" y="105" font-size="11">Authority & DoA</text>
+<text x="277" y="82">KEPUTUSAN</text><text x="277" y="105" font-size="11">Evidence-based</text>
+<text x="461" y="82">EKSEKUSI</text><text x="461" y="105" font-size="11">Owner & control</text>
+<text x="645" y="82">BUKTI</text><text x="645" y="105" font-size="11">Records & audit trail</text>
+<text x="829" y="82">ASSURANCE</text><text x="829" y="105" font-size="11">Review & challenge</text>
+<text x="1020" y="82">PERBAIKAN</text><text x="1020" y="105" font-size="11">Remediation</text>
+</g>
+<path d="M1020 145V176H93V145" fill="none" stroke="#087b62" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#cycleArrow)"/>
+<text x="556" y="198" fill="#9eacbd" text-anchor="middle" font-size="11">Hasil assurance dan pembelajaran mengembalikan organisasi ke tahap penetapan arah dan penguatan kontrol</text>
+</svg>
+<figcaption>Diagram konseptual untuk menjelaskan alur pertanggungjawaban; bukan pengganti struktur organ, kebijakan kewenangan, atau keputusan formal.</figcaption>
+</figure>
 </section>
 
 <figure class="visual" id="architecture-map">
@@ -211,6 +307,19 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <h3>1.4 Founder authority dan keberlanjutan kelembagaan</h3>
 <p>Peran pendiri dapat menjadi sumber visi, nilai, dan arah strategis sesuai ketentuan korporasi. Peran tersebut tidak dengan sendirinya menggantikan kewenangan organ perusahaan. Seluruh penugasan, persetujuan, dan keputusan material harus tetap mengikuti dasar hukum, struktur organ, dan DoA yang berlaku.</p>
 <div class="callout">Prinsip pengaman: pengaruh strategis, jabatan, kepemilikan, dan kewenangan eksekusi adalah konsep yang berbeda dan harus dibedakan secara tertulis.</div>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>1.5 Peran organ dan forum pengambilan keputusan</h3>
+<p>RUPS menjalankan kewenangan pemegang saham sesuai hukum dan Anggaran Dasar. Direksi menjalankan pengurusan perseroan dalam batas kewenangannya. Dewan Komisaris menjalankan fungsi pengawasan dan pemberian nasihat sesuai mandat. Komite atau forum internal hanya menjalankan fungsi yang didelegasikan secara sah dan tidak mengambil alih kewenangan organ perusahaan.</p>
+<p>Setiap keputusan material harus menunjukkan agenda, dasar kewenangan, bahan yang dipertimbangkan, konflik kepentingan yang diungkapkan, hasil keputusan, penanggung jawab, tenggat, dan bukti pelaksanaan. Pendapat berbeda atau abstain dicatat apabila relevan menurut tata tertib dan ketentuan yang berlaku.</p>
+<h3>1.6 Reserved matters dan keputusan material</h3>
+<p>Daftar reserved matters sekurang-kurangnya mencakup perubahan strategi material, transaksi aset utama, pendanaan dan jaminan material, investasi atau divestasi, transaksi pihak berelasi, perubahan struktur modal, litigasi signifikan, penunjukan pejabat kunci, dan perubahan kebijakan inti. Kategori akhir dan ambang nilainya wajib ditetapkan melalui Anggaran Dasar, keputusan organ, dan DoA yang sah; halaman publik ini tidak menetapkan limit nominal.</p>
+<h3>1.7 Konflik kepentingan dan integritas</h3>
+<ul><li>Direksi, komisaris, pejabat, dan pekerja mengungkapkan kepentingan pribadi atau afiliasi yang relevan sebelum keputusan dibuat.</li><li>Pihak yang memiliki konflik tidak mengarahkan proses, tidak mengevaluasi penawaran, dan tidak menyetujui transaksi yang terkait, kecuali diatur secara sah dan dikendalikan dengan mitigasi yang dapat diuji.</li><li>Hadiah, jamuan, komisi, fasilitas, dan hubungan dengan pihak ketiga mengikuti kebijakan integritas dan anti-penyuapan.</li><li>Pelaporan dugaan pelanggaran harus memiliki kanal aman, kerahasiaan proporsional, perlindungan dari pembalasan, dan proses tindak lanjut yang independen.</li></ul>
+<h3>1.8 Keberlanjutan kelembagaan dan peninjauan</h3>
+<p>Nilai pendiri, sejarah perusahaan, dan arah jangka panjang dapat menjadi landasan budaya serta strategi. Namun kesinambungan perusahaan bergantung pada tata kelola yang terdokumentasi, suksesi jabatan, kompetensi pengganti, pemisahan kepentingan, dan kepatuhan pada kewenangan formal. Kebijakan ditinjau saat terjadi perubahan hukum, struktur, strategi, kejadian material, atau hasil audit yang menunjukkan perlunya perbaikan.</p>
+<div class="callout"><b>Dokumen minimum:</b> Anggaran Dasar dan perubahannya, keputusan RUPS, keputusan Direksi/Komisaris, daftar reserved matters, register konflik kepentingan, notulen keputusan, dan kalender review kebijakan.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-2">
@@ -230,6 +339,26 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 </tbody></table></div>
 <h3>2.4 Kontrol minimum</h3>
 <p>Prinsip maker-checker-approver wajib diterapkan untuk transaksi material. Pembuat transaksi tidak boleh menjadi satu-satunya pihak yang memeriksa dan mengesahkan transaksi yang sama. Delegasi harus tertulis, terbatas, dapat dicabut, dan tidak boleh di-subdelegasikan tanpa dasar persetujuan.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>2.5 Piagam fungsi dan akuntabilitas jabatan</h3>
+<p>Setiap fungsi dan unit kerja memiliki piagam yang memuat tujuan, ruang lingkup layanan, kewenangan, batas tanggung jawab, hubungan pelaporan, indikator kinerja, risiko utama, dan interface dengan fungsi lain. Struktur holding tidak menghapus kewajiban Direksi dan organ perusahaan pada masing-masing badan hukum.</p>
+<h3>2.6 Unsur minimum matriks Delegation of Authority</h3>
+<div class="table-wrap"><table><thead><tr><th>Elemen DoA</th><th>Isi yang harus ditetapkan</th><th>Bukti</th></tr></thead><tbody>
+<tr><td>Kategori keputusan</td><td>Operasional, finansial, investasi, kontrak, SDM, legal, teknologi, dan keadaan darurat.</td><td>Daftar keputusan terkendali.</td></tr>
+<tr><td>Authority holder</td><td>Organ/pejabat yang berwenang dan dasar delegasinya.</td><td>Keputusan pengangkatan atau delegasi.</td></tr>
+<tr><td>Limit & budget</td><td>Nilai, ruang lingkup, sumber anggaran, dan kondisi persetujuan.</td><td>Budget approval dan DoA terbit.</td></tr>
+<tr><td>Review & escalation</td><td>Pemeriksaan wajib, konsultasi, pengecualian, dan jalur eskalasi.</td><td>Workflow dan approval log.</td></tr>
+<tr><td>Validity</td><td>Masa berlaku, penggantian sementara, pencabutan, dan evaluasi.</td><td>Register delegasi aktif.</td></tr>
+</tbody></table></div>
+<h3>2.7 Delegasi sementara dan pengecualian</h3>
+<p>Delegasi sementara harus menyebut pemberi mandat, penerima, ruang lingkup, masa berlaku, kondisi aktivasi, pembatasan, kewajiban pelaporan, dan mekanisme pencabutan. Tidak ada kewenangan yang timbul hanya dari kebiasaan, jabatan informal, akses sistem, atau instruksi lisan yang tidak memiliki dasar hukum atau delegasi yang sah.</p>
+<h3>2.8 Pemisahan tugas dan pengendalian akses</h3>
+<p>Fungsi pembuat, pemeriksa, penyetuju, pencatat, pembayar, penerima barang/jasa, dan rekonsiliator dipisahkan secara proporsional. Bila keterbatasan jumlah personel menyebabkan pemisahan penuh tidak mungkin, harus ada kontrol kompensasi berupa review independen, limit transaksi, logging, dan pemeriksaan berkala.</p>
+<h3>2.9 Evaluasi struktur</h3>
+<p>Struktur ditinjau berdasarkan pertumbuhan kegiatan, kompleksitas risiko, perubahan entitas, ketergantungan layanan, beban pengendalian, dan efektivitas keputusan. Perubahan struktur wajib disertai analisis dampak terhadap kewenangan, anggaran, SDM, sistem, dan hubungan kontraktual.</p>
+<div class="callout"><b>Dokumen minimum:</b> organization chart yang disahkan, job description, role charter, DoA, RACI, register delegasi, daftar pejabat penandatangan, dan prosedur penggantian sementara.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-3">
@@ -261,6 +390,21 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <figcaption>Angka adalah skor ilustratif (kemungkinan × dampak), bukan hasil penilaian risiko aktual. Kriteria dan ambang eskalasi harus disahkan sebelum digunakan.</figcaption></figure>
 <h3>3.4 Register dan pelaporan</h3>
 <p>Register risiko minimum memuat identitas risiko, tujuan yang terpengaruh, kategori, penyebab, konsekuensi, inherent risk, kontrol, control effectiveness, residual risk, early-warning indicator, risk owner, rencana mitigasi, status, tanggal tinjauan, dan bukti penutupan.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>3.5 Metode penilaian dan validasi risiko</h3>
+<p>Penilaian risiko menjelaskan skala kemungkinan dan dampak, horizon waktu, asumsi, sumber informasi, kontrol yang telah berjalan, serta ketidakpastian data. Inherent risk dinilai sebelum memperhitungkan kontrol; residual risk dinilai setelah efektivitas kontrol diperiksa. Risiko tidak boleh dinilai rendah hanya karena rencana mitigasi belum terbukti berjalan.</p>
+<p>Dimensi dampak dapat mencakup keselamatan manusia, lingkungan, hukum, keuangan, operasional, reputasi, keamanan informasi, dan keberlangsungan layanan. Untuk risiko lintas entitas, penilaian harus memperhitungkan dampak gabungan dan ketergantungan antar unit.</p>
+<h3>3.6 Risk owner, control owner, dan indikator</h3>
+<ul><li><b>Risk owner</b> bertanggung jawab atas pemahaman risiko, keputusan perlakuan yang berada dalam mandat, serta eskalasi residual risk.</li><li><b>Control owner</b> merancang, menjalankan, dan menyimpan bukti kontrol.</li><li><b>Risk function</b> menjaga metodologi, konsistensi, agregasi, challenge, dan pelaporan independen dari pemilik proses.</li><li><b>KRI</b> dipilih karena memberikan sinyal perubahan eksposur dan dikaitkan dengan sumber, pemilik, frekuensi, baseline, dan tindakan respons.</li></ul>
+<h3>3.7 Perlakuan risiko dan penerimaan residual risk</h3>
+<p>Rencana perlakuan berisi tindakan, pemilik, biaya, tanggal target, dependensi, indikator keberhasilan, bukti, dan risiko residual yang diperkirakan. Penerimaan risiko hanya dapat dilakukan oleh pejabat yang memiliki kewenangan sesuai appetite dan tolerance yang disahkan. Risiko yang melampaui toleransi harus dieskalasikan; penerimaan tidak dapat mengesampingkan kewajiban hukum atau standar keselamatan.</p>
+<h3>3.8 Risiko baru dan pengujian skenario</h3>
+<p>Emerging risk dipantau melalui perubahan teknologi, kebijakan, iklim, geopolitik, perilaku pasar, model bisnis, dan rantai pasok. Stress test menggunakan beberapa skenario, termasuk kombinasi kejadian, keterlambatan tindakan, kegagalan kontrol, dan keterbatasan sumber daya. Hasilnya digunakan untuk menyiapkan respons, bukan dipresentasikan sebagai prediksi pasti.</p>
+<h3>3.9 Pelaporan dan eskalasi</h3>
+<p>Laporan risiko memisahkan risiko inherent, residual, perubahan profil, efektivitas mitigasi, insiden aktual, indikator peringatan, dan keputusan yang dibutuhkan. Eskalasi segera dilakukan untuk ancaman keselamatan jiwa, dugaan tindak pidana, pelanggaran hukum material, fraud, kebocoran data, atau kondisi yang berpotensi mengganggu layanan kritis.</p>
+<div class="callout"><b>Dokumen minimum:</b> enterprise risk register, control library, KRI register, risk treatment plan, incident log, risk acceptance record, dan laporan risiko berkala.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-4">
@@ -276,6 +420,21 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <h3>4.4 Pelaporan dan integritas angka</h3>
 <p>Pelaporan manajemen wajib membedakan actual, committed, forecast, approved budget, dan proposed pipeline. Pengakuan pendapatan, biaya, aset, utang, dan kewajiban mengikuti standar akuntansi serta peraturan perpajakan yang berlaku. Data indikatif tidak boleh dilaporkan sebagai realisasi atau dana yang telah tersedia.</p>
 <div class="callout">Tidak ada komitmen pembiayaan yang dapat disimpulkan hanya dari rencana investasi, proyeksi, valuasi, atau nilai indikatif dalam suatu masterplan.</div>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>4.5 Kontrol kas, rekening, dan akses perbankan</h3>
+<p>Rekening bank dan fasilitas pembayaran harus didaftarkan pada bank master yang terkendali. Pembukaan atau penutupan rekening, perubahan mandat penandatangan, penggunaan token, dan perubahan akses dilakukan dengan persetujuan formal serta verifikasi identitas. Hak akses dibuat berdasarkan kebutuhan kerja, dilengkapi autentikasi yang kuat, dan ditinjau berkala.</p>
+<p>Rekonsiliasi bank dilakukan oleh personel yang tidak menjadi satu-satunya pihak pembuat atau penyetuju transaksi. Pembayaran tidak boleh dilakukan hanya berdasarkan pesan informal, screenshot, atau perubahan instruksi rekening yang tidak diverifikasi melalui kanal independen.</p>
+<h3>4.6 Tutup buku dan integritas laporan</h3>
+<p>Penutupan periode meliputi cut-off transaksi, rekonsiliasi bank dan sub-ledger, konfirmasi saldo, accrual, provisi, rekonsiliasi pajak, pemeriksaan jurnal manual, dan review oleh pejabat berwenang. Koreksi setelah periode tutup harus memiliki alasan, jejak perubahan, dan otorisasi.</p>
+<h3>4.7 Pendanaan, utang, dan covenant</h3>
+<p>Setiap fasilitas pendanaan dicatat bersama pihak pemberi pinjaman, tujuan, pokok, bunga/biaya, jadwal pembayaran, jaminan, covenant, kondisi pendahuluan, kewajiban informasi, risiko refinancing, dan konsekuensi pelanggaran. Treasury memantau headroom covenant serta kalender kewajiban dan melakukan eskalasi sebelum terjadi pelanggaran.</p>
+<h3>4.8 CAPEX, OPEX, dan pengendalian perubahan</h3>
+<p>CAPEX mensyaratkan justifikasi aset, business case, kepemilikan, umur manfaat, biaya siklus hidup, dan rencana pemeliharaan. OPEX harus dapat ditelusuri kepada kontrak atau kebutuhan layanan, periode, cost center, dan budget owner. Reforecast atau realokasi anggaran tidak boleh mengubah tujuan penggunaan dana tanpa persetujuan yang sesuai.</p>
+<h3>4.9 Pencegahan fraud keuangan</h3>
+<ul><li>Gunakan maker-checker-approver untuk transaksi, vendor master, jurnal, dan rekonsiliasi.</li><li>Verifikasi perubahan data penerima melalui kontak independen yang telah terdaftar.</li><li>Pantau transaksi tidak biasa, transaksi pecah, pembayaran ganda, transaksi pihak berelasi, dan jurnal di luar pola normal.</li><li>Jaga bukti sumber, invoice, penerimaan, pajak, approval, dan jejak sistem sesuai periode retensi.</li></ul>
+<div class="callout"><b>Dokumen minimum:</b> annual budget, cash forecast, bank reconciliation, payment voucher, debt schedule, covenant tracker, closing checklist, dan variance report.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-5">
@@ -290,6 +449,19 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <ul><li>Prioritaskan investasi berdasarkan strategic fit, kelayakan, risiko, kemampuan pendanaan, dan kapasitas eksekusi.</li><li>Evaluasi struktur ekuitas, utang, project finance, JV, SPV, atau bentuk pembiayaan lain sesuai analisis hukum dan komersial.</li><li>Uji covenant, jaminan, recourse, cash waterfall, risiko refinancing, dan perlindungan downside.</li><li>Pastikan setiap proyeksi memiliki sumber, tanggal, pemilik asumsi, dan skenario.</li></ul>
 <h3>5.4 Post-investment review</h3>
 <p>Setelah investasi berjalan, perusahaan menilai deviasi terhadap kasus investasi yang disetujui, manfaat yang direalisasi, produktivitas modal, biaya total, risiko residual, serta tindakan korektif. Pelajaran harus digunakan untuk memperbaiki asumsi dan keputusan portofolio berikutnya.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>5.5 Due diligence sebelum keputusan</h3>
+<p>Due diligence harus proporsional terhadap nilai, risiko, sektor, yurisdiksi, dan struktur transaksi. Pemeriksaan dapat meliputi identitas pihak, beneficial ownership, kapasitas hukum, validitas aset, hak atas tanah atau konsesi, perizinan, kewajiban pajak, litigasi, kontrak material, kualitas pendapatan, utang, lingkungan, HAM, ketenagakerjaan, keselamatan, keamanan informasi, serta reputasi.</p>
+<p>Temuan due diligence diklasifikasikan menjadi kondisi yang harus dipenuhi sebelum persetujuan, kondisi pendahuluan sebelum pencairan, kewajiban pasca-penutupan, atau risiko yang tidak dapat diterima. Sumber data, tanggal, batasan pemeriksaan, dan ketergantungan pada pernyataan pihak ketiga dicatat secara eksplisit.</p>
+<h3>5.6 Investment Committee dan keputusan</h3>
+<p>Investment Committee dapat melakukan challenge atas asumsi, kelayakan, alternatif, sensitivitas, struktur modal, kemampuan eksekusi, exit options, dan risiko residual. Komite memberikan rekomendasi sesuai mandatnya; keputusan final tetap berada pada RUPS, Direksi, atau pejabat yang memiliki kewenangan formal.</p>
+<h3>5.7 Drawdown dan pemantauan investasi</h3>
+<p>Pencairan dana dilakukan setelah pemeriksaan conditions precedent, anggaran, kontrak, jaminan, rekening penerima, dan bukti kemajuan yang relevan. Setiap pencairan dicocokkan dengan milestone, penggunaan dana, covenant, laporan proyek, dan proyeksi arus kas. Perubahan business case harus melalui change approval, bukan sekadar diperbarui pada dashboard.</p>
+<h3>5.8 Rebalancing, impairment, dan exit</h3>
+<p>Portofolio ditinjau berdasarkan kinerja aktual, perubahan pasar, risiko konsentrasi, kebutuhan modal, manfaat strategis, dan kemampuan pemulihan. Pilihan tindakan dapat meliputi melanjutkan, memperbaiki, menambah modal, mengurangi eksposur, restrukturisasi, divestasi, atau penghentian. Exit harus menilai hak pemegang saham, kewajiban kontraktual, pajak, perizinan, dampak pekerja dan masyarakat, serta perlindungan aset dan data.</p>
+<div class="callout"><b>Dokumen minimum:</b> investment proposal, due diligence report, integrated financial model, sensitivity analysis, investment decision memo, conditions precedent checklist, monitoring pack, dan post-investment review.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-6">
@@ -323,6 +495,20 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <p>Baseline jadwal, biaya, ruang lingkup, mutu, HSE, risiko, dan manfaat harus ditetapkan sebelum eksekusi. Variasi, klaim, perubahan desain, dan perpanjangan waktu dicatat melalui change-control log dengan analisis dampak dan otorisasi yang tepat.</p>
 <h3>6.3 Keputusan stop, hold, re-scope</h3>
 <p>Proyek dapat dihentikan sementara, dikaji ulang, dipersempit, atau dihentikan bila prasyarat kritis tidak terpenuhi, biaya/risiko melewati toleransi, pendanaan tidak terbukti, izin belum tersedia, atau manfaat tidak lagi memadai.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>6.4 Baseline dan pengendalian pelaksanaan</h3>
+<p>Setelah gate yang relevan disetujui, project owner menetapkan baseline ruang lingkup, jadwal, biaya, mutu, HSE, risiko, kebutuhan SDM, pengadaan, dan manfaat. Setiap baseline memiliki versi, tanggal persetujuan, sumber asumsi, dan pemilik. Progres dilaporkan terhadap baseline yang disahkan, bukan terhadap target informal yang berubah-ubah.</p>
+<h3>6.5 Change control dan klaim kontrak</h3>
+<p>Permintaan perubahan dinilai dari dampak terhadap tujuan, biaya, jadwal, spesifikasi, risiko, perizinan, keselamatan, dan manfaat. Change request memuat alasan, opsi, analisis dampak, sumber pendanaan, pihak yang terdampak, dan persetujuan sebelum perubahan dilaksanakan. Klaim kontraktor ditangani berdasarkan bukti, ketentuan kontrak, rekam korespondensi, dan evaluasi teknis-komersial.</p>
+<h3>6.6 Mutu, HSE, lingkungan, dan pemangku kepentingan</h3>
+<p>Rencana mutu harus mencakup inspection and test plan, acceptance criteria, non-conformance, corrective action, dan traceability material kritis. HSE menerapkan identifikasi bahaya, permit to work, competency check, emergency response, incident reporting, dan contractor control. Dampak lingkungan dan sosial ditangani melalui persetujuan, konsultasi bermakna, grievance mechanism, pemantauan komitmen, serta dokumentasi tindak lanjut.</p>
+<h3>6.7 Commissioning, handover, dan kesiapan operasi</h3>
+<p>Penyerahan proyek memerlukan verifikasi keselamatan, commissioning, uji fungsi, kelengkapan izin, manual, as-built drawing, spare parts, pelatihan operator, jaminan, daftar punch list, dan penerimaan formal oleh pemilik operasi. Outstanding item diberi penanggung jawab dan tanggal penyelesaian.</p>
+<h3>6.8 Closeout dan realisasi manfaat</h3>
+<p>Penutupan mencakup final account, penyelesaian klaim, penutupan kontrak, pengembalian aset sementara, pengarsipan dokumen, lessons learned, serta penilaian manfaat setelah operasi berjalan. Proyek tidak dinyatakan sukses hanya karena konstruksi selesai; manfaat dan kinerja operasional perlu diverifikasi.</p>
+<div class="callout"><b>Dokumen minimum:</b> project charter, integrated master schedule, cost report, risk register, change log, HSE report, quality dossier, handover certificate, dan benefits review.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-7">
@@ -338,6 +524,18 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <h3>7.4 Perizinan dan hubungan regulator</h3>
 <p>Setiap kegiatan harus melewati pemeriksaan legalitas badan usaha, izin berusaha, izin sektoral, persetujuan lingkungan, sertifikasi teknis, persyaratan tenaga kerja, dan kewajiban pelaporan sesuai hukum yang berlaku. Hubungan dengan regulator harus profesional, transparan, dan memiliki catatan resmi.</p>
 <div class="callout">Tidak ada kebijakan internal yang dapat membenarkan kegiatan tanpa izin, mengesampingkan hak masyarakat, atau meniadakan kewajiban hukum.</div>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>7.5 Regulatory change dan obligation management</h3>
+<p>Legal atau Compliance memantau perubahan peraturan pada yurisdiksi yang relevan dan menerjemahkannya menjadi daftar kewajiban yang dapat ditindaklanjuti. Setiap perubahan dinilai atas entitas terdampak, kegiatan, tenggat, biaya, kebutuhan izin, perubahan kontrak, pelatihan, dan risiko sanksi. Penetapan pemilik dan bukti penyelesaian dilakukan sebelum tenggat berlaku.</p>
+<h3>7.6 Integritas, anti-penyuapan, dan perlindungan data</h3>
+<p>Kontrol integritas mencakup due diligence pihak ketiga, pengungkapan konflik kepentingan, pengendalian hadiah dan jamuan, larangan pembayaran tidak sah, pemeriksaan transaksi sensitif, dan mekanisme pelaporan. Data pribadi diproses berdasarkan dasar hukum yang sesuai, tujuan yang jelas, pembatasan akses, keamanan, masa simpan, dan pemenuhan hak subjek data sesuai ketentuan yang berlaku.</p>
+<h3>7.7 Pengelolaan sengketa dan klaim</h3>
+<p>Setiap klaim, somasi, pemeriksaan, sengketa pajak, sengketa ketenagakerjaan, atau potensi litigasi dicatat dengan kronologi, nilai eksposur indikatif, tenggat, forum penyelesaian, bukti, strategi, penasihat, dan otoritas penyelesaian. Legal hold diterapkan bila terdapat kewajiban menjaga dokumen; bukti tidak boleh dihapus atau dimodifikasi.</p>
+<h3>7.8 Kontrak dan penandatanganan</h3>
+<p>Sebelum penandatanganan, verifikasi kewenangan pihak, kapasitas hukum, ruang lingkup, harga, pajak, deliverables, jaminan, asuransi, batas tanggung jawab, indemnity, force majeure, terminasi, hukum yang berlaku, penyelesaian sengketa, kerahasiaan, data, audit rights, dan mekanisme perubahan. Penandatangan harus tercantum dalam mandat yang berlaku.</p>
+<div class="callout"><b>Dokumen minimum:</b> regulatory obligation register, license register, legal review checklist, contract register, authority evidence, litigation log, tax compliance calendar, dan privacy assessment bila relevan.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-8">
@@ -356,6 +554,18 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <p>Rencana audit berbasis risiko mempertimbangkan materialitas, perubahan sistem, fraud indicators, temuan sebelumnya, ketergantungan vendor, proyek kritis, dan kewajiban hukum. Independensi auditor harus dijaga dari konflik kepentingan dan intervensi yang tidak semestinya.</p>
 <h3>8.4 Temuan dan remediation</h3>
 <p>Temuan diberi klasifikasi berdasarkan dampak dan urgensi, disertai root-cause analysis, pemilik tindakan, target penyelesaian, bukti, verifikasi efektivitas, serta eskalasi keterlambatan. Penutupan tidak boleh hanya berdasarkan pernyataan selesai tanpa pengujian bukti.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>8.5 Control self-assessment dan assurance map</h3>
+<p>Pemilik proses menilai desain dan efektivitas kontrol secara berkala melalui control self-assessment yang didukung sampling, bukti transaksi, walkthrough, dan analisis pengecualian. Fungsi risiko dan kepatuhan melakukan challenge serta memantau tren kelemahan. Internal Audit menentukan ruang lingkup assurance secara independen dan dapat menguji proses lintas entitas.</p>
+<h3>8.6 Audit planning dan pelaksanaan</h3>
+<p>Rencana audit tahunan berbasis risiko mempertimbangkan perubahan strategi, materialitas, kompleksitas sistem, insiden, hasil penilaian risiko, ketergantungan pihak ketiga, dan temuan sebelumnya. Setiap penugasan memiliki tujuan, ruang lingkup, kriteria, metodologi, sampel, batasan, dan jalur komunikasi hasil. Auditor menjaga kerahasiaan dan independensi serta mengungkapkan konflik kepentingan.</p>
+<h3>8.7 Dugaan fraud dan investigasi</h3>
+<p>Dugaan fraud ditangani melalui triase, pengamanan bukti, pembatasan akses yang sah, perlindungan pelapor, penilaian konflik, dan investigasi yang kompeten. Tindakan disipliner atau hukum harus mengikuti prosedur dan hak pihak terkait. Temuan investigasi tidak boleh disimpulkan hanya berdasarkan rumor atau informasi yang belum diverifikasi.</p>
+<h3>8.8 Temuan, remediation, dan penutupan</h3>
+<p>Setiap temuan mempunyai severity, root cause, risk exposure, action owner, corrective action, due date, interim control, dan evidence requirement. Pemilik tindakan menyampaikan bukti; fungsi assurance memverifikasi efektivitas secara independen. Temuan yang terlambat atau berulang dieskalasikan ke manajemen dan organ pengawasan sesuai tata kelola.</p>
+<div class="callout"><b>Dokumen minimum:</b> risk-based audit plan, audit charter, workpaper, issue register, root-cause analysis, remediation tracker, whistleblowing log, dan laporan assurance.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-9">
@@ -370,6 +580,18 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <p>Penilaian pihak ketiga dapat meliputi identitas dan beneficial ownership, legalitas, kapasitas teknis, kemampuan finansial, rekam jejak, sanksi, konflik kepentingan, aspek HAM, lingkungan, HSE, keamanan informasi, serta subkontraktor. Tingkat kedalaman pemeriksaan disesuaikan dengan risiko.</p>
 <h3>9.4 Contract lifecycle management</h3>
 <p>Kontrak dikelola dari drafting, review, signing authority, mobilisasi, change order, milestone, penerimaan, pembayaran, klaim, perpanjangan, terminasi, sampai closeout. Pekerjaan tambahan tidak boleh dilakukan tanpa instruksi dan dasar kontraktual yang sah, kecuali mekanisme darurat yang dibenarkan dan didokumentasikan.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>9.5 Contract owner dan kontrol siklus kontrak</h3>
+<p>Setiap kontrak memiliki contract owner yang memahami deliverables, milestone, service level, harga, pajak, jaminan, masa berlaku, perubahan, kewajiban pelaporan, dan jalur eskalasi. Kontrak aktif dicatat dalam contract register dengan tanggal penting, nilai komitmen, nilai perubahan, saldo kewajiban, dan dokumen pendukung. Perpanjangan harus dimulai sebelum masa berlaku habis dan melalui pemeriksaan kebutuhan serta kinerja.</p>
+<h3>9.6 Verifikasi penerimaan dan pembayaran</h3>
+<p>Prinsip three-way match menghubungkan purchase order atau kontrak, bukti penerimaan barang/jasa, dan invoice. Untuk pekerjaan berbasis milestone, verifikasi mencakup sertifikasi kemajuan, hasil inspeksi, persetujuan perubahan, pajak, potongan, retensi, dan jaminan. Pengecualian hanya diproses dengan alasan, bukti, serta persetujuan sesuai DoA.</p>
+<h3>9.7 Kinerja vendor dan supply chain risk</h3>
+<p>Vendor dievaluasi atas mutu, keselamatan, ketepatan waktu, biaya, kepatuhan, keamanan informasi, kondisi keuangan, kapasitas, subkontraktor, dan penanganan keluhan. Vendor kritis dipantau untuk konsentrasi, single-source dependency, lokasi, waktu pemulihan, dan ketersediaan alternatif. Rencana exit atau substitusi disiapkan untuk ketergantungan kritis.</p>
+<h3>9.8 Etika tender dan pengelolaan pengecualian</h3>
+<ul><li>Spesifikasi harus objektif dan tidak dirancang untuk mengunci kompetisi secara tidak sah.</li><li>Komunikasi tender dilakukan melalui kanal resmi dan dicatat.</li><li>Evaluator membuat deklarasi konflik kepentingan dan menjaga kerahasiaan penawaran.</li><li>Single-source, direct appointment, emergency procurement, atau perubahan metode harus memiliki justifikasi tertulis dan persetujuan.</li><li>Catatan pengadaan disimpan agar proses dapat direkonstruksi saat pemeriksaan.</li></ul>
+<div class="callout"><b>Dokumen minimum:</b> procurement plan, market sounding, tender pack, evaluation matrix, due diligence vendor, PO/contract, goods receipt/service acceptance, vendor scorecard, dan closeout record.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-10">
@@ -391,6 +613,18 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <p>Pengujian skenario dapat menggabungkan tekanan kurs, suku bunga, harga komoditas, penurunan permintaan, gangguan vendor, keterlambatan proyek, dan perubahan regulasi. Hasilnya digunakan untuk menilai ketahanan likuiditas, covenant, margin, kemampuan bayar, dan opsi mitigasi; bukan sebagai ramalan pasti.</p>
 <h3>10.4 Diversifikasi dan konsentrasi</h3>
 <p>Manajemen memantau konsentrasi pendapatan, pemasok, pelanggan, bank, mata uang, lokasi, komoditas, dan teknologi. Diversifikasi harus didukung kompetensi, modal, dan kapasitas pelaksanaan, bukan semata memperluas daftar sektor.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>10.5 Desain skenario dan stress testing</h3>
+<p>Skenario disusun dari faktor yang relevan terhadap portofolio perusahaan, termasuk penurunan permintaan, perubahan kurs dan suku bunga, kenaikan biaya input, harga komoditas, keterlambatan proyek, pengetatan kredit, gangguan pelabuhan, kegagalan vendor, sanksi, bencana, dan serangan siber. Skenario dapat bersifat historis, hipotetis, atau reverse stress test yang mencari kombinasi kondisi yang dapat mengancam kelangsungan usaha.</p>
+<h3>10.6 Early-warning indicator dan ambang tindakan</h3>
+<p>Indikator yang dipantau dapat mencakup volatilitas kurs, biaya pendanaan, konsentrasi pelanggan, lead time pemasok, keterlambatan piutang, perubahan covenant headroom, deviasi margin, keterlambatan izin, dan ketersediaan layanan kritis. Setiap indikator harus memiliki sumber, pemilik, frekuensi, baseline, ambang perhatian, ambang eskalasi, dan tindakan yang ditetapkan.</p>
+<h3>10.7 Mitigasi eksposur dan ketahanan neraca</h3>
+<p>Mitigasi dapat berupa diversifikasi yang layak, lindung nilai sesuai kebijakan, cadangan likuiditas, pengelolaan jatuh tempo, renegosiasi kontrak, pemasok alternatif, pengurangan konsentrasi, asuransi, serta penjadwalan ulang investasi. Semua opsi dinilai atas biaya, efektivitas, risiko baru, aspek hukum, dan otorisasi.</p>
+<h3>10.8 Pelaporan risiko eksternal</h3>
+<p>Laporan menghubungkan perubahan indikator dengan eksposur entitas, dampak arus kas, kebutuhan modal, proyek, covenant, dan tindakan mitigasi. Sumber data harus dicatat beserta tanggal publikasi dan tanggal kejadian agar manajemen tidak mencampur informasi terbaru dengan data yang tertinggal. Ketidakpastian dan rentang estimasi dinyatakan secara terbuka.</p>
+<div class="callout"><b>Dokumen minimum:</b> macro risk dashboard, scenario library, stress-test assumptions, concentration register, counterparty exposure report, early-warning log, dan contingency action plan.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-11">
@@ -407,6 +641,18 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <p>Business Continuity Plan mengatur cara layanan dijalankan melalui proses alternatif. Disaster Recovery Plan berfokus pada pemulihan teknologi dan data. Komunikasi krisis harus faktual, terotorisasi, menjaga privasi, dan menghindari spekulasi. Uji coba, simulasi, evaluasi, dan perbaikan dilakukan secara berkala.</p>
 <h3>11.5 Pemulihan dan pembelajaran</h3>
 <p>Setelah stabilisasi, organisasi melakukan verifikasi keselamatan, rekonsiliasi data, pemulihan operasi, validasi kontrol, dukungan kepada pekerja dan masyarakat terdampak, serta after-action review untuk mencegah pengulangan.</p>
+
+<section class="chapter-extra" data-master-edition="rev-1.1">
+<h3>11.6 Aktivasi dan eskalasi krisis</h3>
+<p>Prosedur aktivasi menetapkan siapa yang dapat mengumumkan status insiden, kriteria aktivasi tim krisis, tingkat respons, jalur komunikasi, mekanisme pencatatan keputusan, dan kondisi demobilisasi. Tindakan awal mengutamakan keselamatan manusia, bantuan medis, pengamanan lokasi, perlindungan lingkungan, pemberitahuan otoritas, dan pengendalian dampak lanjutan.</p>
+<h3>11.7 Crisis Management Team dan log keputusan</h3>
+<p>Tim krisis mengoordinasikan fakta, prioritas, sumber daya, komunikasi, dan eskalasi lintas fungsi. Setiap keputusan penting dicatat dengan waktu, sumber informasi, opsi yang dipertimbangkan, approver, penanggung jawab, dan hasil. Keputusan yang melampaui kewenangan tim diteruskan kepada organ atau pejabat yang sah.</p>
+<h3>11.8 Komunikasi krisis dan perlindungan informasi</h3>
+<p>Informasi keluar harus diverifikasi, konsisten, memiliki juru bicara, menjaga privasi, dan sesuai ketentuan regulator serta kontrak. Perusahaan membedakan fakta terkonfirmasi, informasi yang sedang diverifikasi, dan hal yang belum diketahui. Tidak boleh ada spekulasi, penyalahgunaan foto atau data pribadi, maupun janji pemulihan yang tidak dapat dipastikan.</p>
+<h3>11.9 Pengujian BCP/DRP dan pemulihan</h3>
+<p>Uji kontinuitas dilakukan melalui tabletop exercise, simulasi, failover, restore test, dan latihan komunikasi sesuai tingkat kritikalitas. Hasil uji menghasilkan gap, pemilik perbaikan, tenggat, dan bukti retest. Setelah krisis, pemulihan mencakup verifikasi integritas data, keselamatan fasilitas, kesiapan SDM, rekonsiliasi transaksi, pemulihan pemasok, dukungan pihak terdampak, serta evaluasi efektivitas respons.</p>
+<div class="callout"><b>Dokumen minimum:</b> crisis plan, contact tree, BIA, BCP, DRP, emergency response plan, crisis log, communication protocol, exercise report, dan after-action review.</div>
+</section>
 </div></details>
 
 <details class="panel chapter" id="chapter-12">
@@ -500,7 +746,7 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
 <section class="panel" id="governance-notes">
 <div class="kicker">Document Governance</div><h2>Catatan penerapan dan status dokumen</h2>
 <h3>Penggunaan dan batas penerapan</h3>
-<ul><li>Halaman ini adalah edisi baca publik yang menjelaskan struktur dan prinsip kebijakan.</li><li>Bab I–XI dikembangkan sebagai naskah penjelas berdasarkan ringkasan ruang lingkup yang tersedia; bukan salinan verbatim seluruh naskah kerja sebelumnya.</li><li>Bab XII memuat kerangka digital yang lebih rinci, termasuk 25 area pengendalian, rancangan indeks 24 SOP, KPI, dan roadmap 90 hari.</li><li>Dokumen kerja internal, register rahasia, limit persetujuan, kredensial, data pribadi, rincian rekening, data transaksi, serta informasi proyek yang dibatasi tidak disajikan pada situs publik.</li><li>Setiap entitas hanya menerapkan kebijakan setelah ruang lingkup, kewenangan, peraturan, perjanjian, dan keputusan organ perusahaan terkait diverifikasi.</li></ul>
+<ul><li>Halaman ini adalah edisi baca publik yang menjelaskan struktur dan prinsip kebijakan.</li><li>Bab I–XI pada edisi web ini telah diperluas menjadi materi penjelas dan kontrol implementasi berdasarkan ringkasan ruang lingkup yang tersedia; tetap bukan salinan verbatim seluruh naskah kerja sebelumnya dan harus direkonsiliasi dengan naskah sumber final.</li><li>Bab XII memuat kerangka digital yang lebih rinci, termasuk 25 area pengendalian, rancangan indeks 24 SOP, KPI, dan roadmap 90 hari.</li><li>Dokumen kerja internal, register rahasia, limit persetujuan, kredensial, data pribadi, rincian rekening, data transaksi, serta informasi proyek yang dibatasi tidak disajikan pada situs publik.</li><li>Setiap entitas hanya menerapkan kebijakan setelah ruang lingkup, kewenangan, peraturan, perjanjian, dan keputusan organ perusahaan terkait diverifikasi.</li></ul>
 <h3>Document control</h3>
 <div class="table-wrap"><table><thead><tr><th>Field</th><th>Nilai</th></tr></thead><tbody>
 <tr><td>Judul</td><td>Eramarindo Corporate Governance, Risk & Economic Resilience Master Policy</td></tr>
@@ -532,6 +778,18 @@ body[data-theme=light] .footer{background:#e8eef4;color:#53677d}
    count.textContent=q?(visible+" bab cocok dengan pencarian"):(cards.length+" bab tersedia · pilih judul bab untuk membaca");
  }
  search.addEventListener("input",updateSearch);
+ document.getElementById("expandAllChapters").addEventListener("click",function(){
+   cards.forEach(function(card){if(!card.hidden)card.open=true;});
+ });
+ document.getElementById("collapseAllChapters").addEventListener("click",function(){
+   cards.forEach(function(card){card.open=false;});
+ });
+ document.querySelectorAll("[data-open-chapter]").forEach(function(tile){
+   tile.addEventListener("click",function(){
+     var target=document.getElementById(tile.getAttribute("data-open-chapter"));
+     if(target)target.open=true;
+   });
+ });
  document.querySelectorAll(".toc a[href^='#chapter-']").forEach(function(link){
    link.addEventListener("click",function(){
      var target=document.querySelector(link.getAttribute("href"));
