@@ -10,6 +10,7 @@ const dashboardDir = path.join(marineDir, "oceansight-dashboard");
 const dashboardPath = path.join(dashboardDir, "index.html");
 const configPath = path.join(dashboardDir, "oceansight-config.js");
 const integrationPath = path.join(dashboardDir, "oceansight-integration.js");
+const languageSwitcherPath = path.join(root, "assets", "emap-language-switcher.js");
 
 function fail(message) { failures.push(message); }
 function read(file, label) {
@@ -49,6 +50,7 @@ const library = read(libraryPath, "Ocean Protein strategic library");
 const dashboard = read(dashboardPath, "OceanSight dashboard");
 const config = read(configPath, "OceanSight public configuration");
 const integration = read(integrationPath, "OceanSight Trinity integration script");
+const languageSwitcher = read(languageSwitcherPath, "Global 13-language switcher");
 
 const libraryStats = inspectHtml(library, "ocean-protein-industry/index.html");
 const dashboardStats = inspectHtml(dashboard, "ocean-protein-industry/oceansight-dashboard/index.html");
@@ -61,6 +63,15 @@ if (!library.includes("Candidate for feasibility screening only")) fail("Marine 
 if (!library.includes("images.unsplash.com")) fail("Ocean Protein library is missing its realistic marine imagery references.");
 
 if (!dashboard.includes('id="oceanMap"')) fail("OceanSight dashboard is missing its marine map.");
+if (!dashboard.includes('id="emap-language-control"') || !dashboard.includes('id="emap-language-switcher"')) fail("OceanSight dashboard must expose the shared language selector in its header.");
+if (!dashboard.includes('id="oceanMapFallback"') || !library.includes('id="facilityMapFallback"')) fail("Marine maps must provide a readable fallback when map tiles or the map library fail.");
+const requiredLanguages = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
+for (const language of requiredLanguages) {
+  if (!languageSwitcher.includes('"' + language + '"'')) fail("Global language switcher is missing configured language: " + language + ".");
+}
+if (!languageSwitcher.includes('var RTL_LANGUAGES = ["ar", "iw"]') || !languageSwitcher.includes("ensureLanguageDirection")) {
+  fail("Global language switcher must retain Arabic/Hebrew right-to-left direction handling.");
+}
 if (!dashboard.includes("DATA GOVERNANCE NOTICE")) fail("OceanSight dashboard must visibly identify demonstration data.");
 if (!dashboard.includes("DEMO")) fail("OceanSight dashboard must visibly identify demo status.");
 if (!dashboard.includes("./oceansight-config.js") || !dashboard.includes("./oceansight-integration.js")) {
@@ -74,6 +85,7 @@ if (/\b(api[_-]?key|client[_-]?secret|access[_-]?token)\s*[:=]\s*["'][^"']+["']/
 }
 validateScript(config, "oceansight-config.js");
 validateScript(integration, "oceansight-integration.js");
+validateScript(languageSwitcher, "emap-language-switcher.js");
 if (!integration.includes('credentials:"include"')) fail("Trinity API requests must use the authenticated session cookie.");
 if (!integration.includes("response.status===401") || !integration.includes("response.status===403")) {
   fail("Trinity integration must handle unauthenticated and forbidden API responses.");
@@ -91,6 +103,8 @@ console.log("Ocean Protein chapters: " + chapters.length);
 console.log("Ocean Protein images: " + libraryStats.images);
 console.log("OceanSight images: " + dashboardStats.images);
 console.log("OceanSight integration modules: 2");
+console.log("Configured languages: " + requiredLanguages.length + " (Arabic/Hebrew RTL checked)");
+console.log("Map fallback panels: 2");
 if (failures.length) {
   console.error("\nValidation failures:");
   for (const failure of failures) console.error(" - " + failure);
