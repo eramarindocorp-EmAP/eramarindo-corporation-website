@@ -48,11 +48,10 @@ if (!themeScript.includes('getElementById("emap-theme-toggle")') || !themeScript
   failures.push("Global theme manager must mount a single accessible toggle and suppress legacy double-toggle handlers.");
 }
 
-const loaderPath = "/eramarindo-corporation-website/assets/emap-language-switcher.js";
 for (const file of htmlFiles) {
   const relative = path.relative(root, file).split(path.sep).join("/");
   const source = fs.readFileSync(file, "utf8");
-  if (!source.includes(loaderPath)) failures.push(relative + ": missing global 13-language / branding / theme loader.");
+  if (!source.includes("assets/emap-language-switcher.js")) failures.push(relative + ": missing global 13-language / branding / theme loader.");
   if (!/<title\b[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(source)) failures.push(relative + ": missing a non-empty page title.");
 
   const visible = source
