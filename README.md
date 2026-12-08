@@ -6,6 +6,7 @@ Public corporate website and static microsites for Eramarindo Corporation.
 
 - `index.html` — Corporate homepage, business portfolio, strategic initiatives, governance, Integrated Holding entry point, Learning Center and Contact Us.
 - `integrated-holding/index.html` — Public overview of the Eramarindo Integrated Holding Framework and its nine-volume architecture.
+- `corporate-governance-master-policy/` — 12-chapter public online reading edition of the Corporate Governance, Risk & Economic Resilience Master Policy; draft status, reader-only, no document downloads.
 - `learning/financial-governance/` — Financial Governance Learning Center.
 - `learning/yesaya-61-ebook/` — Yesaya 61 digital book.
 - `papua-strategic-initiative/` — Papua Strategic Initiative public strategy profile, appendices and supporting files.
@@ -25,6 +26,8 @@ The Integrated Holding page is a public-facing overview. The detailed working Ma
 https://github.com/eramarindocorp-EmAP/eramarindo-integrated-holding-master-book
 
 Only authorized GitHub collaborators can access the private repository. Do not place confidential registers, personal data, credentials, internal financial records or restricted working papers in this public website repository.
+
+The Corporate Governance Master Policy page is a public explanatory draft. Detailed internal authority limits, restricted registers and confidential working papers remain outside this public repository.
 
 ## Local preview
 
