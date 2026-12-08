@@ -3,8 +3,8 @@
   "use strict";
 
   var ROOT = "/eramarindo-corporation-website/";
-  var LOGO = ROOT + "assets/emap-official-logo.jpg?v=20261208-permanent";
-  var STYLE = ROOT + "assets/emap-permanent-brand.css";
+  var LOGO = ROOT + "assets/emap-official-logo.jpg?v=20261208-brandfix1";
+  var STYLE = ROOT + "assets/emap-permanent-brand.css?v=20261208-brandfix1";
   var LANGUAGE_CODES = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
   var RTL_LANGUAGES = ["ar", "iw"];
   var source = (document.documentElement.getAttribute("lang") || "id").toLowerCase().split("-")[0];
