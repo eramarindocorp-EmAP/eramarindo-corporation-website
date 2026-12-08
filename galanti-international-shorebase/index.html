@@ -168,6 +168,41 @@ body[data-theme=light] .bar-row label{color:#344b65}
 @media(max-width:560px){.header-inner{padding:10px 13px}.actions{width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-bottom:1px solid #c9a96a25}.stat:nth-child(2n){border-right:0}.grid-4,.grid-3{grid-template-columns:1fr 1fr}.toc nav{grid-template-columns:1fr}.chapter{padding:19px}.bar-row{grid-template-columns:1fr 58px}.bar{grid-column:1/-1;grid-row:2}.bar-row strong{grid-column:2;grid-row:1}.hero h1{font-size:43px}.map-frame iframe{height:300px}}
 @media(max-width:380px){.grid-4,.grid-3{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* INTERACTIVE ENGINEERING PORTAL — REV.02 */
+.interactive-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;padding:13px 15px;border:1px solid var(--line);border-radius:9px;background:#10243a}
+.toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar-group>strong{font-size:10px;letter-spacing:.12em;color:var(--g2);margin-right:5px}
+.tool-btn,.scenario-buttons button,.facility-buttons button,.zone-chip-list button{border:1px solid #c9a96a66;border-radius:6px;padding:8px 11px;background:#0a1a2c;color:#d9e4ef;font-size:11px;cursor:pointer}
+.tool-btn:hover,.scenario-buttons button:hover,.facility-buttons button:hover,.zone-chip-list button:hover{border-color:var(--g);color:var(--g2)}
+.layer-toggles label{display:flex;align-items:center;gap:5px;color:#bdc9d7;font-size:10px;white-space:nowrap}.layer-toggles input{accent-color:#c9a96a}
+.plan-scroll{overflow:auto;max-height:720px;scrollbar-color:#c9a96a #10243a}#estateMasterplanSvg{width:100%;min-width:820px;transform-origin:top left;transition:width .18s ease}
+.zone-selectable{cursor:pointer;stroke-width:2.5;transition:stroke-width .15s,filter .15s}.zone-selectable:hover,.zone-selectable:focus{stroke:#fff!important;stroke-width:5!important;filter:brightness(1.2);outline:none}.zone-selectable.is-selected{stroke:#fff!important;stroke-width:6!important;filter:drop-shadow(0 0 8px rgba(231,210,166,.9))}
+.utility-layer{display:none}.utility-layer.is-visible{display:block}
+.zone-inspector{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(100px,.55fr));gap:15px;align-items:center;margin:14px 0 10px;padding:19px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(130deg,#102b42,#0a1a2d)}
+.inspector-kicker{font-size:9px;letter-spacing:.2em;font-weight:900;color:var(--g)}.zone-inspector h3,.facility-explorer h3,.scenario-explorer h3{font:500 22px Georgia,serif;color:var(--g2);margin:5px 0 7px}
+.zone-inspector p,.facility-detail p,.scenario-head p{font-size:12px;line-height:1.75;color:#bdc9d7;margin:0}
+.zone-inspector-metrics{padding-left:13px;border-left:1px solid var(--line)}.zone-inspector-metrics b{display:block;color:var(--g2);font:500 19px Georgia,serif}.zone-inspector-metrics span{display:block;color:#95a6b9;font-size:9px}
+.zone-tags,.facility-facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.zone-tags span,.facility-facts span{border:1px solid #c9a96a55;border-radius:99px;padding:4px 8px;color:#e5d8bc;font-size:9px}
+.zone-chip-list{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 22px}.zone-chip-list button.active,.facility-buttons button.active,.scenario-buttons button.active{background:#c9a96a;color:#101b2a;border-color:#c9a96a;font-weight:900}
+.facility-explorer,.scenario-explorer{margin:18px 0 22px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#10243a,#0b1b2d);padding:20px}
+.facility-explorer-head,.scenario-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.facility-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.facility-buttons button{text-align:left;min-height:39px}
+.facility-detail{margin-top:13px;padding:17px;border:1px solid #c9a96a55;border-radius:7px;background:#091a2c}.facility-detail h4{font:500 19px Georgia,serif;color:var(--g2);margin:5px 0 7px}
+.scenario-buttons{display:flex;gap:7px;flex-wrap:wrap}.scenario-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scenario-values>div{padding:15px;border:1px solid #c9a96a44;border-radius:7px;background:#0a1a2c}.scenario-values span,.scenario-values small{display:block;color:#aeb9c7;font-size:10px}
+.scenario-values b{display:block;margin:7px 0;color:var(--g2);font:500 clamp(19px,2.5vw,28px) Georgia,serif}
+.scenario-bars{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:17px 0}.scenario-bars label{display:block;color:#bdc9d7;font-size:10px;margin-bottom:6px}
+.scenario-track{height:13px;background:#1d3550;border-radius:30px;overflow:hidden}.scenario-track i{display:block;height:100%;border-radius:30px;background:linear-gradient(90deg,#087b62,#c9a96a);transition:width .25s}
+body[data-theme=light] .interactive-toolbar,body[data-theme=light] .zone-inspector,body[data-theme=light] .facility-explorer,body[data-theme=light] .scenario-explorer{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .toolbar-group label,body[data-theme=light] .zone-inspector p,body[data-theme=light] .facility-detail p,body[data-theme=light] .scenario-head p,body[data-theme=light] .scenario-bars label{color:#53657a}
+body[data-theme=light] .tool-btn,body[data-theme=light] .scenario-buttons button,body[data-theme=light] .facility-buttons button,body[data-theme=light] .zone-chip-list button{background:#f5f8fb;color:#344b65;border-color:#d8e0e9}
+body[data-theme=light] .zone-inspector h3,body[data-theme=light] .facility-explorer h3,body[data-theme=light] .scenario-explorer h3,body[data-theme=light] .facility-detail h4,body[data-theme=light] .zone-inspector-metrics b,body[data-theme=light] .scenario-values b{color:#795a22}
+body[data-theme=light] .facility-detail,body[data-theme=light] .scenario-values>div{background:#f5f8fb;border-color:#d8e0e9}
+body[data-theme=light] .zone-tags span,body[data-theme=light] .facility-facts span{color:#53657a;border-color:#d8e0e9}
+body[data-theme=light] .scenario-track{background:#e4eaf1}
+@media(max-width:900px){.zone-inspector{grid-template-columns:1fr 1fr}.zone-inspector-main{grid-column:1/-1}.facility-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.zone-inspector{grid-template-columns:1fr 1fr;padding:14px}.zone-inspector-metrics{padding-left:0;border-left:0}.facility-explorer,.scenario-explorer{padding:14px}.scenario-values,.scenario-bars{grid-template-columns:1fr}.facility-buttons{grid-template-columns:1fr 1fr}.interactive-toolbar{padding:10px}.toolbar-group>strong{width:100%}}
+
 </style>
 </head>
 <body>
@@ -191,7 +226,7 @@ body[data-theme=light] .bar-row label{color:#344b65}
   <h1>GALANTI <em>INTERNATIONAL</em><br>SHOREBASE</h1>
   <p>Integrated 200-hectare coastal industrial and energy logistics development comprising an international-standard shorebase, marine support, oil & gas services, fuel storage, petrochemical support, utilities, warehousing, fabrication, aviation response and digital operations.</p>
   <div class="meta">
-   <span>PROJECT: EMAP-GAL-SHB-001</span><span>MASTERPLAN BASIS: 200 HA</span><span>CORE SHOREBASE: 12 HA</span><span>CONCEPT DESIGN · REV.01</span>
+   <span>PROJECT: EMAP-GAL-SHB-001</span><span>MASTERPLAN BASIS: 200 HA</span><span>CORE SHOREBASE: 12 HA</span><span>CONCEPT DESIGN · REV.02</span>
   </div>
   <div class="hero-cta"><a class="btn-gold" href="#masterplan">Explore Masterplan ↓</a><a class="btn-line" href="#investment">Investment Overview →</a></div>
  </div>
@@ -229,31 +264,53 @@ body[data-theme=light] .bar-row label{color:#344b65}
 <section class="section dark chapter-section" id="masterplan">
  <div class="inner">
   <div class="section-head chapter-section"><div class="eyebrow">General Arrangement · 200 Hectares</div><h2 class="title">Integrated estate zoning masterplan.</h2><p class="lead">The land-use schedule reserves space for the shorebase, oilfield support, petrochemical development, fuel storage, logistics, workshops, utilities, aviation, accommodation, expansion and environmental protection.</p></div>
-  <div class="svg-panel">
-   <svg viewBox="0 0 1120 600" role="img" aria-label="Conceptual 200-hectare zoning plan, schematic only">
+
+  <div class="interactive-toolbar" aria-label="Masterplan interactive controls">
+   <div class="toolbar-group"><strong>MASTERPLAN VIEW</strong><button type="button" class="tool-btn" id="planZoomOut" aria-label="Zoom out">−</button><button type="button" class="tool-btn" id="planZoomIn" aria-label="Zoom in">＋</button><button type="button" class="tool-btn" id="planZoomReset">Reset view</button></div>
+   <div class="toolbar-group layer-toggles">
+    <label><input type="checkbox" data-layer-toggle="roads" checked> Roads</label><label><input type="checkbox" data-layer-toggle="power"> Power</label><label><input type="checkbox" data-layer-toggle="water"> Water</label><label><input type="checkbox" data-layer-toggle="fire"> Firewater</label><label><input type="checkbox" data-layer-toggle="fuel"> Fuel corridor</label><label><input type="checkbox" data-layer-toggle="telecom"> Fiber / telecom</label>
+   </div>
+  </div>
+  <div class="svg-panel plan-scroll" id="estatePlanViewport">
+   <svg id="estateMasterplanSvg" viewBox="0 0 1120 600" role="img" aria-label="Interactive conceptual 200-hectare zoning plan, schematic only">
     <defs><pattern id="forest" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L9 2L18 18" fill="none" stroke="#2c705f" stroke-width="1" opacity=".45"/></pattern><pattern id="water" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 8Q6 3 12 8T24 8M0 17Q6 12 12 17T24 17" fill="none" stroke="#55b6cc" stroke-width="1" opacity=".42"/></pattern></defs>
     <rect x="8" y="8" width="1104" height="584" rx="18" fill="#0c1f33" stroke="#c9a96a" stroke-width="2"/>
     <path d="M30 35H1090V420Q900 390 760 420T430 418T30 438Z" fill="#173c35" stroke="#80b9a0" stroke-width="2"/>
     <path d="M30 35H1090V420Q900 390 760 420T430 418T30 438Z" fill="url(#forest)" opacity=".45"/>
     <g font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">
-     <rect x="58" y="68" width="190" height="100" rx="8" fill="#315e4a" stroke="#a7d4b4"/><text x="153" y="107" fill="#fff">Z-K · GREEN BELT</text><text x="153" y="131" fill="#d6e8df" font-size="18">20 Ha</text>
-     <rect x="262" y="68" width="188" height="100" rx="8" fill="#4a536b" stroke="#bdc9df"/><text x="356" y="107" fill="#fff">Z-J · EXPANSION</text><text x="356" y="131" fill="#e0e6f0" font-size="18">20 Ha</text>
-     <rect x="464" y="68" width="270" height="100" rx="8" fill="#6d5344" stroke="#ddbd9e"/><text x="599" y="107" fill="#fff">Z-C · PETROCHEMICAL</text><text x="599" y="131" fill="#f4dfce" font-size="18">35 Ha</text>
-     <rect x="748" y="68" width="165" height="100" rx="8" fill="#315b79" stroke="#9bc7e6"/><text x="830" y="107" fill="#fff">Z-B · OILFIELD</text><text x="830" y="131" fill="#d7eaf7" font-size="18">30 Ha</text>
-     <rect x="927" y="68" width="145" height="100" rx="8" fill="#315b79" stroke="#9bc7e6"/><text x="999" y="107" fill="#fff">Z-E · LOGISTICS</text><text x="999" y="131" fill="#d7eaf7" font-size="18">20 Ha</text>
-     <rect x="58" y="182" width="240" height="106" rx="8" fill="#7e532b" stroke="#e5bd80"/><text x="178" y="223" fill="#fff">Z-D · FUEL TERMINAL</text><text x="178" y="251" fill="#fff0d9" font-size="20">20 Ha</text>
-     <rect x="312" y="182" width="180" height="106" rx="8" fill="#6b5b38" stroke="#e3d09a"/><text x="402" y="223" fill="#fff">Z-F · FABRICATION</text><text x="402" y="251" fill="#f5e9c9" font-size="20">15 Ha</text>
-     <rect x="506" y="182" width="180" height="106" rx="8" fill="#315d6a" stroke="#a9dbe4"/><text x="596" y="223" fill="#fff">Z-G · UTILITIES</text><text x="596" y="251" fill="#d9eff2" font-size="20">12 Ha</text>
-     <rect x="700" y="182" width="145" height="106" rx="8" fill="#665071" stroke="#d0b5e1"/><text x="772" y="223" fill="#fff">Z-I · ADMIN</text><text x="772" y="251" fill="#f0e2fa" font-size="20">10 Ha</text>
-     <rect x="859" y="182" width="213" height="106" rx="8" fill="#6b4b55" stroke="#dfb3bd"/><text x="965" y="223" fill="#fff">Z-H · AVIATION / ER</text><text x="965" y="251" fill="#f9e0e4" font-size="20">6 Ha</text>
-     <rect x="312" y="302" width="533" height="96" rx="8" fill="#0a624f" stroke="#b3e1d3" stroke-width="2"/><text x="578" y="340" fill="#fff" font-size="16">Z-A · CORE SHOREBASE OPERATIONS</text><text x="578" y="370" fill="#e0fff4" font-size="24">12 Ha</text>
+     <rect x="58" y="68" width="190" height="100" rx="8" fill="#315e4a" stroke="#a7d4b4" class="zone-selectable" data-zone="Z-K" role="button" tabindex="0" aria-label="Select Z-K zone"/><text x="153" y="107" fill="#fff">Z-K · GREEN BELT</text><text x="153" y="131" fill="#d6e8df" font-size="18">20 Ha</text>
+     <rect x="262" y="68" width="188" height="100" rx="8" fill="#4a536b" stroke="#bdc9df" class="zone-selectable" data-zone="Z-J" role="button" tabindex="0" aria-label="Select Z-J zone"/><text x="356" y="107" fill="#fff">Z-J · EXPANSION</text><text x="356" y="131" fill="#e0e6f0" font-size="18">20 Ha</text>
+     <rect x="464" y="68" width="270" height="100" rx="8" fill="#6d5344" stroke="#ddbd9e" class="zone-selectable" data-zone="Z-C" role="button" tabindex="0" aria-label="Select Z-C zone"/><text x="599" y="107" fill="#fff">Z-C · PETROCHEMICAL</text><text x="599" y="131" fill="#f4dfce" font-size="18">35 Ha</text>
+     <rect x="748" y="68" width="165" height="100" rx="8" fill="#315b79" stroke="#9bc7e6" class="zone-selectable" data-zone="Z-B" role="button" tabindex="0" aria-label="Select Z-B zone"/><text x="830" y="107" fill="#fff">Z-B · OILFIELD</text><text x="830" y="131" fill="#d7eaf7" font-size="18">30 Ha</text>
+     <rect x="927" y="68" width="145" height="100" rx="8" fill="#315b79" stroke="#9bc7e6" class="zone-selectable" data-zone="Z-E" role="button" tabindex="0" aria-label="Select Z-E zone"/><text x="999" y="107" fill="#fff">Z-E · LOGISTICS</text><text x="999" y="131" fill="#d7eaf7" font-size="18">20 Ha</text>
+     <rect x="58" y="182" width="240" height="106" rx="8" fill="#7e532b" stroke="#e5bd80" class="zone-selectable" data-zone="Z-D" role="button" tabindex="0" aria-label="Select Z-D zone"/><text x="178" y="223" fill="#fff">Z-D · FUEL TERMINAL</text><text x="178" y="251" fill="#fff0d9" font-size="20">20 Ha</text>
+     <rect x="312" y="182" width="180" height="106" rx="8" fill="#6b5b38" stroke="#e3d09a" class="zone-selectable" data-zone="Z-F" role="button" tabindex="0" aria-label="Select Z-F zone"/><text x="402" y="223" fill="#fff">Z-F · FABRICATION</text><text x="402" y="251" fill="#f5e9c9" font-size="20">15 Ha</text>
+     <rect x="506" y="182" width="180" height="106" rx="8" fill="#315d6a" stroke="#a9dbe4" class="zone-selectable" data-zone="Z-G" role="button" tabindex="0" aria-label="Select Z-G zone"/><text x="596" y="223" fill="#fff">Z-G · UTILITIES</text><text x="596" y="251" fill="#d9eff2" font-size="20">12 Ha</text>
+     <rect x="700" y="182" width="145" height="106" rx="8" fill="#665071" stroke="#d0b5e1" class="zone-selectable" data-zone="Z-I" role="button" tabindex="0" aria-label="Select Z-I zone"/><text x="772" y="223" fill="#fff">Z-I · ADMIN</text><text x="772" y="251" fill="#f0e2fa" font-size="20">10 Ha</text>
+     <rect x="859" y="182" width="213" height="106" rx="8" fill="#6b4b55" stroke="#dfb3bd" class="zone-selectable" data-zone="Z-H" role="button" tabindex="0" aria-label="Select Z-H zone"/><text x="965" y="223" fill="#fff">Z-H · AVIATION / ER</text><text x="965" y="251" fill="#f9e0e4" font-size="20">6 Ha</text>
+     <rect x="312" y="302" width="533" height="96" rx="8" fill="#0a624f" stroke="#b3e1d3" stroke-width="2" class="zone-selectable" data-zone="Z-A" role="button" tabindex="0" aria-label="Select Z-A zone"/><text x="578" y="340" fill="#fff" font-size="16">Z-A · CORE SHOREBASE OPERATIONS</text><text x="578" y="370" fill="#e0fff4" font-size="24">12 Ha</text>
     </g>
     <path d="M25 441Q250 414 450 440T870 438T1095 424V565H25Z" fill="#0c3853" stroke="#4aa7c4" stroke-width="2"/>
     <path d="M25 441Q250 414 450 440T870 438T1095 424V565H25Z" fill="url(#water)"/>
     <g stroke="#d6dce3" stroke-width="5" fill="#b5c6d5"><path d="M545 398L545 520L584 520L584 398Z"/><path d="M590 398L590 490L626 490L626 398Z"/></g>
     <g fill="#e8eff5" font-family="Arial" font-size="12" font-weight="700"><text x="560" y="538" text-anchor="middle">JETTY / BERTH CONCEPT</text><text x="560" y="554" text-anchor="middle" font-size="10">OFFSHORE WATER AREA · NOT LAND AREA</text></g>
     <g font-family="Arial" font-size="11" fill="#edf6fa"><text x="42" y="580">LANDSIDE ESTATE · SCHEMATIC ONLY · NOT TO SCALE</text><text x="1070" y="580" text-anchor="end">SEA / MARINE DOMAIN</text></g>
+
+    <g id="layer-roads" class="utility-layer is-visible" data-layer="roads" pointer-events="none" fill="none" stroke="#f0c56b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".88"><path d="M42 174H1080M42 294H1080M150 174V410M400 174V410M590 174V410M825 174V410M1045 174V410" stroke-dasharray="18 9"/></g>
+    <g id="layer-power" class="utility-layer" data-layer="power" pointer-events="none" fill="none" stroke="#f2e86d" stroke-width="4" stroke-dasharray="9 7"><path d="M596 240L596 185L830 185L1000 185M596 240L596 395L780 395M596 240L178 240"/></g>
+    <g id="layer-water" class="utility-layer" data-layer="water" pointer-events="none" fill="none" stroke="#61c9ed" stroke-width="4" stroke-dasharray="7 6"><path d="M770 335L770 400L590 400L590 430M770 335L960 335M590 400L350 400"/></g>
+    <g id="layer-fire" class="utility-layer" data-layer="fire" pointer-events="none" fill="none" stroke="#ff805d" stroke-width="4" stroke-dasharray="5 6"><path d="M150 350L150 280L430 280L430 160L950 160L950 280L950 350L150 350Z"/></g>
+    <g id="layer-fuel" class="utility-layer" data-layer="fuel" pointer-events="none" fill="none" stroke="#ffb04c" stroke-width="5" stroke-dasharray="12 6"><path d="M178 288L178 320L540 320L540 420L705 420"/></g>
+    <g id="layer-telecom" class="utility-layer" data-layer="telecom" pointer-events="none" fill="none" stroke="#c9a6ef" stroke-width="3" stroke-dasharray="3 7"><path d="M155 115L356 115L599 115L830 115L999 115M599 115L599 350L760 350"/></g>
    </svg>
+  </div>
+
+  <div class="zone-inspector" id="zoneInspector" aria-live="polite">
+   <div class="zone-inspector-main"><span class="inspector-kicker">SELECTED ZONE</span><h3 id="zoneTitle">Z-A · Core Shorebase Operations</h3><p id="zoneDescription">Pilih salah satu zona pada masterplan untuk melihat fungsi, luas, prioritas dan catatan engineering.</p><div class="zone-tags" id="zoneTags"><span>Marine logistics</span><span>Yard & warehouse</span></div></div>
+   <div class="zone-inspector-metrics"><div><b id="zoneArea">12 Ha</b><span>Planning allocation</span></div></div><div class="zone-inspector-metrics"><div><b id="zonePriority">Phase 1</b><span>Development priority</span></div></div><div class="zone-inspector-metrics"><div><b id="zoneStatus">Concept</b><span>Design maturity</span></div></div>
+  </div>
+  <div class="zone-chip-list" aria-label="Select masterplan zone">
+   <button type="button" data-zone-chip="Z-A">Z-A · Core Shorebase</button><button type="button" data-zone-chip="Z-B">Z-B · Oil & Gas</button><button type="button" data-zone-chip="Z-C">Z-C · Petrochemical</button><button type="button" data-zone-chip="Z-D">Z-D · Fuel Terminal</button><button type="button" data-zone-chip="Z-E">Z-E · Warehouse</button><button type="button" data-zone-chip="Z-F">Z-F · Fabrication</button><button type="button" data-zone-chip="Z-G">Z-G · Utilities</button><button type="button" data-zone-chip="Z-H">Z-H · Aviation</button><button type="button" data-zone-chip="Z-I">Z-I · Admin</button><button type="button" data-zone-chip="Z-J">Z-J · Expansion</button><button type="button" data-zone-chip="Z-K">Z-K · Green Belt</button>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Zone</th><th>Development function</th><th class="num">Area</th><th>Primary character</th></tr></thead><tbody>
    <tr><td>Z-A</td><td>Core Shorebase & Marine Logistics</td><td class="num">12 Ha</td><td>Operational core</td></tr>
@@ -314,6 +371,14 @@ body[data-theme=light] .bar-row label{color:#344b65}
     <g stroke="#dce7ed" stroke-width="5" fill="#aebfcd"><path d="M500 432V516H535V432Z"/><path d="M550 432V516H585V432Z"/><path d="M600 432V516H635V432Z"/></g>
     <g fill="#eaf5fb" font-family="Arial" font-size="12" font-weight="700"><text x="560" y="507" text-anchor="middle">MARINE JETTY · 4 BERTH CONCEPT</text></g>
    </svg>
+  </div>
+
+  <div class="facility-explorer">
+   <div class="facility-explorer-head"><div><div class="eyebrow">Core Facility Explorer</div><h3>Select a facility to inspect its planning basis</h3></div><span class="small">12 Ha · conceptual layout</span></div>
+   <div class="facility-buttons">
+    <button type="button" data-facility="marine">01 · Marine & Jetty</button><button type="button" data-facility="yard">02 · Open Yard</button><button type="button" data-facility="warehouse">03 · Warehouse</button><button type="button" data-facility="container">04 · Container Yard</button><button type="button" data-facility="fabrication">05 · Fabrication</button><button type="button" data-facility="inspection">06 · Inspection</button><button type="button" data-facility="dormitory">07 · Dormitory</button><button type="button" data-facility="office">08 · Offices</button><button type="button" data-facility="hazmat">09 · Hazardous Goods</button><button type="button" data-facility="power">10 · Power & BESS</button><button type="button" data-facility="water">11 · RO & Water</button><button type="button" data-facility="emergency">12 · Clinic & Fire</button><button type="button" data-facility="cargo">13 · Cargo Handling</button>
+   </div>
+   <div class="facility-detail" id="facilityDetail" aria-live="polite"><span class="inspector-kicker">FACILITY DETAIL</span><h4>01 · Marine & Jetty</h4><p>Marine access, supply-vessel berthing, transfer lines and cargo interface.</p><div class="facility-facts"><span>250 m × 50 m target footprint</span><span>4 berth positions target</span></div></div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Facility</th><th class="num">Indicative area</th><th>Engineering notes</th></tr></thead><tbody>
    <tr><td>Open Yard & Heavy Cargo Laydown</td><td class="num">20.000 m²</td><td>Target 90% compaction; target 15 t/m² subject to load definition and pavement design.</td></tr>
@@ -539,6 +604,13 @@ body[data-theme=light] .bar-row label{color:#344b65}
   <div class="kpi"><b>USD 52,73 M</b><span>Base annual OPEX</span></div>
   <div class="kpi"><b>Rp0,97 T</b><span>Indicative annual OPEX equivalent</span></div>
  </div>
+
+ <div class="scenario-explorer" id="scenarioExplorer">
+  <div class="scenario-head"><div><div class="eyebrow">Interactive Cost Scenario</div><h3>Compare investment and operating cases</h3><p>Pilih Low, Base atau High untuk melihat perbandingan indikatif.</p></div><div class="scenario-buttons" role="group" aria-label="CAPEX and OPEX scenario"><button type="button" data-scenario="low">Low</button><button type="button" data-scenario="base" class="active">Base</button><button type="button" data-scenario="high">High</button></div></div>
+  <div class="scenario-values"><div><span>CAPEX incl. contingency</span><b id="scenarioCapex">USD 790,0 M</b><small id="scenarioCapexIdr">± Rp14,53 triliun</small></div><div><span>Annual OPEX</span><b id="scenarioOpex">USD 52,73 M</b><small id="scenarioOpexIdr">± Rp0,97 triliun / year</small></div><div><span>Estimate basis</span><b id="scenarioBasis">Base case</b><small>Screening estimate · not EPC quotation</small></div></div>
+  <div class="scenario-bars"><div><label>CAPEX relative to high case</label><div class="scenario-track"><i id="scenarioCapexBar" style="width:68.2%"></i></div></div><div><label>OPEX relative to high case</label><div class="scenario-track"><i id="scenarioOpexBar" style="width:65.3%"></i></div></div></div>
+  <p class="small">IDR equivalent uses the planning assumption Rp18.390/USD. Screening values are not tender prices or approved budgets.</p>
+ </div>
  <h3>CAPEX package breakdown</h3>
  <div class="bar-list">
   <div class="bar-row"><label>Studies / FEED / permits</label><div class="bar"><i style="width:13.3%"></i></div><strong>$22 M</strong></div>
@@ -642,7 +714,7 @@ body[data-theme=light] .bar-row label{color:#344b65}
 
 <footer class="site-footer">
  <div class="footer-brand"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo logo"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></div>
- <div>GALANTI INTERNATIONAL SHOREBASE · CONCEPTUAL MASTERPLAN · REV.01</div>
+ <div>GALANTI INTERNATIONAL SHOREBASE · INTERACTIVE ENGINEERING PORTAL · REV.02</div>
  <div>© ERAMARINDO CORPORATION · ONLINE READING EDITION</div>
 </footer>
 
@@ -675,6 +747,93 @@ body[data-theme=light] .bar-row label{color:#344b65}
       if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+ 'use strict';
+ var zoneData={
+  'Z-A':{name:'Core Shorebase Operations',area:'12 Ha',phase:'Phase 1',status:'Concept',description:'Operational nucleus for marine logistics, cargo handling, warehouse, container operations, fabrication, workforce support, utilities and emergency services.',tags:['Marine logistics','Yard & warehouse','Personnel','HSE & utilities']},
+  'Z-B':{name:'Oil & Gas Industrial Support',area:'30 Ha',phase:'Phase 2',status:'Reserved',description:'Industrial support plots for oilfield service companies, equipment staging, inspection, tubular services, maintenance and project support.',tags:['Oilfield services','Equipment staging','Inspection','Service companies']},
+  'Z-C':{name:'Petrochemical & Energy Industry Reserve',area:'35 Ha',phase:'Phase 4–5',status:'Future reserve',description:'Reserved industrial land for future petrochemical and energy facilities. Process plants are excluded from current CAPEX until a market and process feasibility case is approved.',tags:['Process industry reserve','Utilities interface','Process safety','Future investment']},
+  'Z-D':{name:'Fuel Storage Terminal',area:'20 Ha',phase:'Phase 3–4',status:'Study required',description:'Dedicated fuel terminal planning area with 150,000 KL aggregate storage target. Tank spacing, bunds, firewater, product segregation and offsite risk require QRA and detailed engineering.',tags:['150,000 KL target','API 650 / 653','Fire & foam','QRA required']},
+  'Z-E':{name:'Warehouse & Distribution',area:'20 Ha',phase:'Phase 2',status:'Reserved',description:'Regional distribution and warehousing plots for general cargo, oilfield equipment, spare parts, inventory control, reefer support and bonded-logistics consideration.',tags:['Warehouse','Distribution','PLB subject to approval','Inventory']},
+  'Z-F':{name:'Fabrication & Heavy Equipment',area:'15 Ha',phase:'Phase 2',status:'Reserved',description:'Fabrication, mechanical workshop, heavy equipment staging, crane operations, inspection, repair and equipment rental services.',tags:['Fabrication','5–10 t gantry target','Heavy equipment','Inspection']},
+  'Z-G':{name:'Power, Water & Utilities',area:'12 Ha',phase:'Phase 1–3',status:'Concept',description:'Utility backbone including generation, solar PV, BESS, MV/LV distribution, raw-water intake interface, RO, storage, wastewater and utility monitoring.',tags:['500 kWp PV initial','100 kWh BESS initial','Water & RO','EMS / SCADA']},
+  'Z-H':{name:'Aviation & Emergency Response',area:'6 Ha',phase:'Phase 2',status:'Study required',description:'Emergency response and aviation support reserve for helipad, medevac coordination, fire/rescue and emergency logistics, subject to aviation and obstacle studies.',tags:['Helipad feasibility','Medevac','Fire & rescue','ICAO / authority review']},
+  'Z-I':{name:'Administration & Accommodation',area:'10 Ha',phase:'Phase 1–2',status:'Concept',description:'Modular dormitory, operations offices, customer suites, dining and welfare facilities. Confirm whether 700–1,000 represents roster headcount or simultaneous residents.',tags:['700–1,000 roster target','Modular facilities','Customer offices','Welfare']},
+  'Z-J':{name:'Future Industrial Expansion',area:'20 Ha',phase:'Phase 5',status:'Future reserve',description:'Expansion land for future customers, industrial service plots, additional warehousing and other approved estate development.',tags:['Expansion reserve','Customer plots','Future utilities','Phased development']},
+  'Z-K':{name:'Green Belt, Drainage & Environmental Buffer',area:'20 Ha',phase:'All phases',status:'Safeguard',description:'Environmental and spatial buffer for drainage, stormwater pathways, landscape protection, biodiversity and coastal/industrial separation as confirmed by studies.',tags:['Environmental buffer','Stormwater','Coastal safeguard','Monitoring']}
+ };
+ var zoneTitle=document.getElementById('zoneTitle'),zoneDesc=document.getElementById('zoneDescription'),zoneArea=document.getElementById('zoneArea'),zonePriority=document.getElementById('zonePriority'),zoneStatus=document.getElementById('zoneStatus'),zoneTags=document.getElementById('zoneTags');
+ function selectZone(code){
+  var d=zoneData[code];if(!d)return;
+  zoneTitle.textContent=code+' · '+d.name;zoneDesc.textContent=d.description;zoneArea.textContent=d.area;zonePriority.textContent=d.phase;zoneStatus.textContent=d.status;
+  zoneTags.innerHTML='';d.tags.forEach(function(t){var s=document.createElement('span');s.textContent=t;zoneTags.appendChild(s);});
+  document.querySelectorAll('[data-zone]').forEach(function(el){el.classList.toggle('is-selected',el.getAttribute('data-zone')===code);});
+  document.querySelectorAll('[data-zone-chip]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-zone-chip')===code);});
+ }
+ document.querySelectorAll('[data-zone]').forEach(function(el){
+  el.addEventListener('click',function(){selectZone(el.getAttribute('data-zone'));});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectZone(el.getAttribute('data-zone'));}});
+ });
+ document.querySelectorAll('[data-zone-chip]').forEach(function(el){el.addEventListener('click',function(){selectZone(el.getAttribute('data-zone-chip'));});});
+ selectZone('Z-A');
+
+ document.querySelectorAll('[data-layer-toggle]').forEach(function(input){
+  function apply(){var layer=document.getElementById('layer-'+input.getAttribute('data-layer-toggle'));if(layer)layer.classList.toggle('is-visible',input.checked);}
+  input.addEventListener('change',apply);apply();
+ });
+
+ var planSvg=document.getElementById('estateMasterplanSvg'),zoom=1;
+ function applyZoom(){if(planSvg)planSvg.style.width=(zoom*100)+'%';}
+ var zin=document.getElementById('planZoomIn'),zout=document.getElementById('planZoomOut'),zreset=document.getElementById('planZoomReset');
+ if(zin)zin.addEventListener('click',function(){zoom=Math.min(2.2,zoom+.2);applyZoom();});
+ if(zout)zout.addEventListener('click',function(){zoom=Math.max(1,zoom-.2);applyZoom();});
+ if(zreset)zreset.addEventListener('click',function(){zoom=1;applyZoom();var v=document.getElementById('estatePlanViewport');if(v)v.scrollTo({left:0,top:0,behavior:'smooth'});});
+
+ var facilityData={
+  marine:{title:'01 · Marine & Jetty',desc:'Marine access, supply-vessel berthing, fuel/water/bulk transfer interfaces, cargo handling and marine-control coordination.',facts:['250 m × 50 m target footprint','4 berth positions target','6–9 m draft target subject to survey']},
+  yard:{title:'02 · Open Yard & Heavy Cargo',desc:'Compacted cargo laydown, project cargo staging, pipe storage, heavy equipment parking and crane/forklift operations.',facts:['20,000 m² allocation','90% compaction target','15 t/m² load basis to be defined']},
+  warehouse:{title:'03 · Indoor Warehouse',desc:'General and oilfield equipment storage with receiving, inspection, inventory, picking and dispatch controls.',facts:['8,000 m² allocation','WMS / RFID-ready','Segregated storage requirements']},
+  container:{title:'04 · Container & Reefer Yard',desc:'Container staging, stuffing/unstuffing and reefer power connections with safe vehicle circulation.',facts:['8,000 m² allocation','Reefer power points','Container handling workflow']},
+  fabrication:{title:'05 · Fabrication Workshop',desc:'Covered workshop and adjacent open yard for steel fabrication, welding, cutting, mechanical repair and maintenance.',facts:['900 m² covered workshop','5–10 t gantry crane target','5,000 m² fabrication/inspection planning envelope']},
+  inspection:{title:'06 · Tubular Inspection',desc:'Covered tubular inspection with racks, power, water, oil-catchment drainage and adjacent laydown.',facts:['20 m × 40 m target','15 t/m² target requires verification','12-hour callout operating concept']},
+  dormitory:{title:'07 · Modular Dormitory',desc:'Modular workforce accommodation and welfare functions. Design occupancy must be based on simultaneous headcount, not only total three-shift roster.',facts:['700–1,000 roster planning target','Gender-separated accommodation','Dining, laundry and welfare']},
+  office:{title:'08 · Operations & Customer Offices',desc:'Operations administration, customer office suites, meeting facilities, business support and secure communications.',facts:['3,000 m² allocation','Customer office capability','Internet and voice/data']},
+  hazmat:{title:'09 · Hazardous Goods Store',desc:'Segregated storage for approved hazardous goods with compatibility controls, access management, fire safety and statutory licensing.',facts:['3,000 m² allocation','Class/compatibility segregation','Radioactive/explosive stores separate']},
+  power:{title:'10 · Power & Battery Storage',desc:'Hybrid microgrid block for solar PV, BESS, inverters, generation interfaces, switchgear and energy management.',facts:['500 kWp PV initial assumption','100 kWh BESS initial assumption','100 kW PCS initial assumption']},
+  water:{title:'11 · RO & Water Treatment',desc:'Raw-water pretreatment, reverse osmosis, potable-water treatment, tankage and distribution networks separated by water quality class.',facts:['120 m³/h raw-water intake target','100 m³/day RO initial','5,000 m³ minimum ground tank target']},
+  emergency:{title:'12 · Clinic, Fire & Emergency',desc:'24-hour clinic, fire station, ambulance, firewater interface, oil-spill response equipment and incident command support.',facts:['24/7 clinic concept','200 m boom target','Tier 2 capability requires validation']},
+  cargo:{title:'13 · Cargo Handling & Bulk Plant',desc:'Cargo transfer to and from vessels, forklifts, cranes, rigging, bulk bays, loading/discharging and marine logistics interfaces.',facts:['2,400 m² bulk plant target','Certified lifting operations','Fuel/water/bulk line segregation']}
+ };
+ var facilityDetail=document.getElementById('facilityDetail');
+ function selectFacility(code){
+  var d=facilityData[code];if(!d||!facilityDetail)return;
+  facilityDetail.innerHTML='<span class="inspector-kicker">FACILITY DETAIL</span><h4></h4><p></p><div class="facility-facts"></div>';
+  facilityDetail.querySelector('h4').textContent=d.title;facilityDetail.querySelector('p').textContent=d.desc;
+  var facts=facilityDetail.querySelector('.facility-facts');d.facts.forEach(function(f){var s=document.createElement('span');s.textContent=f;facts.appendChild(s);});
+  document.querySelectorAll('[data-facility]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-facility')===code);});
+ }
+ document.querySelectorAll('[data-facility]').forEach(function(b){b.addEventListener('click',function(){selectFacility(b.getAttribute('data-facility'));});});
+ selectFacility('marine');
+
+ var scenarios={low:{capex:537.6,opex:31.55,label:'Low case'},base:{capex:790,opex:52.73,label:'Base case'},high:{capex:1158.3,opex:80.70,label:'High case'}};
+ function selectScenario(key){
+  var d=scenarios[key];if(!d)return;
+  var cap=document.getElementById('scenarioCapex'),op=document.getElementById('scenarioOpex'),ci=document.getElementById('scenarioCapexIdr'),oi=document.getElementById('scenarioOpexIdr'),basis=document.getElementById('scenarioBasis');
+  if(cap)cap.textContent='USD '+d.capex.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' M';
+  if(op)op.textContent='USD '+d.opex.toFixed(2)+' M';
+  if(ci)ci.textContent='± Rp'+(d.capex*18.39/1000).toFixed(2).replace('.',',')+' triliun';
+  if(oi)oi.textContent='± Rp'+(d.opex*18.39/1000).toFixed(2).replace('.',',')+' triliun / year';
+  if(basis)basis.textContent=d.label;
+  var cb=document.getElementById('scenarioCapexBar'),ob=document.getElementById('scenarioOpexBar');
+  if(cb)cb.style.width=(d.capex/1158.3*100)+'%';if(ob)ob.style.width=(d.opex/80.7*100)+'%';
+  document.querySelectorAll('[data-scenario]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-scenario')===key);});
+ }
+ document.querySelectorAll('[data-scenario]').forEach(function(b){b.addEventListener('click',function(){selectScenario(b.getAttribute('data-scenario'));});});
+ selectScenario('base');
 })();
 </script>
 </body>
