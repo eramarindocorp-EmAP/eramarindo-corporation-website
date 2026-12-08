@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Human Capital Master System — online reading edition covering job architecture, competency, job evaluation, remuneration governance, manpower planning, payroll controls and Trinity HRIS.">
+<title>Human Capital Master System | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--n:#071426;--n2:#10243c;--e:#087b62;--g:#c9a96a;--g2:#ead8b2;--ink:#edf2f7;--muted:#b3c0ce;--line:rgba(201,169,106,.25);--panel:#0d1d31}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--n);color:var(--ink);font:15px/1.8 Inter,Arial,sans-serif}
+a{color:var(--g2)}.wrap{width:min(1240px,calc(100% - 40px));margin:auto}
+.site-top{position:sticky;top:0;z-index:80;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--g)}
+.brand strong{display:block;font-size:11px;letter-spacing:.14em}.brand small{display:block;font-size:9px;letter-spacing:.12em;color:var(--g2)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.theme-toggle{border:1px solid var(--g);background:transparent;color:var(--g2);padding:8px 13px;border-radius:30px;font-size:10px;font-weight:800;cursor:pointer}
+.backlink{font-size:11px;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--g2)}
+.hero{padding:74px 0 62px;background:radial-gradient(ellipse at 82% 4%,rgba(8,123,98,.35),transparent 40%),linear-gradient(130deg,#071426,#10243c);border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--g);font-weight:800}
+h1{font:500 clamp(38px,6vw,68px)/1.06 Georgia,serif;letter-spacing:-.03em;color:#fff;max-width:1000px;margin:18px 0}
+.hero p{max-width:900px;color:#c5d0dc;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chip{border:1px solid rgba(201,169,106,.45);border-radius:30px;padding:5px 11px;color:var(--g2);font-size:10px}
+.status-note{margin-top:22px;border-left:3px solid var(--g);padding:12px 16px;background:rgba(255,255,255,.045);color:#c4cfda;font-size:12px;max-width:940px}
+.reader-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;padding:38px 0 80px;align-items:start}
+.sidebar{position:sticky;top:94px;max-height:calc(100vh - 115px);overflow:auto;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px}
+.sidebar h2{font:500 21px Georgia,serif;color:var(--g2);margin:0 0 12px}
+.search{width:100%;padding:11px 12px;border:1px solid #41536a;background:#071426;color:#fff;border-radius:5px;margin-bottom:14px}
+.toc{display:grid;gap:4px}.toc a{display:block;padding:7px 9px;border-radius:5px;text-decoration:none;color:#bdc8d4;font-size:11px;line-height:1.45;border-left:2px solid transparent}.toc a:hover,.toc a.active{background:rgba(201,169,106,.1);color:var(--g2);border-left-color:var(--g)}
+.reader-main{min-width:0}.intro-panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:10px;padding:24px;margin-bottom:22px}
+.intro-panel h2{font:500 27px Georgia,serif;color:var(--g2);margin:0 0 10px}.intro-panel p{color:var(--muted);margin:0}
+.chapter{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:9px;padding:24px;margin:0 0 16px;scroll-margin-top:105px}
+.chapter-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}.chapter-no{flex:0 0 42px;height:42px;border:1px solid var(--g);border-radius:50%;display:grid;place-items:center;color:var(--g2);font-size:11px;font-weight:800}
+.chapter h2{font:500 clamp(22px,3vw,30px)/1.2 Georgia,serif;color:var(--g2);margin:3px 0 0}.chapter h3{font:600 16px/1.35 Arial,sans-serif;color:#f0dfbd;margin:22px 0 8px}.chapter p,.chapter li{color:#c1ccd8;font-size:13px}.chapter ul,.chapter ol{padding-left:22px}.chapter li{margin:5px 0}
+.chapter table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}.chapter th,.chapter td{padding:10px;border:1px solid var(--line);vertical-align:top;text-align:left}.chapter th{background:rgba(201,169,106,.13);color:var(--g2)}.chapter td{color:#cbd4de}
+.callout{border-left:3px solid var(--g);background:rgba(201,169,106,.08);padding:13px 16px;margin:16px 0;color:#d7dfe7;font-size:12px}
+.badge{display:inline-block;border:1px solid rgba(201,169,106,.4);border-radius:20px;padding:3px 8px;color:var(--g2);font-size:10px}
+.chapter-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}.chapter-nav a{font-size:11px;text-decoration:none;color:var(--g2)}
+.site-footer{border-top:1px solid var(--line);padding:28px 0;color:#92a1b2;font-size:11px}
+.hidden-by-search{display:none!important}
+body[data-theme=light]{background:#f3f6fa;color:#172940}
+body[data-theme=light] .site-top{background:rgba(255,255,255,.97)}
+body[data-theme=light] .brand{color:#172940}
+body[data-theme=light] .brand small{color:#795a22}
+body[data-theme=light] .backlink{color:#795a22}
+body[data-theme=light] .hero{background:linear-gradient(130deg,#e9eff5,#f8fafc)}
+body[data-theme=light] .hero h1{color:#172940}
+body[data-theme=light] .hero p,body[data-theme=light] .status-note{color:#53657a}
+body[data-theme=light] .status-note{background:#fff}
+body[data-theme=light] .sidebar{background:#fff}
+body[data-theme=light] .sidebar h2,body[data-theme=light] .chapter h2,body[data-theme=light] .intro-panel h2{color:#795a22}
+body[data-theme=light] .toc a{color:#42556b}
+body[data-theme=light] .toc a:hover,body[data-theme=light] .toc a.active{background:#f4efe4;color:#644b1d}
+body[data-theme=light] .search{background:#fff;color:#172940;border-color:#cbd5e1}
+body[data-theme=light] .intro-panel,body[data-theme=light] .chapter{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .intro-panel p,body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] .chapter td{color:#53657a}
+body[data-theme=light] .chapter h3{color:#243b56}
+body[data-theme=light] .chapter th{background:#e9eff5;color:#243b56}
+body[data-theme=light] .callout{background:#f8f3e8;color:#4c5c70}
+@media(max-width:900px){.reader-layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1240px)}.hero{padding:54px 0 44px}.reader-layout{padding-top:22px}.chapter{padding:18px}.toc{grid-template-columns:1fr}.chapter-nav{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-top">
+ <div class="wrap top-inner">
+  <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+  <div class="controls"><a class="backlink" href="/eramarindo-corporation-website/">← CORPORATE HOME</a><button class="theme-toggle" id="themeToggle" type="button">☀ DAY MODE</button></div>
+ </div>
+</header>
+<section class="hero"><div class="wrap">
+ <div class="kicker">Human Capital · Organization · Competency · Governance</div>
+ <h1>Human Capital Master System</h1>
+ <p>Corporate online reading edition — an integrated framework for job architecture, job descriptions, competency standards, job evaluation, grade architecture, compensation governance, manpower planning, payroll control, career development and Trinity HRIS.</p>
+ <div class="chips"><span class="chip">One Gate — One Standard — One Command</span><span class="chip">13 Languages</span><span class="chip">Day & Night Mode</span><span class="chip">Online Reading Only</span></div>
+ <div class="status-note"><strong>Document status:</strong> Design baseline for management validation. The 327 roles are proposed catalogue entries, not approved positions. Salary values, grades, headcount, province deployment and employment decisions remain subject to formal approval. This website provides online reading and does not offer document download or export controls.</div>
+</div></section>
+<main class="wrap reader-layout">
+<aside class="sidebar" aria-label="Chapter navigation"><h2>Daftar Isi</h2><input class="search" id="chapterSearch" type="search" placeholder="Cari bab, istilah, kebijakan..." aria-label="Search chapters"><nav class="toc" id="toc">
+<a href="#ch01">01. Mandat & Prinsip</a><a href="#ch02">02. Tata Kelola HC</a><a href="#ch03">03. Job Family</a><a href="#ch04">04. Job Architecture</a><a href="#ch05">05. Job Description</a><a href="#ch06">06. Accountability</a><a href="#ch07">07. Competency Framework</a><a href="#ch08">08. Competency Dictionary</a><a href="#ch09">09. Job Evaluation</a><a href="#ch10">10. Job Grade</a><a href="#ch11">11. Salary Structure</a><a href="#ch12">12. Experience E1–E6</a><a href="#ch13">13. Manpower Planning</a><a href="#ch14">14. Payroll Governance</a><a href="#ch15">15. KPI & Performance</a><a href="#ch16">16. Training Academy</a><a href="#ch17">17. Certification</a><a href="#ch18">18. Recruitment & Onboarding</a><a href="#ch19">19. Career & Succession</a><a href="#ch20">20. Employee Relations</a><a href="#ch21">21. Trinity HRIS</a><a href="#ch22">22. Data Privacy & Cyber</a><a href="#ch23">23. Risk & Internal Control</a><a href="#ch24">24. RACI & Decision Rights</a><a href="#ch25">25. Implementation Roadmap</a><a href="#ch26">26. Go-Live Gates</a><a href="#ch27">27. Evidence & Document Control</a><a href="#ch28">28. Change Control</a><a href="#ch29">29. Audit & Continuous Improvement</a><a href="#ch30">30. Corporate Declaration</a>
+</nav></aside>
+<div class="reader-main">
+<div class="intro-panel"><h2>Petunjuk Membaca</h2><p>Seluruh bab tersedia pada halaman ini dan dapat dibaca tanpa membuka atau mengunduh file terpisah. Gunakan daftar isi atau pencarian untuk menuju materi. Pemilihan bahasa menggunakan kontrol global website; Arabic dan Hebrew mendukung tata letak kanan-ke-kiri. Day/Night Mode mengikuti preferensi tampilan website.</p></div>
+<section class="chapter" id="ch01"><div class="chapter-head"><span class="chapter-no">01</span><h2>Mandat, Tujuan & Prinsip Human Capital</h2></div>
+<p>Human Capital Management Eramarindo Corporation bertugas memastikan tersedianya orang yang tepat, pada jabatan yang tepat, dengan kompetensi, integritas, kewenangan, dan kesiapan kerja yang sesuai kebutuhan organisasi dan proyek.</p>
+<h3>Tujuan utama</h3><ul><li>Menyelaraskan strategi korporasi, desain organisasi, kebutuhan tenaga kerja dan kapabilitas manusia.</li><li>Membangun standar jabatan dan kompetensi yang konsisten lintas departemen, entitas, proyek dan lokasi.</li><li>Menjaga proses rekrutmen, remunerasi, pengembangan, kinerja, dan hubungan kerja secara adil, terukur dan dapat diaudit.</li><li>Menghubungkan seluruh siklus Human Capital dengan Trinity HRIS dan Training Management.</li></ul>
+<div class="callout">Prinsip korporasi: One Gate — One Standard — One Command. Keputusan Human Capital harus memiliki pemilik, dasar kebutuhan, bukti, otorisasi dan jejak audit.</div></section>
+
+<section class="chapter" id="ch02"><div class="chapter-head"><span class="chapter-no">02</span><h2>Tata Kelola & Struktur Human Capital</h2></div>
+<p>Human Capital menjadi pemilik arsitektur jabatan dan proses people governance. Department Head menjadi pemilik kebutuhan serta akuntabilitas jabatan. Fungsi kontrol memberi validasi sesuai mandat masing-masing.</p>
+<table><tr><th>Fungsi</th><th>Mandat</th></tr><tr><td>Board / President Director</td><td>Mengesahkan kebijakan, struktur organisasi, anggaran dan keputusan material.</td></tr><tr><td>Corporate Human Capital</td><td>Memelihara job architecture, job evaluation, grading, kompensasi, HRIS dan standar SDM.</td></tr><tr><td>Department Head / Job Owner</td><td>Memvalidasi tujuan, tugas, kompetensi, KPI, kebutuhan dan kinerja jabatan.</td></tr><tr><td>Finance</td><td>Memvalidasi affordability, anggaran tenaga kerja, payroll dan cost center.</td></tr><tr><td>Legal & Compliance</td><td>Memeriksa hukum ketenagakerjaan, lisensi, perizinan dan kepatuhan.</td></tr><tr><td>HSE / Medical / Technical SME</td><td>Memvalidasi risiko kerja, kelayakan kompetensi dan persyaratan teknis.</td></tr><tr><td>IT / Trinity Owner</td><td>Mengelola platform, akses, integrasi, keamanan dan audit log.</td></tr><tr><td>Internal Audit / Risk</td><td>Memberi assurance independen terhadap efektivitas kontrol.</td></tr></table></section>
+
+<section class="chapter" id="ch03"><div class="chapter-head"><span class="chapter-no">03</span><h2>21 Job Families — Arsitektur Fungsi</h2></div>
+<p>Katalog awal memuat 327 usulan jabatan dalam 21 job families. Daftar ini merupakan baseline untuk divalidasi, bukan pernyataan bahwa semua fungsi atau jabatan telah aktif.</p>
+<ol><li>Corporate Governance & Executive</li><li>Finance, Treasury & Investment</li><li>Human Capital & Organization</li><li>Legal, Compliance & Corporate Affairs</li><li>Information Technology, Data & Cybersecurity</li><li>Supply Chain, Procurement & Warehousing</li><li>Project Management & Engineering</li><li>Construction, Facilities & Building Management</li><li>Health, Safety, Environment & Quality</li><li>Oil, Gas, Refinery & Petrochemical</li><li>Energy & Renewable Power</li><li>Mining & Mineral Processing</li><li>Steelworks & Industrial Manufacturing</li><li>Agribusiness, Plantation & Food Estate</li><li>Food Processing & Cold Chain</li><li>Marine, Shipping & Port Operations</li><li>Logistics, Transport & Fleet</li><li>Education, Academy & Certification</li><li>Medical, Clinic & Occupational Health</li><li>Security, Emergency & Asset Protection</li><li>Commercial, Marketing & Business Development</li></ol>
+<div class="callout">Jumlah jabatan yang tercantum pada katalog awal: 327. Kapasitas pengembangan sampai 5.000 Job ID adalah target arsitektur, bukan jumlah jabatan yang sudah divalidasi atau disahkan.</div></section>
+
+<section class="chapter" id="ch04"><div class="chapter-head"><span class="chapter-no">04</span><h2>Job Architecture & Job Master</h2></div>
+<p>Setiap jabatan memperoleh Job ID unik dengan struktur data minimum: Job ID, Job Family, Job Title, approval status, job purpose, qualification guide, reporting line, direct reports, decision authority, approved grade dan validation status.</p>
+<h3>Standar pengelolaan</h3><ul><li>Satu jabatan harus memiliki satu tujuan utama dan ruang lingkup yang dapat dibedakan dari jabatan lain.</li><li>Job Owner bertanggung jawab atas ketepatan konten dan kebutuhan organisasi.</li><li>Human Capital menjaga konsistensi nomenklatur, keluarga jabatan, level dan master data.</li><li>Jabatan baru atau perubahan material harus melalui job analysis dan change control.</li><li>Hanya Job ID berstatus Approved yang dapat diaktifkan untuk proses kepegawaian.</li></ul></section>
+
+<section class="chapter" id="ch05"><div class="chapter-head"><span class="chapter-no">05</span><h2>Job Description Standard</h2></div>
+<p>Job Description (JD) mendefinisikan alasan keberadaan jabatan, hasil yang diharapkan, batas tanggung jawab, relasi kerja, persyaratan dan indikator kinerja.</p>
+<table><tr><th>Elemen JD</th><th>Isi minimum</th></tr><tr><td>Job Identification</td><td>Job ID, title, family, department, location, status dan document owner.</td></tr><tr><td>Job Purpose</td><td>Pernyataan singkat kontribusi jabatan terhadap hasil organisasi.</td></tr><tr><td>Reporting Line</td><td>Atasan langsung, bawahan langsung dan hubungan fungsional.</td></tr><tr><td>Key Accountabilities</td><td>Hasil kerja utama, bukan sekadar daftar aktivitas.</td></tr><tr><td>Decision Authority</td><td>Keputusan yang boleh dibuat sesuai Delegation of Authority.</td></tr><tr><td>Interfaces</td><td>Hubungan kerja internal, eksternal dan pemangku kepentingan.</td></tr><tr><td>Qualification</td><td>Pendidikan, pengalaman, kompetensi, sertifikat atau lisensi yang relevan.</td></tr><tr><td>Work Context</td><td>Lokasi, shift, perjalanan, paparan bahaya dan kebutuhan kesiapan kerja.</td></tr><tr><td>KPI</td><td>Indikator, formula, target, frekuensi, sumber data dan pemilik data.</td></tr></table></section>
+
+<section class="chapter" id="ch06"><div class="chapter-head"><span class="chapter-no">06</span><h2>Key Accountabilities & Decision Rights</h2></div>
+<p>Akuntabilitas harus ditulis sebagai hasil yang wajib dicapai, dilengkapi ukuran keberhasilan dan kontrol. Contoh tanggung jawab generik: perencanaan, pelaksanaan sesuai SOP, pengendalian risiko, pelaporan, koordinasi, pengelolaan bukti dan perbaikan berkelanjutan.</p>
+<p>Kewenangan tidak boleh diasumsikan dari nama jabatan. Batas persetujuan keuangan, kontrak, perekrutan, pengeluaran, keselamatan dan komitmen eksternal wajib dirujuk pada Delegation of Authority yang disahkan.</p></section>
+
+<section class="chapter" id="ch07"><div class="chapter-head"><span class="chapter-no">07</span><h2>Master Competency Framework</h2></div>
+<p>Kompetensi menggambarkan pengetahuan, keterampilan dan perilaku terukur yang diperlukan untuk melaksanakan suatu jabatan secara efektif. Target level ditentukan melalui job analysis, tingkat risiko, kompleksitas dan standar profesi.</p>
+<table><tr><th>Domain</th><th>Definisi</th></tr><tr><td>Governance, Ethics & Integrity</td><td>Integritas, kepatuhan, pengendalian internal dan akuntabilitas.</td></tr><tr><td>Leadership & People Management</td><td>Kepemimpinan, komunikasi, coaching dan pengambilan keputusan.</td></tr><tr><td>Functional / Professional</td><td>Keahlian profesional sesuai fungsi dan rumpun jabatan.</td></tr><tr><td>Technical & Operational</td><td>Penguasaan proses, peralatan, standar teknis dan mutu.</td></tr><tr><td>Digital, Data & AI</td><td>Literasi digital, data, sistem informasi dan penggunaan AI yang bertanggung jawab.</td></tr><tr><td>HSE, Quality & Sustainability</td><td>Keselamatan, kesehatan, lingkungan, mutu dan keberlanjutan.</td></tr></table></section>
+
+<section class="chapter" id="ch08"><div class="chapter-head"><span class="chapter-no">08</span><h2>Competency Dictionary & Proficiency Scale</h2></div>
+<p>Competency Dictionary menjadi referensi definisi dan perilaku yang dapat diamati. Contoh kompetensi lintas fungsi meliputi Code of Conduct & Integrity, Internal Control & Evidence, Regulatory Compliance, Communication & Collaboration, Problem Solving, Digital Workplace & Cyber Hygiene, Data Literacy, Responsible AI Use, Hazard Identification, Incident Reporting dan SOP Execution.</p>
+<table><tr><th>Level</th><th>Nama</th><th>Anchor</th></tr><tr><td>1</td><td>Awareness</td><td>Memahami konsep dan istilah dasar.</td></tr><tr><td>2</td><td>Working</td><td>Melaksanakan tugas dengan panduan dan supervisi.</td></tr><tr><td>3</td><td>Proficient</td><td>Bekerja mandiri sesuai standar.</td></tr><tr><td>4</td><td>Advanced</td><td>Menangani kasus kompleks dan membimbing orang lain.</td></tr><tr><td>5</td><td>Strategic / Expert</td><td>Menetapkan standar dan menjadi rujukan keahlian.</td></tr></table>
+<p>Setiap penilaian harus didukung bukti: hasil kerja, asesmen, observasi, sertifikasi, simulasi atau rekam kinerja. Masa kerja saja tidak membuktikan kemahiran.</p></section>
+
+<section class="chapter" id="ch09"><div class="chapter-head"><span class="chapter-no">09</span><h2>Job Evaluation — Point Factor Method</h2></div>
+<p>Evaluasi jabatan menilai bobot relatif jabatan terhadap jabatan lain, bukan menilai kinerja individu yang sedang menduduki jabatan tersebut. Panel harus menggunakan faktor yang konsisten, anchor tertulis dan bukti job analysis.</p>
+<table><tr><th>Faktor</th><th>Bobot rancangan</th><th>Ruang lingkup</th></tr><tr><td>Knowledge & Expertise</td><td>25%</td><td>Kedalaman pengetahuan, keahlian profesional dan pengalaman yang diperlukan.</td></tr><tr><td>Problem Solving</td><td>20%</td><td>Ambiguitas, analisis, inovasi dan kompleksitas masalah.</td></tr><tr><td>Accountability & Impact</td><td>25%</td><td>Dampak keputusan terhadap keselamatan, aset, keuangan, kepatuhan dan reputasi.</td></tr><tr><td>Leadership & Collaboration</td><td>15%</td><td>Cakupan kepemimpinan, koordinasi dan pengaruh.</td></tr><tr><td>Working Conditions & Risk</td><td>15%</td><td>Kondisi kerja, paparan risiko dan kesiapsiagaan.</td></tr></table>
+<div class="callout">Bobot di atas adalah rancangan awal. Kalibrasi panel, uji konsistensi, analisis bias dan persetujuan manajemen wajib dilakukan sebelum dipakai.</div></section>
+
+<section class="chapter" id="ch10"><div class="chapter-head"><span class="chapter-no">10</span><h2>Job Grade Architecture</h2></div>
+<p>Arsitektur awal menyediakan 15 grade sebagai kerangka kalibrasi. Grade ditetapkan berdasarkan hasil evaluasi jabatan, bukan senioritas, gelar individu atau negosiasi gaji semata.</p>
+<ul><li>Setiap grade membutuhkan definisi cakupan, kompleksitas, dampak, otoritas dan contoh peran.</li><li>Panel mengevaluasi jabatan secara konsisten lintas job family.</li><li>Perubahan grade memerlukan evaluasi ulang dan persetujuan sesuai otoritas.</li><li>Grade tidak otomatis menentukan promosi, status struktural atau remunerasi tanpa kebijakan yang disahkan.</li></ul>
+<p>Rentang skor dan midpoint multiplier pada model kerja masih bersifat ilustratif dan wajib divalidasi melalui market benchmarking serta internal equity review.</p></section>
+
+<section class="chapter" id="ch11"><div class="chapter-head"><span class="chapter-no">11</span><h2>Salary Structure & Compensation Governance</h2></div>
+<p>Salary band dirancang untuk menghubungkan job grade dan experience positioning dengan referensi pasar, kemampuan finansial perusahaan dan prinsip keadilan internal. Struktur dapat memuat minimum, midpoint dan maksimum untuk setiap grade.</p>
+<h3>Prinsip remunerasi</h3><ul><li>Gaji pokok dan tunjangan hanya dibayarkan berdasarkan kontrak dan kebijakan yang sah.</li><li>Salary reference ditetapkan Finance dan Human Capital dengan persetujuan otoritas.</li><li>Benchmark harus mempertimbangkan sektor, lokasi, kelangkaan kompetensi, risiko dan ukuran tanggung jawab.</li><li>Seluruh komponen wajib mematuhi ketentuan ketenagakerjaan, perpajakan dan jaminan sosial yang berlaku.</li><li>Setiap perubahan gaji memerlukan alasan, simulasi biaya, pemeriksaan ekuitas dan persetujuan.</li></ul>
+<div class="callout">Tidak ada angka gaji atau rentang gaji resmi yang dipublikasikan pada halaman ini. Parameter nominal harus disahkan sebelum payroll atau penawaran kerja dijalankan.</div></section>
+
+<section class="chapter" id="ch12"><div class="chapter-head"><span class="chapter-no">12</span><h2>Experience Framework E1–E6</h2></div>
+<table><tr><th>Band</th><th>Orientasi</th><th>Indikasi pengalaman</th><th>Ruang lingkup</th></tr><tr><td>E1</td><td>Entry / Junior</td><td>0–2 tahun</td><td>Tugas dasar dengan supervisi.</td></tr><tr><td>E2</td><td>Developing</td><td>2–5 tahun</td><td>Pekerjaan rutin secara mandiri.</td></tr><tr><td>E3</td><td>Professional</td><td>5–8 tahun</td><td>Pekerjaan kompleks dan koordinasi.</td></tr><tr><td>E4</td><td>Senior / Lead</td><td>8–12 tahun</td><td>Memimpin tim kecil dan keputusan operasional.</td></tr><tr><td>E5</td><td>Manager / Expert</td><td>12–15 tahun</td><td>Mengelola fungsi atau menjadi ahli utama.</td></tr><tr><td>E6</td><td>Executive / Principal</td><td>15+ tahun</td><td>Arah strategis atau keahlian principal.</td></tr></table>
+<p>Rentang pengalaman adalah panduan kalibrasi, bukan hak otomatis atas grade, gaji, promosi atau jabatan.</p></section>
+
+<section class="chapter" id="ch13"><div class="chapter-head"><span class="chapter-no">13</span><h2>Manpower Planning — 34 Provinsi</h2></div>
+<p>Perencanaan tenaga kerja menghubungkan strategi, struktur organisasi, beban kerja, proyek, jadwal, risiko, lokasi dan anggaran. Template menyediakan referensi 34 provinsi untuk kajian kebutuhan, bukan bukti bahwa seluruh provinsi sudah memiliki operasi.</p>
+<h3>Data minimum per permintaan tenaga kerja</h3><ul><li>Job ID dan job family yang telah disetujui.</li><li>Lokasi/provinsi dan dasar kebutuhan proyek atau fungsi.</li><li>Proposed headcount dan approved headcount yang dipisahkan.</li><li>Experience mix, tanggal kebutuhan dan durasi penempatan.</li><li>Cost center, sumber anggaran, atasan dan rencana mobilisasi.</li><li>Justifikasi beban kerja, risiko, perizinan dan opsi make/buy/partner.</li></ul>
+<p>Tidak ada angka kebutuhan tenaga kerja yang diasumsikan dalam master planning ini. Headcount hanya dapat diaktifkan setelah persetujuan struktur dan anggaran.</p></section>
+
+<section class="chapter" id="ch14"><div class="chapter-head"><span class="chapter-no">14</span><h2>Payroll Governance & Workforce Budget</h2></div>
+<p>Payroll Budget mengelompokkan tenaga kerja berdasarkan grade dan experience level. Model biaya tahunan dapat mencakup gaji pokok, kontribusi pemberi kerja, tunjangan/benefit, provisi bonus dan kontingensi anggaran yang disetujui.</p>
+<h3>Kontrol payroll minimum</h3><ol><li>Employee master dan status kerja tervalidasi.</li><li>Kontrak, grade, gaji dan komponen pembayaran telah disetujui.</li><li>Absensi, lembur, insentif dan variabel pay memiliki bukti.</li><li>Maker-checker dan pemisahan tugas diterapkan.</li><li>Rekonsiliasi payroll, bank, pajak dan kewajiban dilakukan.</li><li>Perubahan data sensitif memiliki audit trail dan otorisasi.</li></ol></section>
+
+<section class="chapter" id="ch15"><div class="chapter-head"><span class="chapter-no">15</span><h2>KPI Governance & Performance Management</h2></div>
+<p>KPI harus relevan dengan hasil jabatan, dapat dihitung, memiliki sumber data, pemilik data, frekuensi, baseline dan target yang disetujui. Target tidak boleh dibuat tanpa dasar anggaran, kapasitas dan risiko.</p>
+<table><tr><th>Job Family</th><th>Contoh KPI awal</th></tr><tr><td>Corporate Governance</td><td>Pencapaian sasaran strategis, penutupan keputusan dan temuan audit.</td></tr><tr><td>Finance</td><td>Akurasi laporan, deviasi anggaran, akurasi cash forecast.</td></tr><tr><td>Human Capital</td><td>Recruitment cycle, payroll accuracy, competency gap closure.</td></tr><tr><td>IT & Cyber</td><td>Service availability, incident response, security remediation.</td></tr><tr><td>Supply Chain</td><td>Procurement cycle time, supplier delivery, inventory accuracy.</td></tr><tr><td>Project & Engineering</td><td>Schedule performance, cost variance, quality/rework.</td></tr><tr><td>HSE</td><td>Risk assessment, corrective action closure, compliance.</td></tr><tr><td>Operations</td><td>Output, reliability, yield, service quality and safety.</td></tr></table></section>
+
+<section class="chapter" id="ch16"><div class="chapter-head"><span class="chapter-no">16</span><h2>Training Management & Eramarindo Academy</h2></div>
+<p>Training Management mengubah gap kompetensi menjadi program pembelajaran terukur melalui Training Needs Analysis, kurikulum, metode, asesmen dan evaluasi efektivitas.</p>
+<ul><li>TNA berbasis strategi, job competency, risiko, regulasi dan hasil kinerja.</li><li>Kurikulum disusun per job family, job role dan proficiency target.</li><li>Pelatihan dapat berupa classroom, blended, digital learning, simulasi dan on-the-job training.</li><li>LMS mendukung SCORM 1.2/2004, assessment, attendance, learning record dan audit evidence.</li><li>Evaluasi mencakup completion, assessment pass, transfer to work dan gap closure.</li></ul></section>
+
+<section class="chapter" id="ch17"><div class="chapter-head"><span class="chapter-no">17</span><h2>Certification, Licensing & Competency Assurance</h2></div>
+<p>Persyaratan sertifikasi ditentukan berdasarkan peraturan, standar profesi, kontrak, risiko pekerjaan dan kewenangan teknis. Sertifikat harus diverifikasi ke penerbit atau sumber resmi, termasuk ruang lingkup dan masa berlaku.</p>
+<ul><li>Bangun register sertifikasi per jabatan dan lokasi.</li><li>Catat issuing body, nomor, scope, issue date, expiry date dan verification status.</li><li>Berikan pengingat perpanjangan sebelum masa berlaku berakhir.</li><li>Jangan menempatkan personel pada pekerjaan teregulasi atau safety-critical tanpa persyaratan yang berlaku.</li><li>Simpan bukti verifikasi dan keputusan clearance secara terbatas dan dapat diaudit.</li></ul></section>
+
+<section class="chapter" id="ch18"><div class="chapter-head"><span class="chapter-no">18</span><h2>Recruitment, Selection & Onboarding</h2></div>
+<p>Rekrutmen dimulai dari kebutuhan yang disetujui dan Job ID aktif. Seleksi dilakukan dengan kriteria jabatan yang relevan, konsisten dan bebas diskriminasi yang tidak sah.</p>
+<ol><li>Approved manpower requisition dan anggaran.</li><li>Job description, grade dan competency profile yang disahkan.</li><li>Publikasi kebutuhan dan sourcing kandidat.</li><li>Screening, interview terstruktur, tes/asesmen dan reference checks yang proporsional.</li><li>Approval kandidat, penawaran dan kontrak kerja.</li><li>Onboarding, induksi, akses sistem dan penugasan.</li><li>Evaluasi masa orientasi/probation sesuai kontrak dan hukum.</li></ol></section>
+
+<section class="chapter" id="ch19"><div class="chapter-head"><span class="chapter-no">19</span><h2>Career Path, Promotion & Succession</h2></div>
+<p>Career path menggambarkan kemungkinan pengembangan horizontal, vertikal atau spesialis. Jalur karier harus berdasarkan kebutuhan organisasi dan kriteria kesiapan, bukan urutan jabatan otomatis.</p>
+<ul><li>Gunakan bukti kinerja dan hasil asesmen kompetensi.</li><li>Pastikan lowongan atau posisi target telah disetujui.</li><li>Nilai kesiapan, pengalaman relevan, sertifikasi dan potensi.</li><li>Lakukan seleksi adil dan dokumentasikan keputusan.</li><li>Rencanakan pengembangan penerus untuk posisi kritis dan mitigasi key-person risk.</li></ul></section>
+
+<section class="chapter" id="ch20"><div class="chapter-head"><span class="chapter-no">20</span><h2>Employee Relations, Wellbeing & Industrial Relations</h2></div>
+<p>Hubungan kerja dikelola berdasarkan hukum, perjanjian kerja, kebijakan perusahaan, komunikasi terbuka, perlindungan martabat dan proses penanganan keluhan yang adil.</p>
+<ul><li>Kelola kontrak, perubahan status, cuti, kehadiran, disiplin dan administrasi kerja.</li><li>Sediakan kanal keluhan dan pelaporan yang aman, rahasia dan bebas pembalasan.</li><li>Libatkan Legal dan pihak berwenang dalam persoalan hubungan industrial.</li><li>Kelola kesehatan kerja, keselamatan, dukungan medis dan program wellbeing sesuai kebutuhan.</li><li>Jaga kerahasiaan informasi personal dan rekam medis.</li></ul></section>
+
+<section class="chapter" id="ch21"><div class="chapter-head"><span class="chapter-no">21</span><h2>Trinity HRIS — Data & Workflow Architecture</h2></div>
+<p>Trinity HRIS dirancang sebagai sistem pencatatan dan alur persetujuan terintegrasi. Master data harus memiliki owner, klasifikasi, aturan validasi, sumber otoritatif dan jejak perubahan.</p>
+<table><tr><th>Data domain</th><th>Contoh field</th><th>Owner</th></tr><tr><td>Employee Master</td><td>employee_id, employment status, supervisor</td><td>HC Data Owner</td></tr><tr><td>Job Master</td><td>job_id, job family, title, grade</td><td>HC Job Architecture Owner</td></tr><tr><td>Work Location</td><td>province_id, site, cost center</td><td>HC Operations</td></tr><tr><td>Payroll</td><td>base_salary, allowances, payment status</td><td>Payroll + Finance</td></tr><tr><td>Competency</td><td>target level, assessed level, assessor</td><td>HC / Training</td></tr><tr><td>Learning</td><td>course, assessment, certificate</td><td>Training Management</td></tr><tr><td>Workflow & Audit</td><td>approver, timestamp, decision, evidence reference</td><td>System Owner</td></tr></table>
+<p>Integrasi memerlukan role-based access control, maker-checker, API validation, logging, backup, UAT dan kontrol perubahan. AI hanya membantu pencarian atau analisis; keputusan ketenagakerjaan tetap dilakukan manusia berwenang.</p></section>
+
+<section class="chapter" id="ch22"><div class="chapter-head"><span class="chapter-no">22</span><h2>Data Privacy, Information Security & AI Governance</h2></div>
+<p>Data personal, gaji, evaluasi, kesehatan dan dokumen identitas merupakan data dengan sensitivitas tinggi. Penggunaan harus sesuai tujuan, dasar pemrosesan yang sah, retensi, akses minimum dan perlindungan yang memadai.</p>
+<ul><li>Terapkan least privilege, multi-factor authentication dan segregasi akses.</li><li>Enkripsi data saat transit dan tersimpan sesuai arsitektur keamanan.</li><li>Catat akses dan perubahan data sensitif; lakukan review akses berkala.</li><li>Gunakan data minimization dan jadwal retensi/pemusnahan yang disahkan.</li><li>AI tidak boleh membuat keputusan final otomatis atas perekrutan, pemutusan hubungan kerja, promosi atau kompensasi.</li><li>Hasil AI harus dapat ditinjau manusia, memiliki sumber dan jalur eskalasi.</li></ul></section>
+
+<section class="chapter" id="ch23"><div class="chapter-head"><span class="chapter-no">23</span><h2>Enterprise Risk & Internal Control</h2></div>
+<p>Risiko utama mencakup job design tidak akurat, salah klasifikasi, ketidakadilan kompensasi, kekurangan kompetensi, sertifikasi kedaluwarsa, payroll error, data breach, fraud, konflik kepentingan dan kegagalan continuity.</p>
+<table><tr><th>Risiko</th><th>Kontrol minimum</th></tr><tr><td>Unauthorized headcount</td><td>Approved requisition, budget check dan maker-checker.</td></tr><tr><td>Incorrect grade/pay</td><td>Panel evaluation, calibration, internal equity review dan approval.</td></tr><tr><td>Expired licence</td><td>Credential register, automated reminder dan assignment gate.</td></tr><tr><td>Payroll manipulation</td><td>Segregation of duties, reconciliation dan exception report.</td></tr><tr><td>Data leakage</td><td>RBAC, encryption, access log dan incident response.</td></tr><tr><td>Critical role vacancy</td><td>Succession plan, cross-training dan continuity arrangement.</td></tr></table></section>
+
+<section class="chapter" id="ch24"><div class="chapter-head"><span class="chapter-no">24</span><h2>RACI & Decision Rights</h2></div>
+<table><tr><th>Aktivitas</th><th>Board</th><th>HC</th><th>Job Owner</th><th>Finance</th><th>Legal / HSE / IT</th></tr><tr><td>Organization design</td><td>A</td><td>R</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Job description</td><td>I</td><td>R</td><td>A/R</td><td>C</td><td>C</td></tr><tr><td>Job evaluation</td><td>A</td><td>R</td><td>C</td><td>C</td><td>C</td></tr><tr><td>Salary structure</td><td>A</td><td>R</td><td>C</td><td>R</td><td>C</td></tr><tr><td>Manpower budget</td><td>A</td><td>R</td><td>R</td><td>R</td><td>C</td></tr><tr><td>HRIS access & security</td><td>I</td><td>R</td><td>I</td><td>C</td><td>A/R</td></tr></table>
+<p>R = Responsible; A = Accountable; C = Consulted; I = Informed. RACI ini merupakan kerangka awal dan harus diselaraskan dengan Delegation of Authority resmi.</p></section>
+
+<section class="chapter" id="ch25"><div class="chapter-head"><span class="chapter-no">25</span><h2>Implementation Roadmap</h2></div>
+<table><tr><th>Gelombang</th><th>Fokus</th><th>Output</th></tr><tr><td>Wave 1 — Governance</td><td>Organization chart, job family, ownership, policy</td><td>Approved organization and role architecture</td></tr><tr><td>Wave 2 — Job Architecture</td><td>Job analysis, JD, competency profiles</td><td>Validated Job Master and JD register</td></tr><tr><td>Wave 3 — Evaluation</td><td>Point-factor scoring and calibration</td><td>Approved job grades</td></tr><tr><td>Wave 4 — Compensation</td><td>Market benchmarking, affordability, equity</td><td>Approved salary bands and compensation policy</td></tr><tr><td>Wave 5 — Workforce</td><td>Provincial/project manpower and budget</td><td>Approved manpower plan</td></tr><tr><td>Wave 6 — Digital</td><td>Trinity HRIS, migration, RBAC, UAT</td><td>Tested and controlled HRIS release</td></tr><tr><td>Wave 7 — Go-Live</td><td>Parallel run, training, authorization</td><td>Formal go-live decision and post-launch assurance</td></tr></table></section>
+
+<section class="chapter" id="ch26"><div class="chapter-head"><span class="chapter-no">26</span><h2>Ten Go-Live Approval Gates</h2></div>
+<ol><li>Organization chart dan job families disahkan.</li><li>Seluruh job description dan akuntabilitas divalidasi.</li><li>Job evaluation dan grade calibration selesai.</li><li>Salary reference dan salary bands disahkan.</li><li>Manpower plan per provinsi/site/project disetujui.</li><li>Persyaratan lisensi dan regulasi diverifikasi.</li><li>Komponen payroll, benefit dan asumsi statutory disahkan.</li><li>Trinity HRIS, RBAC dan kontrol privasi dikonfigurasi.</li><li>UAT dan payroll parallel run selesai serta direkonsiliasi.</li><li>Kebijakan terkendali diterbitkan dan go-live diotorisasi.</li></ol>
+<div class="callout">Status go-live hanya dapat berubah menjadi READY setelah seluruh bukti dan persetujuan sah tersedia. Publikasi halaman ini tidak berarti sistem HRIS telah aktif.</div></section>
+
+<section class="chapter" id="ch27"><div class="chapter-head"><span class="chapter-no">27</span><h2>Evidence Management & Document Control</h2></div>
+<p>Setiap keputusan harus memiliki bukti yang dapat ditelusuri. Minimum metadata meliputi evidence ID, sumber, pemilik, verifier, tanggal, versi, status, klasifikasi akses, masa retensi dan referensi keputusan.</p>
+<ul><li>Gunakan nomor dokumen, versi, tanggal berlaku dan pemilik yang konsisten.</li><li>Simpan notulen panel evaluasi, conflict declaration, persetujuan dan dasar perhitungan.</li><li>Batasi akses terhadap data personal, gaji, asesmen dan dokumen kesehatan.</li><li>Pastikan halaman online menampilkan status dokumen dan batasan penggunaan.</li><li>Review berkala terhadap tautan, konten, kebijakan dan perubahan regulasi.</li></ul></section>
+
+<section class="chapter" id="ch28"><div class="chapter-head"><span class="chapter-no">28</span><h2>Change Control</h2></div>
+<p>Perubahan pada job title, purpose, reporting line, authority, grade, salary, location, KPI, competency target atau headcount harus melalui permintaan perubahan resmi.</p>
+<ol><li>Catat requester, tanggal, alasan dan item terdampak.</li><li>Bandingkan kondisi sebelum dan sesudah perubahan.</li><li>Nilai dampak terhadap organisasi, biaya, hukum, risiko dan sistem.</li><li>Dapatkan review dari pemilik proses dan fungsi kontrol.</li><li>Peroleh persetujuan sesuai Delegation of Authority.</li><li>Perbarui master data dan arsipkan bukti serta versi sebelumnya.</li></ol></section>
+
+<section class="chapter" id="ch29"><div class="chapter-head"><span class="chapter-no">29</span><h2>Audit, Monitoring & Continuous Improvement</h2></div>
+<p>Monitoring dilakukan melalui dashboard yang menampilkan status validasi jabatan, penyelesaian evaluasi, kebutuhan manpower, deviasi payroll, masa berlaku sertifikasi, gap kompetensi, penyelesaian training, KPI dan temuan audit.</p>
+<p>Review pasca implementasi dilakukan pada hari ke-30, 60 dan 90, lalu berkala sesuai tingkat risiko. Temuan harus memiliki owner, due date, corrective action, verifikasi efektivitas dan status penutupan.</p></section>
+
+<section class="chapter" id="ch30"><div class="chapter-head"><span class="chapter-no">30</span><h2>Corporate Declaration & Closing Standard</h2></div>
+<p>Human Capital Master System menjadi kerangka korporasi untuk membangun organisasi yang kompeten, produktif, berintegritas dan bertanggung jawab. Semua unit wajib menjalankan standar yang telah disahkan dan menjaga konsistensi data serta keputusan.</p>
+<div class="callout"><strong>COMMITMENT — EXCELLENT — TRUSTED.</strong><br>Sehati, Setia, Sabar, Semangat, Berdoa dan Optimis. One Gate — One Standard — One Command.</div>
+<p><span class="badge">Status publikasi: Online Reading Edition</span> <span class="badge">Status kebijakan: Draft for Management Approval</span></p></section>
+
+<div class="intro-panel"><h2>Document Control & Publication Note</h2><p>Owner: Corporate Human Capital. Supporting owners: Department Heads, Finance, Legal & Compliance, HSE, IT/Trinity and Internal Audit. Review is required when organization design, applicable law, business scope or approved corporate policy changes. This online edition is a readable governance framework; operational approvals remain in the controlled corporate record.</p></div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">© <span id="year"></span> Eramarindo Corporation · Human Capital Master System · Online Reading Edition · No document download or export controls.</div></footer>
+<script>
+(function(){
+ const y=document.getElementById('year'); if(y)y.textContent=new Date().getFullYear();
+ const search=document.getElementById('chapterSearch');
+ const chapters=[...document.querySelectorAll('.chapter')];
+ const links=[...document.querySelectorAll('.toc a')];
+ if(search){search.addEventListener('input',function(){const q=this.value.trim().toLowerCase();chapters.forEach((ch)=>{const match=!q||ch.innerText.toLowerCase().includes(q);ch.classList.toggle('hidden-by-search',!match)});links.forEach((a)=>{const target=document.querySelector(a.getAttribute('href'));a.classList.toggle('hidden-by-search',target&&target.classList.contains('hidden-by-search'))})})}
+ const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-18% 0px -70% 0px'});
+ chapters.forEach(ch=>observer.observe(ch));
+})();
+</script>
+</body></html>
