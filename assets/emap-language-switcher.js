@@ -3,7 +3,7 @@
   "use strict";
 
   var ROOT = "/eramarindo-corporation-website/";
-  var LOGO = ROOT + "assets/emap-official-logo.jpg";
+  var LOGO = ROOT + "assets/emap-official-logo.jpg?v=20261208-permanent";
   var STYLE = ROOT + "assets/emap-permanent-brand.css";
   var LANGUAGE_CODES = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
   var RTL_LANGUAGES = ["ar", "iw"];
@@ -60,6 +60,21 @@
     return !!element.querySelector('img[src*="emap-logo"],img[src*="emap-official-logo"],img[alt*="Eramarindo"],img[alt*="EmAP"]');
   }
 
+  function setOfficialLogoImage(img, className) {
+    if (!img) return;
+    img.src = LOGO;
+    img.alt = "Logo resmi EMAP — PT. Eramarindo Anugerah Pratama";
+    if (className) img.classList.add(className);
+    img.loading = "eager";
+    img.decoding = "async";
+  }
+
+  function getLogoFromHost(host) {
+    if (!host) return null;
+    if (host.matches && host.matches("img")) return host;
+    return host.querySelector("img");
+  }
+
   function ensurePermanentBranding() {
     var header = document.querySelector("header");
     if (!header) {
@@ -70,11 +85,19 @@
       header = fallback;
     }
 
-    if (!containsOfficialLogo(header)) {
-      var host = header.querySelector(".brand,.brand-lockup,.logo,.site-branding,[class*='brand']");
-      if (host) {
-        host.classList.add("emap-brand-host");
-        host.insertBefore(createLogo("emap-global-header-logo"), host.firstChild);
+    var headerHost = header.querySelector(".brand,.brand-lockup,.logo,.site-branding,[class*='brand']");
+    var headerLogo = getLogoFromHost(headerHost);
+    if (headerHost) {
+      if (!headerLogo) {
+        headerLogo = createLogo("emap-global-header-logo");
+        headerHost.insertBefore(headerLogo, headerHost.firstChild);
+      } else {
+        setOfficialLogoImage(headerLogo, "emap-global-header-logo");
+      }
+    } else {
+      headerLogo = header.querySelector('img[src*="emap-official-logo.jpg"],img[src*="emap-logo.jpg"],img[alt*="logo" i],img[alt*="Eramarindo" i],img[alt*="EmAP" i]');
+      if (headerLogo) {
+        setOfficialLogoImage(headerLogo, "emap-global-header-logo");
       } else {
         var brand = document.createElement("a");
         brand.className = "emap-global-brand-link";
@@ -89,16 +112,37 @@
     }
 
     var footer = document.querySelector("footer");
-    if (footer && !containsOfficialLogo(footer)) {
-      var footerBrand = document.createElement("a");
-      footerBrand.className = "emap-global-footer-brand";
-      footerBrand.href = ROOT;
-      footerBrand.appendChild(createLogo("emap-global-footer-logo"));
-      var footerCopy = document.createElement("span");
-      footerCopy.innerHTML = "<strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small>";
-      footerBrand.appendChild(footerCopy);
-      footer.insertBefore(footerBrand, footer.firstChild);
+    if (footer) {
+      var footerHost = footer.querySelector(".footer-brand,.brand,.site-branding,[class*='footer-brand']");
+      var footerLogo = getLogoFromHost(footerHost);
+      if (footerHost) {
+        if (!footerLogo) {
+          footerLogo = createLogo("emap-global-footer-logo");
+          footerHost.insertBefore(footerLogo, footerHost.firstChild);
+        } else {
+          setOfficialLogoImage(footerLogo, "emap-global-footer-logo");
+        }
+      } else {
+        footerLogo = footer.querySelector('img[src*="emap-official-logo.jpg"],img[src*="emap-logo.jpg"],img[alt*="logo" i],img[alt*="Eramarindo" i],img[alt*="EmAP" i]');
+        if (footerLogo) {
+          setOfficialLogoImage(footerLogo, "emap-global-footer-logo");
+        } else {
+          var footerBrand = document.createElement("a");
+          footerBrand.className = "emap-global-footer-brand";
+          footerBrand.href = ROOT;
+          footerBrand.appendChild(createLogo("emap-global-footer-logo"));
+          var footerCopy = document.createElement("span");
+          footerCopy.innerHTML = "<strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small>";
+          footerBrand.appendChild(footerCopy);
+          footer.insertBefore(footerBrand, footer.firstChild);
+        }
+      }
     }
+
+    // Normalize every in-page reference to either official or legacy logo asset.
+    // This also applies a cache-busting version after a brand asset replacement.
+    var logoImages = document.querySelectorAll('img[src*="emap-official-logo.jpg"],img[src*="emap-logo.jpg"]');
+    logoImages.forEach(function (img) { img.src = LOGO; });
 
     var icon = document.querySelector('link[rel~="icon"]');
     if (!icon) {
