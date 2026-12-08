@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Paradigma 4T1B Eramarindo Corporation — video pembelajaran dan kerangka implementasi Tetapkan, Teguhkan, Tanamkan, Terapkan, Berkelanjutan.">
+<title>Paradigma 4T1B | Eramarindo Corporation</title>
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--paper:#f4f6f8;--ink:#172940;--muted:#aeb9c7;--line:rgba(201,169,106,.28);--panel:#0d2037}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--navy);color:#f6f3ec;font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif;transition:background .2s,color .2s}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.page-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px clamp(16px,4vw,56px);background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.13em;line-height:1.45}
+.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--gold);border-radius:50%;flex:0 0 auto}
+.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:4px}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.header-actions>a,.theme-toggle{border:1px solid rgba(201,169,106,.65);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.08em}
+.hero{padding:76px 20px 65px;text-align:center;background:radial-gradient(ellipse at 50% 5%,#1b4b69 0%,#0b2037 48%,#071426 80%);border-bottom:1px solid var(--line)}
+.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:.24em;font-weight:800;text-transform:uppercase}
+.hero h1{max-width:980px;margin:17px auto 14px;color:#f4ead5;font:500 clamp(38px,6vw,70px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.hero h1 span{color:var(--gold2)}
+.hero .lead{max-width:850px;margin:0 auto;color:#c8d2df;font-size:15px}
+.hero .doctrine{margin-top:25px;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.12em}
+.page-shell{max-width:1180px;margin:auto;padding:48px clamp(16px,4vw,44px) 78px}
+.section-heading{margin-bottom:22px}
+.section-heading h2{margin:8px 0 10px;color:var(--gold2);font:500 clamp(28px,4vw,40px)/1.15 Georgia,serif}
+.section-heading p{max-width:800px;margin:0;color:var(--muted);font-size:13px}
+.video-panel{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#030a13;box-shadow:0 20px 55px rgba(0,0,0,.28)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#02060c}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-caption{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:16px 19px;background:linear-gradient(110deg,#10243b,#09182b);color:#c7d1dd;font-size:12px}
+.video-caption a{color:var(--gold2);font-weight:800}
+.steps-heading{margin:58px 0 18px}
+.steps-heading h2{margin:8px 0;color:var(--gold2);font:500 clamp(27px,4vw,38px)/1.15 Georgia,serif}
+.steps-heading p{margin:0;color:var(--muted);font-size:13px;max-width:800px}
+.steps-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-top:25px}
+.step-card{min-height:210px;padding:21px 18px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#142c45,#0b1b2e)}
+.step-number{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.18em}
+.step-card h3{margin:17px 0 9px;color:var(--gold2);font:500 21px/1.2 Georgia,serif}
+.step-card p{margin:0;color:#bcc8d5;font-size:12px;line-height:1.75}
+.principle-note{margin-top:30px;padding:24px 26px;border-left:3px solid var(--gold);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(201,169,106,.07);color:#d6dfeb;font-size:13px}
+.principle-note strong{color:var(--gold2)}
+.page-footer{padding:28px 18px;text-align:center;background:#040c17;border-top:1px solid var(--line);color:#9eabba;font-size:11px}
+.page-footer strong{display:block;margin-bottom:5px;color:var(--gold2);letter-spacing:.13em}
+.page-footer a{color:var(--gold2)}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .page-header{background:rgba(255,255,255,.97)}
+body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 5%,#dce9f1 0%,#eaf0f5 54%,#f3f6fa 85%)}
+body[data-theme="light"] .hero h1,body[data-theme="light"] .steps-heading h2,body[data-theme="light"] .section-heading h2{color:#203a55}
+body[data-theme="light"] .hero .lead,body[data-theme="light"] .steps-heading p,body[data-theme="light"] .section-heading p{color:#53657a}
+body[data-theme="light"] .video-panel{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .video-caption{background:#e8eef4;color:#42556d}
+body[data-theme="light"] .step-card{background:#fff;border-color:#d6e0e9}
+body[data-theme="light"] .step-card h3{color:#203a55}
+body[data-theme="light"] .step-card p{color:#53657a}
+body[data-theme="light"] .principle-note{background:#fff;color:#455970;border-color:#d7e0e8;border-left-color:var(--gold)}
+body[data-theme="light"] .page-footer{background:#e7edf3;color:#5d6d80}
+body[data-theme="light"] .page-footer strong{color:#243b56}
+@media(max-width:1000px){.steps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.page-header{position:relative;align-items:flex-start}.header-actions{width:100%;justify-content:flex-start}.hero{padding:55px 17px 48px}.hero .lead{font-size:13px}.page-shell{padding-top:30px}.steps-grid{grid-template-columns:1fr}.step-card{min-height:0}.video-caption{align-items:flex-start;flex-direction:column}.brand{font-size:10px}.brand img{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="page-header">
+ <a class="brand" href="/eramarindo-corporation-website/" aria-label="Kembali ke Eramarindo Corporation">
+  <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
+  <span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span>
+ </a>
+ <div class="header-actions">
+  <a href="/eramarindo-corporation-website/global-paradigm/">GLOBAL PARADIGM MASTER BOOK</a>
+  <button class="theme-toggle" id="themeToggle" type="button">☀ DAY MODE</button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow">Eramarindo Corporate Paradigm</div>
+ <h1>PARADIGMA <span>4T1B</span> ERAMARINDO</h1>
+ <p class="lead">Kerangka implementasi untuk menetapkan arah, meneguhkan komitmen, menanamkan nilai, menerapkan prinsip dalam tindakan, dan menjaga keberlanjutan hasil.</p>
+ <div class="doctrine">TETAPKAN · TEGUHKAN · TANAMKAN · TERAPKAN · BERKELANJUTAN</div>
+</section>
+<div class="page-shell">
+ <section aria-labelledby="video-title">
+  <div class="section-heading">
+   <div class="kicker">Video Pembelajaran Resmi</div>
+   <h2 id="video-title">Tonton Video Paradigma 4T1B</h2>
+   <p>Video ditampilkan secara utuh melalui pemutar YouTube agar dapat disaksikan langsung dari website Eramarindo Corporation.</p>
+  </div>
+  <div class="video-panel">
+   <div class="video-frame">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/qWlGdHUmIfw?rel=0&amp;playsinline=1"
+      title="Paradigma 4T1B Eramarindo"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+   </div>
+   <div class="video-caption">
+    <span>Paradigma 4T1B Eramarindo Corporation · Pemutaran langsung dari YouTube</span>
+    <a href="https://youtu.be/qWlGdHUmIfw" target="_blank" rel="noopener noreferrer">Buka di YouTube ↗</a>
+   </div>
+  </div>
+ </section>
+ <section aria-labelledby="steps-title">
+  <div class="steps-heading">
+   <div class="kicker">Kerangka Implementasi</div>
+   <h2 id="steps-title">Lima Tahap dalam Satu Kesatuan</h2>
+   <p>Ringkasan berikut menjadi panduan membaca kerangka 4T1B. Penjabaran rinci dan konteks utama tetap merujuk pada video pembelajaran.</p>
+  </div>
+  <div class="steps-grid">
+   <article class="step-card"><div class="step-number">01 · T</div><h3>Tetapkan</h3><p>Tetapkan arah, tujuan, prioritas, standar, serta tanggung jawab yang jelas sebagai dasar pelaksanaan.</p></article>
+   <article class="step-card"><div class="step-number">02 · T</div><h3>Teguhkan</h3><p>Teguhkan komitmen, konsistensi, disiplin, dan keteladanan dalam menjalankan keputusan bersama.</p></article>
+   <article class="step-card"><div class="step-number">03 · T</div><h3>Tanamkan</h3><p>Tanamkan pemahaman dan nilai ke dalam perilaku, kompetensi, budaya, serta proses kerja.</p></article>
+   <article class="step-card"><div class="step-number">04 · T</div><h3>Terapkan</h3><p>Terapkan prinsip ke dalam tindakan nyata, SOP, keputusan, tanggung jawab, dan hasil yang dapat dievaluasi.</p></article>
+   <article class="step-card"><div class="step-number">05 · B</div><h3>Berkelanjutan</h3><p>Jaga keberlanjutan melalui pengukuran, evaluasi, pembelajaran, pengawasan, dan perbaikan berkesinambungan.</p></article>
+  </div>
+  <div class="principle-note"><strong>Prinsip pelaksanaan:</strong> 4T1B perlu terlihat dalam tindakan sehari-hari, didukung pemilik tanggung jawab yang jelas, dan dievaluasi berdasarkan bukti serta hasil yang dapat ditinjau.</div>
+ </section>
+</div>
+</main>
+<footer class="page-footer">
+ <strong>ERAMARINDO CORPORATION</strong>
+ PT. ERAMARINDO ANUGERAH PRATAMA · PARADIGMA 4T1B
+ <p><a href="/eramarindo-corporation-website/">Kembali ke Website Utama</a> &nbsp;·&nbsp; <a href="/eramarindo-corporation-website/global-paradigm/">Buka Global Paradigm Master Book</a></p>
+ <span>Konten untuk dibaca langsung di website · No document download</span>
+</footer>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+</body>
+</html>
