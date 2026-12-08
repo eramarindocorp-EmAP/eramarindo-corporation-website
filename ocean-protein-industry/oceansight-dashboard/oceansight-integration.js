@@ -48,6 +48,10 @@
    body.appendChild(tr);
   });
  }
+ async function loadKpis(){
+  const params=new URLSearchParams({domain:"marine",period:$("period")?.value||"2025",region:$("region")?.value||"national",segment:$("segment")?.value||"integrated",limit:"20"});
+  const data=await request("/kpis?"+params.toString());renderKpis(data);
+ }
  async function start(){
   if(!base){status("BACKEND BELUM DIKONFIGURASI","offline");set("integrationMessage","API belum dikonfigurasi. Dashboard tetap berada dalam mode demonstrasi; tidak ada koneksi data aktual.");return}
   status("MENGHUBUNGKAN…","pending");
@@ -56,10 +60,10 @@
    if(!session.authenticated){renderSession(session);status("LOGIN DIPERLUKAN","warning");set("integrationMessage","Sesi tidak aktif. Autentikasi harus dilakukan melalui identity provider yang dikonfigurasi.");return}
    renderSession(session);
    const [kpis,audit]=await Promise.all([
-    request("/kpis?domain=marine&limit=20"),
+    loadKpis(),
     request("/audit/events?resource=oceansight&limit=12")
    ]);
-   renderKpis(kpis);renderAudit(audit);
+   renderAudit(audit);
    status("TERHUBUNG · READ-ONLY","online");
    set("integrationMessage","Data dan identitas diterima dari API. Hak akses tetap divalidasi pada server untuk setiap permintaan.");
    set("integrationLastSync",dateLabel(new Date().toISOString()));
@@ -70,5 +74,8 @@
    set("sessionUser","Tidak terverifikasi");set("sessionRoles","Tidak tersedia");set("sessionPermissions","Tidak tersedia");
   }
  }
- document.addEventListener("DOMContentLoaded",start);
+ document.addEventListener("DOMContentLoaded",function(){
+  start();
+  ["period","region","segment"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{if(base&&$("sessionUser")&&$("sessionUser").textContent!=="Belum terverifikasi")loadKpis().catch(()=>set("liveKpiRows","Gagal memuat KPI untuk filter ini."))})});
+ });
 })();
