@@ -176,11 +176,24 @@
     target.appendChild(link);
   }
 
+  function ensureSpiritualCultureNav() {
+    var nav = document.querySelector("#resourcePanel,.nav-resource-panel,.nav-secondary");
+    if (!nav) return;
+    var href = ROOT + "spiritual-cultural-affairs/";
+    if (nav.querySelector('a[href="' + href + '"]')) return;
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = "Spiritual & Cultural Affairs";
+    link.setAttribute("aria-label", "Read the Spiritual and Cultural Affairs Department");
+    nav.appendChild(link);
+  }
+
   function mount() {
     if (document.getElementById("emap-language-control")) return;
     ensureBrandStyles();
     ensurePermanentBranding();
     ensureCodeOfConductNav();
+    ensureSpiritualCultureNav();
 
     var control = document.createElement("div");
     control.id = "emap-language-control";
