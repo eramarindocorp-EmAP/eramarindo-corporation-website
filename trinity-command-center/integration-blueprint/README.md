@@ -99,3 +99,53 @@ The repository contains design artifacts only. No live endpoint, source credenti
 - schema.sql — PostgreSQL reference schema
 - README.md — this runbook
 - ICOR data integration guide — data mapping, controls and readiness
+
+
+## 12. OceanSight Marine Integration Pilot
+
+**Scope:** OceanSight dashboard as a read-only consumer of Trinity identity, marine KPI read model and audit service. This is an implementation specification, not a declaration that a backend or data source is live.
+
+### 12.1 Initial pilot domains
+1. Marine facility registry and candidate location screening.
+2. Capture fisheries landing and vessel/landing traceability.
+3. Aquaculture production, stocking, mortality and water-quality observations.
+4. Processing yield, food-safety and batch records.
+5. Cold-chain temperature, inventory and dispatch.
+6. Approved KPI summary and audit visibility.
+
+Start with one domain and one controlled pilot region. Candidate locations must retain the candidate status until formal feasibility, land, permit, safeguards and investment approvals are evidenced.
+
+### 12.2 Backend endpoints required
+- GET /api/v1/oceansight/session
+- GET /api/v1/oceansight/kpis?domain=marine&period=2025&region=national&segment=integrated
+- GET /api/v1/oceansight/audit/events?resource=oceansight&limit=12
+- GET /api/v1/oceansight/health
+
+The static GitHub Pages client is configured with an empty API base URL by default. Configure it only after the API gateway, identity provider, CORS/cookie policy, TLS, monitoring and production environment have passed acceptance. No secret, access token or database credential may be placed in the repository.
+
+### 12.3 Identity and access
+Use the enterprise identity provider through OIDC. The API validates the session and permission on every request. Proposed permission keys include:
+- marine.kpi.read.summary
+- marine.kpi.read
+- marine.aquaculture.read
+- marine.finance.read
+- marine.esg.read
+- marine.dataquality.read
+- audit.read
+- system.health.read
+
+Enforce region, facility and data-classification scopes server-side. A role displayed in the browser is informational only and must never grant access by itself. Use MFA, short-lived sessions, secure HttpOnly cookies, SameSite protection, CSRF defenses where applicable, rate limiting and session revocation.
+
+### 12.4 Audit and data integrity
+Log authentication, authorization decisions, KPI reads, denied requests, data corrections, approvals and administrative changes. Each event needs a unique ID, UTC timestamp, actor/service identity, action, resource, scope, outcome and correlation ID. Do not log secrets or unnecessary personal data. The SQL reference schema includes an append-only trigger for audit rows; database owner/superuser access must remain separately controlled and monitored.
+
+### 12.5 Acceptance evidence
+- Source-to-KPI reconciliation signed by each data owner.
+- Role/scope negative tests, including cross-region and restricted-data denial.
+- Audit completeness test for successful and denied requests.
+- Data freshness and stale-data behavior test.
+- Penetration test, dependency scan and privacy/security review.
+- Backup restore and disaster-recovery exercise.
+- Business owner UAT and formal production go-live approval.
+
+**No production activation** until all evidence is reviewed and approved by the accountable system owner, data owners, security lead and executive sponsor.
