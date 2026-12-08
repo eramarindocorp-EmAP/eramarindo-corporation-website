@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Environment, Sustainability & Waste Management (ESWM) — integrated environmental governance, AMDAL, compliance, waste management, monitoring, sustainability and restoration at Eramarindo Corporation.">
+<title>Environment, Sustainability & Waste Management | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-eswm" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#102943;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--ink:#172940;--muted:#aebdcd;--line:rgba(201,169,106,.28);--panel:#10243a;--paper:#f3f6fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.75 Inter,"Segoe UI",Arial,sans-serif}
+a{color:var(--gold2);text-decoration:none}
+button,input{font:inherit}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.header-inner{max-width:1440px;margin:auto;padding:11px clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff}
+.brand img{width:50px;height:50px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--gold)}
+.brand strong{display:block;font-size:11px;letter-spacing:.15em}
+.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.menu-toggle{display:none;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:99px;padding:8px 13px;font-size:10px;font-weight:800}
+.main-nav{display:flex;justify-content:flex-end;gap:17px;flex-wrap:wrap;max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,58px) 12px}
+.main-nav a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#d7e0e9}
+.main-nav a:hover,.main-nav a[aria-current=page]{color:var(--gold2)}
+.hero{min-height:560px;display:flex;align-items:center;position:relative;overflow:hidden;background:#071426}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,11,22,.96),rgba(3,11,22,.72) 48%,rgba(3,11,22,.25)),linear-gradient(0deg,rgba(3,11,22,.68),transparent 60%),url("https://sparingklhk.co.id/digital-monitoring-limbah-cair-industri-menjaga-sungai-tetap-bernapas/_assets/media/58526d1cfe568cb9642e84813c4e278f.jpg") center/cover no-repeat}
+.hero-inner{position:relative;max-width:1440px;width:100%;margin:auto;padding:96px clamp(22px,7vw,100px)}
+.eyebrow,.kicker{font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2)}
+.hero h1{font:500 clamp(42px,6.3vw,78px)/1.05 Georgia,serif;letter-spacing:-.035em;max-width:960px;margin:18px 0;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:850px;color:#d3dce6;font-size:15px}
+.hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+.hero-pills span{border:1px solid rgba(231,210,166,.42);border-radius:99px;padding:7px 11px;color:#f2e8d4;font-size:10px}
+.hero-note{margin-top:24px;font-size:10px;color:#c1cbd6;max-width:880px}
+.container{max-width:1440px;margin:auto;padding:0 clamp(18px,4vw,58px)}
+.quick-grid{position:relative;z-index:2;margin-top:-35px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick-card{padding:19px;background:#10243a;border:1px solid var(--line);box-shadow:0 12px 32px #0003}
+.quick-card b{display:block;font:500 26px Georgia,serif;color:var(--gold2)}
+.quick-card span{font-size:11px;color:#bac7d5}
+.section{padding:76px 0;border-bottom:1px solid rgba(201,169,106,.15)}
+.section.alt{background:#09192b}
+.section h2{font:500 clamp(30px,4vw,48px)/1.12 Georgia,serif;color:var(--gold2);margin:9px 0 16px}
+.section h3{font:500 22px Georgia,serif;color:var(--gold2);margin:0 0 9px}
+.lead{max-width:950px;color:#bdc9d6}
+.sublead{max-width:900px;color:#aebdcd;font-size:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:25px}
+.card{padding:22px;background:linear-gradient(145deg,#122943,#0b1b2d);border:1px solid var(--line);border-radius:8px;min-width:0}
+.card p,.card li{font-size:12px;color:#bdc9d6}
+.card ul,.card ol{padding-left:19px}
+.card li{margin:5px 0}
+.card-index{font-size:10px;color:var(--gold);letter-spacing:.16em;font-weight:800}
+.card h3{margin:11px 0 8px}
+.photo-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:13px;margin-top:25px}
+.photo-card{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#10243a}
+.photo-card img{width:100%;height:220px;object-fit:cover;display:block}
+.photo-card figcaption{padding:12px 14px;color:#b9c6d4;font-size:10px}
+.photo-card figcaption b{display:block;color:var(--gold2);font-size:12px;margin-bottom:3px}
+.photo-credit{color:#95a5b7;font-size:9px}
+.org-chart{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#0c1e32,#091729)}
+.org-top{max-width:540px;margin:auto;text-align:center;padding:17px 20px;background:#173b56;border:1px solid rgba(231,210,166,.45);border-radius:8px;color:#fff}
+.org-top small{display:block;color:#d4dfeb;font-size:10px}
+.org-connector{height:26px;width:1px;background:var(--gold);margin:auto}
+.org-mid{max-width:700px;margin:auto;padding:15px;text-align:center;background:#155b4b;border:1px solid rgba(231,210,166,.4);border-radius:8px;color:#fff}
+.org-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.org-unit{padding:15px;border:1px solid var(--line);border-radius:7px;background:#10243a;min-height:132px}
+.org-unit b{display:block;color:var(--gold2);font:500 15px/1.25 Georgia,serif;margin:7px 0}
+.org-unit small{font-size:9px;color:#9fb0c2}
+.org-unit p{font-size:10px;color:#bbc7d4;margin:0}
+.flow-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:25px}
+.flow-step{padding:14px 9px;text-align:center;border:1px solid var(--line);border-radius:7px;background:#10243a;position:relative}
+.flow-step b{display:block;color:var(--gold2);font-size:11px;letter-spacing:.08em}
+.flow-step span{display:block;color:#b7c5d2;font-size:9px;margin-top:4px}
+.flow-step:not(:last-child):after{content:"›";position:absolute;right:-9px;top:25%;color:var(--gold);font-size:22px;z-index:2}
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:7px}
+table{width:100%;border-collapse:collapse;min-width:680px;background:#0d2034;font-size:11px}
+th,td{padding:11px 12px;border-bottom:1px solid rgba(201,169,106,.17);text-align:left;vertical-align:top}
+th{background:#18324d;color:var(--gold2);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+td{color:#c6d1dc}
+tr:last-child td{border-bottom:0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 0}
+.chapter-nav a{padding:7px 10px;border:1px solid rgba(201,169,106,.35);border-radius:99px;font-size:10px;color:#e5d6b9}
+.chapter-nav a:hover{background:rgba(201,169,106,.12);border-color:var(--gold)}
+.sop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+.sop-search{width:min(100%,380px);padding:11px 13px;border:1px solid #43566d;border-radius:6px;background:#071426;color:#fff}
+.sop-group{margin-top:20px}
+.sop-group h3{font-size:20px}
+.sop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.sop-card{border:1px solid var(--line);border-radius:8px;background:#10243a;overflow:hidden;min-width:0}
+.sop-card summary{cursor:pointer;list-style:none;padding:15px 17px;color:#f0e6d2;font-size:12px;font-weight:700}
+.sop-card summary::-webkit-details-marker{display:none}
+.sop-card summary:after{content:"＋";float:right;color:var(--gold2);font-size:15px}
+.sop-card[open] summary:after{content:"−"}
+.sop-card summary span{display:block;color:var(--gold);font-size:9px;letter-spacing:.14em;margin-bottom:5px}
+.sop-body{padding:0 17px 17px;color:#bdc9d6;font-size:11px}
+.sop-body h4{font-size:11px;color:var(--gold2);margin:13px 0 5px}
+.sop-body ol,.sop-body ul{padding-left:18px}
+.sop-body li{margin:4px 0}
+.empty-state{display:none;color:#e7d2a6;font-size:12px;padding:12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.kpi{padding:18px;border-left:2px solid var(--gold);background:#10243a}
+.kpi b{display:block;color:var(--gold2);font:500 24px Georgia,serif}
+.kpi span{font-size:10px;color:#b5c2d0}
+.bars{display:grid;gap:13px;margin-top:18px}
+.bar-row{display:grid;grid-template-columns:190px 1fr 45px;gap:10px;align-items:center;font-size:11px;color:#c7d2de}
+.bar-track{height:12px;background:#263b50;border-radius:30px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:30px}
+.map-panel{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:9px;background:#10243a}
+#eswm-map{height:440px;width:100%;border:1px solid rgba(201,169,106,.35);border-radius:6px;background:#dce6e8;z-index:1}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map-legend span{padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:#d0d9e3;font-size:10px}
+.map-note{font-size:10px;color:#aebdcd;margin-top:12px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10243a;color:#f3f4f6}
+.leaflet-popup-content{font:12px/1.55 Arial,sans-serif}
+.leaflet-popup-content b{color:#e7d2a6}
+.notice{padding:16px 19px;border-left:3px solid var(--gold);background:rgba(201,169,106,.09);color:#d4deea;font-size:11px;margin:20px 0}
+.legal-list{display:grid;gap:10px;margin-top:22px}
+.legal-item{padding:16px;border:1px solid var(--line);border-radius:7px;background:#10243a}
+.legal-item b{display:block;color:var(--gold2);font-size:12px}
+.legal-item p{font-size:11px;color:#bac7d5;margin:5px 0}
+.legal-item a{font-size:10px;text-decoration:underline}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.phase{padding:18px;border-top:3px solid var(--gold);background:#10243a;border-radius:5px}
+.phase b{font:500 22px Georgia,serif;color:var(--gold2)}
+.phase strong{display:block;color:#eee3cc;font-size:11px;margin:5px 0}
+.phase p,.phase li{font-size:10px;color:#bac7d5}
+.footer{padding:30px clamp(18px,4vw,58px);border-top:1px solid var(--line);background:#040c17;color:#93a1b2;font-size:10px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}
+.footer-brand strong{display:block;color:var(--gold2);letter-spacing:.1em}
+.note-small{font-size:10px;color:#93a5b8}
+body[data-theme=light]{background:#f3f6fa;color:#172940}
+body[data-theme=light] .site-header{background:rgba(248,250,252,.97)}
+body[data-theme=light] .brand strong{color:#172940}
+body[data-theme=light] .main-nav a{color:#344b63}
+body[data-theme=light] .section.alt{background:#e8eef4}
+body[data-theme=light] .section h2,body[data-theme=light] .section h3{color:#765a27}
+body[data-theme=light] .lead,body[data-theme=light] .sublead{color:#4d6278}
+body[data-theme=light] .quick-card,body[data-theme=light] .card,body[data-theme=light] .org-unit,body[data-theme=light] .sop-card,body[data-theme=light] .kpi,body[data-theme=light] .map-panel,body[data-theme=light] .legal-item,body[data-theme=light] .phase{background:#fff;border-color:#d6e0e9}
+body[data-theme=light] .quick-card span,body[data-theme=light] .card p,body[data-theme=light] .card li,body[data-theme=light] .org-unit p,body[data-theme=light] .sop-body,body[data-theme=light] td,body[data-theme=light] .kpi span,body[data-theme=light] .legal-item p,body[data-theme=light] .phase p,body[data-theme=light] .phase li{color:#53677d}
+body[data-theme=light] .org-unit b,body[data-theme=light] .sop-card summary,body[data-theme=light] .legal-item b,body[data-theme=light] .phase strong{color:#243b55}
+body[data-theme=light] .org-chart{background:#e9eff5;border-color:#d5dee8}
+body[data-theme=light] .sop-body h4{color:#795a22}
+body[data-theme=light] table{background:#fff}
+body[data-theme=light] th{background:#e7edf3;color:#735622}
+body[data-theme=light] td{color:#344b63}
+body[data-theme=light] .bar-row{color:#344b63}
+body[data-theme=light] .bar-track{background:#dce5ed}
+body[data-theme=light] .map-panel{background:#fff}
+body[data-theme=light] .map-legend span{color:#3f566e}
+body[data-theme=light] .notice{background:#fff;color:#40566d}
+body[data-theme=light] .footer{background:#e6edf3;color:#53677d}
+body[data-theme=light] .footer-brand strong{color:#344b63}
+body[data-theme=light] .sop-search{background:#fff;color:#172940;border-color:#cbd5e1}
+@media(max-width:980px){.org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-row{grid-template-columns:repeat(4,1fr)}.flow-step:nth-child(4):after{display:none}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-card:first-child{grid-column:1/-1}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.header-inner{flex-wrap:wrap;padding:10px 14px}.menu-toggle{display:inline-flex}.header-actions{width:100%;justify-content:flex-start}.main-nav{display:none;flex-direction:column;align-items:stretch;padding:6px 18px 14px}.main-nav.open{display:flex}.main-nav a{padding:8px 4px;border-top:1px solid rgba(201,169,106,.15)}.hero{min-height:510px}.hero-inner{padding:72px 22px}.quick-grid{grid-template-columns:repeat(2,1fr);margin-top:-24px}.grid-2,.grid-3{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr}.photo-card:first-child{grid-column:auto}.org-grid{grid-template-columns:1fr 1fr}.flow-row{grid-template-columns:repeat(2,1fr)}.flow-step:after{display:none!important}.sop-grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.section{padding:60px 0}.bar-row{grid-template-columns:125px 1fr 38px;font-size:10px}.chapter-nav{gap:6px}.chapter-nav a{font-size:9px}}
+@media(max-width:480px){.brand img{width:44px;height:44px}.brand strong{font-size:9px}.brand small{font-size:8px}.quick-grid{gap:8px}.quick-card{padding:15px}.quick-card b{font-size:22px}.org-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}#eswm-map{height:360px}.section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand emap-permanent-brand" href="/eramarindo-corporation-website/" aria-label="Eramarindo Corporation home">
+   <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
+   <span><strong>ERAMARINDO CORPORATION</strong><small>ENVIRONMENT · SUSTAINABILITY · WASTE MANAGEMENT</small></span>
+  </a>
+  <div class="header-actions">
+   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button>
+  </div>
+ </div>
+ <nav class="main-nav" id="mainNav" aria-label="Navigasi ESWM">
+  <a href="/eramarindo-corporation-website/">Home</a>
+  <a href="#overview" aria-current="page">Overview</a>
+  <a href="#organization">Organization</a>
+  <a href="#operating-model">Operating Model</a>
+  <a href="#sop-library">SOP Library</a>
+  <a href="#compliance">Compliance</a>
+  <a href="#trinity">Trinity</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="overview">
+ <div class="hero-inner">
+  <div class="eyebrow">CORPORATE ENVIRONMENTAL GOVERNANCE · ERAMARINDO CORP</div>
+  <h1>Protect the Environment.<br><em>Transform the Waste.</em></h1>
+  <p>Department of Environment, Sustainability & Waste Management (ESWM) menyatukan fungsi AMDAL, kepatuhan lingkungan, pengelolaan limbah, pemantauan, keberlanjutan, pengendalian risiko dan pemulihan lingkungan dalam satu kerangka tata kelola korporat.</p>
+  <div class="hero-pills"><span>Environmental Assessment</span><span>Environmental Compliance</span><span>Waste & B3 Control</span><span>Monitoring & Restoration</span><span>ESG & Circular Economy</span></div>
+  <p class="hero-note">Public corporate reading edition · Materi kebijakan dan standar umum. Dokumen proyek, angka anggaran internal, data vendor, data personel, dan catatan operasional terbatas tidak ditampilkan pada halaman publik.</p>
+ </div>
+</section>
+
+<div class="container">
+ <div class="quick-grid">
+  <article class="quick-card"><b>08</b><span>Divisi fungsional ESWM</span></article>
+  <article class="quick-card"><b>25</b><span>Prosedur operasi standar</span></article>
+  <article class="quick-card"><b>03</b><span>Tingkat tata kelola: Corporate · Business Unit · Site</span></article>
+  <article class="quick-card"><b>180</b><span>Hari rencana implementasi indikatif</span></article>
+ </div>
+</div>
+
+<section class="section" id="mandate">
+ <div class="container">
+  <div class="kicker">01 / CORPORATE MANDATE</div>
+  <h2>One integrated environmental governance system.</h2>
+  <p class="lead">ESWM menjadi pemilik standar teknis lingkungan dan pusat koordinasi pengendalian lingkungan untuk entitas usaha, proyek investasi, fasilitas dan lokasi operasional Eramarindo Corporation. Fungsi ini memastikan aspek lingkungan dipertimbangkan sejak tahap perencanaan sampai operasi, perubahan kegiatan, penutupan dan pemulihan.</p>
+  <div class="grid-3">
+   <article class="card"><div class="card-index">MISSION 01</div><h3>Prevent</h3><p>Mengidentifikasi aspek dan dampak sejak awal, mencegah pencemaran, serta memastikan pengendalian diterapkan sebelum risiko berkembang menjadi insiden.</p></article>
+   <article class="card"><div class="card-index">MISSION 02</div><h3>Control</h3><p>Memastikan persetujuan lingkungan, pengelolaan limbah, pemantauan, rekaman dan pelaporan dikendalikan secara konsisten dan dapat ditelusuri.</p></article>
+   <article class="card"><div class="card-index">MISSION 03</div><h3>Improve</h3><p>Mendorong efisiensi sumber daya, pemulihan material, ekonomi sirkular, pengurangan emisi dan peningkatan kinerja lingkungan berkelanjutan.</p></article>
+  </div>
+  <div class="notice"><b>Corporate principle:</b> One Environment · One Standard · One Governance. Satu standar korporat tidak menghapus kewajiban atau tanggung jawab hukum masing-masing entitas usaha, pemegang persetujuan lingkungan, penanggung jawab kegiatan dan pejabat berwenang.</div>
+  <div class="photo-grid">
+   <figure class="photo-card"><img src="https://sparingklhk.co.id/digital-monitoring-limbah-cair-industri-menjaga-sungai-tetap-bernapas/_assets/media/58526d1cfe568cb9642e84813c4e278f.jpg" alt="Fasilitas pengolahan air limbah industri" loading="lazy"><figcaption><b>Wastewater treatment</b>Contoh fasilitas pengolahan air limbah untuk menjelaskan pengendalian proses. <a class="photo-credit" href="https://sparingklhk.co.id/digital-monitoring-limbah-cair-industri-menjaga-sungai-tetap-bernapas" target="_blank" rel="noopener">Image source</a></figcaption></figure>
+   <figure class="photo-card"><img src="https://www.mdstrashremoval.com/templates/yootheme/cache/34/recycling-center-34c9a7f1.jpeg" alt="Fasilitas pemilahan dan daur ulang material" loading="lazy"><figcaption><b>Material recovery</b>Pemilahan material untuk pemulihan dan daur ulang. <a class="photo-credit" href="https://www.mdstrashremoval.com/business-services/business-recycling-services" target="_blank" rel="noopener">Image source</a></figcaption></figure>
+   <figure class="photo-card"><img src="https://static.wixstatic.com/media/badbed_1eec35850426467db927a7d1ff9456cf~mv2.jpg/v1/fit/w_696%2Ch_464%2Cq_90%2Cenc_avif%2Cquality_auto/badbed_1eec35850426467db927a7d1ff9456cf~mv2.jpg" alt="Petugas mengambil sampel air untuk pemantauan lingkungan" loading="lazy"><figcaption><b>Environmental monitoring</b>Contoh pengambilan sampel air oleh petugas kompeten. <a class="photo-credit" href="https://www.triton-env.com/careers" target="_blank" rel="noopener">Image source</a></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="organization">
+ <div class="container">
+  <div class="kicker">02 / ORGANIZATION & FUNCTIONAL STRUCTURE</div>
+  <h2>Eight divisions. One coordinated mandate.</h2>
+  <p class="lead">Struktur berikut merupakan rancangan fungsi pusat. Penetapan jabatan, jumlah personel dan penempatan site-level dilakukan berdasarkan skala kegiatan, profil risiko, kompetensi serta kewajiban hukum setiap entitas.</p>
+  <div class="org-chart" role="img" aria-label="Struktur organisasi ESWM dari Direksi ke Head of Department, delapan divisi dan petugas site">
+   <div class="org-top"><b>BOARD OF DIRECTORS</b><small>Corporate Executive Governance</small></div>
+   <div class="org-connector"></div>
+   <div class="org-top"><b>DIRECTOR / CORPORATE GOVERNANCE SPONSOR</b><small>Strategic oversight & delegated authority</small></div>
+   <div class="org-connector"></div>
+   <div class="org-mid"><b>HEAD OF DEPARTMENT — ESWM</b><br><small>Department leadership · technical standards · coordination</small></div>
+   <div class="org-grid">
+    <article class="org-unit"><small>DIVISION 01</small><b>Environmental Assessment & AMDAL</b><p>Environmental screening, AMDAL, UKL-UPL, RKL-RPL coordination and project due diligence.</p></article>
+    <article class="org-unit"><small>DIVISION 02</small><b>Environmental Permit & Compliance</b><p>Approval registry, legal obligations, compliance evaluation and reporting calendar.</p></article>
+    <article class="org-unit"><small>DIVISION 03</small><b>Waste Management & Operations</b><p>Waste identification, segregation, collection, inventory and storage control.</p></article>
+    <article class="org-unit"><small>DIVISION 04</small><b>Hazardous Waste (B3)</b><p>B3 classification, packaging, storage, manifest and chain-of-custody checks.</p></article>
+    <article class="org-unit"><small>DIVISION 05</small><b>Waste Treatment & Recycling</b><p>Treatment engineering, IPAL interface, recycling, recovery and residual control.</p></article>
+    <article class="org-unit"><small>DIVISION 06</small><b>Environmental Monitoring & Laboratory</b><p>Sampling plans, monitoring, laboratory quality and data validation.</p></article>
+    <article class="org-unit"><small>DIVISION 07</small><b>Sustainability, ESG & Circular Economy</b><p>GHG inventory, resource efficiency, ESG indicators and circularity.</p></article>
+    <article class="org-unit"><small>DIVISION 08</small><b>Environmental Risk & Restoration</b><p>Environmental risk, incident coordination, remediation and restoration.</p></article>
+   </div>
+   <div class="org-connector"></div>
+   <div class="org-top"><b>SITE ENVIRONMENTAL OFFICERS & WASTE MANAGEMENT OFFICERS</b><small>Business units · projects · operating locations</small></div>
+  </div>
+  <div class="grid-2" style="margin-top:22px">
+   <article class="card"><h3>Corporate level</h3><p>Menetapkan kebijakan, standar teknis, sistem kendali, konsolidasi data, evaluasi dan eskalasi lintas entitas.</p></article>
+   <article class="card"><h3>Business unit & site level</h3><p>Melaksanakan kewajiban persetujuan lingkungan, SOP lapangan, pengelolaan limbah, pemantauan, pelaporan dan tindakan korektif.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="operating-model">
+ <div class="container">
+  <div class="kicker">03 / OPERATIONAL EXCELLENCE MANAGEMENT SYSTEM</div>
+  <h2>Environmental management lifecycle.</h2>
+  <p class="lead">Setiap kegiatan mengikuti siklus pengelolaan dari penapisan awal sampai peningkatan berkelanjutan. Hold point lingkungan wajib dipenuhi sebelum kegiatan yang dipersyaratkan dimulai.</p>
+  <div class="flow-row">
+   <div class="flow-step"><b>01 · PLAN</b><span>Identify activities, aspects and obligations</span></div>
+   <div class="flow-step"><b>02 · ASSESS</b><span>Assess impacts and risks</span></div>
+   <div class="flow-step"><b>03 · APPROVE</b><span>Secure required approvals</span></div>
+   <div class="flow-step"><b>04 · OPERATE</b><span>Apply operational controls</span></div>
+   <div class="flow-step"><b>05 · MONITOR</b><span>Measure and inspect</span></div>
+   <div class="flow-step"><b>06 · REPORT</b><span>Record and report</span></div>
+   <div class="flow-step"><b>07 · IMPROVE</b><span>Correct and prevent recurrence</span></div>
+  </div>
+  <div class="grid-3">
+   <article class="card"><h3>Environmental gate for investment</h3><ol><li>Preliminary environmental screening.</li><li>Environmental due diligence and location review.</li><li>Determine the required environmental instrument.</li><li>Complete approvals and technical requirements before relevant activities.</li><li>Construction and operational readiness checks.</li><li>Monitoring, closure and restoration.</li></ol></article>
+   <article class="card"><h3>Operational control</h3><ul><li>Approved work instructions and competent PIC.</li><li>Waste segregation and traceable inventory.</li><li>Storage, transport and treatment controls.</li><li>Monitoring and equipment maintenance.</li><li>Incident escalation and corrective action.</li></ul></article>
+   <article class="card"><h3>Management review</h3><ul><li>Review legal and permit obligations.</li><li>Evaluate KPI and environmental trends.</li><li>Review incidents and audit findings.</li><li>Approve improvement priorities and resources.</li><li>Record decisions and accountable owners.</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="regional-map">
+ <div class="container">
+  <div class="kicker">04 / INDONESIA REGIONAL COORDINATION FRAMEWORK</div>
+  <h2>Regional environmental coordination map.</h2>
+  <p class="lead">Peta ini menggambarkan klaster koordinasi dan cakupan pemantauan yang dapat digunakan untuk perencanaan perusahaan. Pin regional bukan alamat fasilitas, proyek, izin, atau lokasi operasional Eramarindo.</p>
+  <div class="map-panel">
+   <div id="eswm-map" role="application" aria-label="Peta Indonesia dengan penanda wilayah koordinasi lingkungan"></div>
+   <div class="map-legend"><span>● Corporate coordination reference</span><span>● Regional coordination cluster</span></div>
+   <p class="map-note">Peta dasar © OpenStreetMap contributors. Titik wilayah bersifat indikatif dan harus diganti dengan koordinat lokasi yang sudah diverifikasi sebelum dipakai untuk pengendalian operasional.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="scope">
+ <div class="container">
+  <div class="kicker">05 / SCOPE OF WORK & INTER-DEPARTMENTAL INTEGRATION</div>
+  <h2>Environmental ownership across the enterprise.</h2>
+  <p class="lead">ESWM menetapkan standar dan memberikan assurance teknis. Unit pelaksana tetap bertanggung jawab atas pelaksanaan pengendalian di dalam proses bisnis masing-masing.</p>
+  <div class="table-wrap"><table><thead><tr><th>Department / Function</th><th>Coordination interface</th><th>Primary responsibility</th></tr></thead><tbody>
+   <tr><td>HSE</td><td>Site risk, incident and emergency control</td><td>Integrate environmental hazards with health and safety controls.</td></tr>
+   <tr><td>ISO & Audit</td><td>Management-system assurance</td><td>Independent audit, nonconformity and system effectiveness review.</td></tr>
+   <tr><td>Legal Corporate</td><td>Regulatory register and legal review</td><td>Interpret legal obligations and verify regulatory applicability.</td></tr>
+   <tr><td>Engineering</td><td>Facility design and technical modifications</td><td>Design and maintain pollution prevention and treatment facilities.</td></tr>
+   <tr><td>Project Management</td><td>Investment gates and project controls</td><td>Embed environmental requirements in project planning and execution.</td></tr>
+   <tr><td>SCM & Procurement</td><td>Supplier and waste vendor qualification</td><td>Verify supplier scope, procurement controls and service evidence.</td></tr>
+   <tr><td>Logistics & Warehouse</td><td>Movement, storage and transport</td><td>Maintain safe storage and documented waste movement.</td></tr>
+   <tr><td>Operations</td><td>Daily operating controls</td><td>Apply approved SOPs and maintain operational records.</td></tr>
+   <tr><td>Finance & Accounting</td><td>Budget and cost-center controls</td><td>Review approved environmental spending and financial treatment.</td></tr>
+   <tr><td>Human Capital</td><td>Competency and training</td><td>Maintain role-based competency, induction and training records.</td></tr>
+   <tr><td>IT & Data Governance</td><td>Digital platform and security</td><td>Maintain access control, data integrity, audit trail and availability.</td></tr>
+   <tr><td>Risk Management</td><td>Enterprise risk register</td><td>Integrate environmental risk and escalation into corporate risk processes.</td></tr>
+  </tbody></table></div>
+  <h3>RACI — selected control activities</h3>
+  <div class="table-wrap"><table><thead><tr><th>Activity</th><th>ESWM</th><th>HSE</th><th>ISO & Audit</th><th>Legal</th><th>Operations</th></tr></thead><tbody>
+   <tr><td>Environmental screening and AMDAL pathway</td><td>A/R</td><td>C</td><td>I</td><td>C</td><td>C</td></tr>
+   <tr><td>Environmental approval compliance</td><td>R</td><td>C</td><td>I</td><td>A/C</td><td>R</td></tr>
+   <tr><td>Waste segregation and inventory</td><td>A</td><td>C</td><td>I</td><td>I</td><td>R</td></tr>
+   <tr><td>B3 waste operational control</td><td>A/R</td><td>C</td><td>I</td><td>C</td><td>R</td></tr>
+   <tr><td>Environmental incident response</td><td>R</td><td>A</td><td>I</td><td>C</td><td>R</td></tr>
+   <tr><td>Independent environmental audit</td><td>R</td><td>C</td><td>A</td><td>C</td><td>C</td></tr>
+   <tr><td>Environmental budget approval</td><td>R</td><td>I</td><td>I</td><td>C</td><td>C</td></tr>
+  </tbody></table></div>
+  <p class="note-small">R = Responsible · A = Accountable · C = Consulted · I = Informed. Matriks final harus menetapkan satu Accountable untuk setiap proses dan disahkan bersama Delegation of Authority.</p>
+ </div>
+</section>
+
+<section class="section alt" id="sop-library">
+ <div class="container">
+  <div class="kicker">06 / CONTROLLED OPERATING PROCEDURES</div>
+  <h2>ESWM library — 25 Standard Operating Procedures.</h2>
+  <p class="lead">Seluruh prosedur inti ditampilkan untuk dibaca langsung. Setiap SOP harus melalui pemeriksaan teknis, legal review sesuai kebutuhan, penetapan pemilik proses, persetujuan pejabat berwenang, pelatihan dan pengendalian revisi sebelum diberlakukan.</p>
+  <div class="sop-toolbar"><b>Search SOP by code or keyword</b><input class="sop-search" id="sopSearch" type="search" placeholder="Search: AMDAL, B3, IPAL, monitoring..." aria-label="Search the SOP library"></div>
+  <p class="empty-state" id="sopEmpty">No matching SOP found.</p>
+
+  <div class="sop-group"><h3>A. Environmental governance & assessment</h3>
+   <div class="sop-grid">
+    <details class="sop-card"><summary><span>ESWM-SOP-001</span>Environmental Aspect & Impact Identification</summary><div class="sop-body"><h4>Purpose & scope</h4><p>Mengidentifikasi kegiatan, produk dan jasa yang berinteraksi dengan lingkungan pada kantor, proyek, fasilitas dan operasi yang berada dalam cakupan sistem.</p><h4>Workflow</h4><ol><li>Daftar aktivitas normal, abnormal, commissioning, shutdown dan emergency.</li><li>Identifikasi penggunaan sumber daya, emisi, limbah, air limbah, kebisingan, lahan dan biodiversitas.</li><li>Nilai dampak aktual/potensial, sensitivitas lokasi, frekuensi dan kewajiban kontrol.</li><li>Tetapkan aspek signifikan dan pengendalian operasional.</li><li>Review saat ada perubahan proses, lokasi, desain, insiden atau regulasi.</li></ol><h4>Controlled records</h4><p>Environmental Aspect Register, Impact Register, Significant Aspect List dan Environmental Control Plan.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-002</span>Environmental Risk Assessment</summary><div class="sop-body"><h4>Purpose & scope</h4><p>Menilai risiko lingkungan, menetapkan pemilik risiko dan mengendalikan risiko awal maupun residual untuk kegiatan korporat dan site.</p><h4>Workflow</h4><ol><li>Tentukan konteks, sumber bahaya, receptor dan skenario kejadian.</li><li>Nilai likelihood dan consequence berdasarkan metodologi yang disahkan.</li><li>Identifikasi kontrol yang sudah ada dan uji efektivitasnya.</li><li>Tentukan tindakan tambahan, owner, due date dan escalation level.</li><li>Verifikasi residual risk dan review setelah perubahan atau insiden.</li></ol><h4>Controlled records</h4><p>Environmental Risk Register, Risk Treatment Plan dan review log.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-003</span>AMDAL Preparation & Review</summary><div class="sop-body"><h4>Purpose & scope</h4><p>Menetapkan jalur kajian lingkungan proyek dan mengendalikan kualitas proses AMDAL apabila diwajibkan berdasarkan screening kegiatan.</p><h4>Workflow</h4><ol><li>Terima ringkasan proyek, KBLI, desain, kapasitas, lokasi dan jadwal.</li><li>Lakukan screening kewajiban dokumen dan penapisan teknis.</li><li>Periksa tata ruang, sensitivitas lingkungan dan kebutuhan data dasar.</li><li>Libatkan penyusun/tenaga ahli yang memenuhi ketentuan.</li><li>Atur pelibatan masyarakat sesuai persyaratan yang berlaku.</li><li>Review kualitas dokumen dan dukung proses penilaian otoritas.</li><li>Konversi kewajiban persetujuan menjadi kontrol konstruksi dan operasi.</li></ol><h4>Controlled records</h4><p>Screening Report, AMDAL, ANDAL, RKL-RPL, catatan konsultasi dan keputusan/persetujuan yang relevan.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-004</span>UKL-UPL Management</summary><div class="sop-body"><h4>Purpose & scope</h4><p>Mengelola penyusunan, pemenuhan dan pemantauan UKL-UPL untuk kegiatan yang memenuhi kriteria wajib UKL-UPL.</p><h4>Workflow</h4><ol><li>Verifikasi jenis kegiatan, skala, lokasi dan jalur dokumen.</li><li>Kumpulkan data teknis, baseline dan rencana pengelolaan.</li><li>Susun formulir UKL-UPL sesuai format dan sistem yang berlaku.</li><li>Lakukan review internal dan legal check.</li><li>Penuhi proses pemeriksaan dan persyaratan teknis yang diwajibkan.</li><li>Registrasikan kewajiban, PIC, jadwal monitoring dan bukti pelaksanaan.</li></ol><h4>Controlled records</h4><p>UKL-UPL, persetujuan lingkungan yang relevan, monitoring schedule dan evidence log.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-005</span>Environmental Approval Control</summary><div class="sop-body"><h4>Purpose & scope</h4><p>Mengendalikan persetujuan lingkungan, persetujuan teknis, kewajiban turunannya dan perubahan kegiatan yang dapat memengaruhi persetujuan.</p><h4>Workflow</h4><ol><li>Verifikasi entitas, kegiatan, lokasi, kapasitas dan otoritas penerbit.</li><li>Registrasikan dokumen dan seluruh kewajiban yang menyertainya.</li><li>Tentukan owner, jadwal, frekuensi dan bukti kepatuhan.</li><li>Screen perubahan desain, kapasitas, lokasi atau proses.</li><li>Koordinasikan perubahan dokumen/persetujuan melalui jalur resmi.</li><li>Eskalasi tenggat terlewat atau ketidakpatuhan.</li></ol><h4>Controlled records</h4><p>Permit Register, Obligation Calendar, Compliance Matrix dan change assessment.</p></div></details>
+   </div>
+  </div>
+
+  <div class="sop-group"><h3>B. Compliance & assurance</h3>
+   <div class="sop-grid">
+    <details class="sop-card"><summary><span>ESWM-SOP-006</span>Environmental Compliance Evaluation</summary><div class="sop-body"><h4>Purpose</h4><p>Menilai pemenuhan peraturan, persetujuan lingkungan, baku mutu, persetujuan teknis, monitoring dan pelaporan.</p><h4>Workflow</h4><ol><li>Susun legal register berdasarkan entitas dan aktivitas.</li><li>Petakan klausul menjadi kewajiban yang dapat diuji.</li><li>Periksa dokumen, rekaman dan kondisi lapangan.</li><li>Catat bukti, gap, tingkat signifikansi dan owner.</li><li>Tetapkan corrective action dan verifikasi penutupan.</li></ol><h4>Records</h4><p>Compliance Assessment, obligation evidence dan corrective-action log.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-019</span>Environmental Reporting</summary><div class="sop-body"><h4>Purpose</h4><p>Mengonsolidasikan laporan lingkungan yang diwajibkan dan laporan kinerja internal secara akurat dan tepat waktu.</p><h4>Workflow</h4><ol><li>Bangun kalender pelaporan per entitas/site.</li><li>Kumpulkan data monitoring, limbah, insiden dan komitmen.</li><li>Validasi sumber, periode, satuan, metodologi dan kelengkapan.</li><li>Review oleh owner proses dan Legal bila diperlukan.</li><li>Dapatkan persetujuan pejabat berwenang dan submit melalui kanal resmi.</li><li>Simpan bukti pengiriman dan tindak lanjut.</li></ol><h4>Records</h4><p>Reporting Calendar, verified data pack, submission receipt dan report archive.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-020</span>Environmental Internal Audit</summary><div class="sop-body"><h4>Purpose</h4><p>Memeriksa kesesuaian dan efektivitas sistem lingkungan secara objektif dengan menjaga independensi auditor.</p><h4>Workflow</h4><ol><li>Tentukan audit universe, kriteria, ruang lingkup dan kompetensi auditor.</li><li>Susun program dan rencana audit berbasis risiko.</li><li>Lakukan document review, interview dan site verification.</li><li>Catat bukti objektif dan klasifikasikan temuan.</li><li>Terbitkan laporan dan pantau corrective action.</li></ol><h4>Records</h4><p>Audit Program, Checklist, Finding Register, Report dan closure evidence.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-021</span>Environmental Corrective Action</summary><div class="sop-body"><h4>Purpose</h4><p>Memastikan ketidaksesuaian, keluhan, temuan audit dan insiden diperbaiki sampai akar penyebab dan efektivitas tindakan diverifikasi.</p><h4>Workflow</h4><ol><li>Catat temuan, sumber, tanggal dan bukti.</li><li>Terapkan containment segera jika ada risiko berlanjut.</li><li>Lakukan root-cause analysis yang proporsional.</li><li>Tentukan tindakan, PIC, due date dan kebutuhan sumber daya.</li><li>Verifikasi implementasi serta efektivitas.</li><li>Tutup atau eskalasi jika tindakan belum efektif.</li></ol><h4>Records</h4><p>Corrective Action Register, RCA record dan effectiveness verification.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-025</span>Environmental Document Control</summary><div class="sop-body"><h4>Purpose</h4><p>Mengendalikan versi, akses, persetujuan, penyimpanan, retensi dan perlindungan rekaman lingkungan.</p><h4>Workflow</h4><ol><li>Tetapkan owner, klasifikasi dan kode dokumen.</li><li>Review dan approve sebelum penerbitan.</li><li>Publikasikan versi berlaku dan tarik versi usang dari titik penggunaan.</li><li>Batasi akses berdasarkan peran dan klasifikasi.</li><li>Terapkan retensi, legal hold, backup dan audit trail.</li><li>Koreksi hanya melalui change control.</li></ol><h4>Records</h4><p>Master Document Register, revision history, access log dan retention schedule.</p></div></details>
+   </div>
+  </div>
+
+  <div class="sop-group"><h3>C. Waste management & hazardous waste chain</h3>
+   <div class="sop-grid">
+    <details class="sop-card"><summary><span>ESWM-SOP-007</span>Waste Identification & Classification</summary><div class="sop-body"><h4>Purpose</h4><p>Mengidentifikasi sumber dan menentukan klasifikasi limbah berdasarkan proses, karakteristik dan ketentuan yang berlaku.</p><h4>Workflow</h4><ol><li>Identifikasi proses pembentuk dan komposisi yang diketahui.</li><li>Periksa daftar dan kriteria klasifikasi resmi.</li><li>Lakukan pengujian karakteristik jika diwajibkan atau diperlukan.</li><li>Tetapkan jalur penyimpanan, pengangkutan dan pengelolaan.</li><li>Perbarui klasifikasi jika proses atau bahan berubah.</li></ol><h4>Records</h4><p>Waste Identification Register, classification evidence dan approved handling route.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-008</span>Waste Segregation & Collection</summary><div class="sop-body"><h4>Purpose</h4><p>Memisahkan limbah di sumber untuk mencegah kontaminasi silang dan menjaga opsi pemanfaatan atau pengolahan.</p><h4>Workflow</h4><ol><li>Tentukan stream dan wadah yang sesuai.</li><li>Labeli titik pemilahan secara konsisten.</li><li>Briefing pengguna dan petugas.</li><li>Inspeksi kontaminasi silang dan kapasitas wadah.</li><li>Kumpulkan, timbang atau estimasi dengan metode terdokumentasi.</li><li>Catat asal dan tujuan perpindahan internal.</li></ol><h4>Records</h4><p>Segregation Inspection, Collection Log dan Waste Generation Record.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-009</span>Waste Temporary Storage</summary><div class="sop-body"><h4>Purpose</h4><p>Menjaga tempat penyimpanan sementara sesuai karakteristik limbah, desain fasilitas dan persyaratan yang berlaku.</p><h4>Workflow</h4><ol><li>Verifikasi kesesuaian area dan izin/persyaratan fasilitas.</li><li>Periksa wadah, kompatibilitas, label, simbol dan kondisi lantai.</li><li>Kelola akses, drainase, secondary containment dan perlengkapan darurat.</li><li>Catat tanggal masuk, kuantitas dan lokasi penyimpanan.</li><li>Pantau kapasitas serta batas waktu sesuai ketentuan yang berlaku.</li><li>Atur pengiriman dan simpan bukti serah terima.</li></ol><h4>Records</h4><p>Storage Register, Inspection Checklist dan Waste Handover Evidence.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-010</span>Hazardous Waste (B3) Management</summary><div class="sop-body"><h4>Purpose</h4><p>Mengendalikan limbah B3 dari sumber sampai pengelolaan akhir oleh pihak yang memenuhi persyaratan.</p><h4>Workflow</h4><ol><li>Verifikasi kode, kategori, karakteristik dan sumber limbah.</li><li>Pilih kemasan kompatibel, label dan simbol yang dipersyaratkan.</li><li>Simpan pada fasilitas sesuai desain dan persyaratan.</li><li>Pelihara neraca, jumlah, tanggal dan lokasi penyimpanan.</li><li>Verifikasi pengangkut, pengumpul, pemanfaat atau pengolah sesuai ruang lingkup.</li><li>Kelola manifest/Festronik dan rekonsiliasi kuantitas sampai bukti penerimaan.</li><li>Laporkan ketidaksesuaian serta lakukan tindakan korektif.</li></ol><h4>Records</h4><p>B3 Inventory, Waste Balance, Manifest, storage inspection dan treatment evidence.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-011</span>Waste Transportation & Manifest</summary><div class="sop-body"><h4>Purpose</h4><p>Menjaga legalitas, keselamatan dan keterlacakan perpindahan limbah.</p><h4>Workflow</h4><ol><li>Verifikasi klasifikasi limbah dan tujuan pengelolaan.</li><li>Periksa legalitas dan ruang lingkup pengangkut.</li><li>Verifikasi kendaraan, kemasan, label dan dokumen.</li><li>Catat berat/kuantitas sebelum pengiriman.</li><li>Proses manifest apabila diwajibkan.</li><li>Konfirmasi penerimaan dan rekonsiliasi kuantitas.</li><li>Eskalasi perbedaan, keterlambatan atau kehilangan jejak.</li></ol><h4>Records</h4><p>Transport Register, Manifest/Festronik dan Receiving Confirmation.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-012</span>Waste Vendor Qualification</summary><div class="sop-body"><h4>Purpose</h4><p>Menilai kelayakan legal, teknis, fasilitas, HSE, traceability dan kinerja penyedia jasa pengelolaan limbah.</p><h4>Workflow</h4><ol><li>Registrasi dan pengumpulan dokumen vendor.</li><li>Verifikasi perizinan, kode limbah, kapasitas dan masa berlaku.</li><li>Evaluasi teknis fasilitas dan metode pengelolaan.</li><li>Lakukan site audit sesuai tingkat risiko.</li><li>Review HSE, asuransi, kontrak dan emergency readiness.</li><li>Berikan status approved/conditional/rejected melalui procurement gate.</li><li>Monitor kinerja dan lakukan requalification berkala.</li></ol><h4>Records</h4><p>Vendor Due Diligence, approval record, audit report dan performance review.</p></div></details>
+   </div>
+  </div>
+
+  <div class="sop-group"><h3>D. Treatment, engineering & monitoring</h3>
+   <div class="sop-grid">
+    <details class="sop-card"><summary><span>ESWM-SOP-013</span>Waste Treatment & Recycling</summary><div class="sop-body"><h4>Purpose</h4><p>Mengendalikan proses pengolahan, pemanfaatan, daur ulang, recovery dan residu sesuai persetujuan serta persyaratan teknis.</p><h4>Workflow</h4><ol><li>Verifikasi penerimaan, klasifikasi dan dokumen.</li><li>Karakterisasi bahan dan tentukan rute treatment yang sah.</li><li>Operasikan fasilitas dalam batas desain dan parameter kendali.</li><li>Uji hasil proses sesuai rencana mutu.</li><li>Hitung recovery dan residu dengan metode konsisten.</li><li>Kelola residu dan bukti tujuan akhir.</li></ol><h4>Records</h4><p>Waste Treatment Log, Material Recovery Record dan Residual Register.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-014</span>WWTP / IPAL Operation</summary><div class="sop-body"><h4>Purpose</h4><p>Menjaga instalasi pengolahan air limbah beroperasi sesuai desain, persetujuan dan baku mutu yang berlaku.</p><h4>Workflow</h4><ol><li>Periksa inlet, debit dan karakteristik influent.</li><li>Periksa pompa, aerasi, proses biologis, settling dan sludge handling.</li><li>Catat parameter operasi dan pemakaian bahan kimia.</li><li>Ambil sampel inlet/outlet sesuai monitoring plan.</li><li>Bandingkan hasil dengan batas yang berlaku untuk kegiatan tersebut.</li><li>Lakukan maintenance, contingency dan corrective action bila ada deviasi.</li><li>Pastikan tidak ada bypass atau pembuangan tanpa dasar yang sah.</li></ol><h4>Records</h4><p>IPAL Daily Log, Maintenance Record, Sampling Record dan Discharge Compliance Evidence.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-015</span>Environmental Sampling</summary><div class="sop-body"><h4>Purpose</h4><p>Menjamin pengambilan sampel yang representatif, terdokumentasi dan sesuai metode.</p><h4>Workflow</h4><ol><li>Tetapkan tujuan, parameter, titik dan frekuensi.</li><li>Gunakan metode sampling dan preservasi yang sesuai.</li><li>Periksa kalibrasi/kelayakan alat dan kompetensi petugas.</li><li>Catat koordinat, waktu, kondisi, cuaca dan kondisi proses bila relevan.</li><li>Terapkan chain of custody dan pengiriman sesuai holding time.</li><li>Review hasil, outlier dan kebutuhan resampling.</li></ol><h4>Records</h4><p>Sampling Plan, Field Sheet, Chain of Custody dan Laboratory Report.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-016</span>Environmental Laboratory Control</summary><div class="sop-body"><h4>Purpose</h4><p>Menjaga keandalan hasil pengujian melalui pemilihan laboratorium dan metode yang tepat.</p><h4>Workflow</h4><ol><li>Verifikasi kompetensi serta ruang lingkup akreditasi yang relevan.</li><li>Periksa metode, batas deteksi, satuan dan ketentuan pengawetan.</li><li>Validasi sample ID, chain of custody dan kondisi penerimaan.</li><li>Periksa kontrol mutu, kalibrasi dan catatan penyimpangan.</li><li>Review hasil terhadap kriteria yang berlaku.</li><li>Arsipkan laporan dan tindak lanjut hasil tidak memenuhi kriteria.</li></ol><h4>Records</h4><p>Approved Laboratory List, Scope Verification, Test Report dan Data Validation Log.</p></div></details>
+   </div>
+  </div>
+
+  <div class="sop-group"><h3>E. Incident, emergency, climate & restoration</h3>
+   <div class="sop-grid">
+    <details class="sop-card"><summary><span>ESWM-SOP-017</span>Environmental Incident Management</summary><div class="sop-body"><h4>Purpose</h4><p>Memastikan kejadian lingkungan dilaporkan, dikendalikan, diinvestigasi dan ditutup secara terverifikasi.</p><h4>Workflow</h4><ol><li>Deteksi dan laporkan kejadian melalui kanal resmi.</li><li>Amankan manusia dan cegah perluasan dampak.</li><li>Klasifikasikan kejadian serta aktifkan jalur eskalasi.</li><li>Kendalikan sumber pencemaran jika aman dilakukan.</li><li>Kumpulkan bukti, nilai dampak dan lakukan root-cause analysis.</li><li>Penuhi kewajiban notifikasi/pelaporan yang berlaku.</li><li>Terapkan dan verifikasi tindakan korektif.</li></ol><h4>Records</h4><p>Incident Report, Investigation File, Notification Evidence dan Action Log.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-018</span>Environmental Emergency Response</summary><div class="sop-body"><h4>Purpose</h4><p>Mempersiapkan dan mengoordinasikan respons terhadap tumpahan, kebocoran, kegagalan IPAL, kebakaran area limbah dan keadaan darurat lain.</p><h4>Workflow</h4><ol><li>Aktifkan alarm dan komando tanggap darurat.</li><li>Prioritaskan keselamatan, isolasi area dan evakuasi bila perlu.</li><li>Hentikan sumber jika aman dilakukan oleh personel kompeten.</li><li>Lindungi drainase, badan air dan area sensitif.</li><li>Gunakan peralatan respons sesuai karakteristik bahaya.</li><li>Koordinasikan bantuan eksternal dan pelaporan yang diwajibkan.</li><li>Pulihkan lokasi dan evaluasi efektivitas drill/respons.</li></ol><h4>Records</h4><p>Emergency Plan, Drill Report, Response Log dan After-Action Review.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-022</span>Carbon Emission Inventory</summary><div class="sop-body"><h4>Purpose</h4><p>Mengukur emisi gas rumah kaca dengan batas organisasi, batas operasional, metode dan faktor emisi yang terdokumentasi.</p><h4>Workflow</h4><ol><li>Tetapkan organizational boundary dan reporting period.</li><li>Petakan sumber Scope 1, Scope 2 dan Scope 3 yang relevan.</li><li>Kumpulkan data aktivitas dan bukti pendukung.</li><li>Pilih faktor emisi dan metodologi yang tepat.</li><li>Hitung, validasi, dokumentasikan asumsi dan ketidakpastian.</li><li>Tetapkan baseline dan program reduksi yang terukur.</li></ol><h4>Records</h4><p>GHG Inventory, Activity Data Pack, Emission Factor Register dan Reduction Plan.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-023</span>Environmental Restoration</summary><div class="sop-body"><h4>Purpose</h4><p>Merencanakan dan memverifikasi pemulihan lokasi yang terdampak kegiatan atau pencemaran.</p><h4>Workflow</h4><ol><li>Lakukan site assessment dan identifikasi sumber dampak.</li><li>Tentukan area, media dan receptor terdampak.</li><li>Susun remediation/restoration objective dan kriteria keberhasilan.</li><li>Review kebutuhan persetujuan, ahli dan metode teknis.</li><li>Laksanakan pemulihan dan kendalikan residu hasil remediasi.</li><li>Verifikasi hasil melalui sampling dan monitoring pascapemulihan.</li></ol><h4>Records</h4><p>Site Assessment, Restoration Plan, Sampling Results dan Closure Report.</p></div></details>
+    <details class="sop-card"><summary><span>ESWM-SOP-024</span>ESG & Sustainability Reporting</summary><div class="sop-body"><h4>Purpose</h4><p>Mengonsolidasikan data lingkungan dan keberlanjutan dengan batas pelaporan serta metodologi yang konsisten.</p><h4>Workflow</h4><ol><li>Tetapkan reporting boundary, periode dan material topics.</li><li>Definisikan KPI, owner, formula dan sumber bukti.</li><li>Kumpulkan data air, energi, limbah, emisi, insiden dan restorasi.</li><li>Validasi kelengkapan, konsistensi dan perubahan metodologi.</li><li>Review klaim publik agar tidak menyesatkan atau greenwashing.</li><li>Setujui dan terbitkan laporan sesuai kebijakan disclosure.</li></ol><h4>Records</h4><p>ESG Data Dictionary, Evidence Pack, Review Log dan Sustainability Report.</p></div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="compliance">
+ <div class="container">
+  <div class="kicker">07 / REGULATORY & LEGAL FRAMEWORK</div>
+  <h2>Compliance is activity-specific and location-specific.</h2>
+  <p class="lead">Daftar berikut merupakan titik awal referensi korporat, bukan daftar hukum yang lengkap. Legal Corporate dan ESWM wajib memeriksa perubahan terbaru, aturan sektoral/daerah, kewenangan penerbit, klasifikasi kegiatan dan persyaratan perizinan untuk setiap site.</p>
+  <div class="legal-list">
+   <article class="legal-item"><b>UU 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup</b><p>Kerangka undang-undang lingkungan hidup, sebagaimana telah mengalami perubahan, termasuk melalui UU 6 Tahun 2023.</p><a href="https://peraturan.bpk.go.id/Details/38771/uu-no-32-tahun-2009" target="_blank" rel="noopener">Official legal register — BPK</a></article>
+   <article class="legal-item"><b>PP 22 Tahun 2021</b><p>Mengatur penyelenggaraan perlindungan dan pengelolaan lingkungan hidup, termasuk persetujuan lingkungan, mutu air/udara/laut, limbah B3 dan non-B3, pengawasan serta sanksi administratif.</p><a href="https://peraturan.bpk.go.id/Details/161852/pp-no-22-tahun-2021" target="_blank" rel="noopener">Official legal register — BPK</a></article>
+   <article class="legal-item"><b>PP 28 Tahun 2025</b><p>Mengatur penyelenggaraan perizinan berusaha berbasis risiko, termasuk persyaratan dasar dan proses perizinan yang terkait dengan kegiatan usaha.</p><a href="https://peraturan.bpk.go.id/Details/319773/pp-no-28-tahun-2025" target="_blank" rel="noopener">Official legal register — BPK</a></article>
+   <article class="legal-item"><b>Permen LHK 6 Tahun 2021</b><p>Referensi tata cara dan persyaratan pengelolaan Limbah B3. Applicability, perubahan dan ketentuan teknis harus dikonfirmasi oleh Legal/ESWM.</p><a href="https://jdih.menlhk.go.id/kiosk/files/2021pmlhk006_menlhk_06082021104752.pdf" target="_blank" rel="noopener">Official JDIH source</a></article>
+   <article class="legal-item"><b>Regulasi teknis dan sektoral lainnya</b><p>Termasuk ketentuan sampah, air limbah, emisi, persetujuan teknis, pengangkutan, pengolahan, pelaporan, kawasan khusus serta peraturan daerah sesuai karakter kegiatan.</p><span class="note-small">Daftar dan status hukum harus dipelihara pada Regulatory Master Register internal.</span></article>
+  </div>
+  <div class="notice"><b>Environmental gate:</b> tidak ada percepatan proyek yang membenarkan pengabaian AMDAL/UKL-UPL/SPPL, persetujuan teknis, persetujuan lingkungan atau kewajiban lain yang berlaku. Jalur instrumen lingkungan harus ditentukan melalui screening resmi berdasarkan kegiatan dan skala proyek; tidak semua proyek otomatis wajib AMDAL.</div>
+ </div>
+</section>
+
+<section class="section alt" id="performance">
+ <div class="container">
+  <div class="kicker">08 / KPI & PERFORMANCE MANAGEMENT</div>
+  <h2>Performance measured by evidence.</h2>
+  <p class="lead">Indikator kinerja berikut adalah rancangan target internal yang harus dikalibrasi setelah baseline per site tersedia. Nilai pada grafik adalah contoh target perencanaan, bukan hasil aktual atau klaim kinerja Eramarindo.</p>
+  <div class="kpi-grid">
+   <div class="kpi"><b>100%</b><span>Applicable obligations tracked</span></div>
+   <div class="kpi"><b>100%</b><span>Required monitoring completed</span></div>
+   <div class="kpi"><b>≥98%</b><span>Waste record accuracy — proposed</span></div>
+   <div class="kpi"><b>100%</b><span>Corrective actions reviewed by due date</span></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <h3>Illustrative internal target profile</h3>
+   <div class="bars">
+    <div class="bar-row"><span>Obligation tracking</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>100%</b></div>
+    <div class="bar-row"><span>Monitoring schedule</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>100%</b></div>
+    <div class="bar-row"><span>Waste record accuracy</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><b>98%</b></div>
+    <div class="bar-row"><span>Segregation performance</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><b>95%</b></div>
+   </div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>KPI</th><th>Definition</th><th>Review</th><th>Evidence owner</th></tr></thead><tbody>
+   <tr><td>Environmental obligation compliance</td><td>Applicable obligations fulfilled / obligations due</td><td>Monthly</td><td>Compliance Division + site owner</td></tr>
+   <tr><td>Monitoring completion</td><td>Monitoring activities completed / scheduled activities</td><td>Monthly</td><td>Monitoring Division</td></tr>
+   <tr><td>Waste traceability</td><td>Waste movements supported by the required records</td><td>Monthly</td><td>Waste and B3 Divisions</td></tr>
+   <tr><td>Waste record accuracy</td><td>Verified records consistent with physical or reconciled data</td><td>Monthly</td><td>Site Waste Officer</td></tr>
+   <tr><td>Corrective action effectiveness</td><td>Actions verified effective and closed within the agreed timeline</td><td>Monthly</td><td>Action owner + assurance</td></tr>
+   <tr><td>Training completion</td><td>Required personnel completing assigned role-based learning</td><td>Quarterly</td><td>Human Capital + ESWM</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="section" id="risk-emergency">
+ <div class="container">
+  <div class="kicker">09 / ENVIRONMENTAL RISK & EMERGENCY PREPAREDNESS</div>
+  <h2>Prevent, contain, recover and learn.</h2>
+  <div class="grid-3">
+   <article class="card"><h3>Pollution & release</h3><p>Tumpahan minyak/bahan kimia, kebocoran tangki, kontaminasi tanah, pencemaran badan air dan emisi di luar kendali.</p></article>
+   <article class="card"><h3>Waste & facility failure</h3><p>Kegagalan IPAL, penyimpanan B3 tidak sesuai, salah klasifikasi, keterlambatan pengangkutan dan hilangnya traceability.</p></article>
+   <article class="card"><h3>Climate & nature</h3><p>Banjir, kekeringan, panas ekstrem, gangguan biodiversitas dan perubahan kondisi lingkungan yang memengaruhi operasi.</p></article>
+  </div>
+  <h3 style="margin-top:26px">Emergency response sequence</h3>
+  <div class="flow-row">
+   <div class="flow-step"><b>DETECT</b><span>Observe and report</span></div>
+   <div class="flow-step"><b>ALERT</b><span>Activate command</span></div>
+   <div class="flow-step"><b>PROTECT</b><span>People and receptors</span></div>
+   <div class="flow-step"><b>CONTAIN</b><span>Stop spread if safe</span></div>
+   <div class="flow-step"><b>RECOVER</b><span>Restore controls</span></div>
+   <div class="flow-step"><b>INVESTIGATE</b><span>Find root causes</span></div>
+   <div class="flow-step"><b>IMPROVE</b><span>Verify actions</span></div>
+  </div>
+  <p class="notice">Emergency response harus dilaksanakan oleh personel yang kompeten dengan peralatan yang sesuai. Keselamatan manusia menjadi prioritas; jangan memasuki area berbahaya atau menangani bahan yang tidak dikenal tanpa penilaian dan otorisasi yang memadai.</p>
+ </div>
+</section>
+
+<section class="section alt" id="circularity">
+ <div class="container">
+  <div class="kicker">10 / SUSTAINABILITY & CIRCULAR ECONOMY</div>
+  <h2>Move from waste disposal to responsible resource recovery.</h2>
+  <div class="grid-3">
+   <article class="card"><div class="card-index">01 · REDUCE</div><h3>Source reduction</h3><p>Kurangi penggunaan material, air dan energi melalui desain, perencanaan pengadaan dan efisiensi proses.</p></article>
+   <article class="card"><div class="card-index">02 · REUSE</div><h3>Reuse & repair</h3><p>Perpanjang umur pakai material, komponen dan peralatan selama aman serta sesuai spesifikasi.</p></article>
+   <article class="card"><div class="card-index">03 · RECOVER</div><h3>Recycle & recover</h3><p>Pulihkan material atau air apabila secara teknis, legal dan lingkungan layak serta dapat diverifikasi.</p></article>
+  </div>
+  <div class="grid-2" style="margin-top:20px">
+   <article class="card"><h3>Water stewardship</h3><p>Pengukuran penggunaan air, pengendalian kebocoran, pengolahan air limbah dan reuse hanya pada penggunaan yang memenuhi persyaratan kualitas dan perizinan.</p></article>
+   <article class="card"><h3>Carbon & energy</h3><p>Inventarisasi emisi, efisiensi energi, data aktivitas terverifikasi dan rencana reduksi yang sesuai karakter bisnis.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="financial">
+ <div class="container">
+  <div class="kicker">11 / FINANCIAL GOVERNANCE</div>
+  <h2>Environmental financial control — public overview.</h2>
+  <p class="lead">Pengelolaan finansial ESWM menggunakan pemisahan biaya investasi, biaya operasi, kewajiban pemulihan dan program keberlanjutan. Halaman publik ini menampilkan kerangka tata kelola saja; nominal anggaran, quotation, salary, proyeksi dan perhitungan internal tidak dipublikasikan.</p>
+  <div class="grid-2">
+   <article class="card"><h3>CAPEX governance</h3><ul><li>IPAL/WWTP dan peningkatan fasilitas.</li><li>Peralatan pemantauan dan laboratorium.</li><li>Fasilitas penyimpanan dan pemilahan.</li><li>Peralatan treatment/recycling.</li><li>Emergency response equipment.</li><li>Digital monitoring and data infrastructure.</li></ul></article>
+   <article class="card"><h3>OPEX governance</h3><ul><li>Pengujian laboratorium dan sampling.</li><li>Pengangkutan serta pengolahan limbah.</li><li>Operasi dan pemeliharaan fasilitas.</li><li>Pelatihan dan audit.</li><li>Pelaporan dan kepatuhan.</li><li>Kesiapsiagaan darurat dan pemulihan.</li></ul></article>
+  </div>
+  <div class="notice">Anggaran aktual, angka per unit, data penggajian, penawaran vendor, business case, sensitivitas dan rincian kewajiban finansial hanya boleh diakses melalui sistem internal dengan otorisasi yang sesuai.</div>
+ </div>
+</section>
+
+<section class="section alt" id="people">
+ <div class="container">
+  <div class="kicker">12 / HUMAN CAPITAL & COMPETENCY</div>
+  <h2>Competence before assignment.</h2>
+  <p class="lead">Penempatan personel ESWM ditentukan berdasarkan kebutuhan site, kompleksitas proses, risiko lingkungan, persyaratan kompetensi dan kewajiban regulasi. Struktur karier menggabungkan jalur spesialis dan manajerial.</p>
+  <div class="table-wrap"><table><thead><tr><th>Career level</th><th>Reference role</th><th>Competency emphasis</th></tr></thead><tbody>
+   <tr><td>Support</td><td>Environmental Assistant</td><td>Awareness, safe handling and recordkeeping.</td></tr>
+   <tr><td>Operational</td><td>Environmental Officer</td><td>Inspection, waste records and SOP execution.</td></tr>
+   <tr><td>Senior operational</td><td>Senior Environmental Officer</td><td>Site coordination, evidence review and incident support.</td></tr>
+   <tr><td>Professional</td><td>Environmental Engineer / Specialist</td><td>Technical assessment, monitoring and process control.</td></tr>
+   <tr><td>Senior professional</td><td>Senior Environmental Specialist</td><td>Complex technical review, mentoring and assurance.</td></tr>
+   <tr><td>Management</td><td>Manager / Division Head</td><td>Functional leadership, planning and performance.</td></tr>
+   <tr><td>Department leadership</td><td>Head of ESWM</td><td>Corporate governance, strategy and accountability.</td></tr>
+  </tbody></table></div>
+  <div class="grid-3">
+   <article class="card"><h3>Technical skills</h3><p>AMDAL/UKL-UPL pathway, environmental engineering, waste classification, IPAL, sampling and restoration.</p></article>
+   <article class="card"><h3>Regulatory & assurance</h3><p>Legal register, permit obligations, compliance verification, audit evidence and document control.</p></article>
+   <article class="card"><h3>Leadership & integrity</h3><p>Incident escalation, accurate records, stakeholder communication and accountability.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="trinity">
+ <div class="container">
+  <div class="kicker">13 / TRINITY ENVIRONMENTAL COMMAND CENTER</div>
+  <h2>One digital view for environmental governance.</h2>
+  <p class="lead">Trinity ESWM Command Center dirancang sebagai arsitektur informasi untuk memantau persetujuan lingkungan, kepatuhan, waste traceability, monitoring, risiko dan kinerja lintas entitas. Halaman ini menjelaskan rancangan sistem, bukan menampilkan data operasional aktual.</p>
+  <div class="org-chart">
+   <div class="org-top"><b>TRINITY COMMAND CENTER</b><small>Enterprise environmental governance</small></div>
+   <div class="org-connector"></div>
+   <div class="org-grid">
+    <article class="org-unit"><b>Permit Registry</b><p>Approval, obligations, expiry and due dates.</p></article>
+    <article class="org-unit"><b>AMDAL & Documents</b><p>Environmental study and controlled records.</p></article>
+    <article class="org-unit"><b>Waste Inventory</b><p>Waste generation, segregation and movement.</p></article>
+    <article class="org-unit"><b>B3 Traceability</b><p>Storage, manifest and receiving evidence.</p></article>
+    <article class="org-unit"><b>IPAL Monitoring</b><p>Facility operating and quality records.</p></article>
+    <article class="org-unit"><b>Monitoring & Lab</b><p>Sampling, chain of custody and test results.</p></article>
+    <article class="org-unit"><b>ESG & Carbon</b><p>Verified indicators and reporting boundary.</p></article>
+    <article class="org-unit"><b>Risk & Incidents</b><p>Alerts, actions and management escalation.</p></article>
+   </div>
+   <div class="org-connector"></div>
+   <div class="org-top"><b>SECURE ENTERPRISE DATA LAYER</b><small>API gateway · Role-based access · Audit trail · Backup · Data validation</small></div>
+  </div>
+  <h3 style="margin-top:26px">Digital governance controls</h3>
+  <div class="grid-3">
+   <article class="card"><h3>Access security</h3><p>Role-based access, least privilege, MFA, entity/site scoping and periodic access review.</p></article>
+   <article class="card"><h3>Data integrity</h3><p>Source, timestamp, location, method, unit, verification and revision history must be traceable.</p></article>
+   <article class="card"><h3>Auditability</h3><p>Approval workflow, append-only event history, backup, retention and controlled correction process.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="roadmap">
+ <div class="container">
+  <div class="kicker">14 / IMPLEMENTATION ROADMAP</div>
+  <h2>180-day implementation framework.</h2>
+  <p class="lead">Durasi merupakan rencana indikatif sejak tanggal mulai resmi. Baseline, milestone, dependensi dan pemilik pekerjaan harus disahkan oleh sponsor program.</p>
+  <div class="timeline">
+   <article class="phase"><b>Day 1–30</b><strong>Organization establishment</strong><p>Charter, leadership, 8 divisions, transition inventory, people and record mapping.</p></article>
+   <article class="phase"><b>Day 31–60</b><strong>Governance development</strong><p>Policy, SOP review, RACI, legal register, KPI definition and budget assumptions.</p></article>
+   <article class="phase"><b>Day 61–90</b><strong>Operational integration</strong><p>Entity onboarding, waste inventory, permit register, risk register and training.</p></article>
+   <article class="phase"><b>Day 91–120</b><strong>Digitalization</strong><p>Trinity modules, access security, document control, dashboards and data testing.</p></article>
+   <article class="phase"><b>Day 121–150</b><strong>Pilot operation</strong><p>Selected-site pilot, SOP testing, audit sampling, data validation and corrections.</p></article>
+   <article class="phase"><b>Day 151–180</b><strong>Corporate rollout</strong><p>Deployment, user training, management review and continuous improvement.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="governance">
+ <div class="container">
+  <div class="kicker">15 / GOVERNANCE, ASSURANCE & DISCLOSURE</div>
+  <h2>Clear authority. Verified evidence. Responsible disclosure.</h2>
+  <div class="grid-2">
+   <article class="card"><h3>Authority & accountability</h3><ul><li>Direksi menetapkan kebijakan dan delegasi kewenangan.</li><li>Head of ESWM mengelola standar teknis dan koordinasi fungsi.</li><li>Pemegang persetujuan lingkungan tetap bertanggung jawab atas kewajiban hukumnya.</li><li>Unit operasi bertanggung jawab melaksanakan kontrol di lapangan.</li><li>ISO & Audit mempertahankan independensi assurance.</li></ul></article>
+   <article class="card"><h3>Document and record integrity</h3><ul><li>Nomor, versi, owner, reviewer dan approver yang jelas.</li><li>Controlled publication dan penarikan versi usang.</li><li>Akses berdasarkan klasifikasi dan kebutuhan kerja.</li><li>Retensi sesuai peraturan dan legal hold.</li><li>Evidence yang dapat ditelusuri dan diaudit.</li></ul></article>
+  </div>
+  <div class="notice"><b>Public disclosure boundary:</b> halaman ini tidak memuat data karyawan, struktur gaji, rincian CAPEX/OPEX, quotation, nama vendor, data izin per entitas, koordinat fasilitas, risk scoring internal, data laboratorium yang belum divalidasi, maupun dokumen kerja terbatas.</div>
+  <p class="sublead">Halaman ini merupakan kerangka publik dan rancangan tata kelola. Materi operasional baru berlaku setelah kajian teknis, pemeriksaan hukum, penetapan owner, persetujuan pejabat berwenang dan implementasi yang terdokumentasi. Perubahan peraturan harus diikuti pembaruan terhadap SOP dan regulatory register.</p>
+ </div>
+</section>
+
+<section class="section alt" id="commitment">
+ <div class="container">
+  <div class="card" style="padding:30px">
+   <div class="kicker">ERAMARINDO CORPORATE COMMITMENT</div>
+   <h2 style="margin-top:10px">Protect the Environment.<br>Transform the Waste.<br>Sustain the Future.</h2>
+   <p class="lead">Eramarindo Corporation mengarahkan tata kelola lingkungan pada pencegahan pencemaran, kepatuhan, tanggung jawab, keterlacakan, efisiensi sumber daya, pemulihan dan peningkatan berkelanjutan.</p>
+   <p class="note-small">ONE GATE · ONE STANDARD · ONE COMMAND</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-brand"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo Eramarindo Corporation"><span><strong>ERAMARINDO CORPORATION</strong><br>PT. ERAMARINDO ANUGERAH PRATAMA</span></div>
+ <span>Environment, Sustainability & Waste Management · Public reading edition</span>
+ <a href="/eramarindo-corporation-website/">Back to corporate home</a>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ const menuButton=document.getElementById('menuToggle');
+ const nav=document.getElementById('mainNav');
+ if(menuButton&&nav){
+  menuButton.addEventListener('click',function(){
+   const open=nav.classList.toggle('open');
+   menuButton.setAttribute('aria-expanded',String(open));
+   menuButton.textContent=open?'CLOSE ✕':'MENU ☰';
+  });
+  nav.querySelectorAll('a').forEach(function(link){
+   link.addEventListener('click',function(){
+    nav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded','false');
+    menuButton.textContent='MENU ☰';
+   });
+  });
+ }
+ const search=document.getElementById('sopSearch');
+ const sopCards=Array.from(document.querySelectorAll('.sop-card'));
+ const empty=document.getElementById('sopEmpty');
+ if(search){
+  search.addEventListener('input',function(){
+   const q=search.value.trim().toLowerCase();
+   let shown=0;
+   sopCards.forEach(function(card){
+    const match=!q||card.textContent.toLowerCase().includes(q);
+    card.hidden=!match;
+    if(match)shown++;
+   });
+   document.querySelectorAll('.sop-group').forEach(function(group){
+    group.hidden=group.querySelectorAll('.sop-card:not([hidden])').length===0;
+   });
+   if(empty)empty.style.display=shown?'none':'block';
+  });
+ }
+ function initMap(){
+  const el=document.getElementById('eswm-map');
+  if(!el||!window.L)return;
+  const map=L.map(el,{scrollWheelZoom:false}).setView([-2.5,118.0],4.55);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   maxZoom:18,
+   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  const regions=[
+   {name:'Jakarta',coords:[-6.2088,106.8456],label:'Corporate coordination reference'},
+   {name:'Sumatra',coords:[0.4,101.5],label:'Regional coordination cluster — indicative'},
+   {name:'Java',coords:[-7.25,110.2],label:'Regional coordination cluster — indicative'},
+   {name:'Bali & Nusa Tenggara',coords:[-8.5,117.1],label:'Regional coordination cluster — indicative'},
+   {name:'Kalimantan',coords:[0.1,114.0],label:'Regional coordination cluster — indicative'},
+   {name:'Sulawesi',coords:[-2.1,121.2],label:'Regional coordination cluster — indicative'},
+   {name:'Maluku',coords:[-3.1,130.5],label:'Regional coordination cluster — indicative'},
+   {name:'Tanah Papua',coords:[-4.0,138.0],label:'Regional coordination cluster — indicative'}
+  ];
+  regions.forEach(function(r,i){
+   const color=i===0?'#c9a96a':'#087b62';
+   const marker=L.circleMarker(r.coords,{radius:i===0?8:6,color:'#ffffff',weight:2,fillColor:color,fillOpacity:0.95}).addTo(map);
+   marker.bindPopup('<b>'+r.name+'</b><br>'+r.label+'<br><small>Not an actual company site location.</small>');
+  });
+  setTimeout(function(){map.invalidateSize();},250);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMap,{once:true});else initMap();
+})();
+</script>
+</body>
+</html>
