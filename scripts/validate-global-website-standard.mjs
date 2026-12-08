@@ -72,11 +72,11 @@ if (!fs.existsSync(programPath)) {
   failures.push("Missing Human Capital SDM 1 Juta program page.");
 } else {
   const program = fs.readFileSync(programPath, "utf8");
-  const chapterSections = [...program.matchAll(/<section\\b([^>]*)>([\\s\\S]*?)<\\/section>/gi)]
-    .filter((match) => /\\bclass=["'][^"']*\\bchapter\\b/.test(match[1]));
+  const chapterSections = [...program.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)]
+    .filter((match) => /\bclass=["'][^"']*\bchapter\b/.test(match[1]));
   const chapterNumbers = chapterSections
     .map((match) => {
-      const kicker = match[2].match(/<div class=["']kicker["']>\\s*BAB\\s+(\\d+)/i);
+      const kicker = match[2].match(/<div class=["']kicker["']>\s*BAB\s+(\d+)/i);
       return kicker ? Number(kicker[1]) : null;
     })
     .filter((number) => number !== null);
@@ -85,7 +85,7 @@ if (!fs.existsSync(programPath)) {
     failures.push("Human Capital program must contain BAB 01–36 in exact sequence; found " + chapterNumbers.join(",") + ".");
   }
 
-  const ids = [...program.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const ids = [...program.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
   const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   if (duplicateIds.length) failures.push("Human Capital program has duplicate HTML IDs: " + duplicateIds.join(", "));
 
@@ -105,12 +105,12 @@ if (!fs.existsSync(programPath)) {
     if (!program.includes(required)) failures.push("Human Capital program missing required navigation/control marker: " + required);
   }
 
-  if (/<a\\b[^>]*\\bdownload(?:\\s|=|>)/i.test(program) || /<button\\b[^>]*>[\\s\\S]{0,100}(?:download|unduh)/i.test(program)) {
+  if (/<a\b[^>]*\bdownload(?:\s|=|>)/i.test(program) || /<button\b[^>]*>[\s\S]{0,100}(?:download|unduh)/i.test(program)) {
     failures.push("Human Capital public page must not expose document download controls.");
   }
 
-  const imageTags = [...program.matchAll(/<img\\b([^>]*)>/gi)];
-  const imagesWithoutAlt = imageTags.filter((match) => !/\\balt=["'][^"']*["']/i.test(match[1]));
+  const imageTags = [...program.matchAll(/<img\b([^>]*)>/gi)];
+  const imagesWithoutAlt = imageTags.filter((match) => !/\balt=["'][^"']*["']/i.test(match[1]));
   if (imagesWithoutAlt.length) failures.push("Human Capital page contains images without alt text: " + imagesWithoutAlt.length);
 
   if (!program.includes("assets/emap-language-switcher.js") || !languageScript.includes('"ar"') || !languageScript.includes('"iw"')) {
