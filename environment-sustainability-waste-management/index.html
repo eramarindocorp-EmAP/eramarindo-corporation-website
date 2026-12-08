@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-eswm-layoutfix" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-eswm-realphotos" defer></script>
 <style>
 :root{--navy:#071426;--navy2:#102943;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--ink:#172940;--muted:#aebdcd;--line:rgba(201,169,106,.28);--panel:#10243a;--paper:#f3f6fa}
 *{box-sizing:border-box}
@@ -30,7 +30,7 @@ button,input{font:inherit}
 .main-nav a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#d7e0e9}
 .main-nav a:hover,.main-nav a[aria-current=page]{color:var(--gold2)}
 .hero{min-height:560px;display:flex;align-items:center;position:relative;overflow:hidden;background:#071426}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,11,22,.96),rgba(3,11,22,.72) 48%,rgba(3,11,22,.25)),linear-gradient(0deg,rgba(3,11,22,.68),transparent 60%),url("/eramarindo-corporation-website/assets/eswm/eswm-wastewater-treatment.svg") center/cover no-repeat;transform:scale(1.01)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,11,22,.96),rgba(3,11,22,.72) 48%,rgba(3,11,22,.25)),linear-gradient(0deg,rgba(3,11,22,.68),transparent 60%),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Aerated_pool_for_waste_water_treatment.JPG/1280px-Aerated_pool_for_waste_water_treatment.JPG") center 54%/cover no-repeat;transform:scale(1.01)}
 .hero-inner{position:relative;max-width:1440px;width:100%;margin:auto;padding:96px clamp(22px,7vw,100px)}
 .eyebrow,.kicker{font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2)}
 .hero h1{font:500 clamp(42px,6.3vw,78px)/1.05 Georgia,serif;letter-spacing:-.035em;max-width:960px;margin:18px 0;color:#fff}
@@ -224,6 +224,18 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .photo-card:first-child{grid-column:auto}
 }
 
+
+/* ESWM PHOTO REALISM UPDATE — documentary photography and visible attribution */
+.hero-image-credit{position:relative;z-index:1;max-width:900px;margin:8px clamp(22px,7vw,100px) 24px;color:rgba(235,240,243,.78);font-size:9px;line-height:1.5;letter-spacing:.025em}
+.hero-image-credit a{color:#e7d2a6;text-decoration:underline;text-underline-offset:2px}
+.photo-card img{width:100%;height:250px;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#dbe5e1}
+.photo-card:nth-child(3) img{object-position:center 28%}
+.photo-card figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.photo-card figcaption b{margin-bottom:4px}
+.photo-credit{display:inline-block;margin-top:3px;color:#a7b7c5;font-size:9px;line-height:1.45;text-decoration:underline;text-underline-offset:2px}
+body[data-theme=light] .photo-credit{color:#53677d}
+@media(max-width:640px){.hero-image-credit{margin:8px 22px 20px}.photo-card img{height:230px}}
+
 </style>
 </head>
 <body>
@@ -256,6 +268,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   <p>Department of Environment, Sustainability & Waste Management (ESWM) menyatukan fungsi AMDAL, kepatuhan lingkungan, pengelolaan limbah, pemantauan, keberlanjutan, pengendalian risiko dan pemulihan lingkungan dalam satu kerangka tata kelola korporat.</p>
   <div class="hero-pills"><span>Environmental Assessment</span><span>Environmental Compliance</span><span>Waste & B3 Control</span><span>Monitoring & Restoration</span><span>ESG & Circular Economy</span></div>
   <p class="hero-note">Public corporate reading edition · Materi kebijakan dan standar umum. Dokumen proyek, angka anggaran internal, data vendor, data personel, dan catatan operasional terbatas tidak ditampilkan pada halaman publik.</p>
+  <p class="hero-image-credit">Foto latar referensi: instalasi aerasi Bantar Gebang, Jakarta — 22Kartika / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
  </div>
 </section>
 
@@ -280,9 +293,33 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   </div>
   <div class="notice"><b>Corporate principle:</b> One Environment · One Standard · One Governance. Satu standar korporat tidak menghapus kewajiban atau tanggung jawab hukum masing-masing entitas usaha, pemegang persetujuan lingkungan, penanggung jawab kegiatan dan pejabat berwenang.</div>
   <div class="photo-grid">
-   <figure class="photo-card"><img src="/eramarindo-corporation-website/assets/eswm/eswm-wastewater-treatment.svg" alt="Ilustrasi fasilitas pengolahan air limbah industri dengan bak aerasi dan clarifier" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>Wastewater treatment</b>Contoh fasilitas pengolahan air limbah untuk menjelaskan pengendalian proses. <span class="photo-credit">ESWM visual illustration</span></figcaption></figure>
-   <figure class="photo-card"><img src="/eramarindo-corporation-website/assets/eswm/eswm-material-recovery.svg" alt="Ilustrasi fasilitas pemulihan material dan pemilahan daur ulang" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>Material recovery</b>Pemilahan material untuk pemulihan dan daur ulang. <span class="photo-credit">ESWM visual illustration</span></figcaption></figure>
-   <figure class="photo-card"><img src="/eramarindo-corporation-website/assets/eswm/eswm-environmental-monitoring.svg" alt="Ilustrasi petugas lingkungan mengambil sampel air sungai untuk pemantauan kualitas air" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>Environmental monitoring</b>Contoh pengambilan sampel air oleh petugas kompeten. <span class="photo-credit">ESWM visual illustration</span></figcaption></figure>
+   <figure class="photo-card">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Gresham_Wastewater_Treatment_Plant_aeration_basins_2025.jpg/1280px-Gresham_Wastewater_Treatment_Plant_aeration_basins_2025.jpg"
+      alt="Foto nyata bak aerasi, jalur pipa, dan walkway pada instalasi pengolahan air limbah Gresham, Oregon"
+      width="1280" height="960" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <figcaption><b>Wastewater treatment</b>Foto referensi bak aerasi dan jalur akses instalasi pengolahan air limbah. Lokasi: Gresham, Oregon, Amerika Serikat.
+     <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Gresham_Wastewater_Treatment_Plant_aeration_basins_2025.jpg" target="_blank" rel="noopener noreferrer">Foto: PortlandAppraisalBlog / Wikimedia Commons</a>
+     <a class="photo-credit" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Lisensi: CC BY-SA 4.0</a>
+    </figcaption>
+   </figure>
+   <figure class="photo-card">
+    <img src="https://images.pexels.com/photos/36751337/pexels-photo-36751337.jpeg?cs=srgb&amp;dl=pexels-cpkhanal-36751337.jpg&amp;fm=jpg"
+      alt="Foto nyata pekerja menggunakan perlengkapan pelindung untuk memilah material daur ulang pada conveyor di fasilitas Butwal, Nepal"
+      width="1260" height="945" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <figcaption><b>Material recovery & sorting</b>Foto referensi pekerja memilah material yang dapat dipulihkan pada jalur conveyor fasilitas daur ulang. Lokasi: Butwal, Nepal.
+     <a class="photo-credit" href="https://www.pexels.com/photo/recycling-workers-sorting-waste-in-butwal-facility-36751337/" target="_blank" rel="noopener noreferrer">Foto: CP Khanal / Pexels</a>
+     <a class="photo-credit" href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Lisensi: Pexels License</a>
+    </figcaption>
+   </figure>
+   <figure class="photo-card">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/TECHNICIAN_COLLECTS_SAMPLE_OF_WATER_AT_OUTLET_OF_SEWAGE_TREATMENT_PLANT_-_NARA_-_543804.jpg/960px-TECHNICIAN_COLLECTS_SAMPLE_OF_WATER_AT_OUTLET_OF_SEWAGE_TREATMENT_PLANT_-_NARA_-_543804.jpg"
+      alt="Foto dokumentasi teknisi mengambil sampel air pada outlet instalasi pengolahan air limbah"
+      width="960" height="1416" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <figcaption><b>Effluent sampling & monitoring</b>Dokumentasi pengambilan sampel air pada outlet instalasi pengolahan air limbah. Arsip EPA, Juni 1972.
+     <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:TECHNICIAN_COLLECTS_SAMPLE_OF_WATER_AT_OUTLET_OF_SEWAGE_TREATMENT_PLANT_-_NARA_-_543804.jpg" target="_blank" rel="noopener noreferrer">Foto: U.S. EPA / National Archives</a>
+     <span class="photo-credit">Status: public domain</span>
+    </figcaption>
+   </figure>
   </div>
  </div>
 </section>
