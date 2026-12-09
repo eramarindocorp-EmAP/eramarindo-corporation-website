@@ -5,7 +5,7 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "trinity-command-center" / "integration-blueprint"
+BASE = ROOT / "integration-blueprint"
 errors = []
 
 def require(condition, message):
