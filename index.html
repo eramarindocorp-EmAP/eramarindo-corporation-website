@@ -368,8 +368,34 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
  .hero-actions .btn{padding:13px 15px;font-size:10px}
 }
 
+
+/* FINAL NAV SPACING FIX — prevent translated menu labels from colliding */
+.nav-links{align-items:center;justify-content:space-between;gap:10px 18px}
+.nav-primary{
+ flex:1 1 auto;min-width:0;max-width:100%;display:flex;
+ flex-wrap:wrap;align-items:center;justify-content:flex-start;
+ gap:3px clamp(12px,1.35vw,21px)
+}
+.nav-primary a{
+ flex:0 1 auto;min-width:0;max-width:100%;
+ min-height:34px;padding:5px 2px;
+ white-space:normal;overflow-wrap:anywhere;word-break:normal;
+ text-align:center;line-height:1.35
+}
+.nav-resource-menu{flex:0 0 auto;max-width:100%}
+.nav-resource-menu>summary{max-width:100%}
+@media(min-width:1101px) and (max-width:1280px){
+ .nav-links{align-items:flex-start;gap:8px 12px}
+ .nav-primary{column-gap:12px;row-gap:5px}
+ .nav-primary a{font-size:9px}
+ .nav-resource-menu>summary{padding-inline:10px;font-size:9px}
+}
+@media(max-width:1100px){
+ .nav-primary{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
+ .nav-primary a{width:100%;justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere}
+}
 </style>
-<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-homepage-nav" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-navspacing" defer></script>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 </head>
 <body>
