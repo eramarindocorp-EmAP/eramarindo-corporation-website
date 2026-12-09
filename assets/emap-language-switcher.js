@@ -188,49 +188,54 @@
     nav.appendChild(link);
   }
 
+  function appendHomepageResourceLink(groupTitle, href, text, ariaLabel) {
+    var panel = document.getElementById("resourcePanel");
+    if (!panel) return;
+    var existing = panel.querySelector('a[href="' + href + '"]');
+    if (existing) return;
+    var groups = Array.prototype.slice.call(panel.querySelectorAll(".resource-group"));
+    var target = groups.find(function (group) {
+      var heading = group.querySelector("h3");
+      return heading && heading.textContent.toLowerCase().indexOf(groupTitle.toLowerCase()) >= 0;
+    }) || panel;
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = text;
+    if (ariaLabel) link.setAttribute("aria-label", ariaLabel);
+    target.appendChild(link);
+  }
+
   function ensureEducationNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
-    var nav = document.querySelector("#navLinks,.nav-links,nav");
-    if (!nav) return;
-    var href = ROOT + "education-department/";
-    if (nav.querySelector('a[href="' + href + '"]')) return;
-    var link = document.createElement("a");
-    link.href = href;
-    link.textContent = "Education & Academic Network";
-    link.setAttribute("aria-label", "Explore Eramarindo Education and Academic Network");
-    var row = nav.querySelector(".nav-row") || nav;
-    row.appendChild(link);
+    appendHomepageResourceLink(
+      "Command Center & Knowledge",
+      ROOT + "education-department/",
+      "Education & Academic Network",
+      "Explore Eramarindo Education and Academic Network"
+    );
   }
 
   function ensureHumanCapitalNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
-    var nav = document.querySelector("#navLinks,.nav-links,nav");
-    if (!nav) return;
-    var href = ROOT + "human-capital-sdm-1-juta/";
-    if (nav.querySelector('a[href="' + href + '"]')) return;
-    var link = document.createElement("a");
-    link.href = href;
-    link.textContent = "Human Capital — SDM 1 Juta";
-    link.setAttribute("aria-label", "Read the Inclusive Human Capital Development Program for One Million People");
-    var row = nav.querySelector(".nav-row") || nav;
-    row.appendChild(link);
+    appendHomepageResourceLink(
+      "Operations & Departments",
+      ROOT + "human-capital-sdm-1-juta/",
+      "Human Capital — SDM 1 Juta",
+      "Read the Inclusive Human Capital Development Program for One Million People"
+    );
   }
 
   function ensureTrinityHumanCapitalNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
-    var nav = document.querySelector("#navLinks,.nav-links,nav");
-    if (!nav) return;
-    var href = ROOT + "trinity-human-capital-command-center/";
-    if (nav.querySelector('a[href="' + href + '"]')) return;
-    var link = document.createElement("a");
-    link.href = href;
-    link.textContent = "Trinity Human Capital Command Center";
-    link.setAttribute("aria-label", "Read the Trinity Human Capital Command Center architecture blueprint");
-    var row = nav.querySelector(".nav-row") || nav;
-    row.appendChild(link);
+    appendHomepageResourceLink(
+      "Command Center & Knowledge",
+      ROOT + "trinity-human-capital-command-center/",
+      "Trinity Human Capital Command Center",
+      "Read the Trinity Human Capital Command Center architecture blueprint"
+    );
   }
 
   function ensureSumpahKorsaNav() {
