@@ -177,15 +177,12 @@
   }
 
   function ensureSpiritualCultureNav() {
-    var nav = document.querySelector("#resourcePanel,.nav-resource-panel,.nav-secondary");
-    if (!nav) return;
-    var href = ROOT + "spiritual-cultural-affairs/";
-    if (nav.querySelector('a[href="' + href + '"]')) return;
-    var link = document.createElement("a");
-    link.href = href;
-    link.textContent = "Spiritual & Cultural Affairs";
-    link.setAttribute("aria-label", "Read the Spiritual and Cultural Affairs Department");
-    nav.appendChild(link);
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "spiritual-cultural-affairs/",
+      "Spiritual & Cultural Affairs",
+      "Read the Spiritual and Cultural Affairs Department"
+    );
   }
 
   function appendHomepageResourceLink(groupTitle, href, text, ariaLabel) {
@@ -239,15 +236,12 @@
   }
 
   function ensureSumpahKorsaNav() {
-    var nav = document.querySelector("#resourcePanel,.nav-resource-panel,.nav-secondary");
-    if (!nav) return;
-    var href = ROOT + "sumpah-korsa-eramarindo/";
-    if (nav.querySelector('a[href="' + href + '"]')) return;
-    var link = document.createElement("a");
-    link.href = href;
-    link.textContent = "Sumpah Korsa Eramarindo";
-    link.setAttribute("aria-label", "Read Sumpah Korsa Eramarindo");
-    nav.appendChild(link);
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "sumpah-korsa-eramarindo/",
+      "Sumpah Korsa Eramarindo",
+      "Read Sumpah Korsa Eramarindo"
+    );
   }
 
   function normalizeLanguageCode(value) {
