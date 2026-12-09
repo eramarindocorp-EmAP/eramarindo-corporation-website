@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
 <script src="/eramarindo-corporation-website/assets/emap-theme-manager.js" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <title>Semen Industri Department | Eramarindo Corporation</title>
 <style>
 :root{--navy:#071426;--navy2:#10243b;--panel:#10243a;--panel2:#152c45;--gold:#c9a96a;--gold2:#ead8ae;--emerald:#087b62;--ink:#e9edf2;--muted:#aebbc9;--line:rgba(201,169,106,.24);--bg:#071426;--soft:#0c1c30;--shadow:0 18px 55px #0004}
@@ -164,7 +165,7 @@ footer{max-width:1440px;margin:auto;padding:28px clamp(16px,4vw,48px);border-top
 <p class="intro" style="margin-top:15px">Parameter pengujian dapat mencakup komposisi kimia, fineness, setting time, soundness, strength development dan parameter lain sesuai tipe produk serta standar yang berlaku.</p>
 </section>
 <section class="chapter" id="ch17"><div class="chapterhead"><span class="num">17</span><div><h2>Supply Chain & Distribution</h2><p class="intro">Distribusi dirancang sebagai jaringan multimoda dengan demand planning, inventory visibility, terminal strategy dan service-level management.</p></div></div>
-<div class="mapbox"><h3 class="subhead" style="margin-top:0">Peta Geografis Koridor Distribusi Semen Indonesia</h3><img src="/eramarindo-corporation-website/assets/semen-indonesia-distribution-network.svg" alt="Peta geografis Indonesia dengan kandidat hub pelabuhan publik dan koridor maritim konseptual untuk kajian distribusi semen" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"><p class="mapnote">Peta geografis disederhanakan mengikuti susunan kepulauan Indonesia. Penanda Belawan, Ciwandan, Tanjung Perak, Banjarmasin, Makassar, Ambon dan Sorong adalah referensi lokasi/pelabuhan publik untuk studi awal, bukan aset atau terminal Eramarindo yang telah dikonfirmasi. Garis putus-putus hanya koridor konseptual; rute final memerlukan validasi permintaan, kapasitas dan draft pelabuhan, kesesuaian kapal, biaya, izin, HSE, serta persetujuan lokasi.</p><p><a href="/eramarindo-corporation-website/trinity-command-center/semen-industri/" style="display:inline-block;padding:10px 16px;border:1px solid var(--gold);border-radius:9px;text-decoration:none">Buka Trinity Command Center — Semen Industri →</a></p></div>
+<div class="mapbox"><h3 class="subhead" style="margin-top:0">Peta Geografis Koridor Distribusi Semen Indonesia</h3><div id="cement-distribution-map" role="region" aria-label="Peta OpenStreetMap Indonesia dengan kandidat hub pelabuhan dan koridor distribusi konseptual" style="width:100%;height:520px;border-radius:12px;overflow:hidden;border:1px solid var(--line);z-index:1"></div><div class="mapnote" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px"><span>● Kandidat hub pelabuhan publik untuk studi awal</span><span>┄ Koridor laut konseptual, belum tervalidasi</span></div><p class="mapnote">Peta dasar menggunakan OpenStreetMap. Penanda Belawan, Ciwandan, Tanjung Perak, Banjarmasin, Makassar, Ambon dan Sorong merupakan referensi lokasi pelabuhan publik untuk kajian awal, bukan aset atau terminal Eramarindo yang telah dikonfirmasi. Garis putus-putus hanya koridor konseptual; rute final memerlukan validasi permintaan, kapasitas/draft pelabuhan, kesesuaian kapal, biaya, izin, HSE dan persetujuan lokasi. Peta ini bukan alat navigasi pelayaran.</p><p><a href="/eramarindo-corporation-website/trinity-command-center/semen-industri/" style="display:inline-block;padding:10px 16px;border:1px solid var(--gold);border-radius:9px;text-decoration:none">Buka Trinity Command Center — Semen Industri →</a></p></div>
 </section>
 <section class="chapter" id="ch18"><div class="chapterhead"><span class="num">18</span><div><h2>Green Cement, ESG & CCUS</h2><p class="intro">Dekarbonisasi harus dibangun dari pengukuran emisi yang dapat diverifikasi, efisiensi proses, substitusi klinker, bahan bakar alternatif dan evaluasi teknologi penangkapan karbon.</p></div></div>
 <div class="cards"><article class="card"><h3>Clinker substitution</h3><p>Evaluasi slag, pozzolan, limestone, calcined clay dan supplementary cementitious materials berdasarkan mutu, pasokan dan standar produk.</p></article><article class="card"><h3>Alternative fuels</h3><p>RDF, biomassa dan bahan bakar alternatif lain hanya setelah uji karakteristik, izin, pengendalian emisi dan keselamatan proses.</p></article><article class="card"><h3>CCUS readiness</h3><p>Screening sumber CO₂, capture technology, energy penalty, transport, storage, monitoring, liability and commercial feasibility.</p></article></div>
@@ -192,5 +193,39 @@ const chapterNames=["Executive Summary & Profil Departemen","Latar Belakang, Vis
 const toc=document.getElementById("toc");
 chapterNames.forEach((n,i)=>{const a=document.createElement("a");a.href="#ch"+(i+1);a.textContent=String(i+1).padStart(2,"0")+" · "+n;toc.appendChild(a)});
 const links=[...document.querySelectorAll("#toc a")];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))}}),{rootMargin:"-20% 0px -70% 0px"});document.querySelectorAll("section.chapter").forEach(s=>observer.observe(s));
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  function initCementMap(){
+    var el=document.getElementById('cement-distribution-map');
+    if(!el||!window.L||el.dataset.mapReady)return;
+    el.dataset.mapReady='1';
+    var map=L.map(el,{scrollWheelZoom:false}).setView([-2.5,117.5],4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:18,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+    }).addTo(map);
+    var hubs=[
+      {name:'Belawan',coords:[3.79,98.68],region:'Sumatra'},
+      {name:'Ciwandan',coords:[-6.02,105.98],region:'Banten / Java'},
+      {name:'Tanjung Perak',coords:[-7.20,112.73],region:'East Java'},
+      {name:'Banjarmasin',coords:[-3.32,114.59],region:'South Kalimantan'},
+      {name:'Makassar',coords:[-5.14,119.41],region:'South Sulawesi'},
+      {name:'Ambon',coords:[-3.70,128.18],region:'Maluku'},
+      {name:'Sorong',coords:[-0.88,131.25],region:'Southwest Papua'}
+    ];
+    var icon=L.divIcon({className:'cement-map-marker',html:'<span style="display:block;width:13px;height:13px;border-radius:50%;background:#f0d28c;border:2px solid #10243a;box-shadow:0 0 0 3px #c9a96a66"></span>',iconSize:[17,17],iconAnchor:[8,8]});
+    hubs.forEach(function(h){L.marker(h.coords,{icon:icon}).addTo(map).bindPopup('<strong>'+h.name+'</strong><br>'+h.region+'<br><small>Referensi lokasi publik untuk kajian awal; bukan fasilitas Eramarindo terkonfirmasi.</small>');});
+    var routes=[
+      [[3.79,98.68],[-6.02,105.98],[-7.20,112.73]],
+      [[-7.20,112.73],[-3.32,114.59],[-5.14,119.41]],
+      [[-5.14,119.41],[-3.70,128.18],[-0.88,131.25]]
+    ];
+    routes.forEach(function(route){L.polyline(route,{color:'#d6a84d',weight:3,dashArray:'8 9',opacity:.9}).addTo(map);});
+    setTimeout(function(){map.invalidateSize();},250);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initCementMap);else initCementMap();
+})();
 </script>
 </body></html>
