@@ -1,40 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
-<title id="title">Environmental water quality monitoring</title><desc id="desc">Illustration of an environmental field officer collecting a water sample beside a clean stream with hills and native vegetation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+<title id="title">Environmental assurance and coastal monitoring</title>
+<desc id="desc">Modern corporate illustration of a field officer sampling coastal water near mangroves, a monitoring station and a marine terminal.</desc>
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#91b6c4"/><stop offset="1" stop-color="#e2e8dc"/></linearGradient>
- <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#638f78"/><stop offset="1" stop-color="#2c685b"/></linearGradient>
- <linearGradient id="stream" x2="0" y2="1"><stop stop-color="#69c4c4"/><stop offset="1" stop-color="#286f84"/></linearGradient>
- <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#193b43" flood-opacity=".25"/></filter>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8bc7d3"/><stop offset=".58" stop-color="#d8e9dc"/><stop offset="1" stop-color="#b8d5ce"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#6ac3c8"/><stop offset="1" stop-color="#155d73"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#6a9b83"/><stop offset="1" stop-color="#214f4a"/></linearGradient>
+ <linearGradient id="vest" x2="1" y2="1"><stop stop-color="#e6d17e"/><stop offset="1" stop-color="#b79a49"/></linearGradient>
+ <linearGradient id="jacket" x2="1" y2="1"><stop stop-color="#25445a"/><stop offset="1" stop-color="#102638"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#e6fbf7" stop-opacity=".9"/><stop offset="1" stop-color="#66bac3" stop-opacity=".55"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff7cc" stop-opacity=".95"/><stop offset="1" stop-color="#f4d68d" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="960" height="540" fill="url(#sky)"/><circle cx="790" cy="100" r="47" fill="#f2d99c" opacity=".78"/>
-<path d="M0 300 155 130l135 110 151-150 160 171 132-103 227 151v231H0z" fill="#81a99a"/>
-<path d="M0 330 185 190l140 115 130-100 175 130 140-95 190 90v210H0z" fill="url(#hill)"/>
-<path d="M0 368q160-75 305-10t260 12 395-20v190H0z" fill="#426f59"/>
-<path d="M0 400q200-55 365 25t270 8 325-25v132H0z" fill="#6d9471"/>
-<path d="M0 454q180-50 345-10t280 0 335-5v101H0z" fill="url(#stream)"/>
-<g fill="none" stroke="#d5f0e7" stroke-width="5" opacity=".75"><path d="M0 480q130-24 260 7t260 0 260-2 180 0"/><path d="M40 513q130-20 250 2t250-2 250 0"/></g>
-<g fill="#254f45"><circle cx="75" cy="340" r="35"/><circle cx="115" cy="350" r="28"/><circle cx="875" cy="345" r="42"/><circle cx="922" cy="362" r="32"/></g>
-<g filter="url(#shadow)">
- <!-- field officer -->
- <path d="M570 205q34-29 75-7l42 54-34 24-50-37-27 76-65-16 34-78z" fill="#e0e4dc"/>
- <path d="M566 208q33-28 70-13l20 36-57 44-50-25z" fill="#d5b04f"/>
- <path d="M587 236 558 312l-48 44-28-19 39-59 15-63z" fill="#263f4a"/>
- <path d="m558 308 43 24-50 58-55-22z" fill="#304d58"/>
- <path d="m506 353-37 43-25-14 25-53z" fill="#223943"/>
- <path d="m450 380 42 10-8 15-43-8z" fill="#263944"/>
- <path d="m620 250 48 24 44 55-19 14-53-45-33-15z" fill="#d7b04d"/>
- <path d="m695 322 28 6-7 14-30-4z" fill="#263d47"/>
- <path d="M602 200q-12-33 18-53 30-16 52 13l-8 34-39 24z" fill="#b97555"/>
- <path d="M596 166q7-42 52-38 31 8 28 43l-12-12-9-17-24 15z" fill="#243b44"/>
- <path d="M593 151q24-32 63-15" fill="none" stroke="#e1bf5f" stroke-width="8"/>
- <!-- gloved arm and sample bottle -->
- <path d="m670 283 54 46-15 14-56-42z" fill="#d4b04e"/>
- <path d="m707 330 16 7-4 15-19-4z" fill="#e4e8df"/>
- <path d="M739 343h33v55h-33z" rx="6" fill="#d8e8e6" stroke="#f6f5e8" stroke-width="4"/>
- <path d="M746 331h19v13h-19z" fill="#d8e8e6" stroke="#f6f5e8" stroke-width="3"/>
- <path d="M743 369h25v21h-25z" fill="#6bbac1" opacity=".8"/>
+<rect width="1200" height="540" fill="url(#sky)"/>
+<circle cx="945" cy="112" r="110" fill="url(#sun)"/>
+<circle cx="945" cy="112" r="42" fill="#fff0bc" opacity=".72"/>
+<!-- distant coastal landscape -->
+<path d="M0 280 115 178 235 246 360 145 510 252 650 166 790 250 932 152 1080 235 1200 184V540H0Z" fill="#8cb7a7"/>
+<path d="M0 324 140 230 254 292 398 218 540 312 688 226 835 304 975 215 1100 280 1200 244V540H0Z" fill="url(#hill)"/>
+<path d="M0 356q155-65 312-14t300 4 287-20 301 8V540H0Z" fill="#416f5b"/>
+<!-- terminal, tanks and vessel -->
+<g opacity=".72" stroke="#e8f0e7" stroke-width="3">
+ <path d="M694 294V248h20v46M733 294V221h18v73M770 294V264h13v30" fill="none"/>
+ <path d="M678 294h130M685 253h98" fill="none" stroke="#d9e8dc" stroke-width="5"/>
+ <rect x="824" y="228" width="82" height="60" rx="10" fill="#dce7e0"/>
+ <ellipse cx="865" cy="228" rx="41" ry="10" fill="#f1f5e9"/>
+ <rect x="922" y="242" width="66" height="46" rx="8" fill="#dce7e0"/>
+ <ellipse cx="955" cy="242" rx="33" ry="8" fill="#f1f5e9"/>
+ <path d="M1025 291h145l-18 18h-112z" fill="#173b52" stroke="#e3e9dd"/>
+ <rect x="1060" y="270" width="42" height="18" fill="#d9e7e3" stroke="none"/>
+ <path d="M1080 270v-37" stroke="#e9eee9" stroke-width="4"/>
 </g>
-<path d="M0 438q150-20 290 6" stroke="#b8d4a0" stroke-width="8" fill="none" opacity=".8"/>
-<g fill="#2f644c"><path d="M60 432q-10-52 14-77 25 43 5 81zM95 437q-3-38 28-62 16 43-11 70zM840 437q7-55 35-74 12 47-15 83z"/></g>
-<path d="M0 530h960v10H0z" fill="#294f47"/>
+<!-- water and shoreline -->
+<path d="M0 390q170-37 322 6t316 9 279-15 283 6v144H0Z" fill="url(#sea)"/>
+<g fill="none" stroke="#d9f8ef" opacity=".65" stroke-width="4">
+ <path d="M0 431q145-19 284 8t278-3 287-2 351 2"/>
+ <path d="M30 480q160-22 285 1t276 0 278-5 280 3"/>
+ <path d="M80 512q140-13 254 2t251 0 264-4 251 2"/>
+</g>
+<!-- mangroves -->
+<g fill="#174c43">
+ <path d="M40 410q-8-58 27-89 36 50 10 99zM72 409q15-55 54-67 7 49-28 80z"/>
+ <circle cx="62" cy="327" r="46"/><circle cx="108" cy="343" r="33"/>
+ <path d="M1150 422q-4-52 28-85 24 52 4 90zM1113 419q-10-47 18-70 28 41 5 79z"/>
+</g>
+<!-- monitoring pole and solar panel -->
+<g transform="translate(1000 150)">
+ <path d="M40 6 75-12 115 8 80 27Z" fill="#173f5d" stroke="#c8e3ea" stroke-width="3"/>
+ <path d="M40 6 40 17 80 39 80 27M80 27 115 8 115 19 80 39" fill="#2b6787" stroke="#c8e3ea" stroke-width="2"/>
+ <path d="M79 39v105M60 144h38" stroke="#5d7378" stroke-width="6" stroke-linecap="round"/>
+ <rect x="65" y="65" width="30" height="22" rx="5" fill="#eaf4eb" stroke="#4f797a" stroke-width="3"/>
+ <circle cx="80" cy="76" r="5" fill="#21a18e"/>
+ <path d="M80 144v33" stroke="#d8e6dc" stroke-width="3"/>
+ <path d="M54 161q26-24 52 0M44 173q36-38 72 0" fill="none" stroke="#47bfc0" stroke-width="3" opacity=".7"/>
+</g>
+<!-- technician shadow -->
+<ellipse cx="790" cy="496" rx="185" ry="25" fill="#092d3b" opacity=".28" filter="url(#shadow)"/>
+<!-- technician crouching -->
+<g>
+ <path d="M708 294q41-31 90-4l58 80-45 36-77-54-46 78-84-28 42-81z" fill="url(#jacket)"/>
+ <path d="M681 359 625 437l-60 28 18 26 88-25 88-89z" fill="#1a3448"/>
+ <path d="m582 462-25 35 42 8 31-32z" fill="#142a3c"/>
+ <path d="m751 388 90 57 68 18 17-19-65-44-68-67z" fill="url(#jacket)"/>
+ <path d="m883 446 42 10-5 25-47-8z" fill="#e4e9e0"/>
+ <path d="M714 280q11-48 63-45 43 5 53 48l-33 42-59-2z" fill="#b87959"/>
+ <path d="M704 268q7-58 65-60 51 2 62 49l-9 20-23-35-62 22z" fill="#172d3c"/>
+ <path d="M700 252q28-45 90-40" fill="none" stroke="#f2d36e" stroke-width="11" stroke-linecap="round"/>
+ <path d="m729 317 72 7 38 83-74 28-66-73z" fill="url(#vest)"/>
+ <path d="m754 329 25 8-20 79-21-9z" fill="#e6f2e6" opacity=".8"/>
+ <path d="m784 339 22 8 11 72-22 4z" fill="#e7f2e7" opacity=".72"/>
+ <path d="M731 363 671 399 637 432" fill="none" stroke="#d6ae70" stroke-width="24" stroke-linecap="round"/>
+ <path d="M639 432 619 453" fill="none" stroke="#d8e7e3" stroke-width="18" stroke-linecap="round"/>
+</g>
+<!-- sampling bottle and hand -->
+<g>
+ <path d="M607 443 575 473" stroke="#172e40" stroke-width="12" stroke-linecap="round"/>
+ <path d="M564 465h24v16h-24z" fill="#d5e4e1"/>
+ <rect x="535" y="420" width="35" height="60" rx="7" fill="url(#glass)" stroke="#f2fbf7" stroke-width="4"/>
+ <rect x="544" y="408" width="17" height="14" rx="3" fill="#eff8f2"/>
+ <path d="M540 450h25v22h-25z" fill="#5ab9c0" opacity=".75"/>
+</g>
+<!-- subtle environmental assurance signal rings -->
+<g fill="none" stroke="#e6fff5" opacity=".65" stroke-width="3">
+ <circle cx="523" cy="470" r="38"/><circle cx="523" cy="470" r="61" stroke-dasharray="6 11"/>
+ <path d="M483 470q40-22 80 0M523 430v80"/>
+</g>
+<!-- bottom edge accent -->
+<path d="M0 532h1200" stroke="#c7a568" stroke-width="6" opacity=".8"/>
 </svg>
