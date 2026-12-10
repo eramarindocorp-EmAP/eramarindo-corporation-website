@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Trinity Household Identity & Membership Governance — kerangka identitas, persetujuan anggota, reviewer independen, audit transaksional, privasi, RLS, dan tahapan rilis Eramarindo Corporation.">
+<title>Household Identity & Membership Governance | Trinity SDM Command Center</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261210-household-governance1" defer></script>
+<style>
+:root{--n:#071426;--n2:#102640;--g:#c9a96a;--g2:#e7d2a6;--e:#087b62;--ink:#eef3f8;--muted:#b8c5d3;--line:rgba(201,169,106,.28);--panel:#0d1e32}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--n);color:var(--ink);font:15px/1.75 Inter,Arial,sans-serif}a{color:var(--g2)}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:60;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--g)}.brand strong{display:block;font-size:11px;letter-spacing:.15em}.brand small{display:block;color:var(--g2);font-size:9px;letter-spacing:.1em}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.theme-toggle{border:1px solid var(--g);background:transparent;color:var(--g2);padding:8px 13px;border-radius:30px;font-size:10px;font-weight:800;cursor:pointer}.back{font-size:11px;text-decoration:none;border:1px solid var(--line);padding:8px 13px;border-radius:30px}
+.hero{position:relative;overflow:hidden;padding:86px 0 74px;background:radial-gradient(ellipse at 78% 8%,rgba(8,123,98,.5),transparent 38%),linear-gradient(120deg,#061222,#102b43 70%,#071426);border-bottom:1px solid var(--line)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,24,.16),transparent 65%);pointer-events:none}.hero .wrap{position:relative;z-index:1}.eyebrow,.kicker{color:var(--g2);font-size:10px;letter-spacing:.23em;text-transform:uppercase;font-weight:800}.hero h1{font:500 clamp(38px,6.5vw,76px)/1.04 Georgia,serif;letter-spacing:-.035em;color:#fff;max-width:1000px;margin:20px 0}.hero h1 span{color:var(--g2)}.hero p{max-width:900px;color:#c6d1dc;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--g);border-radius:4px;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.btn.primary{background:var(--g);color:#101c2a}.btn.secondary{color:var(--g2);background:#ffffff08}
+.status{display:flex;align-items:flex-start;gap:12px;margin-top:28px;padding:16px 18px;border:1px solid rgba(222,176,87,.45);border-left:4px solid #d5a84d;background:rgba(213,168,77,.09);border-radius:5px;max-width:950px}.status strong{display:block;color:#f3dfb8;font-size:12px;letter-spacing:.06em}.status p{font-size:12px;margin:4px 0 0;color:#d3dce5}
+main{padding-bottom:60px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;padding-top:36px}.toc{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:8px}.toc h2{font:500 20px Georgia,serif;color:var(--g2);margin:0 0 12px}.toc a{display:block;padding:8px 9px;border-left:2px solid transparent;text-decoration:none;color:#bdc9d6;font-size:11px;line-height:1.4}.toc a:hover{border-color:var(--g);background:#c9a96a12;color:var(--g2)}
+article{min-width:0}.chapter{padding:26px;margin:0 0 17px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#ffffff09,#ffffff03);scroll-margin-top:105px}.chapter h2{font:500 clamp(24px,3.2vw,34px)/1.15 Georgia,serif;color:var(--g2);margin:7px 0 13px}.chapter h3{font:600 16px/1.35 Arial,sans-serif;color:#f1e2c5;margin:22px 0 8px}.chapter p,.chapter li{font-size:13px;color:#c1ccd8}.chapter ul,.chapter ol{padding-left:22px}.chapter li{margin:5px 0}.lead{font-size:14px!important;color:#d3dce5!important;max-width:950px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.card{padding:18px;background:linear-gradient(145deg,#122943,#0b1b2d);border:1px solid var(--line);border-radius:6px}.card b{color:var(--g2)}.card p{margin:7px 0 0;font-size:12px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}.node{padding:15px 12px;text-align:center;border:1px solid var(--line);border-radius:5px;background:#122b43}.node b{display:block;color:var(--g2);font-size:12px}.node small{display:block;color:#bdcad7;font-size:10px;margin-top:5px}.tablewrap{overflow:auto;border:1px solid var(--line);margin:17px 0;border-radius:5px}table{width:100%;border-collapse:collapse;min-width:650px;background:#0d2034}th,td{padding:11px 13px;border-bottom:1px solid #c9a96a25;text-align:left;vertical-align:top;font-size:12px}th{background:#18324d;color:var(--g2);font-size:10px;text-transform:uppercase;letter-spacing:.07em}td{color:#d2dce6}.callout{padding:16px 18px;background:#10243a;border-left:3px solid var(--g);margin:18px 0;color:#d6e0e9;font-size:12px}.pill{display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:30px;color:var(--g2);font-size:10px}.stage{counter-increment:st;position:relative;padding:17px 18px 17px 58px;border:1px solid var(--line);border-radius:6px;background:#10243a;margin:10px 0}.stages{counter-reset:st}.stage:before{content:counter(st);position:absolute;left:17px;top:16px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--g);color:var(--g2);font:14px Georgia,serif}.stage b{color:var(--g2)}.stage p{margin:5px 0 0;font-size:12px}.footer{padding:28px 0;background:#040c17;border-top:1px solid var(--line);color:#98a8b8;font-size:11px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.foot a{text-decoration:none}
+body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] header{background:rgba(255,255,255,.97)}body[data-theme=light] .brand{color:#172940}body[data-theme=light] .brand small{color:#795a22}body[data-theme=light] .hero{background:linear-gradient(120deg,#e8eef4,#f8fafc)}body[data-theme=light] .hero h1{color:#172940}body[data-theme=light] .hero p{color:#52657a}body[data-theme=light] .status{background:#fff8e9;border-color:#d6bd86}body[data-theme=light] .status strong{color:#6b501e}body[data-theme=light] .status p{color:#52657a}body[data-theme=light] .toc,body[data-theme=light] .chapter,body[data-theme=light] .card,body[data-theme=light] .node,body[data-theme=light] .stage,body[data-theme=light] .callout{background:#fff;border-color:#d8e0e9}body[data-theme=light] .toc h2,body[data-theme=light] .chapter h2{color:#795a22}body[data-theme=light] .toc a,body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] .card p,body[data-theme=light] .node small,body[data-theme=light] .stage p{color:#53657a}body[data-theme=light] .chapter h3,body[data-theme=light] .card b,body[data-theme=light] .node b,body[data-theme=light] .stage b{color:#203b58}body[data-theme=light] table{background:#fff}body[data-theme=light] th{background:#e9eff5;color:#795a22}body[data-theme=light] td{color:#344b62}body[data-theme=light] .footer{background:#e8eef4;color:#52657a}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:relative;top:auto;max-height:none}.toc nav{display:grid;grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.wrap{width:calc(100% - 30px)}.hero{padding:60px 0}.grid,.flow,.toc nav{grid-template-columns:1fr}.chapter{padding:19px}.top{align-items:flex-start}.controls{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM. STRENGTHEN THE NATION.</small></span></a>
+<div class="controls"><a class="back" href="/eramarindo-corporation-website/trinity-human-capital-command-center/">← Trinity SDM Command Center</a><button id="themeToggle" class="theme-toggle" type="button">DAY / NIGHT MODE</button><div id="emap-language-control" class="emap-language-control"><span class="emap-language-label">BAHASA / LANGUAGE</span><div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Pilih bahasa situs / Choose website language"></div></div></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">TRINITY PEOPLE GOVERNANCE · HOUSEHOLD IDENTITY</div>
+<h1>Household Identity & <span>Membership Governance</span></h1>
+<p>Kerangka tata kelola identitas dan keanggotaan rumah tangga yang menjaga batas antara identitas pribadi, hubungan administratif rumah tangga, hak atas data, serta kewenangan persetujuan. Dirancang sebagai bagian dari Trinity Human Capital Command Center dengan prinsip <b>One Gate · One Standard · One Command</b>.</p>
+<div class="hero-actions"><a class="btn primary" href="#arsitektur">Pelajari arsitektur</a><a class="btn secondary" href="#rilis">Tahapan kesiapan rilis</a></div>
+<div class="status"><div aria-hidden="true">◆</div><div><strong>STATUS PUBLIKASI: KERANGKA TATA KELOLA — BELUM AKTIF DI PRODUCTION</strong><p>Materi ini menjelaskan rancangan dan kontrol yang sedang melalui tahapan review. API keanggotaan belum diaktifkan, akses data kekayaan tidak diberikan, dan belum ada migrasi production yang dijalankan.</p></div></div>
+</div></section>
+<main class="wrap layout">
+<aside class="toc"><h2>Daftar Bab</h2><nav>
+<a href="#mandat">01 · Mandat dan prinsip</a><a href="#batas-data">02 · Batas data dan kepemilikan</a><a href="#arsitektur">03 · Arsitektur identitas</a><a href="#keanggotaan">04 · Siklus keanggotaan</a><a href="#pemisahan">05 · Pemisahan kewenangan</a><a href="#transaksi">06 · API transaksional dan audit</a><a href="#reviewer">07 · Reviewer independen</a><a href="#rls">08 · RLS dan hak akses</a><a href="#risiko">09 · Privasi dan risiko</a><a href="#rilis">10 · Tahapan rilis</a><a href="#indikator">11 · Indikator assurance</a><a href="#status">12 · Status dan batas publikasi</a>
+</nav></aside>
+<article>
+<section class="chapter" id="mandat"><div class="kicker">01 · Mandat dan prinsip</div><h2>Perlindungan identitas dimulai dari pembatasan tujuan.</h2>
+<p class="lead">Trinity Household Identity & Membership Governance menetapkan cara sistem mencatat rumah tangga dan keanggotaan secara administratif tanpa menyamakan hubungan tersebut dengan bukti status perkawinan, hak milik, kepemilikan manfaat, persetujuan pasangan, atau hak mengakses data anggota lain.</p>
+<div class="grid">
+<div class="card"><b>One Gate</b><p>Setiap permintaan identitas dan keanggotaan melewati proses resmi dengan tujuan yang jelas.</p></div>
+<div class="card"><b>One Standard</b><p>Identitas, persetujuan, pemeriksaan, audit, dan masa berlaku mengikuti standar yang konsisten.</p></div>
+<div class="card"><b>One Command</b><p>Kewenangan dikelola secara terpusat, namun tetap dipisahkan melalui kontrol dan persetujuan independen.</p></div>
+<div class="card"><b>Privacy by design</b><p>Pengumpulan data minimum, akses sesuai kebutuhan, pembatasan tujuan, dan pencatatan keputusan.</p></div>
+</div>
+<div class="callout"><b>Prinsip utama:</b> tercatat sebagai anggota rumah tangga tidak otomatis memberikan hak atas rekening, aset, payroll, dokumen hukum, data kesehatan, atau informasi pribadi anggota lain.</div>
+</section>
+<section class="chapter" id="batas-data"><div class="kicker">02 · Batas data dan kepemilikan</div><h2>Pisahkan data pribadi, rumah tangga, dan korporasi.</h2>
+<p>Trinity mengelola klasifikasi dan kewenangan administratif. Sistem tidak menggantikan akta, perjanjian perkawinan, bukti kepemilikan, keputusan pengadilan, dokumen bank, atau instrumen hukum lain yang relevan.</p>
+<div class="tablewrap"><table><thead><tr><th>Domain</th><th>Contoh ruang lingkup</th><th>Aturan batas</th></tr></thead><tbody>
+<tr><td>Identitas pribadi</td><td>Identitas akun, preferensi, dan data personal yang sah dikumpulkan.</td><td>Hanya pemilik data dan pihak yang memiliki dasar kewenangan dapat mengakses sesuai tujuan.</td></tr>
+<tr><td>Rumah tangga</td><td>Identitas rumah tangga, daftar keanggotaan, peran administratif, status permintaan.</td><td>Tidak menjadi bukti perkawinan, kepemilikan aset, atau persetujuan untuk membuka data lain.</td></tr>
+<tr><td>Kekayaan dan finansial</td><td>Informasi aset, rekening, kewajiban, anggaran, dan manfaat finansial.</td><td>Domain terpisah; membutuhkan dasar, tujuan, ruang lingkup, dan persetujuan akses tersendiri.</td></tr>
+<tr><td>Korporasi</td><td>Data pegawai, payroll, keuangan perusahaan, kontrak, dan informasi proyek.</td><td>Tidak dicampur dengan data pribadi atau rumah tangga; tunduk pada tata kelola korporasi.</td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="arsitektur"><div class="kicker">03 · Arsitektur identitas</div><h2>Identitas akun yang terverifikasi, bukan sekadar alamat email.</h2>
+<p>Rancangan menggunakan identitas penyedia autentikasi berbasis pasangan <b>OIDC issuer + subject</b> sebagai pengenal principal. Nama tampilan, email, nomor telepon, atau label rumah tangga bukan kunci identitas yang cukup untuk menetapkan kewenangan.</p>
+<div class="flow">
+<div class="node"><b>Identity Provider</b><small>Validasi identitas dan token</small></div><div class="node"><b>Principal</b><small>Issuer + subject</small></div><div class="node"><b>Membership Registry</b><small>Relasi administratif</small></div><div class="node"><b>Policy & Audit</b><small>Keputusan dan jejak</small></div>
+</div>
+<div class="callout">Diagram ini adalah arsitektur konseptual. Konfigurasi issuer, audience, client, token, kredensial, dan endpoint tidak dipublikasikan pada website.</div>
+</section>
+<section class="chapter" id="keanggotaan"><div class="kicker">04 · Siklus keanggotaan</div><h2>Permintaan, penerimaan anggota, lalu persetujuan independen.</h2>
+<p>Aktivasi keanggotaan mensyaratkan penerimaan eksplisit dari principal anggota yang tepat dan persetujuan reviewer independen yang berwenang. Tidak ada aktivasi hanya karena seseorang ditambahkan oleh pemohon.</p>
+<div class="tablewrap"><table><thead><tr><th>Status</th><th>Makna</th><th>Kontrol</th></tr></thead><tbody>
+<tr><td>REQUESTED</td><td>Permintaan keanggotaan dibuat.</td><td>Belum aktif; menunggu keputusan anggota.</td></tr><tr><td>ACTIVE</td><td>Permintaan diterima dan disetujui sesuai kontrol.</td><td>Memerlukan penerimaan anggota dan reviewer independen.</td></tr><tr><td>DECLINED</td><td>Anggota menolak permintaan.</td><td>Penolakan dicatat dan tidak boleh diperlakukan sebagai persetujuan.</td></tr><tr><td>SUSPENDED</td><td>Keanggotaan ditangguhkan.</td><td>Akses administratif dibatasi sesuai kebijakan.</td></tr><tr><td>REVOKED</td><td>Keanggotaan dicabut.</td><td>Riwayat audit dipertahankan.</td></tr>
+</tbody></table></div>
+<p>Peran administratif yang dirancang mencakup <b>HOUSEHOLD_COORDINATOR</b>, <b>BUDGET_OWNER</b>, <b>PARTICIPANT</b>, dan <b>READ_ONLY</b>. Label peran tersebut tidak menciptakan hak legal atas harta atau data anggota lain.</p>
+</section>
+<section class="chapter" id="pemisahan"><div class="kicker">05 · Pemisahan kewenangan</div><h2>Tiga pihak berbeda untuk keputusan yang dapat dipertanggungjawabkan.</h2>
+<div class="grid">
+<div class="card"><b>Requester</b><p>Mengajukan permintaan dan tidak boleh menyetujui permintaan yang diajukannya sendiri.</p></div>
+<div class="card"><b>Member</b><p>Principal anggota yang diundang. Menerima atau menolak secara eksplisit.</p></div>
+<div class="card"><b>Independent reviewer</b><p>Memeriksa dan menyetujui setelah penerimaan anggota, dengan mandat yang berlaku dan ruang lingkup yang tepat.</p></div>
+<div class="card"><b>System operator</b><p>Menjaga layanan dan infrastruktur tanpa memperoleh kewenangan implisit atas data rumah tangga.</p></div>
+</div>
+<div class="callout"><b>Separation of duties:</b> reviewer harus berbeda dari requester dan member. Administrator sistem tidak otomatis menjadi reviewer atau memperoleh hak akses data hanya karena jabatan teknis.</div>
+</section>
+<section class="chapter" id="transaksi"><div class="kicker">06 · API transaksional dan audit</div><h2>Perubahan status dan catatan audit harus berhasil bersama.</h2>
+<p>Kontrak layanan mensyaratkan penguncian transaksi pada record yang relevan, pemeriksaan ulang identitas dan status, pembaruan state, serta pencatatan peristiwa audit dalam satu transaksi database.</p>
+<div class="flow">
+<div class="node"><b>Authorize</b><small>Verifikasi principal dan kewenangan</small></div><div class="node"><b>Lock & validate</b><small>Periksa status terbaru</small></div><div class="node"><b>State + audit</b><small>Satu transaksi atomik</small></div><div class="node"><b>Commit / rollback</b><small>Gagal bersama jika audit gagal</small></div>
+</div>
+<ul><li>Pengulangan permintaan yang sama harus idempoten dan tidak menggandakan catatan audit.</li><li>Kegagalan audit harus membatalkan perubahan status terkait.</li><li>Riwayat audit tidak boleh diubah atau dihapus oleh jalur runtime biasa.</li><li>Pengujian menggunakan data sintetis dan tidak membuktikan integrasi production.</li></ul>
+</section>
+<section class="chapter" id="reviewer"><div class="kicker">07 · Reviewer independen</div><h2>Mandat reviewer dibatasi rumah tangga, tujuan, dan masa berlaku.</h2>
+<p>Rancangan reviewer mensyaratkan penugasan melalui registri server-side, ruang lingkup rumah tangga tertentu, tujuan persetujuan keanggotaan yang spesifik, tanggal berlaku, masa kedaluwarsa, serta mekanisme penangguhan dan pencabutan.</p>
+<div class="tablewrap"><table><thead><tr><th>Kontrol</th><th>Persyaratan rancangan</th></tr></thead><tbody>
+<tr><td>Identitas reviewer</td><td>OIDC issuer + subject yang tervalidasi.</td></tr><tr><td>Penugasan</td><td>Terikat pada rumah tangga dan tujuan persetujuan tertentu.</td></tr><tr><td>Persetujuan penugasan</td><td>Disetujui pihak lain yang berwenang dan independen.</td></tr><tr><td>Masa berlaku</td><td>Memiliki tanggal mulai dan kedaluwarsa; pembaruan memerlukan keputusan baru.</td></tr><tr><td>Pencabutan</td><td>Dapat dilakukan oleh kewenangan yang ditetapkan dan dicatat dalam audit.</td></tr><tr><td>Gangguan layanan</td><td>Keputusan ditolak secara aman; tidak ada bypass administrator.</td></tr>
+</tbody></table></div>
+<div class="callout">Sebelum registri dan otoritas reviewer disetujui serta diuji, dependensi reviewer tetap fail-closed. Hal ini disengaja untuk mencegah persetujuan tanpa kewenangan.</div>
+</section>
+<section class="chapter" id="rls"><div class="kicker">08 · RLS dan hak akses</div><h2>Default-deny adalah kondisi awal, bukan akses terbuka.</h2>
+<p>Row-Level Security (RLS) dan hak database dirancang dengan prinsip least privilege. Tabel keanggotaan rumah tangga menggunakan FORCE RLS dan tidak memperoleh kebijakan akses runtime secara otomatis. Hak akses baru hanya dapat dipertimbangkan setelah relasi data, kebutuhan operasional, dan pengujian negatif ditinjau.</p>
+<div class="grid">
+<div class="card"><b>Default deny</b><p>Jika kebijakan atau bukti otorisasi tidak tersedia, permintaan ditolak.</p></div>
+<div class="card"><b>Least privilege</b><p>Hak minimum, dibatasi pada tabel, kolom, tindakan, tujuan, dan waktu yang disetujui.</p></div>
+<div class="card"><b>Separate runtime identity</b><p>Identitas aplikasi berbeda dari identitas migrasi dan tidak memiliki privilege bypass RLS.</p></div>
+<div class="card"><b>Negative testing</b><p>Pengujian akses silang, ekspor, pencarian, background job, dan jalur penolakan.</p></div>
+</div>
+</section>
+<section class="chapter" id="risiko"><div class="kicker">09 · Privasi dan risiko</div><h2>Perlindungan berlaku di seluruh siklus data.</h2>
+<ul><li>Tujuan pemrosesan dan dasar pemrosesan harus ditetapkan sebelum pengumpulan.</li><li>Data dikumpulkan secara minimum dan tidak digunakan kembali untuk tujuan yang tidak disetujui.</li><li>Akses, perubahan, penolakan, ekspor, dan pencabutan harus dapat diaudit.</li><li>Retensi, penghapusan, pemulihan, dan penanganan insiden harus ditetapkan dalam kebijakan.</li><li>Data pribadi, data keuangan, data rumah tangga, dan data perusahaan tidak boleh saling terbuka tanpa kewenangan.</li><li>Penilaian Legal dan Privacy harus mempertimbangkan peraturan Indonesia, termasuk UU Pelindungan Data Pribadi dan ketentuan relevan lainnya.</li></ul>
+<div class="callout"><b>Batas legal:</b> catatan keanggotaan Trinity adalah metadata administratif, bukan bukti perkawinan, kepemilikan, beneficial interest, persetujuan pasangan, atau pengalihan hak pihak ketiga.</div>
+</section>
+<section class="chapter" id="rilis"><div class="kicker">10 · Tahapan kesiapan rilis</div><h2>Rilis bertahap, dengan persetujuan yang dapat diverifikasi.</h2>
+<div class="stages">
+<div class="stage"><b>Stage 0 — Design & independent review</b><p>Security, Privacy, Corporate Legal, Internal Audit, Human Capital Governance, dan Engineering menilai identitas, reviewer, RLS, audit, retensi, serta pemisahan kewenangan.</p></div>
+<div class="stage"><b>Stage 1 — Isolated development and staging</b><p>Lingkungan non-production terpisah, data sintetis, kredensial terkelola, dan pengujian backup/restore serta rollback.</p></div>
+<div class="stage"><b>Stage 2 — Database security preparation</b><p>Identitas migrasi dipisahkan dari runtime; role runtime non-superuser dan tanpa bypass RLS; privilege minimum ditinjau.</p></div>
+<div class="stage"><b>Stage 3 — Authorization and API activation</b><p>Router tetap tidak aktif sampai reviewer registry, otorisasi server-side, audit, RLS, dan negative tests disetujui serta diuji.</p></div>
+<div class="stage"><b>Stage 4 — Controlled pilot</b><p>Go-live tertulis, pengguna dan ruang lingkup terbatas, monitoring, incident response, serta rollback yang sudah diuji.</p></div>
+<div class="stage"><b>Stage 5 — Production and assurance</b><p>Deploy dari commit main yang disetujui, jalankan migrasi terverifikasi, validasi RLS dan audit, lalu lakukan post-implementation review.</p></div>
+</div>
+<h3>Gerbang persetujuan wajib</h3>
+<div class="tablewrap"><table><thead><tr><th>Fungsi</th><th>Fokus pemeriksaan</th><th>Bukti</th></tr></thead><tbody>
+<tr><td>Information Security</td><td>Identitas, token, otorisasi, RLS, ancaman dan pengujian.</td><td>Security review dan hasil retest.</td></tr>
+<tr><td>Privacy</td><td>Tujuan, minimisasi, retensi, hak subjek data, insiden.</td><td>Privacy assessment dan keputusan.</td></tr>
+<tr><td>Corporate Legal</td><td>Dasar hukum, perjanjian, hak pihak, dan batas kewenangan.</td><td>Legal review tertulis.</td></tr>
+<tr><td>Internal Audit</td><td>Jejak audit, pemisahan tugas, bukti kontrol, tindak lanjut.</td><td>Independent control review.</td></tr>
+<tr><td>Human Capital Governance</td><td>Proses, peran, akuntabilitas, dan tata kelola peserta.</td><td>Process owner approval.</td></tr>
+<tr><td>Engineering / DBA</td><td>Integrasi, migrasi, privilege, observability, backup, rollback.</td><td>Technical readiness sign-off.</td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="indikator"><div class="kicker">11 · Indikator assurance</div><h2>Ukuran kesiapan harus berbasis bukti, bukan klaim.</h2>
+<div class="tablewrap"><table><thead><tr><th>Indikator</th><th>Kriteria lulus</th><th>Status publik saat ini</th></tr></thead><tbody>
+<tr><td>Automated tests</td><td>Seluruh quality gates lulus pada commit yang akan dirilis.</td><td>Validasi CI terakhir perlu diselesaikan ulang setelah perubahan terbaru.</td></tr>
+<tr><td>Independent approvals</td><td>Enam fungsi review menyampaikan keputusan dan bukti.</td><td>Belum dinyatakan lengkap.</td></tr>
+<tr><td>Reviewer authorization</td><td>Registri dan pemeriksaan otoritas tersedia serta fail-closed.</td><td>Belum aktif; masih memerlukan persetujuan.</td></tr>
+<tr><td>RLS and database grants</td><td>Policy spesifik, least privilege, dan negative tests disetujui.</td><td>Default-deny dipertahankan.</td></tr>
+<tr><td>Production deployment</td><td>Go-live approval, rollback, monitoring, dan release evidence.</td><td>Belum disetujui atau dijalankan.</td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="status"><div class="kicker">12 · Status dan batas publikasi</div><h2>Public reading edition — tidak membuka sistem internal.</h2>
+<p>Halaman ini hanya menyajikan kebijakan, konsep, diagram, dan tahapan rilis. Tidak ada data anggota, data kekayaan, rekening, payroll, dokumen legal pribadi, kredensial, konfigurasi rahasia, maupun informasi operasional terbatas yang dipublikasikan.</p>
+<div class="tablewrap"><table><thead><tr><th>Komponen</th><th>Status yang dinyatakan</th></tr></thead><tbody>
+<tr><td>Kontrak identitas dan keanggotaan</td><td>Dirancang dan melalui tahapan review.</td></tr><tr><td>Layanan API transaksional dan audit</td><td>Implementasi engineering belum diaktifkan di production.</td></tr><tr><td>Reviewer authorization</td><td>Fail-closed sampai registry dan persetujuan selesai.</td></tr><tr><td>Household RLS</td><td>Default-deny; tidak ada akses runtime terbuka.</td></tr><tr><td>Data rumah tangga dan kekayaan nyata</td><td>Tidak diimpor atau dipublikasikan.</td></tr><tr><td>Production deployment</td><td>Belum mendapat persetujuan rilis.</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Komitmen transparansi:</b> website ini tidak menyediakan tombol unduh dokumen atau ekspor materi. Setiap perubahan status implementasi hanya akan dipublikasikan setelah bukti dan persetujuan yang sah diverifikasi.</div>
+</section>
+</article></main>
+<footer class="footer"><div class="wrap foot"><span>© Eramarindo Corporation · Trinity Human Capital Command Center</span><span>COMMITMENT · EXCELLENT · TRUSTED</span><a href="/eramarindo-corporation-website/trinity-human-capital-command-center/">Kembali ke Trinity SDM Command Center</a></div></footer>
+</body></html>

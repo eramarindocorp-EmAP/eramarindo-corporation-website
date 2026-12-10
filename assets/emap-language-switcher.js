@@ -255,6 +255,15 @@
     );
   }
 
+  function ensureHouseholdGovernanceNav() {
+    appendHomepageResourceLink(
+      "Command Center & Knowledge",
+      ROOT + "trinity-human-capital-command-center/household-wealth-governance/",
+      "Household Identity & Membership Governance",
+      "Read Trinity Household Identity and Membership Governance, privacy, reviewer and release controls"
+    );
+  }
+
   function ensureSumpahKorsaNav() {
     appendHomepageResourceLink(
       "Governance & Culture",
@@ -382,6 +391,7 @@
     ensureHumanCapitalNav();
     ensureLandAcquisitionNav();
     ensureTrinityHumanCapitalNav();
+    ensureHouseholdGovernanceNav();
     ensureSumpahKorsaNav();
     ensureDirectorIntegrityNav();
     ensureTaliDoaNav();

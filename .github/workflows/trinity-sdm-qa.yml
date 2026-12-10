@@ -103,7 +103,29 @@ jobs:
           if any(src.startswith("http://") or src.startswith("https://") for src in parser.images):
               raise SystemExit("FAIL: page image tags must use self-contained GitHub-hosted/vector assets")
 
-          print(f"PASS: {parser.sections} sections; {len(parser.ids)} unique ids; all in-page links resolve.")
+          household_path = Path("trinity-human-capital-command-center/household-wealth-governance/index.html")
+          if not household_path.is_file():
+              raise SystemExit("FAIL: missing Household Identity & Membership Governance reader.")
+          household_html = household_path.read_text(encoding="utf-8")
+          household_parser = AuditParser()
+          household_parser.feed(household_html)
+          household_duplicates = sorted({item for item in household_parser.ids if household_parser.ids.count(item) > 1})
+          household_missing = sorted(set(household_parser.fragments) - set(household_parser.ids))
+          if household_duplicates:
+              raise SystemExit(f"FAIL: household reader duplicate IDs: {household_duplicates}")
+          if household_missing:
+              raise SystemExit(f"FAIL: household reader broken in-page links: {household_missing}")
+          if household_parser.downloads:
+              raise SystemExit(f"FAIL: household reader exposes download controls: {household_parser.downloads}")
+          if household_parser.sections < 12:
+              raise SystemExit(f"FAIL: household reader requires at least 12 sections, found {household_parser.sections}")
+          if "assets/emap-language-switcher.js" not in household_html:
+              raise SystemExit("FAIL: household reader missing global 13-language loader")
+          if 'id="themeToggle"' not in household_html:
+              raise SystemExit("FAIL: household reader missing Day/Night theme control")
+          if "BELUM AKTIF DI PRODUCTION" not in household_html:
+              raise SystemExit("FAIL: household reader must clearly disclose non-production status")
+          print(f"PASS: {parser.sections} Trinity SDM sections; {len(parser.ids)} unique ids; all in-page links resolve.")
           print("PASS: 13 language codes; global theme manager; no download controls.")
-          print("PASS: no externally hosted raster image tags on the Trinity SDM page.")
+          print(f"PASS: {household_parser.sections} household governance sections; IDs, anchors, privacy and non-production status validated.")
           PY
