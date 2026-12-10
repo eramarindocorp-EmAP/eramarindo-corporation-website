@@ -42,8 +42,6 @@
       themeScript.setAttribute("data-emap-theme-manager", "true");
       head.appendChild(themeScript);
     }
-  }
-
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
