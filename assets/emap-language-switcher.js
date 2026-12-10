@@ -273,6 +273,15 @@
     );
   }
 
+  function ensure4PManagementNav() {
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "4p-management-framework/",
+      "4P Management Framework",
+      "Read the Eramarindo 4P Management and Governance Framework"
+    );
+  }
+
   function ensureTaliDoaNav() {
     appendHomepageResourceLink(
       "Governance & Culture",
@@ -335,6 +344,7 @@
     ensureSumpahKorsaNav();
     ensureDirectorIntegrityNav();
     ensureTaliDoaNav();
+    ensure4PManagementNav();
 
     var control = document.getElementById("emap-language-control");
     if (!control) {
