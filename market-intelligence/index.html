@@ -33,11 +33,11 @@ img{display:block;max-width:100%}
 .mi-wrap{width:min(1320px,calc(100% - 44px));margin-inline:auto}
 .site-head{position:sticky;top:0;z-index:80;background:rgba(4,13,25,.96);border-bottom:1px solid var(--mi-line);backdrop-filter:blur(18px)}
 .head-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:10px 0}
-.mi-brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff}
+.mi-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px;color:#fff}
 .mi-brand img{width:48px;height:48px;object-fit:contain;border:1px solid var(--mi-gold);border-radius:50%;background:#fff;flex:0 0 auto}
 .mi-brand-copy strong{display:block;font-size:11px;line-height:1.4;letter-spacing:.15em}
 .mi-brand-copy small{display:block;margin-top:3px;color:var(--mi-gold2);font-size:9px;letter-spacing:.12em}
-.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0;max-width:100%}
 .head-link,.head-theme{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;border:1px solid rgba(201,169,106,.65);border-radius:999px;background:transparent;color:var(--mi-gold2);font-size:9px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
 #emap-language-control{display:inline-flex;align-items:center;justify-content:flex-end;max-width:100%}
 .subnav{display:flex;align-items:center;gap:22px;min-height:42px;border-top:1px solid rgba(201,169,106,.12);overflow-x:auto;scrollbar-width:none}
@@ -196,6 +196,9 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  .mi-wrap{width:min(100% - 30px,1320px)}
  .site-head{position:relative;backdrop-filter:none}
  .head-inner{align-items:flex-start;gap:10px;padding:10px 0}
+ .header-tools{width:100%;justify-content:flex-start}
+ .mi-brand{flex:1 1 100%}
+ .hero-image{object-position:62% center}
  .mi-brand img{width:42px;height:42px}
  .mi-brand-copy strong{font-size:10px;letter-spacing:.1em}
  .mi-brand-copy small{font-size:8px;letter-spacing:.05em}
@@ -518,7 +521,7 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 </main>
-<footer class="mi-footer"><div class="mi-wrap footer-inner"><span><strong>ERAMARINDO CORPORATION</strong> · MARKET &amp; NEWS INTELLIGENCE</span><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><span>© <span id="year"></span> · Reader-first experience · No document downloads</span></div></footer>
+<footer class="mi-footer"><div class="mi-wrap mi-footer-inner"><span><strong>ERAMARINDO CORPORATION</strong> · MARKET &amp; NEWS INTELLIGENCE</span><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><span>© <span id="year"></span> · Reader-first experience · No document downloads</span></div></footer>
 <script>
 (function(){
  var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
