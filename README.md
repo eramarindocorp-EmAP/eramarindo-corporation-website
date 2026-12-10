@@ -5,6 +5,7 @@ Public corporate website and static microsites for Eramarindo Corporation.
 ## Website structure
 
 - `index.html` — Corporate homepage, business portfolio, strategic initiatives, governance, Integrated Holding entry point, Learning Center and Contact Us.
+- `white-orchid-culture/amsal-22-29/` — eight-chapter public online reading edition on Proverbs 22:29, work competence, integrity under pressure, Team Eramarindo values, response matrix and leadership responsibility.
 - `integrated-holding/index.html` — Public overview of the Eramarindo Integrated Holding Framework and its nine-volume architecture.
 - `corporate-governance-master-policy/` — 12-chapter public online reading edition of the Corporate Governance, Risk & Economic Resilience Master Policy; draft status, reader-only, no document downloads.
 - `learning/financial-governance/` — Financial Governance Learning Center.
