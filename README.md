@@ -5,6 +5,7 @@ Public corporate website and static microsites for Eramarindo Corporation.
 ## Website structure
 
 - `index.html` — Corporate homepage, business portfolio, strategic initiatives, governance, Integrated Holding entry point, Learning Center and Contact Us.
+- `market-intelligence/` — Market & News Intelligence Hub linking seven user-selected external sources (Bloomberg Technoz, DW Indonesia, IDX, CNBC Indonesia, VOA Indonesia, TradingView and ANTARA); includes the official TradingView IHSG chart widget, source ecosystem flow map, source-use matrix, coverage graphic and editorial verification controls; 13 languages, Day/Night Mode and no document downloads.
 - `white-orchid-culture/amsal-22-29/` — eight-chapter public online reading edition on Proverbs 22:29, work competence, integrity under pressure, Team Eramarindo values, response matrix and leadership responsibility.
 - `integrated-holding/index.html` — Public overview of the Eramarindo Integrated Holding Framework and its nine-volume architecture.
 - `human-capital-people-governance/` — Integrated Human Capital & People Governance portal linking the 32-chapter Master System, 15-chapter Digital Knowledge Center, Trinity SDM Command Center and SDM Unggul 1 Juta Jiwa reader; 13 languages, Day/Night Mode, national map, diagrams, tables and charts; no document downloads.

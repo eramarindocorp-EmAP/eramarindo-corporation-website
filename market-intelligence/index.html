@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Market & News Intelligence Hub: curated access to Indonesian and international news, official IDX information and TradingView market charts, with source verification and corporate intelligence governance.">
+<title>Market & News Intelligence | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261210-market-hub" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261210-market-hub" defer></script>
+<style>
+:root{--navy:#071426;--navy2:#10243b;--navy3:#17334b;--gold:#c9a96a;--gold2:#ead7ae;--emerald:#087b62;--ink:#edf2f7;--muted:#b8c5d2;--line:rgba(201,169,106,.27)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--navy);color:var(--ink);font:15px/1.72 Inter,"Segoe UI",Arial,sans-serif}
+a{color:var(--gold2)}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.site-head{position:relative;z-index:30;background:rgba(4,13,25,.97);border-bottom:1px solid var(--line)}
+.head-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:#fff}
+.brand img{width:46px;height:46px;object-fit:contain;border:1px solid var(--gold);border-radius:50%;background:#fff;flex:0 0 auto}
+.brand strong{display:block;font-size:11px;letter-spacing:.14em;line-height:1.4}
+.brand small{display:block;margin-top:3px;color:var(--gold2);font-size:9px;letter-spacing:.1em}
+.controls{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0}
+.home-link,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;border:1px solid rgba(201,169,106,.7);border-radius:999px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+#emap-language-control{display:inline-flex;align-items:center;justify-content:flex-end;max-width:100%}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#06111f 0%,#0b2237 62%,#0c312d 100%);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 28%,rgba(201,169,106,.16),transparent 30%),radial-gradient(ellipse at 80% 85%,rgba(8,123,98,.19),transparent 32%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);align-items:center;gap:38px;padding-block:clamp(54px,7vw,88px)}
+.kicker,.eyebrow{color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{max-width:820px;margin:15px 0 16px;color:#fff;font:500 clamp(42px,6vw,76px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-wrap:balance}
+h1 em{color:var(--gold2);font-style:normal}
+.hero-copy{max-width:730px;color:#d5dfe8;font-size:15px;line-height:1.85}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-chips span{padding:7px 11px;border:1px solid rgba(201,169,106,.44);border-radius:99px;background:#07142677;color:#efdfbd;font-size:10px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 16px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
+.btn-gold{background:var(--gold);border:1px solid var(--gold);color:#101b2a}
+.btn-outline{background:transparent;border:1px solid rgba(234,215,174,.65);color:#fff}
+.hero-visual{min-width:0;padding:10px;border:1px solid rgba(201,169,106,.22);border-radius:18px;background:linear-gradient(145deg,rgba(14,37,59,.85),rgba(6,17,31,.7));box-shadow:0 28px 70px #0005}
+.hero-visual svg{display:block;width:100%;height:auto}
+.section{padding:70px 0}
+.section-alt{background:#091a2c;border-block:1px solid rgba(201,169,106,.15)}
+.section-head{max-width:900px;margin-bottom:28px}
+.section-head h2{margin:10px 0 12px;color:#f1e6cf;font:500 clamp(30px,4vw,46px)/1.14 Georgia,serif;letter-spacing:-.025em}
+.section-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.source-card{display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(150deg,#10243b,#0a1a2d);transition:transform .18s,border-color .18s}
+.source-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.source-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.source-mark{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:36px;padding:0 8px;border-radius:8px;background:rgba(201,169,106,.12);border:1px solid rgba(201,169,106,.35);color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.04em}
+.source-type{color:#aebdcb;font-size:9px;font-weight:800;letter-spacing:.1em;text-align:right;text-transform:uppercase}
+.source-card h3{margin:16px 0 8px;color:#f3e7ce;font:500 24px/1.16 Georgia,serif}
+.source-card p{margin:0;color:#b9c6d3;font-size:12px;line-height:1.8;flex:1}
+.source-card a{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:18px;padding:9px 12px;border:1px solid rgba(201,169,106,.42);border-radius:4px;color:var(--gold2);font-size:10px;font-weight:800;text-decoration:none}
+.source-card a:hover{background:rgba(201,169,106,.1)}
+.note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:rgba(201,169,106,.09);color:#d8e0e7;font-size:11px;line-height:1.75}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(150deg,#10243b,#0a1a2d)}
+.panel h3{margin:0 0 12px;color:var(--gold2);font:500 23px Georgia,serif}
+.panel p,.panel li{color:var(--muted);font-size:12px;line-height:1.8}
+.panel ul{padding-left:20px}.panel li{margin:6px 0}
+.visual{padding:15px;border:1px solid rgba(201,169,106,.18);border-radius:10px;background:#06162688}
+.visual svg{display:block;width:100%;height:auto}
+.visual-caption{margin-top:9px;color:#9eacbd;font-size:10px;line-height:1.6}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:16px}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:11px}
+th{background:#17334b;color:#f0dfbc;text-align:left}
+th,td{padding:12px 13px;border-bottom:1px solid rgba(201,169,106,.17);vertical-align:top}
+td{color:#c7d2dd}tbody tr:nth-child(even){background:#ffffff06}
+.tv-panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#10243b,#091a2b)}
+.tv-chart{width:100%;height:520px;min-height:420px}
+.tv-chart .tradingview-widget-container,.tv-chart .tradingview-widget-container__widget{width:100%;height:100%}
+.tv-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:#aebdcb;font-size:10px}
+.tv-foot a{color:var(--gold2)}
+.flow-step{padding:16px;border-top:2px solid var(--gold);background:#ffffff08;border-radius:0 0 8px 8px}
+.flow-step b{display:block;color:var(--gold2);font-size:11px}
+.flow-step p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.flow-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.footer{padding:28px 0;border-top:1px solid var(--line);background:#040c17;color:#9eacbd;font-size:10px}
+.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.footer strong{color:var(--gold2)}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .site-head{background:rgba(248,250,252,.97)}
+body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .section-alt{background:#eaf0f5;border-color:#d8e1e9}
+body[data-theme="light"] .section-head h2{color:#172940}
+body[data-theme="light"] .section-head p{color:#52657a}
+body[data-theme="light"] .source-card,body[data-theme="light"] .panel,body[data-theme="light"] .tv-panel{background:#fff;border-color:#d7e0e9}
+body[data-theme="light"] .source-card h3,body[data-theme="light"] .panel h3{color:#765a22}
+body[data-theme="light"] .source-card p,body[data-theme="light"] .panel p,body[data-theme="light"] .panel li,body[data-theme="light"] td{color:#465a71}
+body[data-theme="light"] .source-type,body[data-theme="light"] .tv-foot,body[data-theme="light"] .visual-caption{color:#617286}
+body[data-theme="light"] .visual{background:#f7f9fb;border-color:#d7e0e9}
+body[data-theme="light"] .table-wrap{border-color:#d7e0e9}
+body[data-theme="light"] th{background:#e6edf3;color:#243b55}
+body[data-theme="light"] .note{background:#f8f1e4;color:#5c4b2f;border-color:#c9a96a}
+body[data-theme="light"] .flow-step{background:#fff}
+body[data-theme="light"] .footer{background:#e7edf3;border-color:#d5dee8;color:#596c80}
+body[data-theme="light"] .footer strong{color:#73551f}
+body[data-theme="light"] .btn-outline{color:#172940;border-color:#a78a55;background:#ffffffaa}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:760px}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.flow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+ .wrap{width:min(100% - 28px,1240px)}
+ .head-inner{align-items:flex-start;gap:10px;padding-block:9px}
+ .brand img{width:42px;height:42px}
+ .brand strong{font-size:10px;letter-spacing:.1em}
+ .brand small{font-size:8px;letter-spacing:.04em}
+ .controls{width:100%;justify-content:flex-start;gap:7px}
+ .home-link,.theme-toggle{min-height:34px;padding:7px 9px;font-size:9px}
+ #emap-language-control{width:100%;justify-content:flex-start}
+ h1{font-size:clamp(40px,10vw,58px)}
+ .hero-grid{padding-block:52px 60px;gap:25px}
+ .source-grid{grid-template-columns:1fr}
+ .section{padding:55px 0}
+ .tv-panel{padding:9px}
+ .tv-chart{height:430px;min-height:400px}
+ .flow-grid{grid-template-columns:1fr}
+ .panel{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="site-head">
+ <div class="wrap head-inner">
+  <a class="brand" href="/eramarindo-corporation-website/" aria-label="Eramarindo Corporation home">
+   <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
+   <span><strong>ERAMARINDO CORPORATION</strong><small>MARKET &amp; NEWS INTELLIGENCE</small></span>
+  </a>
+  <div class="controls">
+   <a class="home-link" href="/eramarindo-corporation-website/">← CORPORATE HOME</a>
+   <a class="home-link" href="/eramarindo-corporation-website/corporate-media/">CORPORATE MEDIA</a>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti Day/Night Mode">☀ DAY MODE</button>
+   <div id="emap-language-control" aria-label="Pilih satu dari 13 bahasa"></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="kicker">TRINITY INTELLIGENCE DESK · EXTERNAL SOURCE NETWORK</div>
+   <h1>Market &amp; News <em>Intelligence</em></h1>
+   <p class="hero-copy">Pusat akses terkurasi untuk berita ekonomi, bisnis, keuangan, pasar modal, informasi Bursa Efek Indonesia dan perspektif berita nasional maupun internasional. Setiap sumber tetap dibuka pada situs penerbit aslinya; Eramarindo mengelola proses verifikasi, konteks, analisis dampak dan ringkasan keputusan secara independen.</p>
+   <div class="hero-chips"><span>7 sumber eksternal</span><span>13 bahasa website</span><span>Day / Night Mode</span><span>Reader &amp; source links</span></div>
+   <div class="hero-actions"><a class="btn btn-gold" href="#sources">Jelajahi sumber informasi</a><a class="btn btn-outline" href="#verification">Standar verifikasi</a></div>
+  </div>
+  <figure class="hero-visual" aria-label="Ilustrasi jaringan informasi dan pasar global">
+   <svg viewBox="0 0 760 480" role="img" aria-labelledby="heroTitle heroDesc">
+    <title id="heroTitle">Global market and news intelligence network</title><desc id="heroDesc">Ilustrasi konseptual peta jaringan dunia, hubungan informasi dan pergerakan pasar.</desc>
+    <defs>
+     <radialGradient id="globe" cx="52%" cy="42%" r="62%"><stop offset="0" stop-color="#16465a"/><stop offset="1" stop-color="#071426"/></radialGradient>
+     <linearGradient id="goldline" x1="0" x2="1"><stop offset="0" stop-color="#087b62"/><stop offset="1" stop-color="#ead7ae"/></linearGradient>
+     <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect x="1" y="1" width="758" height="478" rx="14" fill="#061525" stroke="#c9a96a" stroke-opacity=".25"/>
+    <circle cx="410" cy="216" r="180" fill="url(#globe)" stroke="#c9a96a" stroke-opacity=".35"/>
+    <ellipse cx="410" cy="216" rx="178" ry="67" fill="none" stroke="#1e6670" stroke-opacity=".7"/>
+    <ellipse cx="410" cy="216" rx="92" ry="178" fill="none" stroke="#1e6670" stroke-opacity=".55"/>
+    <path d="M235 216H585M410 38V394M260 145Q410 210 560 145M260 287Q410 222 560 287" stroke="#1e6670" stroke-opacity=".55" fill="none"/>
+    <g fill="#c9a96a" opacity=".75">
+     <path d="M285 112l36-18 28 8 17 25-18 13-2 24-28 8-14 26-19-15-10-28-22-13z"/>
+     <path d="M370 221l30-24 22 12 4 33-21 27-15 43-19-9-8-35-15-25z"/>
+     <path d="M445 120l38-26 52 13 22 28-18 22-40-7-22 25-26-16z"/>
+     <path d="M492 252l41-16 29 18-12 45-35 31-32-26z"/>
+    </g>
+    <g fill="none" stroke="url(#goldline)" stroke-width="2" filter="url(#glow)">
+     <path d="M70 344C175 285 215 294 275 238S387 184 420 194 538 140 680 108"/>
+     <path d="M82 384C195 358 233 310 300 300S445 333 525 276 620 236 690 218" opacity=".75"/>
+    </g>
+    <g fill="#ead7ae" filter="url(#glow)">
+     <circle cx="70" cy="344" r="5"/><circle cx="275" cy="238" r="5"/><circle cx="420" cy="194" r="6"/><circle cx="680" cy="108" r="5"/><circle cx="525" cy="276" r="5"/><circle cx="690" cy="218" r="4"/>
+    </g>
+    <g opacity=".95">
+     <rect x="74" y="258" width="13" height="38" rx="2" fill="#0aa17e"/><rect x="98" y="230" width="13" height="52" rx="2" fill="#0aa17e"/><rect x="122" y="246" width="13" height="45" rx="2" fill="#d46e64"/><rect x="146" y="213" width="13" height="61" rx="2" fill="#0aa17e"/><rect x="170" y="195" width="13" height="72" rx="2" fill="#0aa17e"/><rect x="194" y="205" width="13" height="54" rx="2" fill="#d46e64"/><rect x="218" y="174" width="13" height="76" rx="2" fill="#0aa17e"/><rect x="242" y="158" width="13" height="82" rx="2" fill="#0aa17e"/>
+    </g>
+    <path d="M42 390C150 365 210 398 290 350S430 385 510 337 620 326 714 287" fill="none" stroke="#ead7ae" stroke-width="3" opacity=".9"/>
+    <text x="34" y="438" fill="#ead7ae" font-family="Arial" font-size="13" font-weight="700" letter-spacing="2">CONNECT · VERIFY · ANALYZE · DECIDE</text>
+    <text x="34" y="458" fill="#98aabd" font-family="Arial" font-size="10">Illustrative graphic — not market data</text>
+   </svg>
+  </figure>
+ </div>
+</section>
+
+<section class="section" id="sources">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">01 · CURATED EXTERNAL SOURCES</div><h2>Tujuh kanal informasi yang saling melengkapi</h2><p>Gunakan kanal sesuai karakter sumber: berita dan analisis untuk konteks, informasi bursa untuk pengumuman pasar, serta chart untuk membaca pergerakan instrumen. Klik untuk membuka sumber aslinya.</p></div>
+  <div class="source-grid">
+   <article class="source-card"><div class="source-top"><span class="source-mark">BT</span><span class="source-type">Ekonomi · Bisnis · Market</span></div><h3>Bloomberg Technoz</h3><p>Referensi berita dan analisis ekonomi, investasi, pasar modal, komoditas, valuta asing, finansial, teknologi serta perkembangan global yang relevan bagi Indonesia.</p><a href="https://www.bloombergtechnoz.com/" target="_blank" rel="noopener noreferrer">Buka Bloomberg Technoz ↗</a></article>
+   <article class="source-card"><div class="source-top"><span class="source-mark">DW</span><span class="source-type">Perspektif internasional</span></div><h3>DW Indonesia</h3><p>Konteks internasional dalam Bahasa Indonesia untuk isu Eropa dan dunia, kebijakan publik, geopolitik, sains, teknologi, lingkungan dan masyarakat.</p><a href="https://www.dw.com/id/beranda/s-11546" target="_blank" rel="noopener noreferrer">Buka DW Indonesia ↗</a></article>
+   <article class="source-card"><div class="source-top"><span class="source-mark">IDX</span><span class="source-type">Bursa · Pengumuman</span></div><h3>Indonesia Stock Exchange (IDX)</h3><p>Kanal berita resmi Bursa Efek Indonesia sebagai rujukan pengumuman bursa, informasi pasar modal dan komunikasi institusional yang diterbitkan oleh IDX.</p><a href="https://www.idx.co.id/id/berita/berita/" target="_blank" rel="noopener noreferrer">Buka Berita IDX ↗</a></article>
+   <article class="source-card"><div class="source-top"><span class="source-mark">CNBC</span><span class="source-type">Market · Ekonomi · Industri</span></div><h3>CNBC Indonesia</h3><p>Berita ekonomi dan bisnis, pasar, keuangan, perusahaan, industri, teknologi serta analisis yang membantu pemantauan isu korporasi dan makroekonomi.</p><a href="https://www.cnbcindonesia.com/" target="_blank" rel="noopener noreferrer">Buka CNBC Indonesia ↗</a></article>
+   <article class="source-card"><div class="source-top"><span class="source-mark">VOA</span><span class="source-type">Berita internasional</span></div><h3>VOA Indonesia</h3><p>Laporan dan perspektif internasional berbahasa Indonesia untuk melengkapi konteks kebijakan, hubungan luar negeri, ekonomi, masyarakat dan perkembangan global.</p><a href="https://www.voaindonesia.com/" target="_blank" rel="noopener noreferrer">Buka VOA Indonesia ↗</a></article>
+   <article class="source-card"><div class="source-top"><span class="source-mark">TV</span><span class="source-type">Chart · Market analytics</span></div><h3>TradingView Indonesia</h3><p>Perangkat grafik dan analisis pasar untuk indeks, saham, valas, komoditas dan instrumen lain. Gunakan bersama data bursa dan sumber primer; jangan menganggap semua feed selalu real-time.</p><a href="https://id.tradingview.com/" target="_blank" rel="noopener noreferrer">Buka TradingView ↗</a></article>
+   <article class="source-card"><div class="source-top"><span class="source-mark">ANT</span><span class="source-type">Nasional · Nusantara · Dunia</span></div><h3>ANTARA News</h3><p>Kanal berita nasional dan internasional untuk memantau kebijakan, ekonomi, daerah, industri, publik, serta perkembangan masyarakat dan pemerintahan.</p><a href="https://www.antaranews.com/" target="_blank" rel="noopener noreferrer">Buka ANTARA News ↗</a></article>
+  </div>
+  <div class="note"><strong>Prinsip independensi sumber:</strong> daftar ini adalah direktori tautan eksternal. Tidak menyatakan kemitraan, sponsor, afiliasi editorial, sindikasi, lisensi, endorsement, atau kerja sama komersial antara Eramarindo Corporation dan penerbit yang tercantum.</div>
+ </div>
+</section>
+
+<section class="section section-alt" id="market-chart">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">02 · MARKET MONITORING</div><h2>Indeks Harga Saham Gabungan (IHSG)</h2><p>Grafik tersemat dari TradingView untuk pemantauan visual. Gunakan pengumuman resmi IDX, keterbukaan informasi emiten dan sumber data berlisensi untuk verifikasi.</p></div>
+  <div class="tv-panel">
+   <div id="tradingview-chart" class="tv-chart" aria-label="Grafik TradingView indeks saham gabungan Indonesia"></div>
+   <div class="tv-foot"><span>Widget chart eksternal · simbol IDX:COMPOSITE</span><a href="https://id.tradingview.com/symbols/IDX-COMPOSITE/" target="_blank" rel="noopener noreferrer">Buka chart di TradingView ↗</a></div>
+  </div>
+  <div class="note">Ketersediaan data, jeda waktu, hak penggunaan dan fitur grafik mengikuti ketentuan TradingView serta penyedia data bursa. Grafik ini bukan feed milik Eramarindo, bukan rekomendasi transaksi, dan tidak menggantikan sumber resmi atau nasihat profesional.</div>
+ </div>
+</section>
+
+<section class="section" id="ecosystem-map">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">03 · SOURCE ECOSYSTEM MAP</div><h2>Peta keterhubungan sumber informasi</h2><p>Model konseptual yang menjelaskan bagaimana sumber eksternal dapat dipakai sebagai input proses intelligence internal. Tidak ada klaim bahwa situs-situs tersebut mengirim data langsung ke sistem Eramarindo.</p></div>
+  <div class="visual">
+   <svg viewBox="0 0 1080 520" role="img" aria-labelledby="mapTitle mapDesc">
+    <title id="mapTitle">Peta alur sumber berita dan pasar menuju Eramarindo</title><desc id="mapDesc">Tujuh sumber eksternal dikelompokkan menjadi berita ekonomi, informasi bursa dan berita nasional/internasional; kemudian diverifikasi dan dianalisis oleh fungsi Eramarindo sebelum menjadi ringkasan manajemen.</desc>
+    <defs><linearGradient id="flowGold" x1="0" x2="1"><stop offset="0" stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient><marker id="flowArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#d9c18e" stroke-width="1.4"/></marker></defs>
+    <g fill="#102b43" stroke="#c9a96a" stroke-width="1.5">
+     <rect x="22" y="42" width="270" height="116" rx="14"/><rect x="22" y="202" width="270" height="116" rx="14"/><rect x="22" y="362" width="270" height="116" rx="14"/>
+     <rect x="364" y="155" width="250" height="210" rx="16"/><rect x="690" y="42" width="350" height="116" rx="14"/><rect x="690" y="202" width="350" height="116" rx="14"/><rect x="690" y="362" width="350" height="116" rx="14"/>
+    </g>
+    <g fill="#ead7ae" font-family="Arial" font-size="17" font-weight="700">
+     <text x="157" y="76" text-anchor="middle">MEDIA EKONOMI &amp; MARKET</text><text x="157" y="235" text-anchor="middle">BURSA &amp; MARKET CHART</text><text x="157" y="395" text-anchor="middle">BERITA NASIONAL &amp; GLOBAL</text>
+     <text x="489" y="194" text-anchor="middle">TRINITY INTELLIGENCE</text><text x="489" y="218" text-anchor="middle">DESK</text>
+     <text x="865" y="77" text-anchor="middle">01 · TRIAGE &amp; CLASSIFICATION</text><text x="865" y="237" text-anchor="middle">02 · CROSS-VERIFICATION</text><text x="865" y="397" text-anchor="middle">03 · STRATEGIC OUTPUT</text>
+    </g>
+    <g fill="#c4d0da" font-family="Arial" font-size="13" text-anchor="middle">
+     <text x="157" y="106">Bloomberg Technoz · CNBC Indonesia</text><text x="157" y="265">IDX · TradingView</text><text x="157" y="425">ANTARA · DW · VOA</text>
+     <text x="489" y="252">Kategorisasi isu</text><text x="489" y="276">Validasi waktu &amp; sumber</text><text x="489" y="300">Analisis dampak sektor</text><text x="489" y="324">Catatan bukti &amp; asumsi</text>
+     <text x="865" y="108">Makro · sektor · korporasi · geopolitik</text><text x="865" y="268">Tanggal berita · tanggal peristiwa · sumber primer</text><text x="865" y="428">Executive brief · risk register · opportunity watch</text>
+    </g>
+    <g fill="none" stroke="url(#flowGold)" stroke-width="2.5" marker-end="url(#flowArrow)">
+     <path d="M292 100C330 100 330 185 358 205"/><path d="M292 260H358"/><path d="M292 420C330 420 330 335 358 315"/>
+     <path d="M614 260H682"/><path d="M865 158V195"/><path d="M865 318V355"/>
+    </g>
+    <rect x="410" y="380" width="158" height="48" rx="24" fill="url(#flowGold)"/><text x="489" y="409" fill="#071426" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">HUMAN REVIEW</text>
+    <path d="M489 365V374" stroke="#ead7ae" stroke-width="2" marker-end="url(#flowArrow)"/>
+    <text x="540" y="495" fill="#9fb0c0" font-family="Arial" font-size="11" text-anchor="middle">Conceptual information map · no automatic data transfer or publisher affiliation</text>
+   </svg>
+  </div>
+  <p class="visual-caption">Alur yang disarankan: gunakan media sebagai sumber konteks; verifikasi fakta pada sumber primer; analisis dampak; lalu minta pemeriksaan manusia dan persetujuan pemilik keputusan.</p>
+  <div class="flow-grid">
+   <div class="flow-step"><b>01 · CAPTURE</b><p>Catat URL asli, penerbit, judul, penulis jika tersedia dan waktu publikasi.</p></div>
+   <div class="flow-step"><b>02 · CONTEXT</b><p>Pisahkan tanggal artikel, tanggal kejadian, periode data dan waktu pembaruan.</p></div>
+   <div class="flow-step"><b>03 · VERIFY</b><p>Bandingkan dengan regulator, bursa, perusahaan, statistik atau dokumen primer.</p></div>
+   <div class="flow-step"><b>04 · ANALYZE</b><p>Nilai materialitas, dampak sektor, risiko, asumsi, ketidakpastian dan skenario.</p></div>
+   <div class="flow-step"><b>05 · DECIDE</b><p>Susun brief; keputusan tetap pada pejabat berwenang dengan audit trail.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-alt" id="source-matrix">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">04 · SOURCE UTILIZATION MATRIX</div><h2>Matriks pemanfaatan dan pengendalian sumber</h2><p>Setiap sumber memiliki kegunaan dan keterbatasan. Kekuatan editorial atau tampilan grafik tidak otomatis menjadikan suatu artikel sebagai sumber primer.</p></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Sumber</th><th>Kelompok</th><th>Pemanfaatan di Eramarindo</th><th>Verifikasi wajib</th><th>Catatan kontrol</th></tr></thead>
+    <tbody>
+     <tr><td>Bloomberg Technoz</td><td>Ekonomi &amp; bisnis</td><td>Konteks makro, investasi, pasar, mata uang, komoditas dan industri.</td><td>Bandingkan angka dengan sumber statistik, regulator, bursa atau data pasar berlisensi.</td><td>Catat waktu publikasi dan waktu kejadian secara terpisah.</td></tr>
+     <tr><td>DW Indonesia</td><td>Berita internasional</td><td>Perspektif Eropa dan global, kebijakan, geopolitik dan isu lintas negara.</td><td>Konfirmasi pernyataan dan perkembangan dari dokumen atau institusi primer.</td><td>Bedakan laporan, opini, analisis dan kutipan narasumber.</td></tr>
+     <tr><td>IDX</td><td>Informasi bursa</td><td>Pengumuman bursa, keterbukaan informasi dan informasi pasar modal.</td><td>Gunakan pengumuman resmi, keterbukaan emiten dan dokumen regulator yang relevan.</td><td>Utamakan sumber resmi untuk status pencatatan dan pengumuman emiten.</td></tr>
+     <tr><td>CNBC Indonesia</td><td>Ekonomi &amp; market</td><td>Pemantauan berita bisnis, perusahaan, ekonomi, pasar dan industri.</td><td>Uji silang angka, kutipan, pernyataan dan tanggal dengan sumber primer.</td><td>Perhatikan judul, konteks, revisi dan pembaruan artikel.</td></tr>
+     <tr><td>VOA Indonesia</td><td>Berita internasional</td><td>Konteks kebijakan luar negeri, ekonomi dan perkembangan global.</td><td>Bandingkan dengan pernyataan resmi, dokumen kebijakan dan laporan lain.</td><td>Perhatikan cakupan editorial dan perspektif sumber.</td></tr>
+     <tr><td>TradingView</td><td>Chart &amp; analitik</td><td>Visualisasi indeks dan instrumen; pengamatan tren dan volatilitas.</td><td>Periksa simbol, bursa, mata uang, zona waktu, sumber feed dan keterlambatan data.</td><td>Chart bukan pengumuman bursa atau konfirmasi transaksi.</td></tr>
+     <tr><td>ANTARA</td><td>Berita nasional</td><td>Berita pemerintahan, kebijakan, daerah, ekonomi dan masyarakat.</td><td>Konfirmasi kebijakan dan data dengan dokumen resmi atau otoritas penerbit.</td><td>Bedakan laporan berita, siaran pers dan kutipan.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="coverage-chart">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">05 · DIRECTORY COVERAGE GRAPHIC</div><h2>Komposisi direktori sumber</h2><p>Grafik berikut hanya menghitung tujuh tautan yang dimasukkan ke direktori berdasarkan fungsi utama yang ditetapkan untuk navigasi. Ini bukan ukuran kualitas, kredibilitas, volume artikel atau pengaruh media.</p></div>
+  <div class="two-col">
+   <div class="panel">
+    <h3>Pengelompokan kanal</h3>
+    <div class="visual">
+     <svg viewBox="0 0 760 290" role="img" aria-label="Grafik komposisi tujuh tautan sumber informasi">
+      <g font-family="Arial" font-size="15" fill="#cbd6df"><text x="8" y="58">Market &amp; business</text><text x="8" y="139">News &amp; international</text></g>
+      <g fill="#ffffff12"><rect x="215" y="30" width="470" height="34" rx="8"/><rect x="215" y="111" width="470" height="34" rx="8"/></g>
+      <rect x="215" y="30" width="268.6" height="34" rx="8" fill="#087b62"/><rect x="215" y="111" width="201.4" height="34" rx="8" fill="#c9a96a"/>
+      <g font-family="Arial" font-size="15" font-weight="700"><text x="470" y="53" text-anchor="end" fill="#fff">4 kanal</text><text x="403" y="134" text-anchor="end" fill="#071426">3 kanal</text></g>
+      <g font-family="Arial" font-size="11" fill="#9eacbd"><text x="215" y="91">Bloomberg Technoz · CNBC Indonesia · IDX · TradingView</text><text x="215" y="172">ANTARA · DW Indonesia · VOA Indonesia</text></g>
+      <path d="M215 205H685" stroke="#c9a96a" stroke-opacity=".4"/><text x="215" y="231" fill="#ead7ae" font-family="Arial" font-size="12">4 + 3 = 7 tautan sumber eksternal dalam direktori ini</text><text x="215" y="252" fill="#9eacbd" font-family="Arial" font-size="10">Klasifikasi editorial untuk navigasi, bukan data kuantitatif pasar.</text>
+     </svg>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>Lapisan analisis korporasi</h3>
+    <ul>
+     <li><strong>Makro:</strong> pertumbuhan, inflasi, suku bunga, fiskal, kurs dan perdagangan.</li>
+     <li><strong>Pasar:</strong> IHSG, likuiditas, obligasi, sektor, komoditas dan volatilitas.</li>
+     <li><strong>Industri:</strong> regulasi, investasi, proyek, teknologi, tenaga kerja dan rantai pasok.</li>
+     <li><strong>Risiko:</strong> geopolitik, kepatuhan, reputasi, siber, lingkungan dan operasional.</li>
+     <li><strong>Implikasi:</strong> materialitas bagi portofolio, proyek dan keputusan Eramarindo.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-alt" id="verification">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">06 · EDITORIAL &amp; DECISION GOVERNANCE</div><h2>Standar verifikasi sebelum informasi dipakai</h2><p>Gunakan sumber media sebagai pintu masuk, bukan sebagai pengganti dokumen resmi. Informasi yang berdampak pada investasi, kepatuhan, reputasi, keselamatan atau keputusan korporasi harus melewati proses review.</p></div>
+  <div class="two-col">
+   <div class="panel"><h3>Evidence checklist</h3><ul>
+    <li>URL asli dan penerbit dicatat; artikel dibaca pada laman sumber, bukan hanya cuplikan mesin pencari.</li>
+    <li>Tanggal publikasi, tanggal peristiwa, periode data dan waktu pembaruan disimpan terpisah.</li>
+    <li>Fakta, opini, proyeksi, estimasi dan kutipan diberi label berbeda.</li>
+    <li>Angka material dibandingkan dengan sumber primer, regulator, bursa, perusahaan atau statistik resmi.</li>
+    <li>Kontradiksi, revisi, missing data, bias dan keterbatasan metodologi dicatat.</li>
+    <li>Brief memiliki analyst, reviewer, approval owner dan audit trail.</li>
+   </ul></div>
+   <div class="panel"><h3>Governance safeguards</h3><ul>
+    <li>Corporate Media mengatur reputasi, penggunaan sumber, hak cipta dan publikasi narasi resmi.</li>
+    <li>Strategic / business owner memeriksa relevansi isu terhadap sektor dan program.</li>
+    <li>Finance, Legal, Risk dan fungsi terkait menilai implikasi sesuai mandat.</li>
+    <li>Informasi yang belum diverifikasi harus diberi label belum terkonfirmasi dan tidak dijadikan dasar keputusan final.</li>
+    <li>AI dapat membantu pengelompokan dan ringkasan; pejabat manusia tetap menetapkan keputusan.</li>
+    <li>Hindari menyalin seluruh artikel, foto, grafik, paywall content atau materi berhak cipta tanpa izin.</li>
+   </ul></div>
+  </div>
+  <div class="note"><strong>One Gate · One Standard · One Command.</strong> Publikasi resmi Eramarindo hanya dilakukan melalui jalur otorisasi internal yang sah. Direktori eksternal ini tidak secara otomatis menerbitkan, menyimpan, mengubah atau menyebarkan konten dari penerbit lain.</div>
+ </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap footer-inner"><span><strong>ERAMARINDO CORPORATION</strong> · Market &amp; News Intelligence</span><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><span>© <span id="year"></span> · External-source directory · No document downloads</span></div></footer>
+<script>
+(function(){
+ var year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+ var host=document.getElementById("tradingview-chart"),lastTheme="";
+ function mountChart(){
+  if(!host)return;
+  var theme=document.body.getAttribute("data-theme")||document.documentElement.getAttribute("data-theme")||"dark";
+  if(theme===lastTheme&&host.childElementCount)return;
+  lastTheme=theme;
+  host.innerHTML="";
+  var box=document.createElement("div");box.className="tradingview-widget-container";box.style.width="100%";box.style.height="100%";
+  var widget=document.createElement("div");widget.className="tradingview-widget-container__widget";widget.style.width="100%";widget.style.height="100%";
+  var script=document.createElement("script");script.type="text/javascript";script.async=true;script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+  script.textContent=JSON.stringify({allow_symbol_change:false,calendar:false,details:false,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"id",save_image:false,style:"1",symbol:"IDX:COMPOSITE",theme:theme==="light"?"light":"dark",timezone:"Asia/Jakarta",backgroundColor:theme==="light"?"#ffffff":"#071426",gridColor:theme==="light"?"rgba(23,41,64,0.08)":"rgba(201,169,106,0.08)",watchlist:[],withdateranges:true,compareSymbols:[],studies:[],autosize:true});
+  box.appendChild(widget);box.appendChild(script);host.appendChild(box);
+ }
+ var observer=new MutationObserver(function(){mountChart();});
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+ observer.observe(document.body,{attributes:true,attributeFilter:["data-theme"]});
+ mountChart();
+})();
+</script>
+</body>
+</html>
