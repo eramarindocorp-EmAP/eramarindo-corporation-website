@@ -44,6 +44,15 @@
     }
   }
 
+    if (!document.querySelector('link[data-emap-professional-header="true"]')) {
+      var headerStyle = document.createElement("link");
+      headerStyle.rel = "stylesheet";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261210-premium1";
+      headerStyle.setAttribute("data-emap-professional-header", "true");
+      head.appendChild(headerStyle);
+    }
+  }
+
   function ensureSiteTools() {
     if (document.querySelector('script[data-emap-site-tools="true"],script[src*="emap-site-tools.js"]')) return;
     var script = document.createElement("script");
