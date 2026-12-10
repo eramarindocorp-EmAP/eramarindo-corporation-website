@@ -1,0 +1,31 @@
+/* ERAMARINDO CORPORATION — premium shared header system
+   Applies consistently to pages using the global language loader. */
+:root{--emap-header-navy:#06162a;--emap-header-gold:#d6b66f;--emap-header-emerald:#087b62}
+.site-header,header.site-header{background:linear-gradient(110deg,rgba(4,16,32,.98),rgba(7,28,48,.96))!important;border-bottom:1px solid rgba(214,182,111,.34)!important;box-shadow:0 8px 28px rgba(0,0,0,.16)}
+.header-inner{max-width:1600px!important}
+.header-top{gap:clamp(14px,2vw,30px)!important}
+.brand-lockup,.emap-global-brand-link{flex-shrink:0}
+.brand-logo,.emap-global-header-logo{width:54px!important;height:54px!important;flex:0 0 54px!important;border:1px solid rgba(214,182,111,.85)!important;box-shadow:0 0 22px rgba(35,117,190,.2)!important}
+.brand-copy strong,.emap-global-brand-copy strong{font-size:clamp(11px,.85vw,13px)!important;letter-spacing:.16em!important;line-height:1.35!important;color:#f8f7f3!important}
+.brand-copy small,.emap-global-brand-copy small{font-size:9px!important;letter-spacing:.09em!important;color:#e5d3a8!important}
+.emap-header-tagline{display:block!important;margin-top:5px!important;color:#d7b86f!important;font-size:9px!important;font-weight:800!important;letter-spacing:.17em!important;line-height:1.35!important}
+.header-actions{gap:10px!important;align-items:center!important;min-width:0}
+.emap-header-services{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.emap-service-chip{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:7px 11px;border:1px solid rgba(178,199,219,.32);border-radius:9px;background:linear-gradient(145deg,rgba(17,43,68,.92),rgba(7,22,39,.92));color:#f3f5f7;line-height:1.25;white-space:nowrap}
+.emap-service-chip b{font-size:9px;letter-spacing:.035em}
+.emap-service-chip small{font-size:9px;color:#d8c28e}
+.emap-service-online{border-color:rgba(30,190,125,.65);background:linear-gradient(145deg,rgba(4,74,55,.9),rgba(5,36,34,.94))}
+.emap-service-online small{color:#9be9c4}
+.emap-service-online i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#31d58a;box-shadow:0 0 8px #31d58a;vertical-align:1px}
+#emap-language-control,.header-actions .emap-language-control{display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;min-width:0!important;flex:0 0 auto!important}
+.emap-language-label{display:none!important}
+#emap-language-switcher select{min-width:150px!important;width:170px!important;max-width:190px!important;min-height:40px!important;padding:0 34px 0 14px!important;border:1px solid rgba(214,182,111,.85)!important;border-radius:999px!important;background:linear-gradient(135deg,#102944,#07182b)!important;color:#fff!important;font-size:11px!important;font-weight:700!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.12)}
+#emap-language-switcher select:focus-visible{outline:2px solid #e8d39f!important;outline-offset:3px}
+.theme-toggle,#emap-theme-toggle{min-height:40px!important;padding:8px 13px!important;border-color:rgba(214,182,111,.7)!important;background:rgba(14,36,59,.75)!important;color:#f0dba9!important;font-size:10px!important;letter-spacing:.08em!important}
+.nav-links{border-top:1px solid rgba(214,182,111,.2)!important;padding-top:8px!important;padding-bottom:9px!important}
+.nav-primary a,.nav-links a{color:#e1e8ef!important;font-weight:650!important;letter-spacing:.045em!important;transition:color .18s ease,background .18s ease!important}
+.nav-primary a:hover,.nav-links a:hover,.nav-primary a.active,.nav-links a.active{color:#f0cf80!important}
+.nav-primary a.active{border-bottom-color:#d6b66f!important}
+@media(max-width:1100px){.header-top{align-items:flex-start!important}.header-actions{width:100%!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;margin-left:0!important}.emap-header-services{order:0;flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}.emap-service-chip{flex:1 1 145px}#emap-language-control{order:2}.theme-toggle,#emap-theme-toggle{order:1}.menu-toggle{order:0}}
+@media(max-width:640px){.brand-logo,.emap-global-header-logo{width:46px!important;height:46px!important;flex-basis:46px!important}.emap-header-tagline{font-size:8px!important;letter-spacing:.1em!important}.emap-header-services{gap:6px}.emap-service-chip{flex:1 1 calc(50% - 6px);padding:7px 8px}.emap-service-chip b,.emap-service-chip small{font-size:8px}#emap-language-switcher select{width:auto!important;min-width:145px!important;max-width:68vw!important}}
+@media(prefers-reduced-motion:reduce){.nav-primary a,.nav-links a{transition:none!important}}
