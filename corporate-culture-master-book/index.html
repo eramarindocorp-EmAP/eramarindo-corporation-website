@@ -199,6 +199,53 @@ body[data-theme=light] .cc-footer{color:#53657a}
      <div class="cc-flow" aria-label="Corporate execution cycle"><span><b>PLAN</b>Set direction</span><span><b>ORGANIZE</b>Assign owners</span><span><b>EXECUTE</b>Deliver work</span><span><b>VERIFY</b>Prove results</span><span><b>IMPROVE</b>Standardize learning</span></div>
     </div>
    </div>
+   <div class="cc-overview" id="cultureDashboard">
+    <div class="cc-panel">
+     <div class="cc-kicker">Proposed scorecard · planning reference</div>
+     <h2>Integrated Corporate Character Assessment</h2>
+     <p>Proposed weight allocation totals 100%. This chart is a design reference only, not an actual employee, department or corporate performance score.</p>
+     <div class="cc-bar-list" role="img" aria-label="Bar chart of proposed corporate character assessment weights">
+      <div class="cc-bar-row"><label>Identity & purpose</label><span class="cc-bar"><i style="width:50%"></i></span><b>10%</b></div>
+      <div class="cc-bar-row"><label>White Orchid Culture</label><span class="cc-bar"><i style="width:75%"></i></span><b>15%</b></div>
+      <div class="cc-bar-row"><label>Golden RE / 4SBO / AVODAH</label><span class="cc-bar"><i style="width:75%"></i></span><b>15%</b></div>
+      <div class="cc-bar-row"><label>Commitment / Excellent / Trusted</label><span class="cc-bar"><i style="width:100%"></i></span><b>20%</b></div>
+      <div class="cc-bar-row"><label>Growth & initiative</label><span class="cc-bar"><i style="width:100%"></i></span><b>20%</b></div>
+      <div class="cc-bar-row"><label>Citizenship & nation-building</label><span class="cc-bar"><i style="width:100%"></i></span><b>20%</b></div>
+     </div>
+     <div class="cc-table-wrap">
+      <table class="cc-table">
+       <thead><tr><th>Assessment dimension</th><th>Proposed weight</th><th>Evidence examples</th></tr></thead>
+       <tbody>
+        <tr><td>Identity & purpose</td><td>10%</td><td>Approved identity statement, claim verification and purpose alignment.</td></tr>
+        <tr><td>White Orchid Culture</td><td>15%</td><td>Observed integrity, discipline, respect, learning and quality behaviors.</td></tr>
+        <tr><td>Golden RE / 4SBO / AVODAH</td><td>15%</td><td>Initiative, commitment, collaboration, service and accountability evidence.</td></tr>
+        <tr><td>Commitment / Excellent / Trusted</td><td>20%</td><td>Fulfilled commitments, first-time quality, truthful reporting and compliance.</td></tr>
+        <tr><td>Growth & initiative</td><td>20%</td><td>Verified improvement actions, capability growth and validated benefits.</td></tr>
+        <tr><td>Citizenship & nation-building</td><td>20%</td><td>Documented stakeholder, environmental, workforce and community outcomes.</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p class="cc-footnote">Weights are proposed for review. Personal religious belief or prayer must never be scored. Integrity, legal compliance and HSE remain critical gates, not tradeable score items.</p>
+    </div>
+    <div class="cc-panel">
+     <div class="cc-kicker">90-day implementation roadmap</div>
+     <h2>From Awareness to Institutionalization</h2>
+     <p>Phased implementation sequence for planning. Timing and deliverables require management validation, resourcing and competent approval.</p>
+     <div class="cc-table-wrap">
+      <table class="cc-table">
+       <thead><tr><th>Phase</th><th>Focus</th><th>Key outputs</th></tr></thead>
+       <tbody>
+        <tr><td>Days 1–30<br><strong>Foundation</strong></td><td>Identity, socialization and baseline</td><td>Owner register, communication plan, behavioral baseline, priority gaps and approved work plan.</td></tr>
+        <tr><td>Days 31–60<br><strong>Activation</strong></td><td>Coaching and behavior in practice</td><td>Onboarding, manager coaching, initiative register, team commitments and evidence records.</td></tr>
+        <tr><td>Days 61–90<br><strong>Assurance</strong></td><td>Review and standardization</td><td>Management review, audit sample, corrective actions, effectiveness checks and lessons learned.</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <h3>Department hierarchy</h3>
+     <div class="cc-flow" aria-label="Department hierarchy"><span><b>DEPARTMENT</b>Mandate & accountability</span><span><b>DIVISION</b>Functional grouping</span><span><b>BIDANG</b>Workstream ownership</span><span><b>SUB-BIDANG</b>Execution detail</span></div>
+     <p class="cc-footnote">The hierarchy does not substitute for the approved Organization Master Register. Named department manuals must use that register as the authoritative source.</p>
+    </div>
+   </div>
    <div class="cc-section-head"><div><h2 id="volumeTitle">Choose a volume</h2><p id="volumeDescription">The reader opens each available chapter directly on this page.</p></div><div class="cc-volume-meta" id="volumeTags"></div></div>
    <div class="cc-chapter-layout">
     <nav class="cc-chapter-list" id="chapterNav" aria-label="Chapter navigation"></nav>
@@ -307,7 +354,7 @@ body[data-theme=light] .cc-footer{color:#53657a}
   chapterNav.querySelectorAll("[data-chapter]").forEach(b=>b.addEventListener("click",()=>selectChapter(Number(b.dataset.chapter))));
   let idx=v.chapters.findIndex(c=>String(c.number)===currentChapter);
   if(idx<0)idx=0;
-  selectChapter(idx);
+  selectChapter(idx,false);
   volNav.querySelectorAll("[data-volume]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.volume===currentVolume)));
  }
  function selectVolume(id){
@@ -317,14 +364,15 @@ body[data-theme=light] .cc-footer{color:#53657a}
   renderVolumeNav(search.value);
   renderVolume();
  }
- function selectChapter(idx){
+ function selectChapter(idx,scroll){
+  if(scroll===undefined)scroll=true;
   const v=volumes.find(x=>x.id===currentVolume);
   const c=v.chapters[idx];
   currentChapter=String(c.number);
   chapterNav.querySelectorAll("[data-chapter]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.chapter)===idx)));
   if(c.available===false){
    content.innerHTML='<div class="cc-kicker">Editorial synchronization required</div><h2>'+esc(c.title)+'</h2><div class="cc-callout">This chapter is included in the master architecture, but the full source manuscript is not part of the verified public reader content for this release.</div><p>'+esc(c.focus||"The chapter content will be added after source reconciliation.")+'</p><h3>Publication control</h3><ul><li>Preserve the exact approved chapter title and numbering.</li><li>Reconcile source text, document owner, status, revision and approval.</li><li>Confirm that public disclosure is appropriate before publication.</li><li>Publish only after editorial and governance checks are completed.</li></ul>';
-   content.scrollIntoView({behavior:"smooth",block:"nearest"});
+   if(scroll)content.scrollIntoView({behavior:"smooth",block:"nearest"});
    return;
   }
   const extra=c.extra?'<div class="cc-callout">'+esc(c.extra)+'</div>':"";
