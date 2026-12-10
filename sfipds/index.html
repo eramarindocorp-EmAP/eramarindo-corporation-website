@@ -57,7 +57,7 @@ footer{background:#040c17;color:#dce3e8;padding:28px 0;border-top:1px solid #c9a
 <div><div class="kicker" data-t="eyebrow">Financial intelligence · Project development · Governance</div>
 <h1>Sovereign Financial Intelligence &amp; <em>Project Development System</em></h1>
 <p data-t="hero">SFIPDS adalah platform pendukung keputusan untuk intelijen aset, struktur permodalan, pipeline investasi, kelayakan proyek, pengawasan risiko, tata kelola data, dan keterlacakan keputusan.</p>
-<div class="actions"><a class="btn gold" href="#overview" data-t="btn1">JELAJAHI SISTEM</a><a class="btn outline" href="https://github.com/eramarindocorp-EmAP/emap-danantara-build-the-system-strengthen-the-nation" target="_blank" rel="noopener" data-t="btn2">REPOSITORY GITHUB</a>
+<div class="actions"><a class="btn gold" href="#overview" data-t="btn1">JELAJAHI SISTEM</a>
 <a class="btn outline" href="/eramarindo-corporation-website/sfipds/releases/v1.1.0/" data-t="btn3">CATATAN RILIS v1.1.0</a></div>
 </div>
 <aside class="release"><div class="release-head"><span data-t="release">CORE RELEASE</span><span class="badge">SANDBOX</span></div><h2>v1.1.0</h2><p data-t="releaseSub">Enterprise Data Foundation · controlled MVP release</p><div class="rule"></div>
@@ -65,7 +65,7 @@ footer{background:#040c17;color:#dce3e8;padding:28px 0;border-top:1px solid #c9a
 </div></section>
 <section id="overview"><div class="wrap">
 <div class="intro"><div class="kicker" data-t="k1">01 · SYSTEM OVERVIEW</div><h2 data-t="h1">Satu kerangka untuk analisis yang dapat ditelusuri.</h2><p data-t="p1">SFIPDS menyatukan informasi proyek, aset, sumber data, risiko, dan catatan keputusan dalam alur kerja terstruktur. Sistem mendukung analisis dan pengawasan—bukan menggantikan otorisasi manusia.</p></div>
-<div class="metrics"><div class="metric"><b>v1.1.0</b><span data-t="m1">Core MVP release</span></div><div class="metric"><b>G0–G9</b><span data-t="m2">Project governance workflow</span></div><div class="metric"><b>SHA-256</b><span data-t="m3">Field-level lineage hashes</span></div><div class="metric"><b>GitHub</b><span data-t="m4">Source &amp; release control</span></div></div>
+<div class="metrics"><div class="metric"><b>v1.1.0</b><span data-t="m1">Core MVP release</span></div><div class="metric"><b>G0–G9</b><span data-t="m2">Project governance workflow</span></div><div class="metric"><b>SHA-256</b><span data-t="m3">Field-level lineage hashes</span></div><div class="metric"><b>Release Control</b><span data-t="m4">Source &amp; release governance</span></div></div>
 </div></section>
 <section id="capabilities" style="padding-top:0"><div class="wrap"><div class="intro"><div class="kicker" data-t="k2">02 · CORE CAPABILITIES</div><h2 data-t="h2">Fondasi data dan pengawasan proyek.</h2><p data-t="p2">Kapabilitas yang tersedia pada Core MVP v1.1.0.</p></div>
 <div class="grid">
@@ -76,13 +76,13 @@ footer{background:#040c17;color:#dce3e8;padding:28px 0;border-top:1px solid #c9a
 <article class="card"><span class="num">05</span><h3 data-t="c5h">Risk &amp; data quality</h3><p data-t="c5p">Register risiko, kualitas data, sumber, dan pencatatan tindak lanjut.</p></article>
 <article class="card"><span class="num">06</span><h3 data-t="c6h">Decision &amp; audit trail</h3><p data-t="c6p">Log keputusan dan audit untuk mendukung review dan akuntabilitas.</p></article>
 </div></div></section>
-<section id="delivery"><div class="wrap"><div class="intro"><div class="kicker" data-t="k3">03 · RELEASE &amp; DELIVERY</div><h2 data-t="h3">Dikelola di GitHub, dipisahkan sesuai fungsi.</h2><p data-t="p3">GitHub menjadi pusat source code, version control, pengujian, dan rilis. Microsite ini adalah lapisan informasi statis; bukan runtime backend SFIPDS.</p></div>
+<section id="delivery"><div class="wrap"><div class="intro"><div class="kicker" data-t="k3">03 · RELEASE &amp; DELIVERY</div><h2 data-t="h3">Dikelola melalui tata kelola rilis terkontrol.</h2><p data-t="p3">Source code, version control, pengujian, dan rilis dikelola melalui lingkungan pengembangan internal dengan kontrol akses dan persetujuan berjenjang. Microsite ini merupakan lapisan informasi statis; bukan runtime backend SFIPDS.</p></div>
 <div class="stages">
-<article class="stage active"><span class="num">01 · RELEASE</span><h3 data-t="s1h">Core MVP v1.1.0</h3><p data-t="s1p">Source berada di repository GitHub. Pengujian SQLite dan PostgreSQL, audit dependensi, serta smoke test container telah berhasil pada pipeline rilis.</p></article>
-<article class="stage active"><span class="num">02 · PACKAGE</span><h3 data-t="s2h">GitHub Container Registry</h3><p data-t="s2p">Container dipublikasikan ke GHCR sebagai paket privat untuk deployment pada lingkungan server yang disetujui.</p></article>
+<article class="stage active"><span class="num">01 · RELEASE</span><h3 data-t="s1h">Core MVP v1.1.0</h3><p data-t="s1p">Source dikelola dalam repository pengembangan terkontrol. Pengujian SQLite dan PostgreSQL, audit dependensi, serta smoke test container menjadi bagian dari pipeline rilis.</p></article>
+<article class="stage active"><span class="num">02 · PACKAGE</span><h3 data-t="s2h">Private Container Registry</h3><p data-t="s2p">Container disimpan sebagai paket privat untuk deployment pada lingkungan server yang disetujui dan dikendalikan berdasarkan kewenangan akses.</p></article>
 <article class="stage"><span class="num">03 · OPERATIONS</span><h3 data-t="s3h">Runtime aplikasi permanen</h3><p data-t="s3p">Belum dideploy. Memerlukan server permanen, konfigurasi keamanan, database operasional, TLS, backup, monitoring, dan persetujuan go-live.</p></article>
 </div>
-<div class="architecture"><div class="arch"><b>GitHub Repository</b><span data-t="a1">Source &amp; version control</span></div><div class="arch"><b>GitHub Actions</b><span data-t="a2">CI · tests · release</span></div><div class="arch"><b>GHCR</b><span data-t="a3">Private container package</span></div><div class="arch"><b>GitHub Pages</b><span data-t="a4">Public information portal</span></div></div>
+<div class="architecture"><div class="arch"><b>Source Repository</b><span data-t="a1">Source &amp; version control</span></div><div class="arch"><b>Automated Release Pipeline</b><span data-t="a2">CI · tests · release</span></div><div class="arch"><b>Private Container Registry</b><span data-t="a3">Controlled container package</span></div><div class="arch"><b>Public Information Portal</b><span data-t="a4">Published information layer</span></div></div>
 </div></section>
 <section id="governance" style="padding-top:0"><div class="wrap"><div class="notice"><div><div class="kicker" style="color:#e2c27f" data-t="k4">04 · GOVERNANCE &amp; SCOPE</div><h2 data-t="h4">Sandbox terkontrol. Bukan sistem operasional institusi.</h2><p data-t="p4">Informasi ini menjelaskan batas penggunaan rilis saat ini. Penerapan pada data, transaksi, atau proses nyata memerlukan otorisasi dan pengendalian terpisah.</p></div>
 <ul>
