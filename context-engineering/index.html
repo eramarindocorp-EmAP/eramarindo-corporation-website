@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Context Engineering — Integrated Corporate AI Work System, Trinity Command Center, governance, evidence, authority and controlled execution.">
+<title>Context Engineering | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261211-context1" defer></script>
+<style>
+:root{--ce-navy:#071426;--ce-panel:#10263d;--ce-panel2:#142f47;--ce-gold:#c9a96a;--ce-gold2:#ead7aa;--ce-green:#087b62;--ce-ink:#172940;--ce-line:rgba(201,169,106,.3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:#071426;color:#f4f6f8;font:15px/1.72 Inter,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;height:auto}
+.ce-header{position:sticky;top:0;z-index:100;background:rgba(5,17,30,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--ce-line)}
+.ce-head-inner{max-width:1380px;margin:auto;padding:12px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ce-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.ce-brand img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--ce-gold)}
+.ce-brand strong{display:block;font-size:11px;letter-spacing:.15em;color:#fff}
+.ce-brand small{display:block;font-size:9px;letter-spacing:.1em;color:var(--ce-gold2)}
+.ce-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ce-back,.ce-pill{border:1px solid #c9a96a80;border-radius:999px;padding:8px 13px;color:#ead7aa;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#emap-language-control{display:flex;align-items:center}
+.ce-nav{max-width:1380px;margin:auto;padding:0 clamp(16px,4vw,52px) 10px;display:flex;gap:7px;flex-wrap:wrap}
+.ce-nav a{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:#cbd6df;padding:7px 10px;border:1px solid transparent;border-radius:999px}
+.ce-nav a:hover{color:#f2dfb6;border-color:#c9a96a77;background:#c9a96a12}
+.ce-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,rgba(3,13,25,.98),rgba(3,13,25,.83) 57%,rgba(3,13,25,.4)),url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat}
+.ce-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 20%,rgba(201,169,106,.22),transparent 34%)}
+.ce-hero-inner{max-width:1240px;margin:auto;padding:clamp(70px,9vw,118px) clamp(18px,5vw,70px) 76px}
+.ce-eyebrow,.ce-kicker{font-size:9px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#8ed1b8}
+.ce-hero h1{font:500 clamp(42px,7vw,82px)/1.02 Georgia,serif;letter-spacing:-.045em;max-width:950px;margin:18px 0;color:#fff}
+.ce-hero h1 em{font-style:normal;color:var(--ce-gold2)}
+.ce-hero p{max-width:850px;color:#d8e1e6;font-size:14px}
+.ce-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.ce-button{display:inline-flex;padding:11px 16px;background:var(--ce-gold);color:#122238;border:1px solid var(--ce-gold);border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.ce-button.alt{background:transparent;color:#f1e2c2;border-color:#c9a96a88}
+.ce-wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px)}
+.ce-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-27px;position:relative;z-index:2}
+.ce-stat{padding:18px;border:1px solid #c9a96a55;border-radius:12px;background:linear-gradient(135deg,#15344a,#0b1d30);box-shadow:0 12px 32px #0003}
+.ce-stat b{display:block;font:700 28px/1.1 Georgia,serif;color:#efdcae}
+.ce-stat span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#c9d5dc}
+.ce-section{padding:clamp(48px,7vw,82px) 0;border-bottom:1px solid var(--ce-line)}
+.ce-section h2{font:500 clamp(29px,4vw,45px)/1.12 Georgia,serif;color:#f3ead8;margin:9px 0 13px}
+.ce-lead{max-width:960px;color:#c7d2da;font-size:13px;line-height:1.85}
+.ce-panel{padding:clamp(17px,3vw,26px);margin:17px 0;border:1px solid #c9a96a40;border-radius:14px;background:linear-gradient(145deg,#10283e,#0b1a2d)}
+.ce-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.ce-step{position:relative;text-align:center;padding:15px 10px;border:1px solid #78bca25c;background:#123b43;border-radius:10px}
+.ce-step b{display:block;color:#f0dcae;font-size:10px}
+.ce-step small{display:block;color:#cbdad9;font-size:9px;margin-top:5px}
+.ce-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ce-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ce-card{padding:20px;border:1px solid #c9a96a38;border-radius:12px;background:linear-gradient(145deg,#112b42,#0a1b2d);min-width:0}
+.ce-card h3{font:500 20px Georgia,serif;color:#ecd8a8;margin:8px 0}
+.ce-card p,.ce-card li{font-size:11px;color:#c5d1d9;line-height:1.8}
+.ce-num{font-size:9px;color:#8ed1b8;font-weight:900;letter-spacing:.15em}
+.ce-diagram{width:100%;display:block;border:1px solid #c9a96a44;border-radius:12px;background:#0b1d30;padding:12px}
+.ce-caption{font-size:10px;color:#aebfca;margin-top:8px}
+.ce-table-wrap{overflow-x:auto;border:1px solid #c9a96a44;border-radius:12px;background:#0b1b2d}
+.ce-table{width:100%;min-width:720px;border-collapse:collapse}
+.ce-table th{background:#17394b;color:#f0d9a8;text-align:left;font-size:10px;letter-spacing:.06em}
+.ce-table td{font-size:11px;color:#d1dce2}
+.ce-table td,.ce-table th{padding:11px 13px;border:1px solid #ffffff16;vertical-align:top}
+.ce-table tr:hover td{background:#ffffff08}
+.ce-badge{display:inline-block;padding:4px 8px;border-radius:999px;border:1px solid #75b99b66;color:#bfe5d2;font-size:9px;white-space:nowrap}
+.ce-chapters-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.ce-search{flex:1 1 240px;min-height:42px;padding:10px 13px;border:1px solid #c9a96a77;border-radius:8px;background:#081827;color:#fff}
+.ce-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.ce-chapter{border:1px solid #c9a96a44;border-radius:12px;background:linear-gradient(145deg,#112940,#0a1b2d);overflow:hidden}
+.ce-chapter[hidden]{display:none}
+.ce-chapter summary{list-style:none;cursor:pointer;padding:15px 16px}
+.ce-chapter summary::-webkit-details-marker{display:none}
+.ce-chapter summary:after{content:"＋";float:right;color:#e4cb96;font-weight:900}
+.ce-chapter details[open] summary:after{content:"−"}
+.ce-chapter small{display:block;color:#8ed1b8;font-size:8px;letter-spacing:.15em;font-weight:900}
+.ce-chapter strong{display:block;color:#f0dfba;font-size:14px;margin:5px 0}
+.ce-chapter .ce-chapter-body{padding:0 16px 17px;border-top:1px solid #ffffff18}
+.ce-chapter-body p,.ce-chapter-body li{font-size:11px;color:#cfdae0;line-height:1.8}
+.ce-chapter-body ul{padding-left:18px}
+.ce-note{border-left:3px solid var(--ce-gold);background:#142b40;padding:12px 15px;color:#d1dce1;font-size:10px;margin:14px 0}
+.ce-chart{display:block;width:100%;height:auto;max-height:280px}
+.ce-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ce-status{padding:14px;border:1px solid #c9a96a44;border-radius:9px;background:#10273b}
+.ce-status b{display:block;color:#e9d5a5;font-size:12px}
+.ce-status span{font-size:9px;color:#bdcbd4}
+.ce-footer{padding:28px 18px;text-align:center;color:#9eafbd;font-size:10px;background:#040d18;border-top:1px solid var(--ce-line)}
+.ce-footer strong{color:#e9d5a5;letter-spacing:.12em}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}
+body[data-theme="light"] .ce-header{background:rgba(255,255,255,.96)}
+body[data-theme="light"] .ce-brand strong{color:#172940}
+body[data-theme="light"] .ce-nav a{color:#354a60}
+body[data-theme="light"] .ce-section h2{color:#172940}
+body[data-theme="light"] .ce-lead,body[data-theme="light"] .ce-caption{color:#53657a}
+body[data-theme="light"] .ce-panel,body[data-theme="light"] .ce-card,body[data-theme="light"] .ce-chapter,body[data-theme="light"] .ce-status{background:#fff;color:#172940;border-color:#d5dee8}
+body[data-theme="light"] .ce-card h3,body[data-theme="light"] .ce-chapter strong,body[data-theme="light"] .ce-status b{color:#6d5120}
+body[data-theme="light"] .ce-card p,body[data-theme="light"] .ce-card li,body[data-theme="light"] .ce-chapter-body p,body[data-theme="light"] .ce-chapter-body li,body[data-theme="light"] .ce-status span{color:#53657a}
+body[data-theme="light"] .ce-chapter summary{color:#172940}
+body[data-theme="light"] .ce-note{background:#fff8e9;color:#45566b}
+body[data-theme="light"] .ce-table-wrap{background:#fff;border-color:#d5dee8}
+body[data-theme="light"] .ce-table th{background:#e8eef4;color:#243b56}
+body[data-theme="light"] .ce-table td{color:#354a60;border-color:#d8e0e9}
+body[data-theme="light"] .ce-footer{background:#e8eef4;color:#53657a}
+@media(max-width:850px){.ce-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ce-head-inner{align-items:flex-start}.ce-tools{width:100%;justify-content:flex-start}.ce-nav{display:none}.ce-grid2,.ce-grid3,.ce-chapters,.ce-status-grid{grid-template-columns:1fr}.ce-hero-inner{padding:60px 18px}.ce-hero h1{font-size:clamp(38px,10vw,55px)}.ce-section{padding:48px 0}.ce-wrap{padding-inline:15px}.ce-stats{gap:8px}.ce-stat{padding:14px}.ce-stat b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ce-header">
+ <div class="ce-head-inner">
+  <a class="ce-brand" href="/eramarindo-corporation-website/">
+   <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
+   <span><strong>ERAMARINDO CORPORATION</strong><small>CONTEXT ENGINEERING™ KNOWLEDGE CENTER</small></span>
+  </a>
+  <div class="ce-tools"><a class="ce-back" href="/eramarindo-corporation-website/">← Website utama</a><div id="emap-language-control" class="emap-language-control" aria-label="13 pilihan bahasa"></div></div>
+ </div>
+ <nav class="ce-nav" aria-label="Navigasi materi">
+  <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#builds">BUILD 01–08</a><a href="#governance">Governance</a><a href="#operating-loop">Operating Loop</a><a href="#status">Implementation Status</a>
+ </nav>
+</header>
+<main>
+<section class="ce-hero">
+ <div class="ce-hero-inner">
+  <div class="ce-eyebrow">Integrated Corporate AI Work System · Trinity Command Center</div>
+  <h1>ERAMARINDO <em>CONTEXT ENGINEERING™</em></h1>
+  <p>Kerangka kerja korporat untuk mengubah strategi, program, proyek, pekerjaan, data, bukti, kebijakan, dan kewenangan menjadi konteks yang terstruktur bagi AI Work Copilots — dengan keputusan manusia tetap memegang kendali.</p>
+  <div class="ce-actions"><a class="ce-button" href="#builds">Jelajahi 8 BUILD</a><a class="ce-button alt" href="#architecture">Lihat arsitektur sistem</a></div>
+ </div>
+</section>
+<div class="ce-wrap"><div class="ce-stats">
+ <div class="ce-stat"><b>8</b><span>Core implementation builds</span></div><div class="ce-stat"><b>10</b><span>Specialist copilots</span></div><div class="ce-stat"><b>9</b><span>Governance gates · G0–G9</span></div><div class="ce-stat"><b>13</b><span>Website language options</span></div>
+</div></div>
+<div class="ce-wrap">
+<section class="ce-section" id="overview">
+ <div class="ce-kicker">01 · Corporate purpose</div><h2>From corporate knowledge to controlled work</h2>
+ <p class="ce-lead">Context Engineering bukan sekadar prompt engineering. Sistem menyusun minimum sufficient context yang relevan, mutakhir, berwenang, berbasis evidence, dan terkait langsung dengan keputusan atau pekerjaan. Trinity Command Center menjadi lapisan orkestrasi dan kontrol untuk seluruh siklus kerja AI.</p>
+ <div class="ce-grid3">
+  <article class="ce-card"><span class="ce-num">PRINCIPLE 01</span><h3>One Gate</h3><p>Satu pintu akses konteks dan layanan Copilot melalui Trinity Context Registry, dengan identitas dan klasifikasi yang diperiksa.</p></article>
+  <article class="ce-card"><span class="ce-num">PRINCIPLE 02</span><h3>One Standard</h3><p>Satu standar data, evidence, authority, policy, status, audit, dan definisi keberhasilan untuk seluruh unit.</p></article>
+  <article class="ce-card"><span class="ce-num">PRINCIPLE 03</span><h3>One Command</h3><p>Satu tata kelola komando: AI menganalisis dan menyiapkan pekerjaan; manusia tetap memutuskan dan mengotorisasi.</p></article>
+ </div>
+</section>
+<section class="ce-section" id="architecture">
+ <div class="ce-kicker">02 · Integrated architecture</div><h2>Eight connected implementation layers</h2>
+ <p class="ce-lead">Arsitektur menghubungkan master database, context registry, authority, evidence, copilot routing, controlled execution, dan corporate memory. Copilot tidak diberikan akses langsung ke master database.</p>
+ <div class="ce-panel">
+  <svg class="ce-diagram" viewBox="0 0 1080 470" role="img" aria-label="Diagram arsitektur Eramarindo Context Engineering delapan BUILD">
+   <defs><linearGradient id="ceGrad" x1="0" x2="1"><stop offset="0" stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+   <rect x="20" y="20" width="1040" height="430" rx="18" fill="#0b1b2d" stroke="#c9a96a" stroke-opacity=".5"/>
+   <text x="540" y="52" fill="#ead7aa" text-anchor="middle" font-size="17" font-family="Arial" font-weight="700">TRINITY COMMAND CENTER · CONTEXT ORCHESTRATION</text>
+   <g font-family="Arial" text-anchor="middle">
+    <g fill="#123c43" stroke="#78bca2"><rect x="65" y="88" width="210" height="66" rx="10"/><rect x="315" y="88" width="210" height="66" rx="10"/><rect x="565" y="88" width="210" height="66" rx="10"/><rect x="815" y="88" width="200" height="66" rx="10"/></g>
+    <g fill="#f0d9a8" font-size="14" font-weight="700"><text x="170" y="115">BUILD 01</text><text x="420" y="115">BUILD 02</text><text x="670" y="115">BUILD 03</text><text x="915" y="115">BUILD 04</text></g>
+    <g fill="#d3e0e3" font-size="11"><text x="170" y="136">Master Database</text><text x="420" y="136">Context Registry</text><text x="670" y="136">Authority &amp; Governance</text><text x="915" y="136">Evidence &amp; Audit</text></g>
+    <g stroke="url(#ceGrad)" stroke-width="3" fill="none"><path d="M275 121H315M525 121H565M775 121H815"/><path d="M915 154V202H670V230"/></g>
+    <rect x="395" y="230" width="550" height="68" rx="12" fill="#15394b" stroke="#c9a96a"/>
+    <text x="670" y="257" fill="#f0d9a8" font-size="15" font-weight="700">TRINITY COPILOT ROUTER · BUILD 05</text><text x="670" y="278" fill="#d3e0e3" font-size="11">Identity · Purpose · Object · Context · Risk · Copilot</text>
+    <path d="M670 298V330" stroke="#c9a96a" stroke-width="3"/>
+    <g fill="#123c43" stroke="#78bca2"><rect x="395" y="330" width="260" height="58" rx="10"/><rect x="685" y="330" width="260" height="58" rx="10"/></g>
+    <text x="525" y="354" fill="#f0d9a8" font-size="13" font-weight="700">BUILD 06 · COPILOT SUITE</text><text x="525" y="373" fill="#d3e0e3" font-size="10">10 specialist copilots</text>
+    <text x="815" y="354" fill="#f0d9a8" font-size="13" font-weight="700">BUILD 07 · EXECUTION</text><text x="815" y="373" fill="#d3e0e3" font-size="10">Command Firewall &amp; proof</text>
+    <path d="M655 359H685" stroke="#c9a96a" stroke-width="3"/>
+    <path d="M525 388V416H670M815 388V416H670" stroke="#c9a96a" stroke-width="2" fill="none"/>
+    <rect x="550" y="405" width="240" height="34" rx="8" fill="#24463e" stroke="#c9a96a"/>
+    <text x="670" y="427" fill="#f0d9a8" font-size="12" font-weight="700">BUILD 08 · CORPORATE MEMORY</text>
+   </g>
+  </svg>
+  <p class="ce-caption">Conceptual system map. It describes the target architecture; it is not a live infrastructure topology or proof of deployment.</p>
+ </div>
+ <div class="ce-flow">
+  <div class="ce-step"><b>01 · MASTER DATA</b><small>Authoritative objects</small></div><div class="ce-step"><b>02 · CONTEXT</b><small>Minimum sufficient pack</small></div><div class="ce-step"><b>03 · AUTHORITY</b><small>Human / AI scope</small></div><div class="ce-step"><b>04 · EVIDENCE</b><small>Provenance &amp; audit</small></div><div class="ce-step"><b>05–08 · WORK</b><small>Route, execute, learn</small></div>
+ </div>
+</section>
+<section class="ce-section" id="builds">
+ <div class="ce-kicker">03 · Build catalogue</div><h2>Eight BUILD specifications</h2>
+ <p class="ce-lead">Setiap BUILD memiliki batas fungsi, objek data, dependency, acceptance criteria, dan status implementasi tersendiri. Buka setiap bab untuk membaca cakupan dan deliverables.</p>
+ <div class="ce-chapters-toolbar"><input class="ce-search" id="chapterSearch" type="search" placeholder="Cari BUILD, fungsi, atau kata kunci…" aria-label="Cari bab"><span class="ce-pill">8 BAB · READ ONLINE</span></div>
+ <div class="ce-chapters" id="chapterList">
+  <article class="ce-chapter"><details open><summary><small>BUILD 01 · FOUNDATION</small><strong>ERAMARINDO MASTER DATABASE</strong><span class="ce-caption">Fondasi master data dan domain korporat.</span></summary><div class="ce-chapter-body"><p>Menyediakan PostgreSQL data foundation dengan delapan schema domain: security, core, portfolio, execution, evidence, governance, ai, dan control.</p><ul><li>Objek utama: actor, corporate, strategy, program, project, work, evidence, decision, approval, authority, agent, context pack, event, audit, snapshot.</li><li>Kontrol: foreign keys, constraints, indexes, versioning, default deny, delete protection, dan audit material change.</li><li>Seed: identitas korporat, struktur kebijakan P001–P010, dan registry Copilot awal.</li><li>Acceptance: migration, integrity, security, rollback, backup/restore, dan bukti pengujian di DEV.</li></ul><div class="ce-note">Status: Specification COMPLETE · Implementation artifact CREATED · Database execution and test evidence PENDING.</div></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 02 · CONTEXT LAYER</small><strong>TRINITY CONTEXT REGISTRY</strong><span class="ce-caption">Gerbang resmi pengambilan dan perakitan konteks AI.</span></summary><div class="ce-chapter-body"><p>Registry menjadi satu-satunya gateway konteks authoritative bagi Copilots. Permintaan melewati identitas, kewenangan, klasifikasi, master data, evidence, keputusan, risiko, asumsi, perubahan material, kontradiksi, freshness, dan relevance ranking.</p><ul><li>Fungsi: REGISTER, RETRIEVE, VALIDATE, ASSEMBLE, RANK, COMPARE, CONTRADICTION CHECK, MATERIAL CHANGE CHECK, FREEZE, SNAPSHOT, PUBLISH, AUDIT.</li><li>Objek: registry_object, context_request, context_source, context_pack, context snapshot.</li><li>Minimum Sufficient Context: relevant, current, authorized, evidence-backed, decision-relevant.</li><li>Fail closed jika otorisasi, klasifikasi, atau validasi gagal.</li></ul><div class="ce-note">Copilot tidak boleh mengakses master database secara langsung.</div></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 03 · GOVERNANCE</small><strong>TRINITY AUTHORITY &amp; GOVERNANCE ENGINE</strong><span class="ce-caption">Siapa boleh melakukan apa, pada objek mana, dan dalam batas apa.</span></summary><div class="ce-chapter-body"><p>Authority Engine mengevaluasi actor, role, permission, object, action, value, geography, classification, risk, approval, dan temporal scope. Model menerapkan RBAC + ABAC dengan default DENY.</p><ul><li>Human authority: H0 OBSERVE, H1 ANALYZE, H2 PREPARE, H3 APPROVE, H4 EXECUTE.</li><li>AI capability: A0 READ_ONLY, A1 ANALYTICAL, A2 DRAFTING, A3 WORKFLOW, A4 CONTROLLED_EXECUTION, A5 RESTRICTED.</li><li>Delegation harus eksplisit, terikat objek/aksi/waktu/risiko, dapat dicabut, dan dapat diaudit.</li><li>Privilege Lease dan Command Firewall menjadi enforcement controls.</li></ul><div class="ce-note"><strong>H4 ≠ A4.</strong> H4 adalah kewenangan eksekusi manusia. A4 adalah kemampuan eksekusi AI yang hanya berjalan dalam delegasi eksplisit; A4 tidak boleh self-authorize, self-approve, self-elevate, atau melewati human governance.</div></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 04 · TRUST &amp; PROOF</small><strong>TRINITY EVIDENCE &amp; AUDIT ENGINE</strong><span class="ce-caption">Provenance, chain of custody, dan rekonstruksi keputusan.</span></summary><div class="ce-chapter-body"><p>Evidence Engine memastikan setiap status material dapat ditelusuri ke sumber, verifier, waktu, objek, versi kebijakan, otorisasi, dan hasil tindakan.</p><ul><li>Evidence level: E0 UNVERIFIED, E1 SUBMITTED, E2 VERIFIED, E3 APPROVED, E4 AUTHORITATIVE.</li><li>Evidence registry, evidence links, content hash, provenance chain, chain of custody, expiry dan supersession.</li><li>Audit merekam actor, action, timestamp, before/after state, authority, policy, approval, evidence, result, dan correlation ID.</li><li>Material decisions harus dapat direkonstruksi; evidence authoritative tidak boleh diubah diam-diam.</li></ul><div class="ce-note">Prinsip: Evidence Before Status.</div></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 05 · ROUTING</small><strong>TRINITY COPILOT ROUTER</strong><span class="ce-caption">Mengirim pekerjaan ke Copilot yang tepat dengan context pack yang sah.</span></summary><div class="ce-chapter-body"><p>Router mengidentifikasi request, purpose, object, context, authority, classification, risk, dan domain sebelum memilih Copilot.</p><ul><li>Pipeline: REQUEST → IDENTITY → PURPOSE → OBJECT → CONTEXT → EVIDENCE → AUTHORITY → RISK → ROUTE.</li><li>Copilot registry memetakan kebutuhan strategis, proyek, investasi, finance, engineering, HSE, SCM, legal, data, dan governance.</li><li>Response contract: CONTEXT, FACTS, EVIDENCE, ASSUMPTIONS, ANALYSIS, RISKS, OPTIONS, RECOMMENDATION, AUTHORITY, NEXT ACTION.</li><li>Router menolak permintaan di luar akses, klasifikasi, atau scope.</li></ul></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 06 · COPILOT SUITE</small><strong>ERAMARINDO COPILOT SUITE</strong><span class="ce-caption">Sepuluh Copilot spesialis dengan satu kontrak kerja.</span></summary><div class="ce-chapter-body"><p>Suite terdiri dari Executive, Project, Investment, Finance, Engineering, HSE, SCM, Legal, Data, dan Governance Copilot.</p><ul><li>Executive Copilot mendukung analisis, bukan mengambil alih keputusan Direksi/Komisaris.</li><li>Investment Copilot memisahkan FACT, ASSUMPTION, CALCULATION, SCENARIO, dan RECOMMENDATION.</li><li>Legal Copilot menyiapkan analisis; keputusan hukum mengikat tetap melalui proses manusia berwenang.</li><li>Quality gate memeriksa context, evidence, authority, classification, contradiction, dan freshness.</li></ul></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 07 · EXECUTION CONTROL</small><strong>TRINITY CONTROLLED EXECUTION</strong><span class="ce-caption">Jembatan terkendali dari rekomendasi menuju tindakan.</span></summary><div class="ce-chapter-body"><p>Execution pipeline: PREPARE → VALIDATE → AUTHORIZE → EXECUTE → VERIFY → EVIDENCE. Setiap command memiliki actor, object, action, scope, risk, idempotency key, approval, lease, dan expected result.</p><ul><li>Execution class E0 informational, E1 reversible, E2 operational, E3 material, E4 critical.</li><li>A4 hanya boleh menjalankan tindakan deterministik, pre-approved, scoped, dan auditable.</li><li>Transaksi finansial, pembayaran, transfer, atau komitmen dana: default A4 DENY kecuali ada kebijakan dan otorisasi independen yang eksplisit.</li><li>Command Firewall menolak scope mismatch, expired lease, missing approval, atau failed verification.</li></ul><div class="ce-note"><strong>Recommendation ≠ Authorization · Authorization ≠ Execution · Execution ≠ Verified Success.</strong></div></div></details></article>
+  <article class="ce-chapter"><details><summary><small>BUILD 08 · LEARNING</small><strong>ERAMARINDO CORPORATE MEMORY</strong><span class="ce-caption">Pengetahuan tervalidasi yang dapat dipakai ulang.</span></summary><div class="ce-chapter-body"><p>Corporate Memory bukan chat history. Kandidat memori dipromosikan melalui relevansi, sumber, authority, evidence, dan approval/policy.</p><ul><li>Memory types: Corporate, Strategic, Program, Project, Work, Decision, Evidence, Policy, Lesson, Operational.</li><li>Priority: Approved Decision → Verified Evidence → Controlled Master Data → Approved Policy → Verified Analysis → Lesson Learned → Draft → Conversation.</li><li>Versioning, conflict resolution, freshness/decay, provenance, retrieval, dan memory poisoning protection.</li><li>Setiap memory item menyimpan source, owner, version, confidence, classification, status, dan review trigger.</li></ul></div></details></article>
+ </div>
+</section>
+<section class="ce-section" id="governance">
+ <div class="ce-kicker">04 · Authority &amp; trust model</div><h2>Human command, controlled AI capability</h2>
+ <p class="ce-lead">AI intelligence tidak otomatis memberi AI authority. Semua akses dan tindakan harus berada dalam scope yang sah, sesuai policy, evidence, approval, risk, dan audit.</p>
+ <div class="ce-grid2">
+  <div class="ce-panel"><h3 style="color:#f0d9a8;font:500 22px Georgia,serif">Human Authority</h3><div class="ce-table-wrap"><table class="ce-table"><tr><th>Level</th><th>Meaning</th></tr><tr><td>H0</td><td>Observe</td></tr><tr><td>H1</td><td>Analyze</td></tr><tr><td>H2</td><td>Prepare</td></tr><tr><td>H3</td><td>Approve</td></tr><tr><td>H4</td><td>Execute within explicit scope</td></tr></table></div></div>
+  <div class="ce-panel"><h3 style="color:#f0d9a8;font:500 22px Georgia,serif">AI Capability</h3><div class="ce-table-wrap"><table class="ce-table"><tr><th>Level</th><th>Meaning</th></tr><tr><td>A0</td><td>Read only</td></tr><tr><td>A1</td><td>Analytical</td></tr><tr><td>A2</td><td>Drafting</td></tr><tr><td>A3</td><td>Workflow</td></tr><tr><td>A4</td><td>Controlled execution by explicit delegation</td></tr><tr><td>A5</td><td>Restricted</td></tr></table></div></div>
+ </div>
+ <div class="ce-note">A4 ≤ Explicitly Delegated H4 Scope. Human authority does not automatically transfer to AI. Delegation is specific, time-bound, revocable, and auditable.</div>
+ <div class="ce-panel">
+  <h3 style="color:#f0d9a8;font:500 22px Georgia,serif;margin-bottom:14px">Governance gates G0–G9</h3>
+  <div class="ce-grid3">
+   <div class="ce-card"><span class="ce-num">G0–G2</span><h3>Request · Context · Evidence</h3><p>Identifikasi kebutuhan, validasi konteks, dan periksa bukti pendukung.</p></div>
+   <div class="ce-card"><span class="ce-num">G3–G5</span><h3>Policy · Authority · Risk</h3><p>Periksa kebijakan, kewenangan aktor, dan tingkat risiko.</p></div>
+   <div class="ce-card"><span class="ce-num">G6–G9</span><h3>Approval · Execute · Capture · Audit</h3><p>Human approval, controlled execution, evidence capture, dan audit.</p></div>
+  </div>
+ </div>
+</section>
+<section class="ce-section" id="operating-loop">
+ <div class="ce-kicker">05 · Corporate work cycle</div><h2>One governed AI work loop</h2>
+ <p class="ce-lead">Setiap pekerjaan AI bergerak melalui siklus yang dapat ditelusuri. Jika gate kritis gagal, sistem berhenti secara fail-closed dan meminta penyelesaian oleh pihak berwenang.</p>
+ <div class="ce-panel">
+  <svg class="ce-chart" viewBox="0 0 1000 300" role="img" aria-label="Diagram alur siklus kerja AI korporat">
+   <defs><marker id="ceArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#d6bd88" stroke-width="1.3"/></marker></defs>
+   <g font-family="Arial" font-size="12" text-anchor="middle" fill="#f1dfb8" stroke="#78bca2">
+    <rect x="25" y="28" width="170" height="54" rx="9" fill="#123b43"/><rect x="220" y="28" width="170" height="54" rx="9" fill="#123b43"/><rect x="415" y="28" width="170" height="54" rx="9" fill="#123b43"/><rect x="610" y="28" width="170" height="54" rx="9" fill="#123b43"/><rect x="805" y="28" width="170" height="54" rx="9" fill="#123b43"/>
+    <text x="110" y="60" stroke="none">REQUEST</text><text x="305" y="60" stroke="none">CONTEXT</text><text x="500" y="60" stroke="none">EVIDENCE</text><text x="695" y="60" stroke="none">AUTHORITY</text><text x="890" y="60" stroke="none">COPILOT</text>
+    <g stroke="#d6bd88" fill="none" stroke-width="2" marker-end="url(#ceArrow)"><path d="M195 55H218"/><path d="M390 55H413"/><path d="M585 55H608"/><path d="M780 55H803"/></g>
+    <rect x="805" y="140" width="170" height="54" rx="9" fill="#15394b"/><rect x="610" y="140" width="170" height="54" rx="9" fill="#15394b"/><rect x="415" y="140" width="170" height="54" rx="9" fill="#15394b"/><rect x="220" y="140" width="170" height="54" rx="9" fill="#15394b"/><rect x="25" y="140" width="170" height="54" rx="9" fill="#24463e"/>
+    <text x="890" y="172" stroke="none">RECOMMENDATION</text><text x="695" y="172" stroke="none">HUMAN DECISION</text><text x="500" y="172" stroke="none">APPROVAL</text><text x="305" y="172" stroke="none">EXECUTION</text><text x="110" y="172" stroke="none">VERIFY · AUDIT</text>
+    <g stroke="#d6bd88" fill="none" stroke-width="2" marker-end="url(#ceArrow)"><path d="M890 82V138"/><path d="M805 167H782"/><path d="M610 167H587"/><path d="M415 167H392"/><path d="M220 167H197"/></g>
+    <path d="M110 194V245H500V280" stroke="#d6bd88" stroke-width="2" fill="none" marker-end="url(#ceArrow)"/>
+    <text x="500" y="270" stroke="none" font-size="11">CORPORATE MEMORY → NEXT CONTEXT</text>
+   </g>
+  </svg>
+  <p class="ce-caption">Operating loop diagram is conceptual. Execution connectors and production services must be separately implemented and verified.</p>
+ </div>
+</section>
+<section class="ce-section" id="status">
+ <div class="ce-kicker">06 · Transparent delivery status</div><h2>Specification, implementation, deployment — separate gates</h2>
+ <p class="ce-lead">Status pada halaman ini membedakan dokumen spesifikasi dari artefak implementasi dan dari deployment yang telah diverifikasi. Tidak ada status production yang diklaim tanpa bukti.</p>
+ <div class="ce-table-wrap"><table class="ce-table">
+  <thead><tr><th>BUILD</th><th>Specification</th><th>Implementation artifact</th><th>Runtime / test</th><th>Production</th></tr></thead>
+  <tbody>
+   <tr><td>01 · Master Database</td><td><span class="ce-badge">COMPLETE</span></td><td>Package v1.0 created</td><td>Not executed / pending</td><td>Not deployed</td></tr>
+   <tr><td>02 · Context Registry</td><td><span class="ce-badge">COMPLETE</span></td><td>Package v1.0 created</td><td>Not executed / pending</td><td>Not deployed</td></tr>
+   <tr><td>03 · Authority &amp; Governance</td><td><span class="ce-badge">COMPLETE v1.1</span></td><td>Specification package</td><td>Implementation pending</td><td>Not deployed</td></tr>
+   <tr><td>04 · Evidence &amp; Audit</td><td><span class="ce-badge">COMPLETE</span></td><td>Specification package</td><td>Implementation pending</td><td>Not deployed</td></tr>
+   <tr><td>05 · Copilot Router</td><td><span class="ce-badge">COMPLETE</span></td><td>Specification package</td><td>Implementation pending</td><td>Not deployed</td></tr>
+   <tr><td>06 · Copilot Suite</td><td><span class="ce-badge">COMPLETE</span></td><td>Specification package</td><td>Implementation pending</td><td>Not deployed</td></tr>
+   <tr><td>07 · Controlled Execution</td><td><span class="ce-badge">COMPLETE</span></td><td>Specification package</td><td>Implementation pending</td><td>Not deployed</td></tr>
+   <tr><td>08 · Corporate Memory</td><td><span class="ce-badge">COMPLETE</span></td><td>Specification package</td><td>Implementation pending</td><td>Not deployed</td></tr>
+  </tbody>
+ </table></div>
+ <div class="ce-status-grid" style="margin-top:16px"><div class="ce-status"><b>Architecture</b><span>COMPLETE</span></div><div class="ce-status"><b>Specifications</b><span>BUILD 01–08 COMPLETE</span></div><div class="ce-status"><b>Implementation</b><span>IN DEVELOPMENT / PENDING</span></div><div class="ce-status"><b>Production</b><span>NOT DEPLOYED / NOT CLAIMED</span></div></div>
+ <div class="ce-note">Website publication documents the approved architecture and known delivery status. It does not mean the database, Registry, Copilot services, or execution engine are operational.</div>
+</section>
+<section class="ce-section">
+ <div class="ce-kicker">07 · Corporate standard</div><h2>Non-negotiable principles</h2>
+ <div class="ce-grid3">
+  <div class="ce-card"><h3>Evidence Before Status</h3><p>Setiap status material harus didukung bukti yang dapat diverifikasi.</p></div>
+  <div class="ce-card"><h3>No Silent Change</h3><p>Perubahan material harus memiliki actor, before/after, authority, reason, event, dan audit.</p></div>
+  <div class="ce-card"><h3>AI Intelligence ≠ AI Authority</h3><p>Kemampuan analitis tidak memberikan hak untuk memutuskan atau mengeksekusi.</p></div>
+  <div class="ce-card"><h3>H4 ≠ A4</h3><p>Kewenangan manusia tidak otomatis didelegasikan kepada AI.</p></div>
+  <div class="ce-card"><h3>Recommendation ≠ Authorization</h3><p>Rekomendasi Copilot bukan persetujuan untuk bertindak.</p></div>
+  <div class="ce-card"><h3>Memory ≠ Truth without Provenance</h3><p>Memori korporat memerlukan sumber, versi, authority, dan evidence.</p></div>
+ </div>
+</section>
+</div>
+</main>
+<footer class="ce-footer"><strong>ERAMARINDO CORPORATION</strong><br>BUILD THE SYSTEM. STRENGTHEN THE NATION.<br><span>One Gate · One Standard · One Command</span></footer>
+<script>
+(function(){
+ const search=document.getElementById('chapterSearch');
+ const cards=[...document.querySelectorAll('.ce-chapter')];
+ if(search) search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  cards.forEach(card=>{card.hidden=!!q&&!card.textContent.toLowerCase().includes(q)});
+ });
+ document.querySelectorAll('.ce-chapter details').forEach(d=>d.addEventListener('toggle',()=>{
+  if(d.open) document.querySelectorAll('.ce-chapter details[open]').forEach(other=>{if(other!==d)other.open=false});
+ }));
+})();
+</script>
+</body>
+</html>
