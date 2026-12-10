@@ -33,3 +33,66 @@ html[dir=rtl] .hero-content,html[dir=rtl] .content-section,html[dir=rtl] main{di
 html[dir=rtl] .btn,html[dir=rtl] button{letter-spacing:normal}
 @media(max-width:760px){.emap-language-control{margin:8px 0;flex-wrap:wrap}#emap-language-switcher select{max-width:155px;min-width:120px}table{display:block;overflow-x:auto;white-space:normal}header .header-inner{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* ERAMARINDO — Site-wide mobile viewport and heading visibility standard */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 12px !important; }
+  body { max-width: 100%; overflow-x: clip; }
+  body > header, body > .site-header, header.site-header {
+    position: relative !important;
+    inset-block-start: auto !important;
+    z-index: 30 !important;
+    backdrop-filter: none;
+  }
+  header .header-inner, .site-header .header-inner {
+    min-width: 0; width: 100%; max-width: 100%;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .header-top, .header-actions, .header-brand, .brand-lockup {
+    min-width: 0; max-width: 100%;
+  }
+  .brand-lockup, .brand, .site-brand {
+    overflow-wrap: anywhere;
+  }
+  nav, .nav-links, .nav-row, .site-nav, .main-nav {
+    max-width: 100%; min-width: 0;
+  }
+  .nav-links.open, .mobile-menu.open {
+    max-height: 58vh; overflow-y: auto; overscroll-behavior: contain;
+  }
+  main, section, [id] { scroll-margin-top: 12px; }
+  h1, .hero h1, .page-title, .section-title {
+    max-width: 100%; overflow-wrap: anywhere;
+    text-wrap: balance; line-height: 1.1;
+  }
+  .hero, .page-hero, .hero-section {
+    min-height: 0 !important;
+  }
+  .hero-content, .page-hero-content {
+    padding-block-start: clamp(32px, 7vh, 64px) !important;
+    padding-block-end: clamp(52px, 10vh, 96px) !important;
+  }
+  img, video, iframe, svg, canvas { max-width: 100%; }
+  .container, .content, .content-section, main {
+    min-width: 0; max-width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  header .header-inner, .site-header .header-inner {
+    padding-inline: 12px !important;
+  }
+  .brand-logo, .brand-lockup img {
+    max-width: 42px; max-height: 42px;
+  }
+  .brand-copy, .brand-text, .brand-lockup span {
+    min-width: 0; overflow-wrap: anywhere;
+  }
+  h1, .hero h1, .page-title {
+    font-size: clamp(32px, 9vw, 42px) !important;
+    line-height: 1.08 !important;
+  }
+  .hero-content, .page-hero-content {
+    padding-inline: 16px !important;
+  }
+}
