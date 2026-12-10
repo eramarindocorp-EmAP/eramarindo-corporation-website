@@ -85,7 +85,7 @@ const keys=["c1h","c2h","c3h","c4h","c5h","c6h","c7h","c8h","c9h","c10h"];
 const select=document.getElementById("language"),theme=document.getElementById("theme");
 const toc=document.getElementById("tocLinks");
 function buildToc(t){toc.innerHTML="";ids.forEach((id,i)=>{const a=document.createElement("a");a.href="#"+id;a.textContent=(i+1).toString().padStart(2,"0")+" · "+(t[keys[i]]||T.en[keys[i]]);toc.appendChild(a)})}
-function setLang(lang){const d=lang==="id"||lang==="en"?T[lang]:(shared[lang]||shared.en);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});buildToc(d);localStorage.setItem("emap-chasana-lang",lang);select.value=lang}
+function setLang(lang){const d=lang==="id"||lang==="en"?T[lang]:Object.assign({},T.en,shared[lang]||{});document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});buildToc(d);localStorage.setItem("emap-chasana-lang",lang);select.value=lang}
 const saved=localStorage.getItem("emap-chasana-lang")||"id";setLang(saved);
 select.addEventListener("change",()=>setLang(select.value));
 function paint(mode){document.body.dataset.theme=mode;theme.textContent=mode==="light"?"☾ NIGHT MODE":"☀ DAY MODE";theme.setAttribute("aria-pressed",String(mode==="light"));localStorage.setItem("emap-chasana-theme",mode)}
