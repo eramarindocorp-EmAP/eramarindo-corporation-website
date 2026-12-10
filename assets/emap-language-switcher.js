@@ -447,6 +447,7 @@
     ensureHeaderSignature();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
+    appendHomepageResourceLink("Command Center & Knowledge", ROOT + "context-engineering/", "Eramarindo Context Engineering", "Read the Eramarindo Context Engineering knowledge center");
     ensureEducationNav();
     ensureHumanCapitalNav();
     ensureSMEStrategicExpertiseNav();
