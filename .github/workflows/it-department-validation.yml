@@ -1,6 +1,7 @@
 name: IT Department Page Validation
 
 on:
+  workflow_dispatch:
   pull_request:
     branches:
       - main
