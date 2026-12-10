@@ -14,7 +14,7 @@ on:
       - ".github/workflows/it-department-validation.yml"
   push:
     branches:
-      - feature/it-department-digital-library
+      - feature/it-department-master-library-final
     paths:
       - "departments/information-technology/**"
       - "assets/emap-language-switcher.js"
