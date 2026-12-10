@@ -253,6 +253,15 @@
     );
   }
 
+  function ensureTaliDoaNav() {
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "tali-doa-insan-eramarindo/",
+      "Tali Doa — Insan Eramarindo",
+      "Read the Tali Doa faith, character, brotherhood and integrity program"
+    );
+  }
+
   function normalizeLanguageCode(value) {
     var parts = String(value || "").trim().toLowerCase().split("|");
     var code = (parts[parts.length - 1] || "id").split("-")[0];
@@ -303,6 +312,7 @@
     ensureTrinityHumanCapitalNav();
     ensureSumpahKorsaNav();
     ensureDirectorIntegrityNav();
+    ensureTaliDoaNav();
 
     var control = document.getElementById("emap-language-control");
     if (!control) {
