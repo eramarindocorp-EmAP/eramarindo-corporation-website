@@ -230,8 +230,8 @@
     appendHomepageResourceLink(
       "Command Center & Knowledge",
       ROOT + "trinity-human-capital-command-center/",
-      "Trinity Human Capital Command Center",
-      "Read the Trinity Human Capital Command Center architecture blueprint"
+      "Trinity SDM Command Center",
+      "Read the expanded Trinity SDM Command Center blueprint, SOPs, maps and dashboards"
     );
   }
 
