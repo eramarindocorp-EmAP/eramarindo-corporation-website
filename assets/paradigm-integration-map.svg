@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Corporate Paradigm — Integration Map</title>
+<desc id="desc">A conceptual institutional map connecting AVODAH and six 4SBO character values to White Orchid Culture, Golden RE People, the 4T1B implementation cycle, One Gate One Standard One Command governance, and sustainable corporate impact. This is not a geographic map.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102d43"/><stop offset=".55" stop-color="#071426"/><stop offset="1" stop-color="#03101b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a77d3f"/><stop offset=".5" stop-color="#f0dba7"/><stop offset="1" stop-color="#a77d3f"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#147b64"/><stop offset="1" stop-color="#0b3c37"/></linearGradient>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#d8bd84"/></marker>
+</defs>
+<rect width="1400" height="900" rx="24" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+ <text x="700" y="58" fill="#ead7ad" font-size="25" font-weight="700" letter-spacing="5">ERAMARINDO CORPORATE PARADIGM</text>
+ <text x="700" y="88" fill="#aab9c7" font-size="14" letter-spacing="2">ONE INTEGRATED PHILOSOPHY • ONE LIVING OPERATING CULTURE</text>
+ <g stroke="#c9a96a" stroke-width="2">
+  <rect x="110" y="125" width="520" height="140" rx="18" fill="#142f49"/>
+  <rect x="770" y="125" width="520" height="140" rx="18" fill="#142f49"/>
+ </g>
+ <text x="370" y="174" fill="#ead7ad" font-size="29" font-weight="700">AVODAH</text>
+ <text x="370" y="207" fill="#e0e7ed" font-size="17">Purpose • Faith • Truth • Service • Stewardship</text>
+ <text x="1030" y="174" fill="#ead7ad" font-size="29" font-weight="700">4SBO</text>
+ <text x="1030" y="207" fill="#e0e7ed" font-size="17">Sehati • Setia • Sabar • Semangat</text>
+ <text x="1030" y="232" fill="#e0e7ed" font-size="17">Berdoa • Optimis</text>
+ <path d="M370 267V300H700V326M1030 267V300H700" stroke="#d8bd84" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+ <g stroke="#4ca98a" stroke-width="2">
+  <rect x="100" y="340" width="550" height="128" rx="18" fill="#123c3b"/>
+  <rect x="750" y="340" width="550" height="128" rx="18" fill="#123c3b"/>
+ </g>
+ <text x="375" y="390" fill="#f2e5c8" font-size="25" font-weight="700">WHITE ORCHID CULTURE</text>
+ <text x="375" y="422" fill="#d7e4e1" font-size="16">Integrity • Humility • Resilience • Excellence • Growth</text>
+ <text x="1025" y="390" fill="#f2e5c8" font-size="25" font-weight="700">GOLDEN RE PEOPLE</text>
+ <text x="1025" y="422" fill="#d7e4e1" font-size="16">Character • Competence • Responsibility • Contribution</text>
+ <path d="M375 470V505H700V530M1025 470V505H700" stroke="#d8bd84" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+ <rect x="170" y="542" width="1060" height="112" rx="18" fill="#182b42" stroke="#c9a96a" stroke-width="2"/>
+ <text x="700" y="582" fill="#ead7ad" font-size="24" font-weight="700">4T1B — IMPLEMENTATION ENGINE</text>
+ <text x="700" y="618" fill="#e2e8ee" font-size="17">TETAPKAN  →  TEGUHKAN  →  TANAMKAN  →  TERAPKAN  →  BERKELANJUTAN</text>
+ <path d="M700 655V690" stroke="#d8bd84" stroke-width="3" marker-end="url(#arrow)"/>
+ <g stroke="#c9a96a" stroke-width="2">
+  <rect x="100" y="710" width="350" height="100" rx="16" fill="#20344a"/>
+  <rect x="525" y="710" width="350" height="100" rx="16" fill="#20344a"/>
+  <rect x="950" y="710" width="350" height="100" rx="16" fill="#20344a"/>
+ </g>
+ <text x="275" y="752" fill="#ead7ad" font-size="24" font-weight="700">ONE GATE</text><text x="275" y="780" fill="#d8e0e8" font-size="15">Authorized access &amp; workflow</text>
+ <text x="700" y="752" fill="#ead7ad" font-size="24" font-weight="700">ONE STANDARD</text><text x="700" y="780" fill="#d8e0e8" font-size="15">Consistent, controlled standards</text>
+ <text x="1125" y="752" fill="#ead7ad" font-size="24" font-weight="700">ONE COMMAND</text><text x="1125" y="780" fill="#d8e0e8" font-size="15">Clear authority &amp; accountability</text>
+ <text x="700" y="860" fill="#9ccbb5" font-size="18" font-weight="700" letter-spacing="2">INTEGRITY • EXCELLENCE • TRUST • SUSTAINABLE IMPACT</text>
+</g>
+</svg>

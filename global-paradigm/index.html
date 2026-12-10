@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="Eramarindo Global Paradigm — Official Master Book. Philosophy, values, human development, culture, leadership, governance and implementation. Full online reading edition.">
-<title>Eramarindo Global Paradigm — Official Master Book</title>
+<meta name="description" content="Eramarindo Corporate Paradigm — 45-chapter online master book with six appendices, 4SBO, 4T1B, Golden RE People, White Orchid Culture, AVODAH and One Gate — One Standard — One Command.">
+<title>Eramarindo Corporate Paradigm — Official Master Book</title>
 <style>
 :root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--paper:#f4f6f8;--ink:#172940;--muted:#aeb9c7;--line:rgba(201,169,106,.28);--panel:#0d2037;--bodycopy:#c5ced9}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;background:var(--navy);color:#f6f3ec;font:16px/1.78 Inter,Arial,Helvetica,sans-serif}a{color:var(--gold2)}button,input{font:inherit}
@@ -54,6 +54,48 @@ body[data-theme="light"] .doc-footer strong{color:#243b56}
 @media(max-width:980px){.shell{grid-template-columns:1fr}.toc-panel{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}.toc-panel h2,.toc-intro,.toc-group{grid-column:1/-1}.toc-panel h2{margin-bottom:0}.toc-panel .toc-group{margin-top:12px}}
 @media(max-width:640px){.topbar{position:relative;align-items:flex-start}.book-nav{gap:9px}.book-nav a{font-size:9px}.shell{padding-top:24px}.toc-panel{grid-template-columns:1fr}.book-chapter{padding:19px 17px}.intro-card{padding:21px}.hero{padding:52px 17px 45px}.hero .lead{font-size:13px}.backtop{right:10px;bottom:10px}}
 @media print{.topbar,.toc-panel,.reading-tools,.backtop,#reading-progress{display:none!important}.shell{display:block;padding:0;max-width:none}.hero{background:white!important;color:#111;padding:24px}.hero h1,.hero .lead,.hero .doctrine{color:#111}.book-chapter,.intro-card{background:white!important;color:#111!important;box-shadow:none;break-inside:avoid}.book-chapter p,.book-chapter li,.intro-card p{color:#222!important}.part-banner{break-before:page}.doc-footer{background:white;color:#333}}
+
+/* Corporate Paradigm — responsive visual layer */
+.paradigm-overview{margin:0 0 42px;padding:clamp(18px,3vw,32px);border:1px solid rgba(201,169,106,.42);border-radius:12px;background:linear-gradient(145deg,#102a43,#0a1a2c 72%,#0b282b);box-shadow:0 18px 44px rgba(0,0,0,.16)}
+.paradigm-overview .overview-head{text-align:center;max-width:900px;margin:0 auto 24px}
+.paradigm-overview .overview-head h2{font:500 clamp(27px,4vw,42px)/1.15 Georgia,serif;color:#f2e7ce;margin:11px 0}
+.paradigm-overview .overview-head p{max-width:820px;margin:0 auto;color:#c5d1dc;font-size:13px}
+.paradigm-tagline{display:inline-block;margin-top:18px;padding:8px 13px;border:1px solid rgba(201,169,106,.5);border-radius:999px;color:#ead7ad;font-size:10px;font-weight:800;letter-spacing:.16em}
+.paradigm-visual-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:16px;margin:22px 0}
+.paradigm-figure{min-width:0;margin:0;padding:12px;border:1px solid rgba(201,169,106,.28);border-radius:9px;background:#071726}
+.paradigm-figure img{display:block;width:100%;height:auto;border-radius:5px}
+.paradigm-figure figcaption{padding:10px 4px 2px;color:#c5d1dc;font-size:11px;line-height:1.6}
+.paradigm-figure figcaption strong{color:#ead7ad}
+.paradigm-pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:22px 0}
+.paradigm-pillar{min-width:0;padding:17px;border:1px solid rgba(201,169,106,.25);border-radius:8px;background:rgba(255,255,255,.035)}
+.paradigm-pillar .pillar-index{color:#c9a96a;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.paradigm-pillar h3{font:600 20px/1.2 Georgia,serif;color:#ead7ad;margin:8px 0}
+.paradigm-pillar p{color:#c5d1dc;font-size:12px;line-height:1.7;margin:7px 0}
+.paradigm-pillar ul{padding-left:18px;margin:8px 0;color:#d8e1e8;font-size:11px;line-height:1.7}
+.paradigm-pillar a{display:inline-block;margin-top:6px;color:#ead7ad;font-size:10px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(201,169,106,.55)}
+.paradigm-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.paradigm-data-grid .paradigm-figure{height:100%}
+.paradigm-table-wrap{margin:22px 0;overflow-x:auto;border:1px solid rgba(201,169,106,.3);border-radius:8px}
+.paradigm-table-wrap table{min-width:720px}
+.paradigm-readonly{margin-top:20px;padding:14px 16px;border:1px solid rgba(76,169,138,.42);border-left:4px solid #4ca98a;border-radius:6px;background:rgba(11,76,62,.18);color:#d5e7df;font-size:11px;line-height:1.7}
+.paradigm-readonly strong{color:#b9e1d0}
+.paradigm-overview .visual-section-title{font:500 22px/1.25 Georgia,serif;color:#ead7ad;margin:28px 0 8px}
+body[data-theme="light"] .paradigm-overview{background:linear-gradient(145deg,#fff,#f0f5f4);border-color:#d6c49b}
+body[data-theme="light"] .paradigm-overview .overview-head h2,body[data-theme="light"] .paradigm-overview .visual-section-title{color:#203a55}
+body[data-theme="light"] .paradigm-overview .overview-head p{color:#53657a}
+body[data-theme="light"] .paradigm-tagline{color:#73551f;background:#fbf7ee}
+body[data-theme="light"] .paradigm-figure{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .paradigm-figure figcaption{color:#53657a}
+body[data-theme="light"] .paradigm-figure figcaption strong{color:#73551f}
+body[data-theme="light"] .paradigm-pillar{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .paradigm-pillar h3{color:#73551f}
+body[data-theme="light"] .paradigm-pillar p,body[data-theme="light"] .paradigm-pillar ul{color:#53657a}
+body[data-theme="light"] .paradigm-pillar a{color:#73551f}
+body[data-theme="light"] .paradigm-readonly{background:#edf7f2;color:#36584c;border-color:#b7d7c8}
+body[data-theme="light"] .paradigm-readonly strong{color:#1c604d}
+@media(max-width:850px){.paradigm-visual-grid{grid-template-columns:1fr}.paradigm-data-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.paradigm-overview{padding:16px}.paradigm-pillar-grid{grid-template-columns:1fr}.paradigm-figure{padding:8px}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -69,7 +111,7 @@ body[data-theme="light"] .doc-footer strong{color:#243b56}
 <section class="hero" id="top">
  <div class="hero-mark" aria-hidden="true">✿</div>
  <div class="eyebrow">Corporate Philosophy · Institutional Framework · Global Edition</div>
- <h1>ERAMARINDO <span>GLOBAL PARADIGM</span></h1>
+ <h1>ERAMARINDO <span>CORPORATE PARADIGM</span></h1>
  <p class="lead">OFFICIAL MASTER BOOK — PHILOSOPHY, VALUES, HUMAN DEVELOPMENT, CULTURE, LEADERSHIP, GOVERNANCE &amp; IMPLEMENTATION</p>
  <div class="doctrine">ONE GATE — ONE STANDARD — ONE COMMAND</div>
  <div class="meta-row"><span class="meta-chip">MASTER EDITION 1.0</span><span class="meta-chip">2026 EDITION</span><span class="meta-chip">ONLINE READING EDITION</span><span class="meta-chip">45 CHAPTERS · 7 PARTS</span></div>
@@ -78,6 +120,7 @@ body[data-theme="light"] .doc-footer strong{color:#243b56}
 <div class="shell">
 <aside class="toc-panel" id="daftar-isi">
  <h2>Daftar Isi</h2><p class="toc-intro">Pilih bab untuk langsung menuju bagian yang ingin dibaca. Seluruh isi buku tersedia pada halaman ini.</p>
+<a href="#paradigm-overview">00. Paradigm Overview — Peta Integrasi</a>
  <div class="toc-group">PART I · PHILOSOPHY</div>
  <a href="#ch1">1. Institutional Philosophy</a><a href="#ch2">2. Paradigm Architecture</a><a href="#ch3">3. Scope of Application</a><a href="#ch4">4. Fundamental Philosophy</a>
  <div class="toc-group">PART II · VALUES</div>
@@ -107,6 +150,94 @@ body[data-theme="light"] .doc-footer strong{color:#243b56}
  <p>Eramarindo Global Paradigm adalah kerangka pemikiran dan sistem nilai yang menghubungkan karakter manusia, budaya organisasi, kepemimpinan, tata kelola, serta pelaksanaan kerja. Paradigma ini dirancang agar dapat dipahami secara global dan diterapkan secara umum dengan menghormati hukum, martabat manusia, perbedaan budaya, dan konteks lokal.</p>
  <p>Enam fondasi utamanya adalah 4SBO; 4T1B; Golden RE People; White Orchid Culture; AVODAH; serta One Gate — One Standard — One Command. Ketujuh bagian buku ini menerjemahkan fondasi tersebut menjadi pedoman yang dapat diterapkan, diukur, diperiksa, dan dikembangkan.</p>
  <div class="statement"><b>Visi:</b> To Build People of Integrity, Organizations of Excellence, and Institutions of Sustainable Impact.<br><b>Prinsip:</b> Character Before Power · Integrity Above Interest · People Before Position · Purpose Before Profit · Sustainability Beyond Generations.</div>
+</section>
+
+
+<section class="paradigm-overview" id="paradigm-overview" aria-labelledby="paradigm-overview-title">
+ <div class="overview-head">
+  <div class="kicker">ERAMARINDO CORPORATE PARADIGM · MASTER FRAMEWORK</div>
+  <h2 id="paradigm-overview-title">Satu filosofi. Satu budaya hidup. Satu sistem tata kelola.</h2>
+  <p>Paradigma Eramarindo menyatukan landasan iman dan pengabdian, karakter 4SBO, metode 4T1B, pembentukan Golden RE People, White Orchid Culture, AVODAH, serta disiplin tata kelola One Gate — One Standard — One Command. Setiap nilai harus diterjemahkan menjadi perilaku, kebijakan, proses kerja, dan pertanggungjawaban yang nyata.</p>
+  <div class="paradigm-tagline">BUILD THE SYSTEM. STRENGTHEN THE NATION.</div>
+ </div>
+
+ <div class="paradigm-visual-grid">
+  <figure class="paradigm-figure">
+   <img src="/eramarindo-corporation-website/assets/paradigm-integration-map.svg" alt="Peta konseptual integrasi AVODAH, 4SBO, White Orchid Culture, Golden RE People, 4T1B dan One Gate One Standard One Command">
+   <figcaption><strong>Peta Integrasi Paradigma.</strong> Peta ini menunjukkan hubungan antarunsur dan alur penerapannya di organisasi; bukan peta geografis atau peta lokasi proyek.</figcaption>
+  </figure>
+  <figure class="paradigm-figure">
+   <img src="/eramarindo-corporation-website/assets/paradigm-white-orchid.svg" alt="Ilustrasi anggrek putih sebagai simbol White Orchid Culture Eramarindo">
+   <figcaption><strong>White Orchid Culture.</strong> Integritas, kerendahan hati, ketangguhan, keunggulan dan pertumbuhan berkelanjutan.</figcaption>
+  </figure>
+ </div>
+
+ <h3 class="visual-section-title">Enam fondasi yang saling melengkapi</h3>
+ <div class="paradigm-pillar-grid">
+  <article class="paradigm-pillar">
+   <div class="pillar-index">01 · Character Foundation</div><h3>4SBO</h3>
+   <p>Enam nilai karakter yang membimbing sikap dan perilaku setiap insan Eramarindo.</p>
+   <ul><li>Sehati</li><li>Setia</li><li>Sabar</li><li>Semangat</li><li>Berdoa</li><li>Optimis</li></ul>
+   <a href="#ch5">Baca Bab 5 — 4SBO</a>
+  </article>
+  <article class="paradigm-pillar">
+   <div class="pillar-index">02 · Internalization Method</div><h3>4T1B</h3>
+   <p>Metode sistematis untuk mengubah nilai menjadi kebiasaan, proses dan budaya yang terpelihara.</p>
+   <ul><li>Tetapkan</li><li>Teguhkan</li><li>Tanamkan</li><li>Terapkan</li><li>Berkelanjutan</li></ul>
+   <a href="#ch33">Baca Bab 33 — Implementasi</a>
+  </article>
+  <article class="paradigm-pillar">
+   <div class="pillar-index">03 · People Standard</div><h3>GOLDEN RE PEOPLE</h3>
+   <p>Standar pengembangan manusia yang menggabungkan karakter, integritas, kompetensi dan kontribusi.</p>
+   <ul><li>Integrity &amp; Character</li><li>Competence &amp; Responsibility</li><li>Leadership &amp; Collaboration</li><li>Innovation, Resilience &amp; Contribution</li></ul>
+   <a href="#ch10">Baca Bab 10 — Golden RE People</a>
+  </article>
+  <article class="paradigm-pillar">
+   <div class="pillar-index">04 · Cultural Identity</div><h3>WHITE ORCHID CULTURE</h3>
+   <p>Budaya perilaku yang menjaga integritas, martabat manusia, disiplin, keunggulan dan pembelajaran.</p>
+   <ul><li>Integrity First</li><li>Respect &amp; Fairness</li><li>Discipline &amp; Accountability</li><li>Humility, Courage &amp; Learning</li></ul>
+   <a href="#ch15">Baca Bab 15–16 — White Orchid</a>
+  </article>
+  <article class="paradigm-pillar">
+   <div class="pillar-index">05 · Spiritual &amp; Service Foundation</div><h3>AVODAH</h3>
+   <p>When Work Becomes Worship — pekerjaan sebagai amanah, pelayanan dan tanggung jawab yang bermakna.</p>
+   <ul><li>Work With Purpose</li><li>Serve With Integrity</li><li>Deliver With Excellence</li><li>Respect Every Person</li><li>Create Meaningful Impact</li></ul>
+   <a href="#ch17">Baca Bab 17 — AVODAH</a>
+  </article>
+  <article class="paradigm-pillar">
+   <div class="pillar-index">06 · Governance Doctrine</div><h3>ONE GATE · ONE STANDARD · ONE COMMAND</h3>
+   <p>Satu jalur resmi, satu kerangka standar, dan garis kewenangan yang jelas serta akuntabel.</p>
+   <ul><li>Authorized access &amp; workflow</li><li>Controlled policies &amp; quality</li><li>Clear authority &amp; accountability</li></ul>
+   <a href="#ch27">Baca Bab 27–29 — Governance</a>
+  </article>
+ </div>
+
+ <div class="paradigm-data-grid">
+  <figure class="paradigm-figure">
+   <img src="/eramarindo-corporation-website/assets/paradigm-4t1b-cycle.svg" alt="Diagram siklus Tetapkan, Teguhkan, Tanamkan, Terapkan dan Berkelanjutan">
+   <figcaption><strong>Siklus 4T1B.</strong> Tetapkan arah dan standar; teguhkan komitmen; tanamkan karakter; terapkan dalam pekerjaan; lalu pelihara melalui evaluasi, perbaikan dan regenerasi.</figcaption>
+  </figure>
+  <figure class="paradigm-figure">
+   <img src="/eramarindo-corporation-website/assets/paradigm-scorecard.svg" alt="Grafik usulan alokasi bobot Culture and People Scorecard yang berjumlah 100 persen">
+   <figcaption><strong>Culture &amp; People Scorecard.</strong> Ilustrasi alokasi bobot awal. Seluruh bobot masih berupa rancangan untuk validasi manajemen dan belum merupakan kebijakan yang disahkan.</figcaption>
+  </figure>
+ </div>
+
+ <h3 class="visual-section-title">Matriks integrasi dan keluaran organisasi</h3>
+ <div class="paradigm-table-wrap">
+  <table>
+   <thead><tr><th>Kerangka</th><th>Fungsi utama</th><th>Keluaran yang harus terlihat</th></tr></thead>
+   <tbody>
+    <tr><td><b>4SBO</b></td><td>Fondasi karakter</td><td>Perilaku sehati, setia, sabar, semangat, berdoa dan optimis.</td></tr>
+    <tr><td><b>4T1B</b></td><td>Metode internalisasi</td><td>Nilai tertanam, diterapkan, dievaluasi dan diperbaiki terus-menerus.</td></tr>
+    <tr><td><b>Golden RE People</b></td><td>Standar manusia dan kompetensi</td><td>Integritas, karakter, kompetensi, tanggung jawab, kolaborasi, kepemimpinan dan kontribusi.</td></tr>
+    <tr><td><b>White Orchid Culture</b></td><td>Identitas budaya dan perilaku</td><td>Budaya profesional, adil, disiplin, rendah hati dan berorientasi mutu.</td></tr>
+    <tr><td><b>AVODAH</b></td><td>Makna kerja dan pelayanan</td><td>Pekerjaan yang jujur, bertanggung jawab, aman dan bermanfaat.</td></tr>
+    <tr><td><b>One Gate — One Standard — One Command</b></td><td>Integrasi tata kelola</td><td>Alur resmi, standar terkendali, kewenangan dan akuntabilitas yang jelas.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="paradigm-readonly"><strong>EDISI BACA ONLINE.</strong> Seluruh bab dan lampiran dibaca langsung pada halaman website. Halaman ini tidak menyediakan tombol unduh, file PDF, atau ekspor dokumen. Penggunaan bahasa mengikuti pemilih bahasa situs; Day Mode dan Night Mode mengikuti pengaturan tema global Eramarindo.</div>
 </section>
 
 <div class="part-banner" id="part-i"><div class="part-no">PART I</div><h2>PHILOSOPHY</h2><p>Foundational Philosophy &amp; Institutional Identity — dasar pemikiran dan identitas institusi.</p></div>
