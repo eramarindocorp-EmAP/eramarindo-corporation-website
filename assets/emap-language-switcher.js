@@ -240,6 +240,17 @@
     );
   }
 
+  function ensureSMEStrategicExpertiseNav() {
+    var path = window.location.pathname;
+    if (path !== ROOT && path !== ROOT + "index.html") return;
+    appendHomepageResourceLink(
+      "Operations & Departments",
+      ROOT + "sme-strategic-expertise-center/",
+      "SME Strategic Expertise Center",
+      "Explore Eramarindo Subject Matter Expert strategy, problem-solving roadmap and governance"
+    );
+  }
+
   function ensureLandAcquisitionNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
@@ -429,6 +440,7 @@
     ensureSpiritualCultureNav();
     ensureEducationNav();
     ensureHumanCapitalNav();
+    ensureSMEStrategicExpertiseNav();
     ensureLandAcquisitionNav();
     ensureTrinityHumanCapitalNav();
     ensureHouseholdGovernanceNav();
