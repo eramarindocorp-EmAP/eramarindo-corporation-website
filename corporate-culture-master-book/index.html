@@ -331,6 +331,52 @@ body[data-theme="light"] .cc-article .cc-callout{background:#edf8f3;color:#254b3
 @media(max-width:760px){
   .cc-actions .emap-site-tools-launcher{min-height:38px}
 }
+
+/* 2026 MODERN EDITORIAL PASS */
+.cc-photo-story{padding:8px 0 12px;background:linear-gradient(180deg,#0b1d30 0%,#091829 100%)}
+.cc-photo-story-inner{padding-top:54px;padding-bottom:52px}
+.cc-photo-story-heading{margin-bottom:24px}
+.cc-photo-story-heading h2{font-size:clamp(29px,3.4vw,42px);letter-spacing:-.025em}
+.cc-photo-story-heading p{max-width:610px;font-size:13px;line-height:1.85}
+.cc-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cc-photo-card{border-radius:16px;background:linear-gradient(180deg,#142b42,#0c1c2e);box-shadow:0 16px 42px rgba(0,0,0,.22)}
+.cc-photo-card img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.cc-photo-card figcaption{min-height:132px;gap:8px;padding:17px 18px 18px}
+.cc-photo-card figcaption>span{font-size:9px;letter-spacing:.18em;color:#d9c18e}
+.cc-photo-card figcaption strong{font:500 clamp(17px,1.45vw,21px)/1.28 Georgia,"Times New Roman",serif;letter-spacing:-.012em}
+.cc-photo-card figcaption small{font-size:10px;color:#b3bfcb}
+.cc-photo-card figcaption a{color:#ead6ac;text-underline-offset:3px}
+.cc-photo-card:focus-within{outline:2px solid #d9c18e;outline-offset:3px}
+.cc-photo-note{max-width:950px;margin-top:16px;line-height:1.7}
+.cc-hero{min-height:clamp(560px,72vh,790px)}
+.cc-hero-photo{object-position:center 42%;filter:saturate(.84) contrast(1.06)}
+.cc-hero:before{background:linear-gradient(90deg,rgba(4,13,25,.96) 0%,rgba(4,18,30,.83) 43%,rgba(4,18,30,.38) 80%,rgba(4,18,30,.24) 100%),linear-gradient(0deg,rgba(3,12,23,.82),transparent 48%,rgba(3,12,23,.14))}
+.cc-hero h1{max-width:980px}
+.cc-wrap{padding-top:40px}
+.cc-notice{font-size:12.5px;line-height:1.8;padding:17px 20px}
+.cc-sidebar{border-radius:18px}
+.cc-article{padding:clamp(20px,3.2vw,36px)}
+.cc-article p{font-size:14px;line-height:1.9}
+.cc-article li{font-size:13px;line-height:1.75}
+.cc-table th,.cc-table td{font-size:12px;line-height:1.6}
+.cc-vol-btn{min-height:58px}
+.cc-section-head{margin-top:34px}
+body[data-theme=light] .cc-photo-story{background:linear-gradient(180deg,#e9eff4 0%,#f4f7fa 100%)}
+body[data-theme=light] .cc-photo-card{background:#fff;box-shadow:0 14px 34px rgba(23,41,64,.1)}
+body[data-theme=light] .cc-photo-card figcaption small{color:#5f7084}
+body[data-theme=light] .cc-photo-card figcaption a{color:#73551f}
+body[data-theme=light] .cc-photo-card figcaption>span{color:#73551f}
+@media(max-width:1000px){
+ .cc-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cc-photo-card:last-child{grid-column:auto}
+}
+@media(max-width:640px){
+ .cc-photo-grid{grid-template-columns:1fr}
+ .cc-photo-card figcaption{min-height:0}
+ .cc-photo-story-inner{padding-top:38px;padding-bottom:38px}
+ .cc-hero{min-height:620px}
+}
+
 </style>
 </head>
 <body>
@@ -372,16 +418,24 @@ body[data-theme="light"] .cc-article .cc-callout{background:#edf8f3;color:#254b3
   </div>
   <div class="cc-photo-grid">
    <figure class="cc-photo-card">
-    <img src="https://images.unsplash.com/photo-1773952984178-f91248ce704f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=1200" alt="Kapal kontainer dan fasilitas crane di pelabuhan modern" loading="lazy" decoding="async">
-    <figcaption><span>LOGISTICS & MARITIME</span><strong>Reliable execution across connected operations</strong><small>Photo: Raúl Mermans García · <a href="https://unsplash.com/photos/container-ship-docked-at-a-port-with-cranes-tWd8h1Ad9G0" target="_blank" rel="noopener noreferrer">Unsplash</a></small></figcaption>
+    <img src="https://images.pexels.com/photos/3861814/pexels-photo-3861814.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Tim profesional berdiskusi dalam ruang rapat modern" loading="lazy" decoding="async" width="1600" height="1067">
+    <figcaption><span>LEADERSHIP & PEOPLE</span><strong>People, character and collective responsibility</strong><small>Photo: Andrea Piacquadio · <a href="https://www.pexels.com/photo/female-employee-raising-hand-for-asking-question-at-conference-in-office-boardroom-3861814/" target="_blank" rel="noopener noreferrer">Pexels</a></small></figcaption>
    </figure>
    <figure class="cc-photo-card">
-    <img src="https://images.unsplash.com/photo-1599565103151-694e8f2745e2?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=1200" alt="Lanskap pertanian hijau dari perspektif udara di Indonesia" loading="lazy" decoding="async">
-    <figcaption><span>FOOD ESTATE & AGRIBUSINESS</span><strong>Productivity grounded in stewardship</strong><small>Photo: Devon Daniel · <a href="https://unsplash.com/fr/photos/vue-aerienne-dun-champ-dherbe-verte-FXYOC87BRxM" target="_blank" rel="noopener noreferrer">Unsplash</a></small></figcaption>
+    <img src="https://images.pexels.com/photos/24244234/pexels-photo-24244234.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Pemandangan udara fasilitas pelabuhan, peti kemas dan mesin logistik" loading="lazy" decoding="async" width="1600" height="1067">
+    <figcaption><span>MARITIME & LOGISTICS</span><strong>Precision and reliability across connected operations</strong><small>Photo: Diego F. Parra · <a href="https://www.pexels.com/photo/aerial-view-of-containers-and-machinery-in-a-port-24244234/" target="_blank" rel="noopener noreferrer">Pexels</a></small></figcaption>
    </figure>
    <figure class="cc-photo-card">
-    <img src="https://images.unsplash.com/photo-1780922576334-8f8d4e8740cf?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=1200" alt="Lahan panel surya dan lanskap hijau untuk energi berkelanjutan" loading="lazy" decoding="async">
-    <figcaption><span>ENERGY & SUSTAINABILITY</span><strong>Responsible growth for the next generation</strong><small>Photo: Vlad Burac · <a href="https://unsplash.com/photos/aerial-view-of-a-solar-panel-farm-amidst-green-fields-0rKtoj31MK4" target="_blank" rel="noopener noreferrer">Unsplash</a></small></figcaption>
+    <img src="https://images.pexels.com/photos/6941503/pexels-photo-6941503.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Hamparan lahan pertanian dan saluran irigasi di Tangerang, Banten" loading="lazy" decoding="async" width="1600" height="1067">
+    <figcaption><span>FOOD ESTATE & AGRIBUSINESS</span><strong>Productivity rooted in stewardship of the land</strong><small>Photo: Tom Fisk · <a href="https://www.pexels.com/photo/aerial-shot-of-green-farm-field-6941503/" target="_blank" rel="noopener noreferrer">Pexels</a></small></figcaption>
+   </figure>
+   <figure class="cc-photo-card">
+    <img src="https://images.pexels.com/photos/13341534/pexels-photo-13341534.png?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Ladang panel surya dalam susunan teratur dari perspektif udara" loading="lazy" decoding="async" width="1600" height="900">
+    <figcaption><span>ENERGY & SUSTAINABILITY</span><strong>Responsible energy and long-term resilience</strong><small>Photo: Richard Palocsányi · <a href="https://www.pexels.com/photo/aerial-shot-of-a-solar-farm-13341534/" target="_blank" rel="noopener noreferrer">Pexels</a></small></figcaption>
+   </figure>
+   <figure class="cc-photo-card">
+    <img src="https://images.pexels.com/photos/32026177/pexels-photo-32026177.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Konsol kendali digital dengan panel dan layar pemantauan sistem" loading="lazy" decoding="async" width="1600" height="1067">
+    <figcaption><span>DIGITAL & COMMAND SYSTEM</span><strong>Visibility, coordination and evidence-led decisions</strong><small>Photo: Keysi Estrada · <a href="https://www.pexels.com/photo/futuristic-command-center-control-panels-32026177/" target="_blank" rel="noopener noreferrer">Pexels</a></small></figcaption>
    </figure>
   </div>
   <p class="cc-photo-note">Editorial photography is illustrative. It does not represent a claim that the pictured facilities are owned, operated, or completed by Eramarindo Corporation.</p>
