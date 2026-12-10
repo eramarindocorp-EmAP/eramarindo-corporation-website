@@ -13,7 +13,8 @@ Public corporate website and static microsites for Eramarindo Corporation.
 - `learning/financial-governance/` — Financial Governance Learning Center.
 - `learning/yesaya-61-ebook/` — Yesaya 61 digital book.
 - `papua-strategic-initiative/` — Papua Strategic Initiative public strategy profile, appendices and supporting files.
-- `escrow-financial-governance/` — 10-chapter public online reader for escrow accounts, ERM vs ISO audit, Indonesian public-finance legal scope, QFS vs quantum-safe finance, Trinity API and tokenized escrow; 13-language switcher, Day/Night Mode, diagrams, architecture maps, tables and charts; no document downloads.\n- `spr-sulabesi/` — Strategic Petroleum Reserve (SPR) Sulabesi island-wide site study, masterplan and pre-feasibility public online reading edition (18 chapters + 3 annexes; no document download links).
+- `escrow-financial-governance/` — 10-chapter public online reader for escrow accounts, ERM vs ISO audit, Indonesian public-finance legal scope, QFS vs quantum-safe finance, Trinity API and tokenized escrow; 13-language switcher, Day/Night Mode, diagrams, architecture maps, tables and charts; no document downloads.
+- `trust-management/` — 12-chapter Trinity Command Center online reader for trustworthiness, trust assessment, trust-based leadership, trust culture, risk management, incident response, SOP, RACI, KPI dashboard and implementation roadmap; 13-language switcher, Day/Night Mode, illustrative Indonesia coordination map, supporting photographs, tables and charts; no document downloads.\n- `spr-sulabesi/` — Strategic Petroleum Reserve (SPR) Sulabesi island-wide site study, masterplan and pre-feasibility public online reading edition (18 chapters + 3 annexes; no document download links).
 - `preview.html` — Corporate website preview.
 
 ## Publishing
