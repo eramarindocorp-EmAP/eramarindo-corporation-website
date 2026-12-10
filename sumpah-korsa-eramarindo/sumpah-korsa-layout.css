@@ -1,0 +1,22 @@
+/* SUMPAH KORSA — visual hierarchy and responsive layout refinement */
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero .eyebrow{margin-bottom:10px}
+.hero h1{max-width:980px;margin:18px auto 20px;letter-spacing:.015em;text-align:center}
+.hero h1 span{display:block;margin-top:8px}
+.hero .hero-lead{max-width:900px;margin:0 auto;color:#e1e8ef;font-size:clamp(16px,1.35vw,19px);line-height:1.8;text-align:center}
+.hero .motto{margin:28px auto 0}
+#pilar .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:32px}
+#pilar .pillar,#pilar .pillar:nth-child(4),#pilar .pillar:nth-child(5),#pilar .pillar:last-child{grid-column:1;min-height:0;display:grid;grid-template-columns:66px minmax(0,1fr);grid-template-areas:"number title" "number description";align-items:center;column-gap:20px;row-gap:4px;padding:20px 24px;border:1px solid rgba(201,169,106,.4);border-radius:10px;background:linear-gradient(100deg,rgba(18,43,66,.98),rgba(8,25,43,.98));box-shadow:0 10px 28px rgba(0,0,0,.13);position:relative;overflow:hidden}
+#pilar .pillar:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#e7d2a6,#98733c)}
+#pilar .pillar b,#pilar .pillar:last-child b{grid-area:number;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border:1.5px solid var(--gold);border-radius:50%;color:var(--gold2);font:600 21px Georgia;background:rgba(201,169,106,.07);box-shadow:0 0 0 5px rgba(201,169,106,.055)}
+#pilar .pillar h3,#pilar .pillar:last-child h3{grid-area:title;margin:0;color:var(--gold2);font:700 clamp(17px,1.8vw,22px)/1.3 Inter,Arial,sans-serif;letter-spacing:.015em;text-transform:uppercase;max-width:none}
+#pilar .pillar p,#pilar .pillar:last-child p{grid-area:description;margin:0;max-width:none;color:#d0dae4;font-size:14px;line-height:1.65}
+#pilar .pillar:last-child{border-color:rgba(201,169,106,.72);background:linear-gradient(100deg,rgba(15,58,58,.98),rgba(8,30,45,.98))}
+#pilar .pillar:last-child:after{display:none}
+#ikrar .oath{max-width:1000px;margin-inline:auto}
+#ikrar .oath ol{padding-left:28px}
+#ikrar .oath li{padding:0 0 20px 10px;line-height:1.8}
+#ikrar .oath li strong{font-family:Inter,Arial,sans-serif;font-weight:750;letter-spacing:.01em}
+.head nav a:first-child{color:var(--gold2);font-weight:800}
+.head nav a:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:3px}
+@media(max-width:760px){.hero{padding:70px 0 62px}.hero h1{font-size:clamp(36px,10vw,58px);line-height:1.04}.hero .hero-lead{font-size:15px;line-height:1.7}#pilar .pillar,#pilar .pillar:nth-child(4),#pilar .pillar:nth-child(5),#pilar .pillar:last-child{grid-template-columns:48px minmax(0,1fr);column-gap:13px;padding:17px 15px}#pilar .pillar b,#pilar .pillar:last-child b{width:42px;height:42px;font-size:17px}#pilar .pillar h3,#pilar .pillar:last-child h3{font-size:16px}#pilar .pillar p,#pilar .pillar:last-child p{font-size:13px}}
