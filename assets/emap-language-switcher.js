@@ -300,6 +300,38 @@
     );
   }
 
+  function ensureHeaderSignature() {
+    var header = document.querySelector("header");
+    if (!header) return;
+    var brandCopy = header.querySelector(".brand-copy,.emap-global-brand-copy");
+    if (brandCopy && !brandCopy.querySelector(".emap-header-tagline")) {
+      var tagline = document.createElement("small");
+      tagline.className = "emap-header-tagline";
+      tagline.textContent = "BUILD THE SYSTEM · STRENGTHEN THE NATION";
+      brandCopy.appendChild(tagline);
+    }
+    var actions = header.querySelector(".header-actions");
+    if (actions && !actions.querySelector(".emap-header-services")) {
+      var services = document.createElement("div");
+      services.className = "emap-header-services";
+      services.setAttribute("aria-label", "Eramarindo Trinity platforms");
+      services.innerHTML =
+        '<span class="emap-service-chip emap-service-online"><b>Trinity Command Center</b><small><i></i> Online</small></span>' +
+        '<span class="emap-service-chip"><b>Trinity Workspace</b><small>Cloud System</small></span>' +
+        '<span class="emap-service-chip"><b>Trinity People</b><small>Governance</small></span>';
+      var theme = actions.querySelector("#themeToggle,.theme-toggle,#emap-theme-toggle");
+      if (theme) actions.insertBefore(services, theme);
+      else actions.insertBefore(services, actions.firstChild);
+    }
+    var labels = header.querySelectorAll(".emap-language-label");
+    labels.forEach(function (label) { label.remove(); });
+    var languageControl = header.querySelector("#emap-language-control");
+    if (languageControl) {
+      languageControl.setAttribute("aria-label", "Language selector — 13 languages");
+      languageControl.setAttribute("title", "Select one of 13 website languages");
+    }
+  }
+
   function normalizeLanguageCode(value) {
     var parts = String(value || "").trim().toLowerCase().split("|");
     var code = (parts[parts.length - 1] || "id").trim();
@@ -385,6 +417,7 @@
     ensureBrandStyles();
     ensureSiteTools();
     ensurePermanentBranding();
+    ensureHeaderSignature();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
     ensureEducationNav();
@@ -402,7 +435,7 @@
       control = document.createElement("div");
       control.id = "emap-language-control";
       control.className = "emap-language-control";
-      control.innerHTML = '<span class="emap-language-label">BAHASA / LANGUAGE</span>';
+      control.innerHTML = "";
       var header = document.querySelector("header") || document.body;
       var target = header.querySelector(".header-actions") || header.querySelector("nav,.nav-links,.navlinks,.nav,.links,.topnav,.controls,.bar,.header-inner,.row,.tools") || header;
       target.appendChild(control);
