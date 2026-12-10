@@ -309,7 +309,7 @@
   }
 
   function readTranslatedLanguageCookie() {
-    var match = document.cookie.match(/(?:^|;\\s*)googtrans=([^;]+)/);
+    var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
     if (!match) return "";
     try {
       var value = decodeURIComponent(match[1]);
