@@ -39,9 +39,10 @@ html[dir=rtl] .btn,html[dir=rtl] button{letter-spacing:normal}
 @media (max-width: 760px) {
   html { scroll-padding-top: 12px !important; }
   body { max-width: 100%; overflow-x: clip; }
-  body > header, body > .site-header, header.site-header {
+  header, body > .site-header, .site-header, .sticky-header, .fixed-header {
     position: relative !important;
     inset-block-start: auto !important;
+    inset-block-end: auto !important;
     z-index: 30 !important;
     backdrop-filter: none;
   }
