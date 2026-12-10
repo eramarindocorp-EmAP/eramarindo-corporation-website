@@ -68,17 +68,14 @@ footer{padding:27px 0;background:#040c17;border-top:1px solid var(--line);color:
 <li>Python compilation, JavaScript syntax and migration checks: passed.</li>
 <li>Container smoke test against PostgreSQL 16: passed.</li>
 <li>Application startup, <code>/api/health</code>, HTML application shell and sandbox administrator login: passed.</li>
-<li>GHCR publishing completed with provenance and SBOM generation enabled.</li>
+<li>Release provenance and software bill of materials were generated and retained under controlled internal release procedures.</li>
 </ul>
 <p class="callout">These checks validate the controlled release build. They are not a penetration-test certificate, independent financial model opinion or production-readiness approval.</p>
 </section>
 <section class="section">
-<div class="kicker">04 · DISTRIBUTION ARTIFACT</div><h2>GitHub Container Registry</h2>
-<p>The application image is distributed as a private GHCR package for authorized Eramarindo server operators.</p>
-<p><strong>Version image</strong></p><div class="code">ghcr.io/eramarindocorp-emap/emap-danantara-build-the-system-strengthen-the-nation:v1.1.0</div>
-<p><strong>Immutable build image</strong></p><div class="code">ghcr.io/eramarindocorp-emap/emap-danantara-build-the-system-strengthen-the-nation:sha-77b1aadfbd49e80faba575c0a0c67b6c2f59b345</div>
-<p><strong>Published digest</strong></p><div class="code">sha256:cfcb6fa08d0b04ec56dd17903fedf33a493c013221196e2b2c01344d7baeacee</div>
-<p>Registry access requires an authorized GitHub identity and a token with <code>read:packages</code>. Credentials must never be committed to the repository.</p>
+<div class="kicker">04 · DISTRIBUTION &amp; ACCESS CONTROL</div><h2>Controlled internal distribution</h2>
+<p>Distribution locations, build identifiers and operational credentials are restricted to authorized system administrators and are intentionally not displayed in this public release note.</p>
+<div class="callout">Operational deployment and runtime access are managed through internal approval, identity verification and role-based access procedures.</div>
 </section>
 <section class="section">
 <div class="kicker">05 · DATA &amp; AUTHORITY BOUNDARY</div><h2>Controlled sandbox only</h2>
@@ -92,7 +89,7 @@ footer{padding:27px 0;background:#040c17;border-top:1px solid var(--line);color:
 </section>
 <section class="section">
 <div class="kicker">06 · PRODUCTION READINESS</div><h2>Permanent runtime has not been deployed</h2>
-<p>The application has not been deployed to a permanent operating server. The successful GitHub Actions smoke test used a temporary CI environment. Production use requires, at minimum:</p>
+<p>The application has not been deployed to a permanent operating server. The successful automated smoke test used a temporary validation environment. Production use requires, at minimum:</p>
 <ul>
 <li>Independent security review, threat modeling and penetration testing.</li>
 <li>SSO/MFA, role governance, tenant and row-level data isolation.</li>
