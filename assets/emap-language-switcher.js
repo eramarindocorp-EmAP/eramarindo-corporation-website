@@ -284,15 +284,46 @@
 
   function normalizeLanguageCode(value) {
     var parts = String(value || "").trim().toLowerCase().split("|");
-    var code = (parts[parts.length - 1] || "id").split("-")[0];
-    return code === "he" ? "iw" : code;
+    var code = (parts[parts.length - 1] || "id").trim();
+    if (code === "he") code = "iw";
+    if (code === "zh") code = "zh-cn";
+    return code;
+  }
+
+  function localeForLanguage(code) {
+    var map = {
+      "id":"id","en":"en","ar":"ar","de":"de","fr":"fr",
+      "zh-cn":"zh-CN","ja":"ja","it":"it","iw":"he",
+      "es":"es","ko":"ko","th":"th","hi":"hi"
+    };
+    return map[code] || "id";
+  }
+
+  function readTranslatedLanguageCookie() {
+    var match = document.cookie.match(/(?:^|;\\s*)googtrans=([^;]+)/);
+    if (!match) return "";
+    try {
+      var value = decodeURIComponent(match[1]);
+      var parts = value.split("/");
+      return normalizeLanguageCode(parts[parts.length - 1] || "");
+    } catch (error) {
+      return "";
+    }
   }
 
   function applyLanguageDirection(value) {
     var code = normalizeLanguageCode(value);
+    if (LANGUAGE_CODES.map(function (item) { return item.toLowerCase(); }).indexOf(code) < 0) {
+      code = "id";
+    }
     var direction = RTL_LANGUAGES.indexOf(code) >= 0 ? "rtl" : "ltr";
     document.documentElement.setAttribute("dir", direction);
-    if (document.body) document.body.setAttribute("dir", direction);
+    document.documentElement.setAttribute("lang", localeForLanguage(code));
+    if (document.body) {
+      document.body.setAttribute("dir", direction);
+      document.body.setAttribute("lang", localeForLanguage(code));
+    }
+    document.documentElement.setAttribute("data-emap-language", code);
   }
 
   function ensureLanguageDirection() {
@@ -303,8 +334,13 @@
       var selector = wrapper.querySelector("select");
       var selected = selector && selector.value
         ? selector.value
-        : (document.documentElement.getAttribute("lang") || source);
+        : readTranslatedLanguageCookie() || (document.documentElement.getAttribute("lang") || source);
       applyLanguageDirection(selected);
+      if (selector) {
+        selector.setAttribute("aria-label", "Choose website language / Pilih bahasa situs");
+        selector.setAttribute("title", "13 website languages");
+      }
+      wrapper.setAttribute("data-emap-language-ready", "true");
     }
 
     if (!wrapper.dataset.emapDirectionBound) {
@@ -312,12 +348,17 @@
       wrapper.addEventListener("change", syncDirection, true);
       if (window.MutationObserver) {
         var languageObserver = new MutationObserver(syncDirection);
-        languageObserver.observe(document.documentElement, {
+        languageObserver.observe(wrapper, {
+          childList: true,
+          subtree: true,
           attributes: true,
-          attributeFilter: ["lang"]
+          attributeFilter: ["value", "class", "style"]
         });
         wrapper.__emapDirectionObserver = languageObserver;
       }
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) syncDirection();
+      });
     }
     syncDirection();
   }
