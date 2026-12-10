@@ -12,6 +12,9 @@ Public corporate website and static microsites for Eramarindo Corporation.
 - `corporate-governance-master-policy/` — 12-chapter public online reading edition of the Corporate Governance, Risk & Economic Resilience Master Policy; draft status, reader-only, no document downloads.
 - `4p-management-framework/` — 14-chapter 4P Eramarindo Management & Governance Framework online reader, department matrix, process diagrams, KPI framework, 13-language switcher and Day/Night Mode; reader-only, no document downloads.
 - `corporate-culture-master-book/` — 12-volume Corporate Culture Master Book online reader, with chapter navigation, searchable table of contents, 13-language support, Day/Night Mode, supporting diagrams and tables; development status clearly disclosed, reader-only, no document downloads.
+- `shorebase-ecosystem-masterplan/` — 130-chapter Shorebase Ecosystem Masterplan online reader with searchable chapter navigation, chapter summaries, focused technical reading for Fuel Terminal and selected governance/commissioning topics, conceptual zoning SVG, integrated ecosystem diagram, reference tables, risk/KPI/roadmap summaries, and an interactive link to the Galanti Shorebase site plan; 13-language support, Day/Night Mode and no document downloads. Long-form content is identified by its current editorial status; summaries are not represented as approved engineering specifications.
+- `logistics-shorebase/` — 14-chapter Logistics & Shorebase Master Manual reader.
+- `galanti-international-shorebase/` — interactive conceptual Galanti Shorebase site-plan and facility overview.
 - `learning/financial-governance/` — Financial Governance Learning Center.
 - `learning/yesaya-61-ebook/` — Yesaya 61 digital book.
 - `papua-strategic-initiative/` — Papua Strategic Initiative public strategy profile, appendices and supporting files.
