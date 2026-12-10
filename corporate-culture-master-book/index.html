@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <meta name="theme-color" content="#071426">
 <meta name="description" content="Eramarindo Corporate Culture Master Book — online reader edition, 2026. Corporate character, mindset, leadership, people governance and implementation standards.">
 <title>Corporate Culture Master Book 2026 | Eramarindo Corporation</title>
@@ -147,6 +148,78 @@ body[data-theme=light] .cc-footer{color:#53657a}
 @media(max-width:760px){.cc-head-inner{align-items:flex-start}.cc-actions{width:100%;justify-content:flex-start}.cc-grid{grid-template-columns:1fr}.cc-sidebar{position:static;max-height:none}.cc-vol-list{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-overview{grid-template-columns:1fr}.cc-chapter-layout{grid-template-columns:1fr}.cc-chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-article{min-height:0}.cc-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.cc-vol-list,.cc-chapter-list,.cc-visual-grid,.cc-bu-grid{grid-template-columns:1fr}.cc-brand img{width:45px;height:45px}.cc-brand strong{font-size:10px}.cc-brand small,.cc-brand em{font-size:8px}.cc-bar-row{grid-template-columns:100px minmax(70px,1fr) 34px;gap:7px}.cc-stat{padding:9px}.cc-stat strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* VISUAL EDITION REFRESH — editorial photography, refined hierarchy and responsive gallery */
+.cc-hero{min-height:clamp(500px,68vh,740px);display:flex;align-items:center;background:#071426}
+.cc-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2;opacity:.96}
+.cc-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,13,25,.97) 0%,rgba(4,18,30,.88) 42%,rgba(4,18,30,.48) 76%,rgba(4,18,30,.30) 100%),linear-gradient(0deg,rgba(3,12,23,.75),transparent 42%,rgba(3,12,23,.1))}
+.cc-hero-inner{width:100%;position:relative;z-index:2;padding-top:clamp(76px,9vw,125px);padding-bottom:clamp(64px,8vw,106px)}
+.cc-kicker{display:inline-flex;align-items:center;gap:9px}
+.cc-kicker:before{content:"";display:inline-block;width:23px;height:1px;background:var(--cc-gold)}
+.cc-hero h1{max-width:930px;font-size:clamp(42px,6.7vw,88px);line-height:.99;text-shadow:0 10px 35px rgba(0,0,0,.28)}
+.cc-lead{max-width:790px;font-size:clamp(15px,1.35vw,18px);line-height:1.8;color:#e2e8ef}
+.cc-chips{margin-top:27px}
+.cc-chip{background:rgba(4,16,28,.46);backdrop-filter:blur(8px)}
+.cc-meta{max-width:1050px;margin-top:28px;gap:11px 24px}
+.cc-meta span{padding:7px 11px;border:1px solid rgba(235,222,193,.19);border-radius:8px;background:rgba(4,16,28,.38);backdrop-filter:blur(8px)}
+.cc-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.cc-hero-cta{display:inline-flex;align-items:center;gap:13px;padding:13px 18px;border-radius:4px;background:linear-gradient(135deg,#d9c18e,#b28d4a);color:#0a1b2e;font-size:10px;font-weight:900;letter-spacing:.12em;box-shadow:0 12px 28px rgba(0,0,0,.23)}
+.cc-hero-cta:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.3)}
+.cc-hero-cta span{font-size:15px}
+.cc-hero-secondary{color:#f4e5c6;font-size:10px;font-weight:800;letter-spacing:.12em}
+.cc-photo-story{background:linear-gradient(180deg,#0a1b2d,#081729);border-bottom:1px solid var(--cc-line)}
+.cc-photo-story-inner{max-width:1500px;margin:0 auto;padding:42px clamp(16px,4vw,54px) 44px}
+.cc-photo-story-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:18px}
+.cc-photo-story-heading h2{font:500 clamp(25px,3vw,36px)/1.1 Georgia,serif;color:#f4ead6;margin:8px 0 0}
+.cc-photo-story-heading p{max-width:570px;color:#afbdca;font-size:12px;line-height:1.75;margin:0}
+.cc-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cc-photo-card{position:relative;min-width:0;margin:0;overflow:hidden;border:1px solid rgba(201,169,106,.25);border-radius:13px;background:#10243a;box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.cc-photo-card img{display:block;width:100%;height:clamp(170px,18vw,250px);object-fit:cover;transition:transform .55s ease,filter .35s ease;filter:saturate(.88) contrast(1.04)}
+.cc-photo-card:hover img{transform:scale(1.035);filter:saturate(1) contrast(1.06)}
+.cc-photo-card figcaption{display:grid;gap:7px;padding:15px 16px 16px}
+.cc-photo-card figcaption>span{font-size:9px;letter-spacing:.16em;font-weight:900;color:var(--cc-gold2)}
+.cc-photo-card figcaption strong{font:500 18px/1.25 Georgia,serif;color:#f3ead7}
+.cc-photo-card figcaption small{font-size:9px;color:#a9b7c6}
+.cc-photo-card figcaption a{color:#e5d1a3;text-decoration:underline;text-underline-offset:3px}
+.cc-photo-note{font-size:9px;color:#8495a6;margin:12px 2px 0}
+.cc-wrap{padding-top:32px}
+.cc-notice{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.cc-sidebar,.cc-overview-card,.cc-panel,.cc-article{box-shadow:0 14px 38px rgba(0,0,0,.11)}
+.cc-overview-card,.cc-panel{border-radius:18px}
+.cc-overview-card img{border-radius:12px}
+.cc-vol-btn{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.cc-vol-btn:hover{transform:translateX(2px)}
+.cc-chapter-btn,.cc-article,.cc-photo-card{transition:border-color .2s ease,box-shadow .2s ease}
+.cc-article{border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.1)}
+body[data-theme=light] .cc-photo-story{background:linear-gradient(180deg,#eaf0f4,#f3f6fa)}
+body[data-theme=light] .cc-photo-story-heading h2{color:#172940}
+body[data-theme=light] .cc-photo-story-heading p{color:#53657a}
+body[data-theme=light] .cc-photo-card{background:#fff;border-color:#d8e0e9;box-shadow:0 12px 28px rgba(23,41,64,.08)}
+body[data-theme=light] .cc-photo-card figcaption strong{color:#172940}
+body[data-theme=light] .cc-photo-card figcaption small{color:#607187}
+body[data-theme=light] .cc-photo-note{color:#64748b}
+body[data-theme=light] .cc-photo-card figcaption>span{color:#795a22}
+@media(max-width:900px){
+ .cc-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cc-photo-card:last-child{grid-column:1/-1}
+ .cc-photo-card:last-child img{height:240px}
+}
+@media(max-width:640px){
+ .cc-hero{min-height:620px}
+ .cc-hero-photo{object-position:58% center}
+ .cc-hero:before{background:linear-gradient(90deg,rgba(4,13,25,.96),rgba(4,18,30,.76)),linear-gradient(0deg,rgba(3,12,23,.82),transparent 65%)}
+ .cc-hero-inner{padding-top:62px;padding-bottom:60px}
+ .cc-hero h1{font-size:clamp(39px,12vw,60px)}
+ .cc-hero-actions{gap:13px}
+ .cc-photo-story-inner{padding-top:32px;padding-bottom:32px}
+ .cc-photo-story-heading{display:block}
+ .cc-photo-story-heading p{margin-top:10px}
+ .cc-photo-grid{grid-template-columns:1fr}
+ .cc-photo-card:last-child{grid-column:auto}
+ .cc-photo-card img,.cc-photo-card:last-child img{height:220px}
+}
+@media(prefers-reduced-motion:reduce){.cc-photo-card img,.cc-vol-btn,.cc-hero-cta{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -164,18 +237,49 @@ body[data-theme=light] .cc-footer{color:#53657a}
  </div>
 </header>
 <section class="cc-hero">
+ <img class="cc-hero-photo" src="https://images.unsplash.com/photo-1758518730083-4c12527b6742?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=2200" alt="Tim profesional berkolaborasi dalam ruang kerja modern" fetchpriority="high" decoding="async">
  <div class="cc-hero-inner">
   <div class="cc-kicker">Corporate Character · People · Governance · Execution</div>
   <h1>ERAMARINDO <span>CORPORATE CULTURE</span> MASTER BOOK</h1>
   <p class="cc-lead">A structured online reading edition for translating Eramarindo’s corporate identity, values and operating principles into observable conduct, leadership practice, measurable performance and accountable implementation.</p>
   <div class="cc-chips"><span class="cc-chip">OFFICIAL EDITION 2026 · DEVELOPMENT COPY</span><span class="cc-chip">12-VOLUME ARCHITECTURE</span><span class="cc-chip">READER-ONLY EXPERIENCE</span><span class="cc-chip">13 LANGUAGES</span></div>
   <div class="cc-meta"><span><b>Document Code</b> EMAP-CORP-CULT-MBK-001</span><span><b>Revision</b> Rev.00</span><span><b>Author / Initiator</b> Ferdynand Marthing</span><span><b>Status</b> Manuscript development · review & approval pending</span></div>
+  <div class="cc-hero-actions">
+   <a class="cc-hero-cta" href="#masterBookLibrary">EXPLORE THE 12 VOLUMES <span aria-hidden="true">↗</span></a>
+   <a class="cc-hero-secondary" href="#cultureDashboard">VIEW CULTURE FRAMEWORK</a>
+  </div>
+ </div>
+</section>
+<section class="cc-photo-story" aria-label="Corporate culture in action">
+ <div class="cc-photo-story-inner">
+  <div class="cc-photo-story-heading">
+   <div>
+    <div class="cc-kicker">PEOPLE · INDUSTRY · STEWARDSHIP</div>
+    <h2>Culture in Action</h2>
+   </div>
+   <p>Standards become meaningful when they are visible in how people collaborate, how operations are managed, and how long-term value is protected.</p>
+  </div>
+  <div class="cc-photo-grid">
+   <figure class="cc-photo-card">
+    <img src="https://images.unsplash.com/photo-1773952984178-f91248ce704f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=1200" alt="Kapal kontainer dan fasilitas crane di pelabuhan modern" loading="lazy" decoding="async">
+    <figcaption><span>LOGISTICS & MARITIME</span><strong>Reliable execution across connected operations</strong><small>Photo: Raúl Mermans García · <a href="https://unsplash.com/photos/container-ship-docked-at-a-port-with-cranes-tWd8h1Ad9G0" target="_blank" rel="noopener noreferrer">Unsplash</a></small></figcaption>
+   </figure>
+   <figure class="cc-photo-card">
+    <img src="https://images.unsplash.com/photo-1599565103151-694e8f2745e2?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=1200" alt="Lanskap pertanian hijau dari perspektif udara di Indonesia" loading="lazy" decoding="async">
+    <figcaption><span>FOOD ESTATE & AGRIBUSINESS</span><strong>Productivity grounded in stewardship</strong><small>Photo: Devon Daniel · <a href="https://unsplash.com/fr/photos/vue-aerienne-dun-champ-dherbe-verte-FXYOC87BRxM" target="_blank" rel="noopener noreferrer">Unsplash</a></small></figcaption>
+   </figure>
+   <figure class="cc-photo-card">
+    <img src="https://images.unsplash.com/photo-1780922576334-8f8d4e8740cf?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=1200" alt="Lahan panel surya dan lanskap hijau untuk energi berkelanjutan" loading="lazy" decoding="async">
+    <figcaption><span>ENERGY & SUSTAINABILITY</span><strong>Responsible growth for the next generation</strong><small>Photo: Vlad Burac · <a href="https://unsplash.com/photos/aerial-view-of-a-solar-panel-farm-amidst-green-fields-0rKtoj31MK4" target="_blank" rel="noopener noreferrer">Unsplash</a></small></figcaption>
+   </figure>
+  </div>
+  <p class="cc-photo-note">Editorial photography is illustrative. It does not represent a claim that the pictured facilities are owned, operated, or completed by Eramarindo Corporation.</p>
  </div>
 </section>
 <main class="cc-wrap">
  <div class="cc-notice"><b>Publication status and evidence boundary.</b> This is a controlled reading presentation of the materials currently reconciled for this release. It is not, by itself, evidence that the policies have been formally adopted, that proposed KPIs have been achieved, or that implementation is complete. Proposed codes, targets and score weights require validation against the approved Document Management System Master Register and competent approval. No document download facility is provided.</div>
  <div class="cc-grid">
-  <aside class="cc-sidebar" aria-label="Master Book volume navigation">
+  <aside class="cc-sidebar" id="masterBookLibrary" aria-label="Master Book volume navigation">
    <h2>Master Book Library</h2><p>Select a volume to browse its chapters and implementation material.</p>
    <input class="cc-search" id="volumeSearch" type="search" placeholder="Search volume or chapter…" aria-label="Search volumes and chapters">
    <div class="cc-vol-list" id="volumeNav"></div>
