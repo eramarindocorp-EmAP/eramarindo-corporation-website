@@ -244,6 +244,15 @@
     );
   }
 
+  function ensureDirectorIntegrityNav() {
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "director-integrity-oath/",
+      "Director's Integrity & Oath of Office",
+      "Read the Director Pakta Integritas and Oath of Office"
+    );
+  }
+
   function normalizeLanguageCode(value) {
     var parts = String(value || "").trim().toLowerCase().split("|");
     var code = (parts[parts.length - 1] || "id").split("-")[0];
@@ -293,6 +302,7 @@
     ensureHumanCapitalNav();
     ensureTrinityHumanCapitalNav();
     ensureSumpahKorsaNav();
+    ensureDirectorIntegrityNav();
 
     var control = document.getElementById("emap-language-control");
     if (!control) {
