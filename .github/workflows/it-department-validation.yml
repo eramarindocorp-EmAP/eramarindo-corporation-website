@@ -1,0 +1,43 @@
+name: IT Department Page Validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "departments/information-technology/**"
+      - "assets/emap-language-switcher.js"
+      - "assets/emap-theme-manager.js"
+      - "assets/emap-global-theme.css"
+      - "assets/emap-official-logo.jpg"
+      - ".github/scripts/validate_it_department.py"
+      - ".github/workflows/it-department-validation.yml"
+  push:
+    branches:
+      - feature/it-department-master-library-final
+    paths:
+      - "departments/information-technology/**"
+      - "assets/emap-language-switcher.js"
+      - "assets/emap-theme-manager.js"
+      - "assets/emap-global-theme.css"
+      - "assets/emap-official-logo.jpg"
+      - ".github/scripts/validate_it_department.py"
+      - ".github/workflows/it-department-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-it-department:
+    name: Validate IT Department HTML and site assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run repository validation
+        run: python .github/scripts/validate_it_department.py
