@@ -101,6 +101,24 @@ body[data-theme=light] .callout,body[data-theme=light] .reader-note{background:#
 @media(max-width:560px){.hero-layout{gap:28px}.hero-console{padding:16px;border-radius:13px}.console-metrics{gap:8px}.console-metrics>div{padding:11px}.mini-flow i{font-size:7px;padding:6px 5px}.console-foot{font-size:7px}.hero h1{font-size:clamp(36px,11vw,48px)}}
 @media(prefers-reduced-motion:reduce){.card,.chapter-index a,.sop-grid details{transition:none!important}}
 
+
+/* v1.4 — photographic people development and geographic Indonesia map */
+.photo-banner{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.photo-banner .visual-card{overflow:hidden;padding:12px}
+.photo-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#102a40}
+.photo-banner figcaption{padding:8px 5px 3px}
+.indonesia-map-card{padding:16px;overflow:hidden}
+.indonesia-map-frame{position:relative;min-height:260px;aspect-ratio:2.5/1;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,#eaf0f4,#dbe5ec);border:1px solid rgba(201,169,106,.35)}
+.indonesia-map-frame>img{display:block;width:100%;height:100%;min-height:260px;object-fit:contain;padding:8px 12px;filter:contrast(1.12) saturate(.72)}
+.map-marker{position:absolute;display:flex;align-items:center;gap:5px;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.map-marker i{width:10px;height:10px;border-radius:50%;background:#087b62;border:2px solid #fff;box-shadow:0 0 0 3px rgba(8,123,98,.2)}
+.map-marker b{font:800 clamp(7px,.72vw,10px)/1.2 Arial,sans-serif;color:#10263b;background:rgba(255,255,255,.9);padding:4px 6px;border-radius:4px;letter-spacing:.04em}
+.map-marker.sumatera{left:15%;top:42%}.map-marker.jawa{left:34%;top:72%}.map-marker.kalimantan{left:48%;top:37%}.map-marker.sulawesi{left:63%;top:43%}.map-marker.nusa{left:68%;top:78%}.map-marker.maluku{left:79%;top:52%}.map-marker.papua{left:91%;top:43%}
+.indonesia-map-card figcaption{line-height:1.6}
+@media(max-width:850px){.photo-banner{grid-template-columns:1fr}.indonesia-map-frame{aspect-ratio:1.9/1}}
+@media(max-width:560px){.indonesia-map-frame{min-height:210px;aspect-ratio:1.35/1}.indonesia-map-frame>img{min-height:210px;padding:8px 4px}.map-marker b{font-size:6px;padding:3px 4px}.map-marker i{width:7px;height:7px}.map-marker.sumatera{left:13%}.map-marker.jawa{left:34%;top:73%}.map-marker.kalimantan{left:47%;top:36%}.map-marker.sulawesi{left:64%;top:43%}.map-marker.nusa{left:66%;top:81%}.map-marker.maluku{left:80%;top:54%}.map-marker.papua{left:91%;top:44%}}
+body[data-theme=light] .indonesia-map-frame{background:#eaf0f4}
+
 </style>
 </head>
 <body>
@@ -222,24 +240,13 @@ body[data-theme=light] .callout,body[data-theme=light] .reader-note{background:#
 <div class="tag">10 · Peta cakupan nasional</div><h2>Jaringan pengembangan talenta lintas wilayah.</h2>
 <p class="lead">Peta berikut adalah ilustrasi klaster koordinasi untuk perencanaan layanan dan kemitraan. Penanda tidak menunjukkan kantor, proyek, lowongan, atau penempatan yang telah diverifikasi. Penetapan hub dilakukan setelah studi kapasitas, kesiapan mitra, aksesibilitas, dan persetujuan.</p>
 <div class="visual-grid">
-<figure class="visual-card"><svg class="sdm-map" viewBox="0 0 900 430" role="img" aria-label="Peta skematik Indonesia dengan tujuh klaster koordinasi SDM">
-<rect x="0" y="0" width="900" height="430" rx="12" fill="#0b2034"/>
-<g fill="#24465b" stroke="#8eb4c5" stroke-width="2">
-<path d="M78 145l35-28 45 6 25 22-9 24-42 8-35-11z M140 203l35-7 35 20-15 21-40-3z"/>
-<path d="M265 175l30-20 38 8 25 26-20 21-42-5z M310 229l22-10 25 16-8 20-28 0z"/>
-<path d="M420 116l36-24 46 9 18 30-21 23-50-5z M460 179l25-10 28 18-12 20-34-4z"/>
-<path d="M560 165l40-27 52 13 25 28-34 20-58-5z"/>
-<path d="M680 220l27-16 36 12 15 25-31 18-39-10z M748 286l28-9 32 18-16 18-36-5z"/>
-<path d="M825 155l23-12 20 17-12 21-27-4z M860 222l16-8 12 15-10 17-18-5z"/>
-</g>
-<g fill="#39c69a" stroke="#d8fff1" stroke-width="2">
-<circle cx="132" cy="160" r="9"/><circle cx="316" cy="190" r="9"/><circle cx="474" cy="130" r="9"/><circle cx="590" cy="173" r="9"/><circle cx="710" cy="236" r="9"/><circle cx="845" cy="168" r="9"/><circle cx="870" cy="232" r="9"/>
-</g>
-<g fill="#e7d2a6" font-family="Arial" font-size="16" font-weight="700">
-<text x="90" y="100">SUMATERA</text><text x="270" y="275">JAWA</text><text x="430" y="75">KALIMANTAN</text><text x="560" y="115">SULAWESI</text><text x="660" y="300">BALI &amp; NUSA TENGGARA</text><text x="785" y="120">MALUKU</text><text x="785" y="275">PAPUA</text>
-</g>
-<g fill="#a9bfce" font-family="Arial" font-size="12"><text x="28" y="395">SCHEMATIC REGIONAL CLUSTERS · NOT A SURVEY / ADMINISTRATIVE BOUNDARY MAP</text></g>
-</svg><figcaption>Ilustrasi klaster koordinasi regional. Batas wilayah tidak untuk navigasi atau keputusan lahan.</figcaption></figure>
+<figure class="visual-card indonesia-map-card">
+<div class="indonesia-map-frame">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Indonesia_Blankmap.svg" alt="Peta geografis Kepulauan Indonesia dari Sumatera hingga Papua" loading="lazy" decoding="async">
+<span class="map-marker sumatera"><i></i><b>SUMATERA</b></span><span class="map-marker jawa"><i></i><b>JAWA</b></span><span class="map-marker kalimantan"><i></i><b>KALIMANTAN</b></span><span class="map-marker sulawesi"><i></i><b>SULAWESI</b></span><span class="map-marker nusa"><i></i><b>BALI · NUSA TENGGARA</b></span><span class="map-marker maluku"><i></i><b>MALUKU</b></span><span class="map-marker papua"><i></i><b>PAPUA</b></span>
+</div>
+<figcaption>Peta dasar Indonesia CC0 1.0 (Wikimedia Commons, VictorPines); penanda klaster merupakan ilustrasi perencanaan, bukan lokasi kantor atau proyek terverifikasi.</figcaption>
+</figure>
 <div class="visual-card"><h3>Model layanan regional</h3>
 <p>Setiap klaster dapat mengoordinasikan registrasi kandidat, asesmen, kemitraan pendidikan, pelatihan, hubungan employer, dan dukungan pascapenempatan.</p>
 <div class="tablewrap"><table><thead><tr><th>Klaster</th><th>Fokus layanan</th></tr></thead><tbody>
@@ -262,8 +269,8 @@ body[data-theme=light] .callout,body[data-theme=light] .reader-note{background:#
 <div class="step"><b>SUCCEED</b><p>Critical-role mapping, succession readiness, leadership development.</p></div>
 </div>
 <div class="photo-banner">
-<figure class="visual-card"><svg viewBox="0 0 900 520" role="img" aria-label="Ilustrasi vektor tim profesional berkolaborasi di ruang kerja"><rect width="900" height="520" rx="18" fill="#102a40"/><rect x="70" y="55" width="760" height="300" rx="12" fill="#183b53" stroke="#c9a96a" stroke-width="3"/><rect x="115" y="95" width="270" height="170" rx="8" fill="#244f65"/><path d="M135 235l75-70 55 40 70-85" fill="none" stroke="#39c69a" stroke-width="9" stroke-linecap="round"/><rect x="425" y="105" width="350" height="18" rx="9" fill="#c9a96a"/><rect x="425" y="145" width="280" height="12" rx="6" fill="#91a9ba"/><rect x="425" y="176" width="315" height="12" rx="6" fill="#91a9ba"/><rect x="425" y="207" width="230" height="12" rx="6" fill="#91a9ba"/><g stroke="#d9c49a" stroke-width="7"><path d="M240 355v65m-70 0h140"/><path d="M650 355v65m-70 0h140"/></g><g><circle cx="270" cy="390" r="44" fill="#c78e67"/><path d="M210 500q8-85 60-85t60 85" fill="#087b62"/><circle cx="650" cy="390" r="44" fill="#d5a17b"/><path d="M590 500q8-85 60-85t60 85" fill="#c9a96a"/></g><g fill="#e7d2a6" font-family="Arial" font-size="20" font-weight="700"><text x="80" y="485">COLLABORATION · LEARNING · LEADERSHIP</text></g></svg><figcaption>Kolaborasi lintas fungsi dan pengembangan tim.</figcaption></figure>
-<figure class="visual-card"><svg viewBox="0 0 900 520" role="img" aria-label="Ilustrasi vektor pelatihan kompetensi teknis di fasilitas industri"><rect width="900" height="520" rx="18" fill="#102a40"/><path d="M0 365h900v155H0z" fill="#183b53"/><g stroke="#c9a96a" stroke-width="8" fill="none"><path d="M110 365V120h260v245M110 170h260M170 120v245M310 120v245"/><path d="M500 365V90h260v275M500 145h260M565 90v275M695 90v275"/></g><g fill="#087b62" stroke="#9bd9c4" stroke-width="4"><rect x="145" y="205" width="95" height="75" rx="8"/><rect x="545" y="205" width="95" height="75" rx="8"/></g><g fill="#c9a96a"><circle cx="425" cy="220" r="46"/><path d="M365 365q8-105 60-105t60 105z"/></g><path d="M425 265v90m-42-20h84" stroke="#e7d2a6" stroke-width="9" stroke-linecap="round"/><g fill="#e7d2a6" font-family="Arial" font-size="20" font-weight="700"><text x="85" y="465">TECHNICAL SKILLS · HSE · PRACTICAL ASSESSMENT</text></g></svg><figcaption>Kompetensi teknis, keselamatan, dan kesiapan industri.</figcaption></figure>
+<figure class="visual-card"><img src="/eramarindo-corporation-website/assets/hc-collaboration.webp" alt="Tim profesional Indonesia berkolaborasi dalam rapat perencanaan dan analisis Human Capital" loading="lazy" decoding="async"><figcaption>Kolaborasi manajemen, perencanaan tenaga kerja, dan pengambilan keputusan berbasis data.</figcaption></figure>
+<figure class="visual-card"><img src="/eramarindo-corporation-website/assets/hc-industrial-training.webp" alt="Instruktur dan peserta pelatihan teknis industri menggunakan alat pelindung diri" loading="lazy" decoding="async"><figcaption>Pelatihan teknis, praktik lapangan, dan budaya keselamatan kerja.</figcaption></figure>
 </div>
 </div></section>
 
