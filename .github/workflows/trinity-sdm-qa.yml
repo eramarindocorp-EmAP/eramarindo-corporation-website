@@ -123,7 +123,7 @@ jobs:
               raise SystemExit("FAIL: household reader missing global 13-language loader")
           if 'id="themeToggle"' not in household_html:
               raise SystemExit("FAIL: household reader missing Day/Night theme control")
-          if "NOT AKTIF DI PRODUCTION" not in household_html:
+          if "BELUM AKTIF DI PRODUCTION" not in household_html:
               raise SystemExit("FAIL: household reader must clearly disclose non-production status")
           print(f"PASS: {parser.sections} Trinity SDM sections; {len(parser.ids)} unique ids; all in-page links resolve.")
           print("PASS: 13 language codes; global theme manager; no download controls.")
