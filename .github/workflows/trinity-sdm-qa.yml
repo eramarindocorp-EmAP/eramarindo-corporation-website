@@ -1,0 +1,109 @@
+name: Trinity SDM Website QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "trinity-human-capital-command-center/**"
+      - "assets/emap-language-switcher.js"
+      - "assets/emap-theme-manager.js"
+      - "assets/emap-global-theme.css"
+      - ".github/workflows/trinity-sdm-qa.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "trinity-human-capital-command-center/**"
+      - "assets/emap-language-switcher.js"
+      - "assets/emap-theme-manager.js"
+      - "assets/emap-global-theme.css"
+      - ".github/workflows/trinity-sdm-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-public-reader:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Trinity SDM reader
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          import sys
+
+          page_path = Path("trinity-human-capital-command-center/index.html")
+          language_path = Path("assets/emap-language-switcher.js")
+          theme_path = Path("assets/emap-theme-manager.js")
+          theme_css_path = Path("assets/emap-global-theme.css")
+
+          for required in (page_path, language_path, theme_path, theme_css_path):
+              if not required.is_file():
+                  raise SystemExit(f"FAIL: missing required file: {required}")
+
+          html = page_path.read_text(encoding="utf-8")
+          language_js = language_path.read_text(encoding="utf-8")
+          theme_js = theme_path.read_text(encoding="utf-8")
+
+          class AuditParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.fragments = []
+                  self.downloads = []
+                  self.images = []
+                  self.sections = 0
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      self.ids.append(attrs["id"])
+                  if tag == "a" and attrs.get("href", "").startswith("#"):
+                      self.fragments.append(attrs["href"][1:])
+                  if "download" in attrs:
+                      self.downloads.append(attrs.get("href", "(no href)"))
+                  if tag == "img":
+                      self.images.append(attrs.get("src", ""))
+                  if tag == "section":
+                      self.sections += 1
+
+          parser = AuditParser()
+          parser.feed(html)
+
+          duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
+          missing_fragments = sorted(set(parser.fragments) - set(parser.ids))
+          if duplicates:
+              raise SystemExit(f"FAIL: duplicate HTML ids: {duplicates}")
+          if missing_fragments:
+              raise SystemExit(f"FAIL: broken in-page links: {missing_fragments}")
+          if parser.downloads:
+              raise SystemExit(f"FAIL: download attributes found: {parser.downloads}")
+          if parser.sections < 18:
+              raise SystemExit(f"FAIL: expected at least 18 reader chapters, found {parser.sections}")
+
+          expected_languages = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"]
+          match = re.search(r"var\\s+LANGUAGE_CODES\\s*=\\s*\\[(.*?)\\]", language_js, re.S)
+          if not match:
+              raise SystemExit("FAIL: 13-language configuration not found")
+          configured = re.findall(r'"([^"]+)"', match.group(1))
+          if configured != expected_languages:
+              raise SystemExit(f"FAIL: language configuration mismatch: {configured}")
+          if "emap-language-switcher.js" not in html:
+              raise SystemExit("FAIL: page does not load the global language switcher")
+          if "emap-global-theme.css" not in language_js or "emap-theme-manager.js" not in language_js:
+              raise SystemExit("FAIL: global Day/Night theme assets are not registered")
+          if "data-theme" not in theme_js or "localStorage" not in theme_js:
+              raise SystemExit("FAIL: persistent theme manager checks did not pass")
+          if any(src.startswith("http://") or src.startswith("https://") for src in parser.images):
+              raise SystemExit("FAIL: page image tags must use self-contained GitHub-hosted/vector assets")
+
+          print(f"PASS: {parser.sections} sections; {len(parser.ids)} unique ids; all in-page links resolve.")
+          print("PASS: 13 language codes; global theme manager; no download controls.")
+          print("PASS: no externally hosted raster image tags on the Trinity SDM page.")
+          PY
