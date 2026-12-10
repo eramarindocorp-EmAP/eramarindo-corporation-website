@@ -1,0 +1,38 @@
+name: CHASANA publication validation
+
+on:
+  pull_request:
+    paths:
+      - "chasana-cash-management/**"
+      - "scripts/validate-chasana.mjs"
+      - ".github/workflows/chasana-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "chasana-cash-management/**"
+      - "scripts/validate-chasana.mjs"
+      - ".github/workflows/chasana-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-reader:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory . > /tmp/chasana-http.log 2>&1 &
+      - name: Validate HTML, JavaScript, locales, RTL, theme and responsive layout
+        run: node scripts/validate-chasana.mjs
