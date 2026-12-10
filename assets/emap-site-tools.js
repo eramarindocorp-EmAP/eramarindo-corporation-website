@@ -94,7 +94,7 @@
   function buildUI() {
     if (document.getElementById("emap-site-tools-panel")) return;
     addStyles();
-    var headerHost = document.querySelector("header .header-actions, header .tools, .header-actions");
+    var headerHost = document.querySelector("header .header-actions, header .cc-actions, header .tools, .header-actions, .cc-actions");
     var launcher = button("emap-site-tools-launcher", "⌕  SEARCH & WORLD CLOCK", {
       id:"emap-site-tools-launcher", "aria-expanded":"false",
       "aria-controls":"emap-site-tools-panel",
