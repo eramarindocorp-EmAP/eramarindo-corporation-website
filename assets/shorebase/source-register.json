@@ -1,0 +1,285 @@
+{
+  "document": "Eramarindo Introduction Shorebase Services-Rev-4(1).pdf",
+  "file_pages": 426,
+  "register_version": "1.0",
+  "entries": [
+    {
+      "topic": "Port overview",
+      "pdf_pages": [
+        7
+      ],
+      "evidence": "visual",
+      "status": "source-located",
+      "verification": [
+        "site identity",
+        "image rights",
+        "site survey"
+      ]
+    },
+    {
+      "topic": "Dedicated jetty",
+      "pdf_pages": [
+        8,
+        9,
+        10
+      ],
+      "evidence": "text-and-visual",
+      "source_values": {
+        "area_m2": 12500,
+        "length_m": 250,
+        "width_m": 50,
+        "draft_m": [
+          6,
+          9
+        ],
+        "maximum_vessel_dwt": 10000,
+        "berth_length_m": 550,
+        "other": [
+          "bulk tanks",
+          "breakwater"
+        ]
+      },
+      "status": "reference-only",
+      "verification": [
+        "bathymetry",
+        "hydrography",
+        "metocean",
+        "geotechnical",
+        "navigation",
+        "structural design",
+        "authority approval"
+      ]
+    },
+    {
+      "topic": "Covered tubular inspection building",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "text-and-visual",
+      "source_values": {
+        "area_m2": 1600,
+        "maximum_load_mt_per_m2": 15,
+        "steel_rack_length_m": 6,
+        "steel_rack_height_m": 1,
+        "other": [
+          "oil catchment drainage",
+          "power",
+          "water"
+        ]
+      },
+      "status": "reference-only",
+      "verification": [
+        "structural loading",
+        "layout",
+        "drainage",
+        "fire protection",
+        "inspection standards"
+      ]
+    },
+    {
+      "topic": "Licensed helipad",
+      "pdf_pages": [
+        12
+      ],
+      "evidence": "text-and-visual",
+      "source_values": {
+        "fato_m": [
+          30,
+          30
+        ],
+        "tlof_m": [
+          20,
+          20
+        ],
+        "touchdown_zone_m": 6
+      },
+      "status": "reference-only",
+      "verification": [
+        "aviation regulator",
+        "obstacle limitation",
+        "pavement",
+        "safety",
+        "operating permit"
+      ]
+    },
+    {
+      "topic": "Crew change facility",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "evidence": "visual-and-description",
+      "status": "source-located",
+      "verification": [
+        "capacity",
+        "people flow",
+        "security",
+        "medical support"
+      ]
+    },
+    {
+      "topic": "Warehouse",
+      "pdf_pages": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence": "text-and-visual",
+      "source_values": {
+        "warehouse_area_m2": 18000,
+        "slab_loading_mt_per_m2": 15,
+        "other": [
+          "spandek sheet natural lighting",
+          "cyclone heat dispersal",
+          "reinforced concrete slab"
+        ]
+      },
+      "status": "reference-only",
+      "verification": [
+        "usable area",
+        "fire zoning",
+        "racking",
+        "slab",
+        "drainage",
+        "ventilation",
+        "WMS"
+      ]
+    },
+    {
+      "topic": "Project and integrated services organization",
+      "pdf_pages": [
+        176,
+        177,
+        178
+      ],
+      "evidence": "text",
+      "source_domains": [
+        "Engineering",
+        "QA/QC",
+        "HSE",
+        "Construction",
+        "Project Operations",
+        "Finance & Accounting",
+        "SCM",
+        "HR & Legal",
+        "AMDAL & Environmental",
+        "Land Acquisition",
+        "IT"
+      ],
+      "status": "source-located",
+      "verification": [
+        "organization design",
+        "decision rights",
+        "competency",
+        "operating model"
+      ]
+    },
+    {
+      "topic": "Fuel storage tank facilities",
+      "pdf_pages": [
+        280
+      ],
+      "evidence": "text-and-visual",
+      "source_values": {
+        "capacity_kl": 100000
+      },
+      "status": "reference-only",
+      "verification": [
+        "demand",
+        "product slate",
+        "tank configuration",
+        "land",
+        "process safety",
+        "environmental approval",
+        "engineering",
+        "investment approval"
+      ]
+    },
+    {
+      "topic": "Engineering survey inputs",
+      "pdf_pages": [
+        259,
+        260,
+        261,
+        262
+      ],
+      "evidence": "text",
+      "source_topics": [
+        "topographic survey",
+        "bathymetry",
+        "hydro-oceanographic currents and tides",
+        "meteorology wind and fetch",
+        "geotechnical investigation"
+      ],
+      "status": "source-located",
+      "verification": [
+        "survey scope",
+        "datum",
+        "field campaign",
+        "QA/QC",
+        "design criteria",
+        "independent review"
+      ]
+    }
+  ],
+  "translation_languages": [
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "rtl": true
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (Simplified)"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew",
+      "rtl": true
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    }
+  ],
+  "translation_status": "Automatic website translation widget is available. Human-reviewed technical translations are not yet certified.",
+  "content_status": "All 130 chapter titles are indexed; chapter pages include conceptual summaries. Controlled full-length approved manuscripts are not yet synchronized for all 130 chapters."
+}
