@@ -30,14 +30,14 @@ body{margin:0;background:var(--mi-navy);color:var(--mi-text);font:15px/1.7 Inter
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 img{display:block;max-width:100%}
-.wrap{width:min(1320px,calc(100% - 44px));margin-inline:auto}
+.mi-wrap{width:min(1320px,calc(100% - 44px));margin-inline:auto}
 .site-head{position:sticky;top:0;z-index:80;background:rgba(4,13,25,.96);border-bottom:1px solid var(--mi-line);backdrop-filter:blur(18px)}
 .head-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:10px 0}
-.brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff}
-.brand img{width:48px;height:48px;object-fit:contain;border:1px solid var(--mi-gold);border-radius:50%;background:#fff;flex:0 0 auto}
-.brand-copy strong{display:block;font-size:11px;line-height:1.4;letter-spacing:.15em}
-.brand-copy small{display:block;margin-top:3px;color:var(--mi-gold2);font-size:9px;letter-spacing:.12em}
-.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0}
+.mi-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px;color:#fff}
+.mi-brand img{width:48px;height:48px;object-fit:contain;border:1px solid var(--mi-gold);border-radius:50%;background:#fff;flex:0 0 auto}
+.mi-brand-copy strong{display:block;font-size:11px;line-height:1.4;letter-spacing:.15em}
+.mi-brand-copy small{display:block;margin-top:3px;color:var(--mi-gold2);font-size:9px;letter-spacing:.12em}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0;max-width:100%}
 .head-link,.head-theme{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;border:1px solid rgba(201,169,106,.65);border-radius:999px;background:transparent;color:var(--mi-gold2);font-size:9px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
 #emap-language-control{display:inline-flex;align-items:center;justify-content:flex-end;max-width:100%}
 .subnav{display:flex;align-items:center;gap:22px;min-height:42px;border-top:1px solid rgba(201,169,106,.12);overflow-x:auto;scrollbar-width:none}
@@ -46,9 +46,10 @@ img{display:block;max-width:100%}
 .subnav a:hover{color:var(--mi-gold2)}
 .subnav .nav-current{color:var(--mi-gold2)}
 .hero{position:relative;isolation:isolate;min-height:620px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--mi-line);background:#061120}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("/eramarindo-corporation-website/assets/market-intelligence-hero.webp") center 50%/cover no-repeat}
+.hero-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 48%;}
+.hero:before{content:none}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,12,23,.96) 0%,rgba(3,12,23,.83) 34%,rgba(3,12,23,.28) 72%,rgba(3,12,23,.12) 100%),linear-gradient(0deg,rgba(3,12,23,.86),transparent 45%);pointer-events:none}
-.hero-inner{width:100%;padding:100px 0 130px}
+.hero-inner{position:relative;z-index:1;width:100%;padding:100px 0 130px}
 .eyebrow{display:flex;align-items:center;gap:11px;color:var(--mi-gold2);font-size:9px;font-weight:900;letter-spacing:.26em;text-transform:uppercase}
 .eyebrow:before{content:"";width:28px;height:1px;background:var(--mi-gold)}
 h1{max-width:790px;margin:22px 0 18px;color:#fff;font:500 clamp(48px,7vw,88px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance}
@@ -67,14 +68,14 @@ h1 em{color:var(--mi-gold2);font-style:normal}
 .hero-stat:last-child{border:0}
 .hero-stat b{display:block;color:var(--mi-gold2);font:500 29px/1.1 Georgia,serif}
 .hero-stat span{display:block;margin-top:7px;color:#adbac7;font-size:10px;line-height:1.5}
-.section{padding:84px 0}
-.section-alt{background:#091a2d;border-block:1px solid rgba(201,169,106,.14)}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:29px}
-.section-head-copy{max-width:850px}
-.section-kicker{color:var(--mi-gold);font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase}
-.section-head h2{margin:12px 0 12px;color:#f2e7d0;font:500 clamp(31px,4.2vw,48px)/1.1 Georgia,serif;letter-spacing:-.03em}
-.section-head p{max-width:850px;margin:0;color:var(--mi-muted);font-size:13px;line-height:1.85}
-.section-number{color:rgba(234,215,174,.23);font:500 44px Georgia,serif;white-space:nowrap}
+.mi-section{padding:84px 0}
+.mi-section-alt{background:#091a2d;border-block:1px solid rgba(201,169,106,.14)}
+.mi-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:29px}
+.mi-section-head-copy{max-width:850px}
+.mi-section-kicker{color:var(--mi-gold);font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase}
+.mi-section-head h2{margin:12px 0 12px;color:#f2e7d0;font:500 clamp(31px,4.2vw,48px)/1.1 Georgia,serif;letter-spacing:-.03em}
+.mi-section-head p{max-width:850px;margin:0;color:var(--mi-muted);font-size:13px;line-height:1.85}
+.mi-section-number{color:rgba(234,215,174,.23);font:500 44px Georgia,serif;white-space:nowrap}
 .source-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:28px 0 18px}
 .source-search{position:relative;flex:0 1 330px;min-width:220px}
 .source-search input{width:100%;min-height:42px;padding:10px 14px 10px 42px;border:1px solid rgba(201,169,106,.3);border-radius:7px;background:#0a1b2e;color:#f1f5f9;outline:none;font-size:11px}
@@ -88,6 +89,8 @@ h1 em{color:var(--mi-gold2);font-style:normal}
 .source-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--mi-emerald),var(--mi-gold));opacity:.8}
 .source-card:after{content:"";position:absolute;right:-34px;top:-42px;width:115px;height:115px;border:1px solid rgba(201,169,106,.12);border-radius:50%;box-shadow:0 0 0 14px rgba(201,169,106,.025),0 0 0 30px rgba(201,169,106,.018)}
 .source-card:hover{transform:translateY(-4px);border-color:rgba(234,215,174,.62);box-shadow:0 20px 42px rgba(0,0,0,.2)}
+.source-card[hidden]{display:none!important}
+.header-tools .emap-site-tools-launcher{min-height:36px;padding:8px 11px;border:1px solid rgba(201,169,106,.42);border-radius:999px;background:rgba(10,27,45,.92);color:var(--mi-gold2);font-size:8px;font-weight:800;letter-spacing:.05em;white-space:nowrap}
 .source-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .source-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(201,169,106,.42);border-radius:10px;background:linear-gradient(145deg,rgba(8,123,98,.24),rgba(201,169,106,.11));color:var(--mi-gold2);font-size:12px;font-weight:900;letter-spacing:.03em}
 .source-type{color:#95a6b7;font-size:8px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;text-align:right}
@@ -149,18 +152,18 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
 .track{height:9px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}
 .fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--mi-emerald),var(--mi-gold))}
 .coverage-line strong{color:var(--mi-gold2);font-size:10px;text-align:right}
-.footer{padding:28px 0;border-top:1px solid var(--mi-line);background:#040c17;color:#98a7b7;font-size:9px}
-.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.footer strong{color:var(--mi-gold2);letter-spacing:.12em}
+.mi-footer{padding:28px 0;border-top:1px solid var(--mi-line);background:#040c17;color:#98a7b7;font-size:9px}
+.mi-footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mi-footer strong{color:var(--mi-gold2);letter-spacing:.12em}
 body[data-theme="light"]{background:#f3f6fa;color:#172940}
 body[data-theme="light"] .site-head{background:rgba(248,250,252,.97)}
-body[data-theme="light"] .brand{color:#172940}
+body[data-theme="light"] .mi-brand{color:#172940}
 body[data-theme="light"] .subnav{border-color:#dbe3ea}
 body[data-theme="light"] .subnav a{color:#53657a}
 body[data-theme="light"] .subnav a:hover,body[data-theme="light"] .subnav .nav-current{color:#75551e}
-body[data-theme="light"] .section-alt{background:#eaf0f5;border-color:#d8e1e9}
-body[data-theme="light"] .section-head h2{color:#172940}
-body[data-theme="light"] .section-head p{color:#52657a}
+body[data-theme="light"] .mi-section-alt{background:#eaf0f5;border-color:#d8e1e9}
+body[data-theme="light"] .mi-section-head h2{color:#172940}
+body[data-theme="light"] .mi-section-head p{color:#52657a}
 body[data-theme="light"] .hero-stats,body[data-theme="light"] .market-panel,body[data-theme="light"] .market-aside,body[data-theme="light"] .panel,body[data-theme="light"] .table-wrap{background:#fff;border-color:#d7e0e9}
 body[data-theme="light"] .hero-stat{border-color:#e3e8ed}
 body[data-theme="light"] .hero-stat span,body[data-theme="light"] .market-panel-head p,body[data-theme="light"] .market-aside p,body[data-theme="light"] .signal small,body[data-theme="light"] .tv-foot,body[data-theme="light"] .panel p,body[data-theme="light"] .panel li,body[data-theme="light"] td{color:#53657a}
@@ -178,8 +181,8 @@ body[data-theme="light"] .coverage-line{color:#465a71}
 body[data-theme="light"] .flow-step{background:#fff}
 body[data-theme="light"] .flow-step b{color:#75551f}
 body[data-theme="light"] .flow-step p{color:#53657a}
-body[data-theme="light"] .footer{background:#e7edf3;border-color:#d5dee8;color:#596c80}
-body[data-theme="light"] .footer strong{color:#73551f}
+body[data-theme="light"] .mi-footer{background:#e7edf3;border-color:#d5dee8;color:#596c80}
+body[data-theme="light"] .mi-footer strong{color:#73551f}
 body[data-theme="light"] .head-link,body[data-theme="light"] .head-theme{color:#72551f;border-color:#b8a06e}
 body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:hover{background:#f8f1e4}
 @media(max-width:1040px){
@@ -190,12 +193,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  .flow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
- .wrap{width:min(100% - 30px,1320px)}
+ .mi-wrap{width:min(100% - 30px,1320px)}
  .site-head{position:relative;backdrop-filter:none}
  .head-inner{align-items:flex-start;gap:10px;padding:10px 0}
- .brand img{width:42px;height:42px}
- .brand-copy strong{font-size:10px;letter-spacing:.1em}
- .brand-copy small{font-size:8px;letter-spacing:.05em}
+ .header-tools{width:100%;justify-content:flex-start}
+ .mi-brand{flex:1 1 100%}
+ .hero-image{object-position:62% center}
+ .mi-brand img{width:42px;height:42px}
+ .mi-brand-copy strong{font-size:10px;letter-spacing:.1em}
+ .mi-brand-copy small{font-size:8px;letter-spacing:.05em}
  .header-tools{width:100%;justify-content:flex-start;gap:7px}
  #emap-language-control{width:100%;justify-content:flex-start}
  .subnav{gap:16px;min-height:39px}
@@ -209,9 +215,9 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  .hero-stat{padding:15px 14px}
  .hero-stat:nth-child(2){border-right:0}
  .hero-stat:nth-child(-n+2){border-bottom:1px solid rgba(201,169,106,.16)}
- .section{padding:58px 0}
- .section-head{display:block}
- .section-number{display:none}
+ .mi-section{padding:58px 0}
+ .mi-section-head{display:block}
+ .mi-section-number{display:none}
  .source-toolbar{align-items:stretch}
  .source-search{flex-basis:100%}
  .source-grid{grid-template-columns:1fr}
@@ -225,12 +231,12 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  .flow-grid{grid-template-columns:1fr}
  .two-col{grid-template-columns:1fr}
  .coverage-line{grid-template-columns:105px 1fr 35px;gap:8px;font-size:8px}
- .footer-inner{display:grid;gap:7px}
+ .mi-footer-inner{display:grid;gap:7px}
 }
 @media(max-width:420px){
  .head-link,.head-theme{padding:7px 9px;font-size:8px}
- .brand-copy strong{font-size:9px}
- .brand-copy small{font-size:7px}
+ .mi-brand-copy strong{font-size:9px}
+ .mi-brand-copy small{font-size:7px}
  .hero-labels span{font-size:8px}
  .market-symbol{font-size:7px}
  .tv-chart{height:400px}
@@ -239,21 +245,21 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
 </style>
 </head>
 <!-- Visual refresh: premium editorial-finance design system; reader-only, no downloads. -->
-<body data-theme="dark">
+<body class="mi-page" data-theme="dark">
 <header class="site-head">
- <div class="wrap head-inner">
-  <a class="brand" href="/eramarindo-corporation-website/" aria-label="Eramarindo Corporation home">
+ <div class="mi-wrap head-inner">
+  <a class="mi-brand" href="/eramarindo-corporation-website/" aria-label="Eramarindo Corporation home">
    <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
-   <span class="brand-copy"><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM. STRENGTHEN THE NATION.</small></span>
+   <span class="mi-brand-copy"><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM. STRENGTHEN THE NATION.</small></span>
   </a>
-  <div class="header-tools">
+  <div class="header-tools tools">
    <a class="head-link" href="/eramarindo-corporation-website/">← CORPORATE HOME</a>
    <a class="head-link" href="/eramarindo-corporation-website/corporate-media/">CORPORATE MEDIA</a>
-   <button class="head-theme" id="themeToggle" type="button" aria-label="Ganti Day/Night Mode">☀ DAY MODE</button>
-   <div id="emap-language-control" aria-label="Pilih satu dari 13 bahasa"></div>
+   <button class="head-theme" id="emap-theme-toggle" type="button" aria-label="Ganti Day/Night Mode">☀ DAY MODE</button>
+   <div id="emap-language-control" class="emap-language-control" aria-label="Pilih satu dari 13 bahasa"></div>
   </div>
  </div>
- <nav class="wrap subnav" aria-label="Market intelligence page navigation">
+ <nav class="mi-wrap subnav" aria-label="Market intelligence page navigation">
   <a class="nav-current" href="#top">MARKET DESK</a>
   <a href="#sources">SUMBER INFORMASI</a>
   <a href="#market-chart">IHSG &amp; MARKET</a>
@@ -263,7 +269,8 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
 </header>
 <main id="top">
 <section class="hero">
- <div class="wrap hero-inner">
+ <img class="hero-image" src="/eramarindo-corporation-website/assets/market-intelligence-hero.webp" alt="" aria-hidden="true" width="800" height="450" fetchpriority="high" decoding="async">
+ <div class="mi-wrap hero-inner">
   <div class="eyebrow">TRINITY INTELLIGENCE DESK · CORPORATE MARKET INSIGHT</div>
   <h1>Market &amp; News <em>Intelligence</em></h1>
   <p class="hero-copy">Akses terkurasi untuk berita ekonomi, bisnis, keuangan, pasar modal, informasi Bursa Efek Indonesia dan perspektif internasional. Eramarindo menghubungkan sumber informasi dengan verifikasi, analisis dampak, pengelolaan risiko dan ringkasan strategis bagi pengambilan keputusan korporasi.</p>
@@ -271,7 +278,7 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
   <div class="hero-actions"><a class="btn btn-gold" href="#sources">EXPLORE SOURCE NETWORK ↘</a><a class="btn btn-ghost" href="#market-chart">VIEW IHSG MONITOR ↘</a></div>
  </div>
 </section>
-<div class="wrap hero-bottom" aria-label="Market intelligence directory overview">
+<div class="mi-wrap hero-bottom" aria-label="Market intelligence directory overview">
  <div class="hero-stats">
   <div class="hero-stat"><b>07</b><span>Curated external information channels</span></div>
   <div class="hero-stat"><b>04</b><span>Market, exchange and business references</span></div>
@@ -280,15 +287,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </div>
 
-<section class="section" id="sources">
- <div class="wrap">
-  <div class="section-head">
-   <div class="section-head-copy">
-    <div class="section-kicker">01 / Curated external source network</div>
+<section class="mi-section" id="sources">
+ <div class="mi-wrap">
+  <div class="mi-section-head">
+   <div class="mi-section-head-copy">
+    <div class="mi-section-kicker">01 / Curated external source network</div>
     <h2>Seven channels. One intelligence desk.</h2>
     <p>Setiap kanal memiliki karakter dan kegunaan yang berbeda. Pilih sumber berdasarkan kebutuhan informasi, lalu buka penerbit aslinya untuk membaca konteks dan materi lengkap.</p>
    </div>
-   <div class="section-number">01</div>
+   <div class="mi-section-number">01</div>
   </div>
   <div class="source-toolbar">
    <label class="source-search"><input id="sourceSearch" type="search" placeholder="Cari nama sumber atau kategori..." aria-label="Cari sumber informasi"></label>
@@ -349,15 +356,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 
-<section class="section section-alt" id="market-chart">
- <div class="wrap">
-  <div class="section-head">
-   <div class="section-head-copy">
-    <div class="section-kicker">02 / Market monitoring</div>
+<section class="mi-section mi-section-alt" id="market-chart">
+ <div class="mi-wrap">
+  <div class="mi-section-head">
+   <div class="mi-section-head-copy">
+    <div class="mi-section-kicker">02 / Market monitoring</div>
     <h2>Indonesia market watch</h2>
     <p>Gunakan grafik IHSG sebagai tampilan pemantauan visual. Untuk keputusan korporasi, pastikan instrumen, periode, sumber data, mata uang, zona waktu dan status keterlambatan data telah diperiksa.</p>
    </div>
-   <div class="section-number">02</div>
+   <div class="mi-section-number">02</div>
   </div>
   <div class="market-grid">
    <div class="market-panel">
@@ -367,7 +374,7 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
    </div>
    <aside class="market-aside">
     <div>
-     <div class="section-kicker">Research discipline</div>
+     <div class="mi-section-kicker">Research discipline</div>
      <h3>Read the signal. Verify the fact.</h3>
      <p>Grafik membantu membaca pergerakan, tetapi tidak menggantikan pengumuman bursa, keterbukaan informasi emiten, data resmi atau analisis yang tervalidasi.</p>
      <div class="signal-list">
@@ -383,15 +390,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 
-<section class="section" id="editorial-visuals">
- <div class="wrap">
-  <div class="section-head">
-   <div class="section-head-copy">
-    <div class="section-kicker">03 / Global context &amp; research</div>
+<section class="mi-section" id="editorial-visuals">
+ <div class="mi-wrap">
+  <div class="mi-section-head">
+   <div class="mi-section-head-copy">
+    <div class="mi-section-kicker">03 / Global context &amp; research</div>
     <h2>Beyond headlines. Build context.</h2>
     <p>Intelligence korporasi membutuhkan lebih dari judul berita: konteks ekonomi, perkembangan industri, sumber primer dan pemahaman terhadap dampak lintas sektor.</p>
    </div>
-   <div class="section-number">03</div>
+   <div class="mi-section-number">03</div>
   </div>
   <div class="photo-story">
    <article class="story-main">
@@ -406,15 +413,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 
-<section class="section section-alt" id="ecosystem">
- <div class="wrap">
-  <div class="section-head">
-   <div class="section-head-copy">
-    <div class="section-kicker">04 / Source ecosystem &amp; workflow</div>
+<section class="mi-section mi-section-alt" id="ecosystem">
+ <div class="mi-wrap">
+  <div class="mi-section-head">
+   <div class="mi-section-head-copy">
+    <div class="mi-section-kicker">04 / Source ecosystem &amp; workflow</div>
     <h2>From external information to executive insight</h2>
     <p>Model konseptual untuk menghubungkan sumber berita dengan proses intelligence internal. Diagram ini tidak menyatakan adanya koneksi teknis atau pengiriman data otomatis dari penerbit ke sistem Eramarindo.</p>
    </div>
-   <div class="section-number">04</div>
+   <div class="mi-section-number">04</div>
   </div>
   <div class="ecosystem-box">
    <svg viewBox="0 0 1080 390" role="img" aria-labelledby="flowMapTitle flowMapDesc">
@@ -455,15 +462,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 
-<section class="section" id="source-matrix">
- <div class="wrap">
-  <div class="section-head">
-   <div class="section-head-copy">
-    <div class="section-kicker">05 / Source utilization matrix</div>
+<section class="mi-section" id="source-matrix">
+ <div class="mi-wrap">
+  <div class="mi-section-head">
+   <div class="mi-section-head-copy">
+    <div class="mi-section-kicker">05 / Source utilization matrix</div>
     <h2>Apply each source with the right control</h2>
     <p>Media dan chart dapat memperkaya konteks, tetapi angka dan klaim material harus dikonfirmasi dengan sumber primer dan dokumen yang relevan.</p>
    </div>
-   <div class="section-number">05</div>
+   <div class="mi-section-number">05</div>
   </div>
   <div class="table-wrap">
    <table>
@@ -482,15 +489,15 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 
-<section class="section section-alt" id="governance">
- <div class="wrap">
-  <div class="section-head">
-   <div class="section-head-copy">
-    <div class="section-kicker">06 / Editorial &amp; decision governance</div>
+<section class="mi-section mi-section-alt" id="governance">
+ <div class="mi-wrap">
+  <div class="mi-section-head">
+   <div class="mi-section-head-copy">
+    <div class="mi-section-kicker">06 / Editorial &amp; decision governance</div>
     <h2>Evidence first. Decisions with accountability.</h2>
     <p>Standar minimum sebelum informasi dipakai untuk rekomendasi strategis, keputusan investasi, kepatuhan, reputasi atau tindakan korporasi.</p>
    </div>
-   <div class="section-number">06</div>
+   <div class="mi-section-number">06</div>
   </div>
   <div class="two-col">
    <div class="panel"><h3>Verification checklist</h3><ul>
@@ -514,7 +521,7 @@ body[data-theme="light"] .head-link:hover,body[data-theme="light"] .head-theme:h
  </div>
 </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span><strong>ERAMARINDO CORPORATION</strong> · MARKET &amp; NEWS INTELLIGENCE</span><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><span>© <span id="year"></span> · Reader-first experience · No document downloads</span></div></footer>
+<footer class="mi-footer"><div class="mi-wrap mi-footer-inner"><span><strong>ERAMARINDO CORPORATION</strong> · MARKET &amp; NEWS INTELLIGENCE</span><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><span>© <span id="year"></span> · Reader-first experience · No document downloads</span></div></footer>
 <script>
 (function(){
  var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
