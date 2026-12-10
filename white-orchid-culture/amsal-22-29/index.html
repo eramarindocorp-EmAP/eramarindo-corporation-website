@@ -14,7 +14,10 @@
 :root{--navy:#071426;--navy2:#10243b;--navy3:#142c45;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--ink:#182a42;--muted:#b7c4d2;--line:rgba(201,169,106,.29);--paper:#f3f6fa}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;background:var(--navy);color:#f8f7f3;font:15px/1.78 Inter,Arial,Helvetica,sans-serif}a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(4,13,25,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.top-inner{max-width:1440px;margin:auto;padding:10px clamp(16px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em;margin-top:3px}.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.home-link,.theme-button{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:24px;padding:9px 13px;font-size:10px;font-weight:800;letter-spacing:.08em}
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 20%,#174b7b 0%,transparent 48%),linear-gradient(125deg,#071426,#0d2a4c 62%,#071426);border-bottom:1px solid var(--line)}.hero-inner{max-width:1380px;margin:auto;padding:64px clamp(20px,5vw,72px) 70px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.72fr);gap:45px;align-items:center}.eyebrow,.kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800}.hero h1{font:500 clamp(38px,5.4vw,72px)/1.05 Georgia,serif;letter-spacing:-.03em;color:#fff;margin:17px 0}.hero h1 span{color:var(--gold2)}.hero-quote{max-width:760px;font:italic clamp(21px,2.2vw,29px)/1.55 Georgia,serif;color:#f8f3e7;margin:22px 0}.hero-quote strong{color:#ffdf91}.verse-tag{display:inline-block;background:linear-gradient(90deg,#9f7737,#f0d796,#b8873e);color:#15243a;padding:8px 18px;border-radius:3px;font:700 14px Georgia,serif}.hero-copy{max-width:760px;color:#c5d0dc;margin:22px 0 0}.hero-poster{width:100%;max-width:465px;justify-self:end;border:1px solid #d5b46c88;border-radius:12px;box-shadow:0 28px 80px #0008;overflow:hidden}.hero-poster img{display:block;width:100%;height:auto}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.primary-link,.secondary-link{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:3px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.primary-link{background:var(--gold);color:#102039}.secondary-link{border:1px solid var(--line);color:#f2e5c6}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 20%,#174b7b 0%,transparent 48%),linear-gradient(125deg,#071426,#0d2a4c 62%,#071426);border-bottom:1px solid var(--line)}.hero-inner{
+  max-width:1240px;margin:auto;padding:clamp(42px,5vw,72px) clamp(20px,4.2vw,60px) clamp(45px,5vw,68px);
+  display:block;
+}.eyebrow,.kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800}.hero h1{font:500 clamp(38px,5.4vw,72px)/1.05 Georgia,serif;letter-spacing:-.03em;color:#fff;margin:17px 0}.hero h1 span{color:var(--gold2)}.hero-quote{max-width:760px;font:italic clamp(21px,2.2vw,29px)/1.55 Georgia,serif;color:#f8f3e7;margin:22px 0}.hero-quote strong{color:#ffdf91}.verse-tag{display:inline-block;background:linear-gradient(90deg,#9f7737,#f0d796,#b8873e);color:#15243a;padding:8px 18px;border-radius:3px;font:700 14px Georgia,serif}.hero-copy{max-width:760px;color:#c5d0dc;margin:22px 0 0}.hero-poster{width:100%;max-width:465px;justify-self:end;border:1px solid #d5b46c88;border-radius:12px;box-shadow:0 28px 80px #0008;overflow:hidden}.hero-poster img{display:block;width:100%;height:auto}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.primary-link,.secondary-link{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:3px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.primary-link{background:var(--gold);color:#102039}.secondary-link{border:1px solid var(--line);color:#f2e5c6}
 .wrap{max-width:1320px;margin:auto;padding:55px clamp(18px,4vw,56px)}.intro{font:italic clamp(20px,2.5vw,27px)/1.55 Georgia,serif;color:var(--gold2);max-width:1000px}.lead{max-width:1000px;color:#c3ceda}.chapter{padding-top:37px;margin-top:44px;border-top:1px solid var(--line);scroll-margin-top:105px}.chapter h2{font:500 clamp(28px,3.8vw,43px)/1.16 Georgia,serif;color:#f4ead5;margin:10px 0 18px}.chapter h3{font:500 22px/1.25 Georgia,serif;color:var(--gold2);margin:28px 0 10px}.chapter p,.chapter li{color:#c4ced9}.chapter ul,.chapter ol{padding-left:22px}.chapter li{margin:7px 0}
 .toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0}.toc a{display:block;padding:13px 15px;border:1px solid var(--line);background:linear-gradient(145deg,#122942,#0b1c30);border-radius:5px;font-size:12px;color:#eee4cf}.toc a:hover{border-color:var(--gold);text-decoration:none;background:#173451}
 .callout{border-left:3px solid var(--gold);background:#10243b;padding:18px 22px;margin:20px 0;color:#e6dbc3}.callout strong{color:#ffe29b}.grid2,.grid3,.value-grid{display:grid;gap:14px;margin:22px 0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.value-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.tile,.value-card{padding:20px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#142d47,#0b1b2e)}.tile h3,.value-card h3{margin:4px 0 8px;font:500 20px Georgia,serif;color:var(--gold2)}.tile p,.value-card p{font-size:13px;color:#b9c5d1;margin:0}.value-card .num{font:500 28px Georgia,serif;color:var(--gold);margin-bottom:8px}.value-card{min-height:185px}.map-frame{padding:14px;border:1px solid var(--line);background:#091a2c;border-radius:9px;margin:22px 0}.map-frame svg{display:block;width:100%;height:auto}.caption{font-size:11px;color:#98a9bb;margin-top:10px}
@@ -55,25 +58,25 @@ body[data-theme="light"] .note,body[data-theme="light"] .caption{color:#65778c}
   gap:clamp(24px,3.4vw,48px);
   padding:clamp(38px,4.2vw,58px) clamp(20px,4.2vw,60px) clamp(42px,4.8vw,64px);
 }
-.hero-inner>div:first-child{min-width:0;max-width:760px}
+.hero-inner>div:first-child{min-width:0;max-width:1040px}
 .hero h1{
-  max-width:720px;
-  font-size:clamp(34px,4.05vw,54px);
+  max-width:970px;
+  font-size:clamp(38px,4.5vw,60px);
   line-height:1.08;
   letter-spacing:-.025em;
   margin:14px 0 18px;
   text-wrap:balance;
 }
 .hero-quote{
-  max-width:690px;
+  max-width:900px;
   font-size:clamp(18px,1.75vw,23px);
   line-height:1.5;
   margin:18px 0;
   text-wrap:pretty;
 }
-.hero-copy{max-width:680px;font-size:14px;line-height:1.7;margin-top:18px}
+.hero-copy{max-width:920px;font-size:14px;line-height:1.7;margin-top:18px}
 .hero-poster{
-  display:block;
+  display:none;
   width:100%;
   max-width:455px;
   min-width:0;
@@ -121,6 +124,46 @@ body[data-theme="light"] .note,body[data-theme="light"] .caption{color:#65778c}
   .primary-link,.secondary-link{width:100%}
 }
 
+
+/* Two original EmAP message posters — optimized reader-first gallery */
+.poster-section{
+  max-width:1320px;margin:0 auto;padding:42px clamp(18px,4vw,56px) 10px;
+}
+.poster-heading{max-width:900px;margin:0 auto 26px;text-align:center}
+.poster-heading h2{font:500 clamp(27px,3.2vw,39px)/1.16 Georgia,serif;color:#f4ead5;margin:10px 0 10px}
+.poster-heading p{max-width:760px;margin:0 auto;color:#bfcbd8;font-size:14px;line-height:1.7}
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,30px);align-items:start}
+.poster-card{
+  margin:0;min-width:0;padding:12px;
+  border:1px solid rgba(201,169,106,.36);border-radius:12px;
+  background:linear-gradient(150deg,rgba(19,47,76,.96),rgba(7,20,38,.98));
+  box-shadow:0 18px 44px rgba(0,0,0,.22);
+}
+.poster-card img{display:block;width:100%;height:auto;aspect-ratio:500/547;object-fit:contain;object-position:center;border-radius:6px;background:#06172e}
+.poster-card figcaption{padding:15px 8px 9px;text-align:center}
+.poster-card h3{font:600 13px/1.4 Arial,sans-serif;color:#f2d99f;letter-spacing:.11em;margin:0 0 6px}
+.poster-card p{font-size:12px;line-height:1.65;color:#b9c6d4;margin:0}
+.poster-note{margin:18px auto 0;text-align:center;color:#8f9fb2;font-size:10px;letter-spacing:.06em}
+body[data-theme="light"] .poster-heading h2{color:#1c3450}
+body[data-theme="light"] .poster-heading p{color:#53657a}
+body[data-theme="light"] .poster-card{background:linear-gradient(150deg,#fff,#f3f6fa);border-color:#d7e0e9;box-shadow:0 14px 30px rgba(21,40,65,.09)}
+body[data-theme="light"] .poster-card h3{color:#725520}
+body[data-theme="light"] .poster-card p,body[data-theme="light"] .poster-note{color:#65778c}
+@media(max-width:700px){
+  .hero-inner{padding:36px 20px 42px}
+  .hero-inner>div:first-child{max-width:100%}
+  .hero h1{font-size:clamp(34px,8vw,46px);line-height:1.08}
+  .hero-quote{font-size:clamp(18px,4.5vw,22px)}
+  .poster-section{padding-top:30px}
+  .poster-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .poster-card{width:min(100%,560px);margin:0 auto}
+}
+@media(max-width:480px){
+  .poster-section{padding-left:14px;padding-right:14px}
+  .poster-card{padding:8px}
+  .poster-card figcaption{padding:12px 6px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -137,8 +180,38 @@ body[data-theme="light"] .note,body[data-theme="light"] .caption{color:#65778c}
 <p class="hero-copy">Bacaan reflektif untuk membangun kecakapan, menjaga integritas, merawat martabat manusia, dan tetap teguh ketika menghadapi kritik, hinaan, fitnah, atau tekanan.</p>
 <div class="hero-actions"><a class="primary-link" href="#pengantar">Mulai Membaca</a><a class="secondary-link" href="#pesan-team">Pesan untuk Team Eramarindo</a></div>
 </div>
-<figure class="hero-poster"><img src="/eramarindo-corporation-website/assets/amsal-22-29-integrity-poster.svg" alt="Poster EmAP tentang Amsal 22:29, integritas dan keunggulan kerja"><figcaption class="caption">EmAP · Integrity, Excellence & Resilience</figcaption></figure>
+
 </div></section>
+
+
+<section class="poster-section" id="pesan-visual" aria-labelledby="poster-heading">
+  <div class="poster-heading">
+    <div class="kicker">DUA PESAN VISUAL · ERAMARINDO CORPORATION</div>
+    <h2 id="poster-heading">Satu Identitas. Satu Integritas. Satu Tujuan.</h2>
+    <p>Dua pesan visual ini menjadi pengingat tentang arah korporasi dan keteguhan Team Eramarindo dalam menjaga integritas, profesionalisme, serta martabat setiap insan.</p>
+  </div>
+  <div class="poster-grid">
+    <figure class="poster-card">
+      <img src="/eramarindo-corporation-website/assets/emap-amsal-corporate-message.webp"
+           alt="Poster identitas PT Eramarindo Anugerah Pratama: membangun nilai, menciptakan peluang, dan menyejahterakan bangsa"
+           width="600" height="657" loading="eager" decoding="async">
+      <figcaption>
+        <h3>PESAN KORPORASI EmAP</h3>
+        <p>Membangun nilai, menciptakan peluang, dan menyejahterakan bangsa melalui investasi strategis, pengembangan bisnis, sumber daya manusia, pertumbuhan berkelanjutan, dan kolaborasi global.</p>
+      </figcaption>
+    </figure>
+    <figure class="poster-card">
+      <img src="/eramarindo-corporation-website/assets/emap-amsal-team-integrity-message.webp"
+           alt="Pesan Amsal 22:29 untuk Team Eramarindo agar menjaga integritas, profesionalisme, kesetiaan, ketahanan, dan keunggulan"
+           width="600" height="657" loading="eager" decoding="async">
+      <figcaption>
+        <h3>PESAN UNTUK TEAM ERAMARINDO</h3>
+        <p>Tetap menjaga integritas, profesionalisme, dan kesetiaan meskipun menghadapi situasi sulit, hinaan, caci makian, fitnah, serta perlakuan merendahkan.</p>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="poster-note">Visual ditampilkan langsung pada halaman baca online · Tanpa fasilitas unduh dokumen.</p>
+</section>
 
 <main class="wrap">
 <section id="pengantar">
