@@ -1,17 +1,21 @@
-/* Eramarindo public knowledge navigation: Escrow & Financial Governance */
+/* Eramarindo public knowledge navigation: Escrow & Financial Governance + The Eramarindo Way */
 (function(){
   "use strict";
   var root="/eramarindo-corporation-website/";
-  function add(){
+  function addLink(path,label,description,pattern){
     var panel=document.getElementById("resourcePanel");
-    if(!panel || panel.querySelector('a[href="'+root+'escrow-financial-governance/"]')) return;
+    if(!panel || panel.querySelector('a[href="'+root+path+'/"]')) return;
     var groups=[].slice.call(panel.querySelectorAll(".resource-group"));
-    var group=groups.find(function(g){var h=g.querySelector("h3");return h && /governance|finance|command center|knowledge/i.test(h.textContent);});
+    var group=groups.find(function(g){var h=g.querySelector("h3");return h && pattern.test(h.textContent);});
     var a=document.createElement("a");
-    a.href=root+"escrow-financial-governance/";
-    a.textContent="Escrow & Financial Governance";
-    a.setAttribute("aria-label","Read Eramarindo Escrow, Financial Governance, Risk, ISO and Quantum-Safe Finance");
+    a.href=root+path+"/";
+    a.textContent=label;
+    a.setAttribute("aria-label",description);
     (group||panel).appendChild(a);
+  }
+  function add(){
+    addLink("escrow-financial-governance","Escrow & Financial Governance","Read Eramarindo Escrow, Financial Governance, Risk, ISO and Quantum-Safe Finance",/governance|finance|command center|knowledge/i);
+    addLink("the-eramarindo-way","The Eramarindo Way — Character, Service & Excellence","Read the Eramarindo corporate values, service culture and integrity governance",/governance|culture/i);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",add,{once:true}); else add();
 })();
