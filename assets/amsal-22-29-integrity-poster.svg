@@ -1,47 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
-<title id="title">Eramarindo Integrity and Excellence — Amsal 22:29</title>
-<desc id="desc">Poster korporat biru dan emas dengan logo EmAP, kutipan Amsal 22:29, siluet pegunungan dan lima nilai Team Eramarindo.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="title desc">
+<title id="title">EmAP — Amsal 22:29, Integrity and Excellence</title>
+<desc id="desc">Artwork korporat EmAP bernuansa biru dan emas, menampilkan logo resmi, angka Amsal 22:29, siluet pegunungan saat matahari terbit, dan nilai integritas, profesionalisme, kesetiaan, ketahanan, serta keunggulan.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061326"/><stop offset=".48" stop-color="#0b3d86"/><stop offset="1" stop-color="#061326"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="#1c9fff" stop-opacity=".88"/><stop offset="1" stop-color="#1c9fff" stop-opacity="0"/></radialGradient>
-  <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#9c7028"/><stop offset=".5" stop-color="#ffe7a3"/><stop offset="1" stop-color="#b5832f"/></linearGradient>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1265ba" stop-opacity=".1"/><stop offset="1" stop-color="#f8c76a" stop-opacity=".42"/></linearGradient>
-  <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
-  <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020915" flood-opacity=".65"/></filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061326"/><stop offset=".5" stop-color="#0a3978"/><stop offset="1" stop-color="#061326"/></linearGradient>
+  <radialGradient id="blueGlow"><stop stop-color="#2aa8ff" stop-opacity=".9"/><stop offset="1" stop-color="#1686ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a77b34"/><stop offset=".48" stop-color="#ffe8ad"/><stop offset="1" stop-color="#a77b34"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe5a1" stop-opacity=".9"/><stop offset="1" stop-color="#ffb94e" stop-opacity="0"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000" flood-opacity=".48"/></filter>
 </defs>
-<rect width="1080" height="1350" fill="url(#bg)"/>
-<circle cx="840" cy="360" r="350" fill="url(#glow)" filter="url(#blur)"/>
-<path d="M0 0H1080V190C820 130 620 250 390 176 228 124 90 190 0 220Z" fill="#0b2e64" opacity=".7"/>
-<g opacity=".24" fill="#d8ecff"><circle cx="98" cy="112" r="3"/><circle cx="170" cy="78" r="2"/><circle cx="250" cy="156" r="2"/><circle cx="920" cy="108" r="3"/><circle cx="790" cy="180" r="2"/><circle cx="990" cy="236" r="2"/><circle cx="680" cy="92" r="2"/></g>
-<path d="M0 740L145 610 254 690 388 520 532 680 685 540 816 680 942 568 1080 700V1050H0Z" fill="#0a2446"/>
-<path d="M0 820L190 690 315 780 470 624 610 790 760 650 920 790 1080 670V1120H0Z" fill="#0b315d" opacity=".9"/>
-<path d="M0 890L170 782 320 858 480 740 635 888 790 768 945 878 1080 790V1130H0Z" fill="#071c37"/>
-<circle cx="855" cy="650" r="76" fill="#ffd98a" opacity=".85"/>
-<circle cx="855" cy="650" r="142" fill="#ffd98a" opacity=".12" filter="url(#blur)"/>
-<path d="M0 780H1080V1000H0Z" fill="url(#sky)"/>
+<rect width="1080" height="1080" rx="22" fill="url(#bg)"/>
+<circle cx="795" cy="270" r="300" fill="url(#blueGlow)" filter="url(#soft)"/>
+<g opacity=".24" stroke="#9dd6ff" fill="none">
+ <path d="M0 170H1080M0 190H1080M0 210H1080" stroke-width="1"/>
+ <path d="M80 0V700M1000 0V700" stroke-width="1"/>
+</g>
 <g filter="url(#shadow)">
- <circle cx="540" cy="270" r="166" fill="#fff" opacity=".1" stroke="url(#gold)" stroke-width="5"/>
- <image href="/eramarindo-corporation-website/assets/emap-official-logo.jpg" x="405" y="135" width="270" height="270" preserveAspectRatio="xMidYMid meet"/>
+ <circle cx="540" cy="245" r="150" fill="#0a4fba" stroke="url(#gold)" stroke-width="6"/>
+ <circle cx="540" cy="245" r="136" fill="none" stroke="#a9dfff" stroke-opacity=".48" stroke-width="2"/>
+ <image href="/eramarindo-corporation-website/assets/emap-official-logo.jpg" x="430" y="135" width="220" height="220" preserveAspectRatio="xMidYMid meet"/>
 </g>
-<text x="540" y="492" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="5">ERAMARINDO CORPORATION</text>
-<text x="540" y="535" text-anchor="middle" fill="#f3dca5" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">PT. ERAMARINDO ANUGERAH PRATAMA</text>
-<path d="M170 580H910" stroke="url(#gold)" stroke-width="2"/>
-<text x="540" y="652" text-anchor="middle" fill="#f8f5ef" font-family="Georgia,serif" font-size="40" font-style="italic">“Pernahkah engkau melihat orang</text>
-<text x="540" y="706" text-anchor="middle" fill="#f8f5ef" font-family="Georgia,serif" font-size="40" font-style="italic">yang <tspan fill="#ffdf86" font-weight="bold">cakap dalam pekerjaannya?</tspan></text>
-<text x="540" y="760" text-anchor="middle" fill="#f8f5ef" font-family="Georgia,serif" font-size="40" font-style="italic">Di hadapan raja-raja ia akan berdiri,</text>
-<text x="540" y="814" text-anchor="middle" fill="#f8f5ef" font-family="Georgia,serif" font-size="40" font-style="italic">bukan di hadapan orang-orang yang hina.”</text>
-<rect x="412" y="848" width="256" height="49" rx="24" fill="url(#gold)"/>
-<text x="540" y="881" text-anchor="middle" fill="#14243b" font-family="Georgia,serif" font-size="23" font-weight="bold">Amsal 22:29</text>
-<text x="540" y="954" text-anchor="middle" fill="#f8f4e9" font-family="Arial,sans-serif" font-size="25" font-weight="bold" letter-spacing="2">KECAKAPAN • INTEGRITAS • KETEGUHAN</text>
-<text x="540" y="996" text-anchor="middle" fill="#e9e1d2" font-family="Arial,sans-serif" font-size="19">Tetap bekerja dengan tulus. Jaga martabat. Pegang kebenaran.</text>
-<g transform="translate(88 1060)" font-family="Arial,sans-serif" text-anchor="middle">
-  <g transform="translate(0 0)"><circle cx="76" cy="0" r="28" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M63 0l9 9 18-21" fill="none" stroke="#ffdf86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="76" y="58" fill="#ffdf86" font-size="18" font-weight="bold">INTEGRITAS</text></g>
-  <g transform="translate(216 0)"><circle cx="76" cy="0" r="28" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M62 11V-8h10v19M80 11v-29h10v29" fill="none" stroke="#ffdf86" stroke-width="4"/><text x="76" y="58" fill="#ffdf86" font-size="17" font-weight="bold">PROFESIONAL</text></g>
-  <g transform="translate(432 0)"><circle cx="76" cy="0" r="28" fill="none" stroke="url(#gold)" stroke-width="3"/><circle cx="68" cy="-8" r="7" fill="#ffdf86"/><circle cx="85" cy="-8" r="7" fill="#ffdf86"/><path d="M56 12c2-13 22-13 24 0M74 12c2-13 22-13 24 0" fill="none" stroke="#ffdf86" stroke-width="4"/><text x="76" y="58" fill="#ffdf86" font-size="18" font-weight="bold">KESETIAAN</text></g>
-  <g transform="translate(648 0)"><circle cx="76" cy="0" r="28" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M76-18v35M59-1l17 18L93-1" fill="none" stroke="#ffdf86" stroke-width="4" stroke-linecap="round"/><text x="76" y="58" fill="#ffdf86" font-size="18" font-weight="bold">KETAHANAN</text></g>
-  <g transform="translate(864 0)"><circle cx="76" cy="0" r="28" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M61 9l10-18 10 18 10-18" fill="none" stroke="#ffdf86" stroke-width="4" stroke-linecap="round"/><text x="76" y="58" fill="#ffdf86" font-size="18" font-weight="bold">KEUNGGULAN</text></g>
+<text x="540" y="465" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="29" letter-spacing="5">ERAMARINDO CORPORATION</text>
+<text x="540" y="505" text-anchor="middle" fill="#f1d9a2" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">PT. ERAMARINDO ANUGERAH PRATAMA</text>
+<path d="M170 545H910" stroke="url(#gold)" stroke-width="2"/>
+<text x="540" y="695" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="190" font-weight="bold" letter-spacing="-8">22:29</text>
+<text x="540" y="750" text-anchor="middle" fill="#f5dfad" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">KECAKAPAN · INTEGRITAS · KETEGUHAN</text>
+<circle cx="820" cy="830" r="80" fill="#ffd98b" opacity=".76"/>
+<circle cx="820" cy="830" r="150" fill="#ffd98b" opacity=".14" filter="url(#soft)"/>
+<path d="M0 850L150 730 275 815 400 680 540 820 680 700 805 820 940 690 1080 805V1080H0Z" fill="#0b2b52"/>
+<path d="M0 910L165 810 300 895 450 765 590 920 730 805 890 905 1080 800V1080H0Z" fill="#071d3a"/>
+<path d="M0 970L160 865 325 960 480 845 630 985 790 865 940 955 1080 880V1080H0Z" fill="#041326"/>
+<path d="M0 850H1080V920H0Z" fill="url(#sun)" opacity=".35"/>
+<g transform="translate(75 942)" font-family="Arial,sans-serif" text-anchor="middle">
+ <g transform="translate(0 0)"><circle cx="80" cy="0" r="26" fill="none" stroke="#f3d38a" stroke-width="3"/><path d="M67 0l9 9 18-21" fill="none" stroke="#f3d38a" stroke-width="4" stroke-linecap="round"/><text x="80" y="48" fill="#ffdf9b" font-size="16" font-weight="bold">INTEGRITAS</text></g>
+ <g transform="translate(190 0)"><circle cx="80" cy="0" r="26" fill="none" stroke="#f3d38a" stroke-width="3"/><path d="M67 10V-8h10v18M83 10v-24h10v24" fill="none" stroke="#f3d38a" stroke-width="3"/><text x="80" y="48" fill="#ffdf9b" font-size="15" font-weight="bold">PROFESIONAL</text></g>
+ <g transform="translate(380 0)"><circle cx="80" cy="0" r="26" fill="none" stroke="#f3d38a" stroke-width="3"/><circle cx="73" cy="-7" r="6" fill="#f3d38a"/><circle cx="88" cy="-7" r="6" fill="#f3d38a"/><path d="M62 11c2-12 21-12 23 0M80 11c2-12 21-12 23 0" fill="none" stroke="#f3d38a" stroke-width="3"/><text x="80" y="48" fill="#ffdf9b" font-size="16" font-weight="bold">KESETIAAN</text></g>
+ <g transform="translate(570 0)"><circle cx="80" cy="0" r="26" fill="none" stroke="#f3d38a" stroke-width="3"/><path d="M80-15v30M66 0l14 15L94 0" fill="none" stroke="#f3d38a" stroke-width="3"/><text x="80" y="48" fill="#ffdf9b" font-size="16" font-weight="bold">KETAHANAN</text></g>
+ <g transform="translate(760 0)"><circle cx="80" cy="0" r="26" fill="none" stroke="#f3d38a" stroke-width="3"/><path d="M66 10l14-22 14 22" fill="none" stroke="#f3d38a" stroke-width="3"/><text x="80" y="48" fill="#ffdf9b" font-size="16" font-weight="bold">KEUNGGULAN</text></g>
 </g>
-<path d="M115 1195H965" stroke="url(#gold)" stroke-width="2"/>
-<text x="540" y="1250" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="33" font-style="italic">White Orchid From The East</text>
-<text x="540" y="1294" text-anchor="middle" fill="#f1dca9" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">ONE GATE — ONE STANDARD — ONE COMMAND</text>
+<path d="M160 1030H920" stroke="url(#gold)" stroke-width="2"/>
+<text x="540" y="1060" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="24" font-style="italic">WHITE ORCHID FROM THE EAST</text>
 </svg>
