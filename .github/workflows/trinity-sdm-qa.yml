@@ -88,7 +88,7 @@ jobs:
               raise SystemExit(f"FAIL: expected at least 18 reader chapters, found {parser.sections}")
 
           expected_languages = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"]
-          match = re.search(r"var\\s+LANGUAGE_CODES\\s*=\\s*\\[(.*?)\\]", language_js, re.S)
+          match = re.search(r"var\s+LANGUAGE_CODES\s*=\s*\[(.*?)\]", language_js, re.S)
           if not match:
               raise SystemExit("FAIL: 13-language configuration not found")
           configured = re.findall(r'"([^"]+)"', match.group(1))
