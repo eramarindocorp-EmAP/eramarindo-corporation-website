@@ -19,7 +19,9 @@ const requiredAssets = [
   "assets/emap-theme-manager.js",
   "assets/emap-global-theme.css",
   "assets/emap-permanent-brand.css",
-  "assets/emap-official-logo.jpg"
+  "assets/emap-official-logo.jpg",
+  "assets/emap-site-tools.js",
+  "assets/site-search-pages.json"
 ];
 
 for (const asset of requiredAssets) {
@@ -28,10 +30,13 @@ for (const asset of requiredAssets) {
 
 const languageScriptPath = path.join(root, "assets/emap-language-switcher.js");
 const themeScriptPath = path.join(root, "assets/emap-theme-manager.js");
+const siteToolsScriptPath = path.join(root, "assets/emap-site-tools.js");
+const searchManifestPath = path.join(root, "assets/site-search-pages.json");
 const languageScript = fs.existsSync(languageScriptPath) ? fs.readFileSync(languageScriptPath, "utf8") : "";
 const themeScript = fs.existsSync(themeScriptPath) ? fs.readFileSync(themeScriptPath, "utf8") : "";
+const siteToolsScript = fs.existsSync(siteToolsScriptPath) ? fs.readFileSync(siteToolsScriptPath, "utf8") : "";
 
-for (const [label, source] of [["language switcher", languageScript], ["theme manager", themeScript]]) {
+for (const [label, source] of [["language switcher", languageScript], ["theme manager", themeScript], ["site search and world clock", siteToolsScript]]) {
   if (source) {
     try { new vm.Script(source, { filename: label + ".js" }); }
     catch (error) { failures.push(label + " syntax error: " + error.message); }
@@ -46,6 +51,42 @@ if (!languageScript.includes("emap-global-theme.css") || !languageScript.include
 }
 if (!themeScript.includes('getElementById("emap-theme-toggle")') || !themeScript.includes("stopImmediatePropagation")) {
   failures.push("Global theme manager must mount a single accessible toggle and suppress legacy double-toggle handlers.");
+}
+
+if (!languageScript.includes("emap-site-tools.js")) {
+  failures.push("Global language loader must mount the internal website search and world clock tools.");
+}
+
+if (siteToolsScript) {
+  for (const zone of [
+    "Asia/Jakarta",
+    "America/Los_Angeles",
+    "America/Chicago",
+    "America/New_York",
+    "Europe/Berlin",
+    "Asia/Singapore",
+    "Africa/Johannesburg",
+    "Europe/Moscow",
+    "Asia/Tokyo"
+  ]) {
+    if (!siteToolsScript.includes(zone)) failures.push("World clock missing time zone: " + zone);
+  }
+  if (!siteToolsScript.includes("function runSearch()") || !siteToolsScript.includes("function updateClocks()")) {
+    failures.push("Global site tools must provide both internal search and live world clock functions.");
+  }
+}
+
+if (fs.existsSync(searchManifestPath)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(searchManifestPath, "utf8"));
+    if (!Array.isArray(manifest.pages) || manifest.pages.length < 80) {
+      failures.push("Internal search manifest must include at least 80 public HTML pages.");
+    }
+    const duplicatePages = [...new Set((manifest.pages || []).filter((page, index, pages) => pages.indexOf(page) !== index))];
+    if (duplicatePages.length) failures.push("Internal search manifest contains duplicate pages: " + duplicatePages.join(", "));
+  } catch (error) {
+    failures.push("Internal search manifest is not valid JSON: " + error.message);
+  }
 }
 
 for (const file of htmlFiles) {
