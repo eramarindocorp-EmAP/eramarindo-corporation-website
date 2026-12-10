@@ -50,12 +50,63 @@ body[data-theme=light] .reader-note{background:#fff;color:#53657a}
 @media(max-width:850px){.chapter-index{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-grid,.photo-banner{grid-template-columns:1fr}.sop-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.chapter-index,.kpi-grid{grid-template-columns:1fr}.visual-card img{height:210px}}
 
+
+/* v1.3 — modern executive experience, responsive and self-contained */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,7vw,100px) 0;background:radial-gradient(ellipse at 78% 42%,rgba(8,123,98,.28),transparent 38%),linear-gradient(120deg,#061222 0%,#0b1d32 55%,#102b3e 100%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(rgba(231,210,166,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(231,210,166,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:clamp(28px,5vw,68px);align-items:center}
+.hero-copy{min-width:0}.hero h1{max-width:760px;letter-spacing:-.035em}.hero p{font-size:clamp(15px,1.35vw,18px);line-height:1.8;color:#d0dbe5}
+.hero .notice{max-width:760px;border:1px solid rgba(201,169,106,.25);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:rgba(255,255,255,.055);backdrop-filter:blur(8px)}
+.hero-console{min-width:0;padding:clamp(18px,2.5vw,28px);border:1px solid rgba(231,210,166,.3);border-radius:18px;background:linear-gradient(145deg,rgba(18,43,66,.94),rgba(5,18,32,.94));box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);position:relative}
+.hero-console:after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.045);border-radius:12px;pointer-events:none}
+.console-top,.console-foot,.chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.console-top{font:800 9px/1.4 Arial,sans-serif;letter-spacing:.15em;color:#b8c8d5}
+.console-dot{width:7px;height:7px;border-radius:50%;background:#43d6a8;box-shadow:0 0 12px #43d6a8;margin-right:-4px}
+.console-status{padding:5px 8px;border-radius:99px;background:rgba(201,169,106,.13);color:#e7d2a6;font-size:8px}
+.console-title{margin-top:24px;color:#f6f2e8;font:500 clamp(22px,2.5vw,30px)/1.2 Georgia,serif}
+.console-subtitle{margin-top:6px;color:#8fa4b8;font-size:10px}
+.console-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.console-metrics>div{padding:13px;border:1px solid rgba(201,169,106,.18);border-radius:9px;background:rgba(255,255,255,.035)}
+.console-metrics small,.console-metrics span{display:block;color:#9fb1c2;font:700 8px/1.5 Arial,sans-serif;letter-spacing:.1em}
+.console-metrics b{display:block;color:#e7d2a6;font:500 25px/1.2 Georgia,serif;margin:5px 0}
+.console-metrics span{font-weight:400;letter-spacing:0;text-transform:none}
+.console-chart{padding:15px 14px 8px;border-radius:10px;background:rgba(2,11,21,.42);border:1px solid rgba(255,255,255,.07)}
+.chart-head{font:800 8px Arial,sans-serif;letter-spacing:.12em;color:#b8c8d5}
+.chart-head span+span{color:#53d6ad}
+.mini-flow{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:17px 0 3px}
+.mini-flow i{font:800 8px Arial,sans-serif;font-style:normal;color:#dce8ef;padding:7px 8px;border:1px solid rgba(83,214,173,.35);border-radius:5px;background:rgba(8,123,98,.16)}
+.mini-flow em{height:1px;flex:1;background:rgba(231,210,166,.45)}
+.console-foot{margin-top:17px;color:#d2bd8d;font:800 8px Arial,sans-serif;letter-spacing:.14em}
+section{padding:clamp(48px,6vw,76px) 0}
+section.alt{background:linear-gradient(180deg,#091a2b,#0a1b2d)}
+.grid{gap:16px}.card{border-radius:12px;padding:22px;background:linear-gradient(145deg,rgba(19,43,66,.95),rgba(10,27,45,.95));box-shadow:0 10px 28px rgba(0,0,0,.12);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(231,210,166,.65);box-shadow:0 18px 38px rgba(0,0,0,.2)}
+.chapter-index a,.sop-grid details,.kpi-box,.visual-card{border-radius:11px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.chapter-index a:hover,.sop-grid details:hover{transform:translateY(-2px);border-color:rgba(231,210,166,.7);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.visual-card{padding:clamp(16px,2vw,24px);background:linear-gradient(145deg,#102943,#0a1b2d);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.tablewrap{border-radius:11px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+th{position:sticky;top:0}
+.diagram .node{border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.node b{letter-spacing:.035em}
+.callout,.reader-note{border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(8,123,98,.16),rgba(16,36,58,.8))}
+.footer{padding:34px 0}
+body[data-theme=light] .hero{background:radial-gradient(ellipse at 78% 42%,rgba(8,123,98,.22),transparent 38%),linear-gradient(120deg,#10263b,#183b4d 65%,#24594e)!important;color:#fff!important}
+body[data-theme=light] .hero h1,body[data-theme=light] .hero p,body[data-theme=light] .hero .eyebrow{color:#fff!important}
+body[data-theme=light] .hero .notice{background:rgba(4,18,31,.42);color:#f2f5f7;border-color:rgba(255,255,255,.2)}
+body[data-theme=light] .hero-console{background:linear-gradient(145deg,#102943,#07182b);border-color:rgba(231,210,166,.42)}
+body[data-theme=light] .card{background:linear-gradient(145deg,#fff,#f7f9fb)}
+body[data-theme=light] .visual-card{background:linear-gradient(145deg,#fff,#f3f6f9)}
+body[data-theme=light] .callout,body[data-theme=light] .reader-note{background:#fff}
+@media(max-width:900px){.hero-layout{grid-template-columns:1fr}.hero-console{max-width:680px}.hero-copy{max-width:850px}}
+@media(max-width:560px){.hero-layout{gap:28px}.hero-console{padding:16px;border-radius:13px}.console-metrics{gap:8px}.console-metrics>div{padding:11px}.mini-flow i{font-size:7px;padding:6px 5px}.console-foot{font-size:7px}.hero h1{font-size:clamp(36px,11vw,48px)}}
+@media(prefers-reduced-motion:reduce){.card,.chapter-index a,.sop-grid details{transition:none!important}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap head"><a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo Eramarindo"><span><b>ERAMARINDO CORPORATION</b><small>TRINITY SDM COMMAND CENTER</small></span></a><div class="actions"><button class="theme" id="themeToggle" type="button">☀ DAY MODE</button></div></div><nav class="wrap nav" aria-label="Navigasi"><a href="#daftar-bab">Daftar Bab</a><a href="#arsitektur">Arsitektur</a><a href="#modul">Modul</a><a href="#data">Data</a><a href="#proses">Alur peserta</a><a href="#akses">Hak akses</a><a href="#kpi">KPI</a><a href="#keamanan">Keamanan</a><a href="#implementasi">Implementasi</a><a href="#peta-nasional">Peta Nasional</a><a href="#sop-library">SOP</a><a href="#dashboard-kpi">Dashboard KPI</a><a href="#roadmap-eksekusi">Roadmap</a><a href="#keamanan-data">Keamanan</a></nav></header>
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">BLUEPRINT SISTEM · HUMAN CAPITAL · PROGRAM SDM 1 JUTA JIWA</div><h1>Satu ekosistem untuk <span>mengelola potensi manusia.</span></h1><p>Trinity Human Capital Command Center dirancang sebagai pusat kendali operasional untuk perencanaan kebutuhan SDM, registrasi dan layanan peserta, pembelajaran, asesmen kompetensi, penempatan kerja, pengembangan karier, pengukuran dampak, serta pengawasan tata kelola.</p><div class="notice"><b>Status dokumen:</b> Blueprint arsitektur, SOP dan rancangan proses. Halaman ini tidak menyatakan bahwa aplikasi, API, integrasi, database, atau layanan produksi telah aktif. Aktivasi memerlukan persetujuan pemilik proses, penetapan operator, pemilihan infrastruktur, uji keamanan, dan UAT.</div></div></section>
+<section class="hero"><div class="wrap hero-layout"><div class="hero-copy"><div class="eyebrow">BLUEPRINT SISTEM · HUMAN CAPITAL · PROGRAM SDM 1 JUTA JIWA</div><h1>Satu ekosistem untuk <span>mengelola potensi manusia.</span></h1><p>Trinity Human Capital Command Center dirancang sebagai pusat kendali operasional untuk perencanaan kebutuhan SDM, registrasi dan layanan peserta, pembelajaran, asesmen kompetensi, penempatan kerja, pengembangan karier, pengukuran dampak, serta pengawasan tata kelola.</p><div class="notice"><b>Status dokumen:</b> Blueprint arsitektur, SOP dan rancangan proses. Halaman ini tidak menyatakan bahwa aplikasi, API, integrasi, database, atau layanan produksi telah aktif. Aktivasi memerlukan persetujuan pemilik proses, penetapan operator, pemilihan infrastruktur, uji keamanan, dan UAT.</div></div><aside class="hero-console" aria-label="Ilustrasi ringkasan sistem Human Capital"><div class="console-top"><span class="console-dot"></span><span>TRINITY PEOPLE INTELLIGENCE</span><span class="console-status">BLUEPRINT</span></div><div class="console-title">People operations overview</div><div class="console-subtitle">Model tampilan konseptual · bukan data operasional aktual</div><div class="console-metrics"><div><small>WORKFORCE PLAN</small><b>01</b><span>Demand &amp; capacity</span></div><div><small>TALENT JOURNEY</small><b>02</b><span>Attract to deploy</span></div><div><small>LEARNING GRID</small><b>03</b><span>Skills &amp; credentials</span></div><div><small>GOVERNANCE</small><b>04</b><span>Risk &amp; assurance</span></div></div><div class="console-chart"><div class="chart-head"><span>PEOPLE VALUE CHAIN</span><span>MODEL FLOW</span></div><div class="mini-flow"><i>PLAN</i><em></em><i>ATTRACT</i><em></em><i>DEVELOP</i><em></em><i>DEPLOY</i></div><svg viewBox="0 0 520 112" role="img" aria-label="Ilustrasi kurva kapabilitas dan pengembangan tenaga kerja"><defs><linearGradient id="areaGlow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39c69a" stop-opacity=".34"/><stop offset="1" stop-color="#39c69a" stop-opacity="0"/></linearGradient></defs><path d="M8 92 C60 84 72 76 112 80 S180 60 220 66 S290 40 332 49 S400 22 440 30 S488 15 512 10 L512 108 L8 108Z" fill="url(#areaGlow)"/><path d="M8 92 C60 84 72 76 112 80 S180 60 220 66 S290 40 332 49 S400 22 440 30 S488 15 512 10" fill="none" stroke="#53d6ad" stroke-width="3" stroke-linecap="round"/><path d="M8 108H512" stroke="#7890a7" stroke-opacity=".4"/></svg></div><div class="console-foot"><span>ONE GATE</span><span>ONE STANDARD</span><span>ONE COMMAND</span></div></aside></div></section>
 
 <section id="daftar-bab" class="alt"><div class="wrap">
 <div class="tag">DAFTAR ISI · PUBLIC READING EDITION</div><h2>Jelajahi seluruh bab Human Capital.</h2>
