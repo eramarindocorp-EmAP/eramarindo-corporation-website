@@ -339,7 +339,7 @@ body[data-theme="light"] .btn-outline{color:#172940;border-color:#a78a55;backgro
  var host=document.getElementById("tradingview-chart"),lastTheme="";
  function mountChart(){
   if(!host)return;
-  var theme=document.documentElement.getAttribute("data-theme")||document.body.getAttribute("data-theme")||"dark";
+  var theme=document.body.getAttribute("data-theme")||document.documentElement.getAttribute("data-theme")||"dark";
   if(theme===lastTheme&&host.childElementCount)return;
   lastTheme=theme;
   host.innerHTML="";
@@ -351,6 +351,7 @@ body[data-theme="light"] .btn-outline{color:#172940;border-color:#a78a55;backgro
  }
  var observer=new MutationObserver(function(){mountChart();});
  observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+ observer.observe(document.body,{attributes:true,attributeFilter:["data-theme"]});
  mountChart();
 })();
 </script>
