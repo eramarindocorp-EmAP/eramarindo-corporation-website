@@ -441,6 +441,202 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
 </style>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261209-navspacing2" defer></script>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<style id="emap-excellent-header-position">
+/* ERAMARINDO CORPORATE HEADER — balanced premium alignment */
+@media (min-width:1101px){
+  .site-header{
+    width:100%;
+    border-bottom:1px solid rgba(201,169,106,.24);
+  }
+  .header-inner{
+    width:min(100%,1440px);
+    margin-inline:auto;
+    padding:10px clamp(22px,3.2vw,48px) 0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+  .header-top{
+    width:100%;
+    min-height:68px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:28px;
+  }
+  .brand-lockup{
+    flex:0 1 auto;
+    min-width:285px;
+    max-width:48%;
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-copy{
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+  }
+  .brand-copy strong{
+    font-size:12px;
+    line-height:1.3;
+    letter-spacing:.15em;
+  }
+  .brand-copy small{
+    font-size:9px;
+    line-height:1.4;
+    letter-spacing:.1em;
+  }
+  .header-actions{
+    flex:0 0 auto;
+    width:auto;
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:nowrap;
+    gap:12px;
+  }
+  .header-actions .theme-toggle,
+  .header-actions #emap-theme-toggle{
+    flex:0 0 auto;
+    min-height:38px;
+    padding:8px 14px;
+  }
+  #emap-language-control,
+  .header-actions .emap-language-control{
+    flex:0 0 auto;
+    width:auto;
+    max-width:none;
+    margin:0;
+    display:inline-flex!important;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:nowrap;
+    gap:9px;
+  }
+  #emap-language-control .emap-language-label{
+    font-size:9px;
+    line-height:1;
+    letter-spacing:.12em;
+  }
+  #emap-language-switcher{
+    display:inline-flex;
+    align-items:center;
+    min-width:135px;
+  }
+  #emap-language-switcher select{
+    width:168px;
+    min-width:135px;
+    max-width:168px;
+    min-height:38px;
+  }
+  .nav-links{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"primary resources";
+    align-items:center;
+    column-gap:24px;
+    width:100%;
+    min-width:0;
+    margin:7px 0 0;
+    padding:7px 0 9px;
+    border-top:1px solid rgba(201,169,106,.18);
+  }
+  .nav-primary{
+    grid-area:primary;
+    width:100%;
+    min-width:0;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(17px,2vw,29px);
+  }
+  .nav-primary a{
+    flex:0 0 auto;
+    width:auto;
+    min-width:0;
+    max-width:none;
+    min-height:40px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 2px;
+    white-space:nowrap;
+    overflow-wrap:normal;
+    font-size:10px;
+    line-height:1.25;
+    letter-spacing:.055em;
+    text-align:center;
+  }
+  .nav-primary a.active{
+    border-bottom:1px solid var(--gold);
+    padding-inline:2px;
+  }
+  .nav-resource-menu{
+    grid-area:resources;
+    justify-self:end;
+    align-self:center;
+    flex:0 0 auto;
+    width:164px;
+    min-width:164px;
+  }
+  .nav-resource-menu>summary{
+    width:100%;
+    min-width:0;
+    min-height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:8px 12px;
+    font-size:10px;
+    letter-spacing:.06em;
+  }
+  .resource-summary-short{display:none}
+}
+@media (min-width:1101px) and (max-width:1240px){
+  .header-inner{padding-inline:22px}
+  .header-top{gap:16px}
+  .brand-lockup{min-width:250px;gap:11px}
+  .brand-copy strong{font-size:11px;letter-spacing:.12em}
+  .brand-copy small{font-size:8px;letter-spacing:.075em}
+  .header-actions{gap:8px}
+  #emap-language-control,.header-actions .emap-language-control{gap:6px}
+  #emap-language-control .emap-language-label{font-size:8px;letter-spacing:.08em}
+  #emap-language-switcher select{width:142px;min-width:120px;max-width:142px}
+  .nav-links{column-gap:14px}
+  .nav-primary{gap:clamp(12px,1.5vw,18px)}
+  .nav-primary a{font-size:9px;letter-spacing:.035em}
+  .nav-resource-menu{width:150px;min-width:150px}
+  .nav-resource-menu>summary{font-size:9px}
+}
+@media (max-width:1100px){
+  .header-top{align-items:center}
+  .nav-primary{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .nav-primary a{
+    width:100%;
+    min-height:42px;
+    display:flex;
+    justify-content:flex-start;
+    padding:10px 12px;
+    text-align:start;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .nav-resource-menu{width:100%}
+  .nav-resource-menu>summary{width:100%;min-height:42px}
+}
+@media (max-width:640px){
+  .brand-copy strong{font-size:10px;letter-spacing:.09em}
+  .brand-copy small{font-size:8px;letter-spacing:.045em}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
