@@ -16,6 +16,7 @@
   function add(){
     addLink("escrow-financial-governance","Escrow & Financial Governance","Read Eramarindo Escrow, Financial Governance, Risk, ISO and Quantum-Safe Finance",/governance|finance|command center|knowledge/i);
     addLink("the-eramarindo-way","The Eramarindo Way — Character, Service & Excellence","Read the Eramarindo corporate values, service culture and integrity governance",/governance|culture/i);
+    addLink("market-intelligence","Market & News Intelligence Hub","Open the curated news, market charts and source verification directory",/business|investment|market|finance|knowledge/i);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",add,{once:true}); else add();
 })();
