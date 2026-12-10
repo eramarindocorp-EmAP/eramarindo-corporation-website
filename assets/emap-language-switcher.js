@@ -233,6 +233,17 @@
     );
   }
 
+  function ensureLandAcquisitionNav() {
+    var path = window.location.pathname;
+    if (path !== ROOT && path !== ROOT + "index.html") return;
+    appendHomepageResourceLink(
+      "Operations & Departments",
+      ROOT + "land-acquisition/",
+      "Land Acquisition Department",
+      "Read the Eramarindo Land Acquisition Department governance, SOPs and controls"
+    );
+  }
+
   function ensureTrinityHumanCapitalNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
@@ -319,6 +330,7 @@
     ensureSpiritualCultureNav();
     ensureEducationNav();
     ensureHumanCapitalNav();
+    ensureLandAcquisitionNav();
     ensureTrinityHumanCapitalNav();
     ensureSumpahKorsaNav();
     ensureDirectorIntegrityNav();
