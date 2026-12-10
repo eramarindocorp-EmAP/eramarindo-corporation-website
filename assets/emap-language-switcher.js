@@ -47,7 +47,7 @@
   function ensureSiteTools() {
     if (document.querySelector('script[data-emap-site-tools="true"],script[src*="emap-site-tools.js"]')) return;
     var script = document.createElement("script");
-    script.src = ROOT + "assets/emap-site-tools.js?v=20261210-site-tools1";
+    script.src = ROOT + "assets/emap-site-tools.js?v=20261210-site-tools2";
     script.defer = true;
     script.setAttribute("data-emap-site-tools", "true");
     document.head.appendChild(script);
