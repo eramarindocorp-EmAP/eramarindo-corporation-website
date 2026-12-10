@@ -318,6 +318,15 @@
     );
   }
 
+  function ensureSharpenTheAxeNav() {
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "sharpen-the-axe/",
+      "Mengasah Kapak — Strategic Readiness",
+      "Read the Eramarindo strategic preparation and execution learning module"
+    );
+  }
+
   function ensureHeaderSignature() {
     var header = document.querySelector("header");
     if (!header) return;
@@ -448,6 +457,7 @@
     ensureDirectorIntegrityNav();
     ensureTaliDoaNav();
     ensure4PManagementNav();
+    ensureSharpenTheAxeNav();
 
     var control = document.getElementById("emap-language-control");
     if (!control) {
