@@ -2,6 +2,7 @@
   "version": 1,
   "generated_for": "Eramarindo Corporation public website",
   "pages": [
+    "/eramarindo-corporation-website/eramarindo-fish-factory-vessel/",
     "benih-iman-integritas/index.html",
     "building-management/index.html",
     "corporate-code-of-conduct/index.html",
@@ -96,6 +97,7 @@
     "supply-chain-procurement/index.html",
     "tali-doa-insan-eramarindo/index.html",
     "team-eramarindo-emblem/index.html",
+    "team-eramarindo-photo-gallery/index.html",
     "trinity-command-center/index.html",
     "trinity-command-center/integration-blueprint/index.html",
     "trinity-command-center/semen-industri/index.html",
@@ -105,7 +107,6 @@
     "trinity-human-capital-command-center/index.html",
     "white-orchid-culture/amsal-22-29/index.html",
     "white-orchid-culture/index.html",
-    "white-orchid-culture/leadership-integrity-performance/index.html",
-    "/eramarindo-corporation-website/eramarindo-fish-factory-vessel/"
+    "white-orchid-culture/leadership-integrity-performance/index.html"
   ]
 }
