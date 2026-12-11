@@ -3,6 +3,8 @@
 Public corporate website and static microsites for Eramarindo Corporation.
 
 ## Website structure
+- `water-desalination-ntt/` — NTT Blue Water Security public online reader and conceptual pre-feasibility study for a 5,000 m³/day SWRO facility in the Kupang study corridor; 13-language switcher, global Day/Night Mode, OpenStreetMap context map, process SVG, water/energy balance, CAPEX/OPEX tables and charts, interactive financial sensitivity, environmental safeguards and implementation roadmap; reader-only, no document downloads.
+
 
 - `index.html` — Corporate homepage, business portfolio, strategic initiatives, governance, Integrated Holding entry point, Learning Center and Contact Us.
 - `market-intelligence/` — Market & News Intelligence Hub linking seven user-selected external sources (Bloomberg Technoz, DW Indonesia, IDX, CNBC Indonesia, VOA Indonesia, TradingView and ANTARA); includes the official TradingView IHSG chart widget, source ecosystem flow map, source-use matrix, coverage graphic and editorial verification controls; 13 languages, Day/Night Mode and no document downloads.
