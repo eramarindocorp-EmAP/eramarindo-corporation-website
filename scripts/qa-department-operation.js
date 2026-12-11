@@ -44,6 +44,18 @@ assert.ok(html.includes('No document download') || html.includes('tanpa fasilita
 assert.ok(!/<a[^>]+href=["'][^"']+\.(pdf|docx?|xlsx?|pptx?)(?:[?#][^"']*)?["']/i.test(html), 'reader must not link to downloadable office documents');
 assert.ok(!/download\s*=/i.test(html), 'reader must not expose download attributes');
 assert.ok(html.includes('./content.js') && html.includes('./registers.js'), 'reader must load both content and register data');
+const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
+assert.ok(inlineScripts.length >= 1, 'reader must contain its application script');
+inlineScripts.forEach((script, i) => new vm.Script(script, { filename: 'reader-inline-' + i + '.js' }));
+assert.equal(registers.functionUnits.length, 9, 'shared-service register must include header and eight units');
+assert.equal(registers.e2e.length, 17, 'E2E register must include header and 16 processes');
+assert.equal(registers.projectControl.length, 13, 'Project Control Tower register must include header and 12 domains');
+assert.equal(registers.jvRoles.length, 6, 'JV/Consortium roles register must include header and five roles');
+assert.equal(registers.gates.length, 10, 'gate register must include header and G0-G8');
+assert.equal(registers.kpi.length, 5, 'KPI architecture must include header and four levels');
+assert.equal(registers.masterData.length, 11, 'master data register must include header and ten objects');
+assert.equal(registers.lifecycle.length, 15, 'status lifecycle must include header and fourteen states');
+assert.equal(registers.integrationRules.length, 11, 'integration rules must include header and ten rules');
 
 console.log('Department Operation QA passed: 15 chapters, 76 PDO, 6 divisions, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
 console.log('Editorial gate: only Indonesian master content is approved in this build; complete 13-language chapter translations remain a separate required release gate.');
