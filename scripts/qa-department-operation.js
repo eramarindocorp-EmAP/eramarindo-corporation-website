@@ -56,6 +56,18 @@ assert.equal(registers.kpi.length, 5, 'KPI architecture must include header and 
 assert.equal(registers.masterData.length, 11, 'master data register must include header and ten objects');
 assert.equal(registers.lifecycle.length, 15, 'status lifecycle must include header and fourteen states');
 assert.equal(registers.integrationRules.length, 11, 'integration rules must include header and ten rules');
+const sourceArchitectureJs = read('department-operation/source-architecture.js');
+const sourceSandbox = { window: {} };
+vm.runInNewContext(sourceArchitectureJs, sourceSandbox, { filename: 'source-architecture.js' });
+const source = sourceSandbox.window.EMAP_SOURCE_ARCHITECTURE;
+assert.ok(source && source.divisions.length === 6, 'source architecture must include all six divisions');
+assert.deepEqual(source.divisions.map(d => d.sub.length), [5,4,2,4,6,4], 'source architecture must preserve all sub-division counts');
+assert.equal(source.hierarchy.length, 7, 'source hierarchy must include header and six levels');
+assert.equal(source.groupFunctions.length, 8, 'source Group Company function-unit table must include header and seven units');
+assert.equal(source.jv.length, 6, 'source JV/Consortium architecture must include header and five roles');
+assert.equal(source.purposes.length, 4, 'source document purposes must be migrated');
+assert.ok(html.includes('./source-architecture.js') && html.includes('id="sourceArchitecture"'), 'reader must load and display full source architecture');
+assert.ok(html.includes('sourceDivisions') && html.includes('sourceGroupFunctions') && html.includes('sourceJV'), 'reader must render detailed source structures');
 
-console.log('Department Operation QA passed: 15 chapters, 76 PDO, 6 divisions, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
+console.log('Department Operation QA passed: 15 chapters, 76 PDO, 6 divisions, original source architecture, all sub-divisions, Group Company/JV structures, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
 console.log('Editorial gate: only Indonesian master content is approved in this build; complete 13-language chapter translations remain a separate required release gate.');
