@@ -3,6 +3,7 @@
 Public corporate website and static microsites for Eramarindo Corporation.
 
 ## Website structure
+- `eramarindo-fish-factory-vessel/` — ERAMARINDO FISH FACTORY VESSEL™ Russian–Indonesian Advanced Seafood Processing Platform online reader, covering V1–V6 development in 36 chapters plus Indonesia maritime context map, conceptual factory zoning, process-flow diagrams, equipment register, illustrative throughput chart, risk and KPI tables, 13-language selector, Day/Night Mode and reader-only access; preliminary design assumptions are explicitly labelled and no document downloads are provided.
 - `water-desalination-ntt/` — NTT Blue Water Security public online reader and conceptual pre-feasibility study for a 5,000 m³/day SWRO facility in the Kupang study corridor; 13-language switcher, global Day/Night Mode, OpenStreetMap context map, process SVG, water/energy balance, CAPEX/OPEX tables and charts, interactive financial sensitivity, environmental safeguards and implementation roadmap; reader-only, no document downloads.
 
 
