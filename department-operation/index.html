@@ -71,7 +71,7 @@ function applyChapterLocale(language){
   const translated=locale&&locale.chapters[i];
   const title=translated?translated.title:c.title;
   const intro=translated?translated.intro:c.intro;
-  if(navButton)navButton.textContent='CHAPTER '+c.n+' · '+title;
+  if(navButton)navButton.textContent=(language==='id'?'BAB ':'CHAPTER ')+c.n+' · '+title;
   if(section){const h=section.querySelector('h2');const lead=section.querySelector('.lead');if(h)h.textContent=title;if(lead)lead.textContent=intro;}
  });
 }
