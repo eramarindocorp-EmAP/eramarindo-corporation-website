@@ -9,13 +9,18 @@ const read = (p) => fs.readFileSync(root + '/' + p, 'utf8');
 const html = read('department-operation/index.html');
 const contentJs = read('department-operation/content.js');
 const registersJs = read('department-operation/registers.js');
+const englishLocaleJs = read('department-operation/locales/en.js');
 const sandbox = { window: {} };
 vm.runInNewContext(contentJs, sandbox, { filename: 'content.js' });
 vm.runInNewContext(registersJs, sandbox, { filename: 'registers.js' });
+vm.runInNewContext(englishLocaleJs, sandbox, { filename: 'locales/en.js' });
 
 const content = sandbox.window.EMAP_DEPARTMENT_OPERATION;
 const registers = sandbox.window.EMAP_OPERATION_REGISTERS;
+const englishLocale = sandbox.window.EMAP_DEPARTMENT_OPERATION_LOCALES?.en;
 assert.ok(content && Array.isArray(content.chapters), 'chapter content must load');
+assert.ok(englishLocale && englishLocale.chapters.length === 15, 'English locale must translate all 15 chapter titles and summaries');
+assert.ok(englishLocale.coverage.includes('remain in Indonesian'), 'English locale must disclose its partial translation coverage');
 assert.equal(content.chapters.length, 15, 'reader must contain exactly 15 chapters');
 assert.ok(content.chapters.every(c => c.n && c.title && c.intro && c.sections?.length && c.table?.length),
   'every chapter must have a number, title, introduction, sections and reference table');
@@ -44,7 +49,8 @@ assert.ok(html.includes('department-operation-architecture.svg'), 'architecture 
 assert.ok(html.includes('No document download') || html.includes('tanpa fasilitas pengunduhan'), 'reader-only policy must be disclosed');
 assert.ok(!/<a[^>]+href=["'][^"']+\.(pdf|docx?|xlsx?|pptx?)(?:[?#][^"']*)?["']/i.test(html), 'reader must not link to downloadable office documents');
 assert.ok(!/download\s*=/i.test(html), 'reader must not expose download attributes');
-assert.ok(html.includes('./content.js') && html.includes('./registers.js'), 'reader must load both content and register data');
+assert.ok(html.includes('./content.js') && html.includes('./registers.js') && html.includes('./locales/en.js'), 'reader must load content, register data and English locale');
+assert.ok(html.includes('applyChapterLocale(l)'), 'language selector must apply chapter translations');
 const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
 assert.ok(inlineScripts.length >= 1, 'reader must contain its application script');
 inlineScripts.forEach((script, i) => new vm.Script(script, { filename: 'reader-inline-' + i + '.js' }));
@@ -72,5 +78,5 @@ assert.equal(source.purposes.length, 4, 'source document purposes must be migrat
 assert.ok(html.includes('./source-architecture.js') && html.includes('id="sourceArchitecture"'), 'reader must load and display full source architecture');
 assert.ok(html.includes('sourceDivisions') && html.includes('sourceGroupFunctions') && html.includes('sourceJV'), 'reader must render detailed source structures');
 
-console.log('Department Operation QA passed: 15 chapters, 76 PDO, 6 divisions, original source architecture, all sub-divisions, Group Company/JV structures, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
+console.log('Department Operation QA passed: 15 chapters, English titles and executive summaries, 76 PDO, 6 divisions, original source architecture, all sub-divisions, Group Company/JV structures, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
 console.log('Editorial gate: only Indonesian master content is approved in this build; complete 13-language chapter translations remain a separate required release gate.');
