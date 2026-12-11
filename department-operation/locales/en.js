@@ -5,7 +5,7 @@
  */
 window.EMAP_DEPARTMENT_OPERATION_LOCALES = window.EMAP_DEPARTMENT_OPERATION_LOCALES || {};
 window.EMAP_DEPARTMENT_OPERATION_LOCALES.en = {
- coverage: "English edition in progress: Chapters I–X include translated section text and reference matrices. Chapters XI–XV have translated titles and executive summaries; detailed sections, matrices, registers and source-architecture material are being translated in controlled editorial batches.",
+ coverage: "English chapter edition: Chapters I–XV include translated section text and reference matrices. Supporting operational registers and the migrated source-architecture annex remain in Indonesian pending further translation and editorial review.",
  chapters: [
  {title:"Corporate Operations Mandate & Governance Framework",intro:"Department Operation is the integrated operating function that translates the corporate mandate into measurable services and operational outcomes. Its mandate covers Plan, Mobilize, Execute, Control, Deliver and Improve across Corporate, Group Companies, Affiliates, JVs, Consortia, Project Companies, Sites and Field Operations, subject to each entity’s legal basis, contracts and delegated authority.",
  sections:[
