@@ -67,6 +67,9 @@ window.EMAP_SOURCE_ARCHITECTURE = {
     ["HSE & Compliance Manager","Required for each JV involving field operations."],
     ["Corporate Shared Services","Legal, Finance, Human Capital and IT support may be provided by Eramarindo Corporation parent."]
   ],
+  "background":"Dinamika industri energi, pertambangan, konstruksi dan infrastruktur di Indonesia menuntut dukungan operasional yang terintegrasi, andal dan efisien. Rantai pasok mencakup pengadaan dan pergudangan, transportasi darat-laut-udara, penyediaan energi dan bahan bakar, pengelolaan armada dan alat berat, serta keselamatan kerja dan fasilitas pendukung di remote site. Eramarindo Corporation dirancang sebagai corporate group yang mengintegrasikan lini bisnis penunjang operasi industri untuk memberikan layanan end-to-end bagi sektor strategis, baik onshore maupun offshore.",
+  "scope":"Dokumen sumber mencakup Departemen Operation, Group Company, entitas afiliasi, serta kerangka Joint Venture dan Konsorsium. Enam bidang operasi meliputi Logistic & Warehouse; Shipping & Mother Vessel Management; Fuel & Storage Tank and Bunker Services Management; Fleet & Heavy Equipment Management; HSE; dan Camp Facility Management.",
+  "systematics":"Dokumen sumber disusun dalam empat bagian utama: Kata Pengantar dan Pendahuluan; Struktur Organisasi Departemen Operation beserta seluruh Bidang dan Sub Bidang; Struktur Departemen & Divisi Group Company; serta Kerangka Struktur Organisasi untuk Konsorsium dan Joint Venture.",
   "purposes":[
     "Provide a comprehensive view of Eramarindo Corporation business fields and service lines.",
     "Serve as a reference for structuring Departments, Divisions and Work Units (Function Unit and Business Unit) within the Company and Group Companies.",
