@@ -45,15 +45,94 @@ body[data-theme=light]{background:#f2f5f8;color:#20344b}body[data-theme=light] h
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.wrap{width:calc(100% - 28px)}.head{padding:10px 0;align-items:flex-start;flex-direction:column}.actions{width:100%}.hero{padding:54px 0}.stats{grid-template-columns:1fr;margin-top:-18px}.stat{padding:13px 16px}.gallery{padding-top:44px}.grid{grid-template-columns:1fr}.filters{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.filter{flex:0 0 auto}.tools{align-items:stretch}input[type=search]{width:100%}.viewer{padding:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Source-document inventory: factual counts only */
+.source-overview{padding:56px 0 10px}
+.source-overview .gallery-head{margin-bottom:22px}
+.source-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.source-panel{padding:22px;border:1px solid #c9a96a44;border-radius:9px;background:linear-gradient(145deg,#10243b,#0b1b2e)}
+.source-panel h3{margin:0 0 16px;color:#f2e7d1;font:500 22px Georgia,serif}
+.source-panel p{margin:16px 0 0;color:#acb8c7;font-size:12px;line-height:1.75}
+.source-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.source-metric{padding:14px 12px;background:#071a2d;border:1px solid #c9a96a33;border-radius:7px}
+.source-metric b{display:block;color:#ead7ad;font:500 28px Georgia,serif}
+.source-metric span{display:block;color:#aeb9c7;font-size:10px;line-height:1.45}
+.source-chart{display:grid;gap:15px}
+.source-chart-row{display:grid;grid-template-columns:132px minmax(0,1fr) 25px;align-items:center;gap:10px;color:#c5ced9;font-size:11px}
+.source-chart-row strong{color:#ead7ad;text-align:right;font-size:12px}
+.source-bar{height:12px;overflow:hidden;border-radius:99px;background:#24374d}
+.source-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#087b62,#c9a96a)}
+.source-table-wrap{margin-top:16px;overflow-x:auto;border:1px solid #c9a96a44;border-radius:9px;background:#0c1e32}
+.source-table{width:100%;border-collapse:collapse;min-width:520px;font-size:11px}
+.source-table th{padding:12px 15px;text-align:left;background:#142b44;color:#ead7ad;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.source-table td{padding:12px 15px;border-top:1px solid #c9a96a22;color:#bac5d2;vertical-align:top}
+.source-table td:nth-child(2){color:#ead7ad;font-weight:800;text-align:center;width:90px}
+.location-note{margin-top:16px;padding:15px 17px;border-left:3px solid #087b62;background:#087b6217;color:#b9c9c3;font-size:11px;line-height:1.8}
+.no-download-note{margin-top:10px;color:#9eabba;font-size:10px;letter-spacing:.04em}
+body[data-theme=light] .source-panel{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .source-panel h3{color:#183653}
+body[data-theme=light] .source-panel p,body[data-theme=light] .source-chart-row{color:#586b80}
+body[data-theme=light] .source-metric{background:#f3f6fa;border-color:#d8e0e9}
+body[data-theme=light] .source-metric b{color:#795a22}
+body[data-theme=light] .source-metric span{color:#586b80}
+body[data-theme=light] .source-table-wrap{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .source-table th{background:#e9eff5;color:#243b56}
+body[data-theme=light] .source-table td{color:#53657a;border-color:#d8e0e9}
+body[data-theme=light] .source-table td:nth-child(2){color:#795a22}
+body[data-theme=light] .location-note{background:#e8f2ef;color:#45635a}
+@media(max-width:760px){.source-layout{grid-template-columns:1fr}.source-metrics{gap:7px}.source-metric{padding:11px 9px}.source-chart-row{grid-template-columns:112px minmax(0,1fr) 22px}.source-panel{padding:17px}}
+
 </style></head>
 <body data-theme="dark">
 <header><div class="wrap head">
 <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi EmAP"><span><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
-<div class="actions"><a href="/eramarindo-corporation-website/">CORPORATE HOME ↗</a><a href="/eramarindo-corporation-website/team-eramarindo-emblem/">TEAM EMBLEM ↗</a><button id="emap-theme-toggle" class="theme-btn" type="button">☀ DAY MODE</button></div>
+<div class="actions header-actions"><a href="/eramarindo-corporation-website/">CORPORATE HOME ↗</a><a href="/eramarindo-corporation-website/team-eramarindo-emblem/">TEAM EMBLEM ↗</a><button id="emap-theme-toggle" class="theme-btn" type="button">☀ DAY MODE</button></div>
 </div></header>
 <section class="hero"><div class="wrap"><div class="kicker">OUR PEOPLE · OUR JOURNEY · OUR LEGACY</div><h1>TEAM ERAMARINDO <span>PHOTO GALLERY</span></h1><p>Catatan visual perjalanan tim Eramarindo Corporation dan Group Team — kebersamaan, rapat, koordinasi, aktivitas operasional, dan komitmen membangun organisasi dengan integritas.</p><div class="tagline">COMMITMENT · EXCELLENT · TRUSTED</div></div></section>
 <main class="wrap">
 <div class="stats"><div class="stat"><b>18</b><span>Selected Photo Records</span></div><div class="stat"><b>2024–2026</b><span>Documentation Period</span></div><div class="stat"><b>One Team</b><span>One Gate · One Standard · One Command</span></div></div>
+
+<section class="source-overview" aria-labelledby="source-title">
+  <div class="gallery-head">
+    <div class="kicker">SOURCE MATERIAL · VISUAL INVENTORY</div>
+    <h2 id="source-title">Lampiran visual Team Eramarindo.</h2>
+    <p>Dokumen lampiran memuat 13 foto aktivitas Team Eramarindo, satu logo resmi EMAP, dan satu visual budaya “White Orchid from the East”. Seluruh materi disajikan langsung pada halaman galeri.</p>
+  </div>
+  <div class="source-layout">
+    <article class="source-panel">
+      <h3>Inventaris materi sumber</h3>
+      <div class="source-metrics">
+        <div class="source-metric"><b>13</b><span>Foto aktivitas tim</span></div>
+        <div class="source-metric"><b>1</b><span>Logo resmi EMAP</span></div>
+        <div class="source-metric"><b>1</b><span>Visual White Orchid</span></div>
+      </div>
+      <p>Total 15 aset visual teridentifikasi pada dokumen sumber. Identitas perusahaan dan visual White Orchid dipisahkan dari foto aktivitas agar arsip tetap mudah ditelusuri.</p>
+    </article>
+    <article class="source-panel">
+      <h3>Komposisi aset visual</h3>
+      <div class="source-chart" role="img" aria-label="Grafik komposisi 15 aset: 13 foto aktivitas tim, 1 logo resmi EMAP, dan 1 visual White Orchid.">
+        <div class="source-chart-row"><span>Foto aktivitas tim</span><div class="source-bar"><span style="width:86.67%"></span></div><strong>13</strong></div>
+        <div class="source-chart-row"><span>Logo resmi EMAP</span><div class="source-bar"><span style="width:6.67%"></span></div><strong>1</strong></div>
+        <div class="source-chart-row"><span>White Orchid</span><div class="source-bar"><span style="width:6.67%"></span></div><strong>1</strong></div>
+      </div>
+      <p>Grafik menunjukkan jumlah aset menurut jenis materi pada dokumen lampiran, bukan jumlah kegiatan atau jumlah personel.</p>
+    </article>
+  </div>
+  <div class="source-table-wrap">
+    <table class="source-table">
+      <thead><tr><th>Jenis materi</th><th>Jumlah</th><th>Peran dalam galeri</th></tr></thead>
+      <tbody>
+        <tr><td>Foto aktivitas Team Eramarindo</td><td>13</td><td>Dokumentasi kebersamaan, rapat, koordinasi, dan kegiatan tim.</td></tr>
+        <tr><td>Logo PT. Eramarindo Anugerah Pratama (EMAP)</td><td>1</td><td>Identitas visual korporasi.</td></tr>
+        <tr><td>“White Orchid from the East”</td><td>1</td><td>Visual budaya dan identitas White Orchid Eramarindo Corporation.</td></tr>
+        <tr><td><strong>Total aset sumber</strong></td><td><strong>15</strong></td><td>Seluruh materi visual yang tertanam pada dokumen lampiran.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="location-note"><strong>Catatan geografis:</strong> Salah satu foto menampilkan tulisan “PAPUA BARAT” pada latar. Dokumen tidak menyediakan koordinat, geotag, atau daftar lokasi yang terverifikasi. Karena itu, galeri tidak menandai titik lokasi pada peta agar tidak menyajikan lokasi yang belum dipastikan.</p>
+  <p class="no-download-note">Seluruh bab dan materi visual dapat dibaca langsung pada halaman ini. Tidak disediakan tombol unduh dokumen atau arsip.</p>
+</section>
+
 <section class="gallery"><div class="gallery-head"><div class="kicker">TEAM DOCUMENTATION ARCHIVE</div><h2>Moments that build the journey.</h2><p>Setiap foto merekam bagian dari proses: bertemu, berdiskusi, menyelaraskan pekerjaan, belajar, dan bergerak bersama.</p></div>
 <div class="tools"><div class="filters" aria-label="Filter kategori">
 <button class="filter active" data-filter="all" aria-pressed="true">Semua Foto</button><button class="filter" data-filter="team">Kebersamaan</button><button class="filter" data-filter="meetings">Rapat &amp; Koordinasi</button><button class="filter" data-filter="operations">Operasional</button><button class="filter" data-filter="archive">Arsip</button><button class="filter" data-filter="digital">Kolaborasi Digital</button>
