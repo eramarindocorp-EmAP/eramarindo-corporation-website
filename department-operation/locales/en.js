@@ -1,7 +1,7 @@
 
-/* English translation layer. Chapters I–V include full sections and reference matrices;
- * Chapters VI–XV include translated headings and executive summaries until the next editorial batch.
- * Indonesian master content remains unchanged.
+/* English translation layer. Chapters I–XV include translated section text and reference matrices.
+ * Supporting operational registers and the migrated source-architecture annex remain in Indonesian.
+ * Indonesian master content remains unchanged and authoritative.
  */
 window.EMAP_DEPARTMENT_OPERATION_LOCALES = window.EMAP_DEPARTMENT_OPERATION_LOCALES || {};
 window.EMAP_DEPARTMENT_OPERATION_LOCALES.en = {
