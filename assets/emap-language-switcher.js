@@ -201,6 +201,15 @@
     );
   }
 
+  function ensureSalaryIsADrugNav() {
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "salary-is-a-drug/",
+      "SALARY IS A DRUG — Digital Book",
+      "Read the complete Salary Is a Drug digital book by Ferdynand Marthing"
+    );
+  }
+
   function appendHomepageResourceLink(groupTitle, href, text, ariaLabel) {
     var panel = document.getElementById("resourcePanel");
     if (!panel) return;
@@ -447,6 +456,7 @@
     ensureHeaderSignature();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
+    ensureSalaryIsADrugNav();
     appendHomepageResourceLink("Command Center & Knowledge", ROOT + "context-engineering/", "Eramarindo Context Engineering", "Read the Eramarindo Context Engineering knowledge center");
     ensureEducationNav();
     ensureHumanCapitalNav();
