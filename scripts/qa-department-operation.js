@@ -20,7 +20,7 @@ const registers = sandbox.window.EMAP_OPERATION_REGISTERS;
 const englishLocale = sandbox.window.EMAP_DEPARTMENT_OPERATION_LOCALES?.en;
 assert.ok(content && Array.isArray(content.chapters), 'chapter content must load');
 assert.ok(englishLocale && englishLocale.chapters.length === 15, 'English locale must translate all 15 chapter titles and summaries');
-assert.ok(englishLocale.chapters.slice(0,5).every(c => c.sections?.length && c.table?.length), 'English Chapters I–V must include translated sections and reference matrices');
+assert.ok(englishLocale.chapters.slice(0,10).every(c => c.sections?.length && c.table?.length), 'English Chapters I–X must include translated sections and reference matrices');
 assert.ok(englishLocale.coverage.includes('remain in Indonesian'), 'English locale must disclose its partial translation coverage');
 assert.equal(content.chapters.length, 15, 'reader must contain exactly 15 chapters');
 assert.ok(content.chapters.every(c => c.n && c.title && c.intro && c.sections?.length && c.table?.length),
