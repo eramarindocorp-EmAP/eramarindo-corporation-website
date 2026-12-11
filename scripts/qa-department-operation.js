@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const root = process.cwd();
+const read = (p) => fs.readFileSync(root + '/' + p, 'utf8');
+const html = read('department-operation/index.html');
+const contentJs = read('department-operation/content.js');
+const registersJs = read('department-operation/registers.js');
+const sandbox = { window: {} };
+vm.runInNewContext(contentJs, sandbox, { filename: 'content.js' });
+vm.runInNewContext(registersJs, sandbox, { filename: 'registers.js' });
+
+const content = sandbox.window.EMAP_DEPARTMENT_OPERATION;
+const registers = sandbox.window.EMAP_OPERATION_REGISTERS;
+assert.ok(content && Array.isArray(content.chapters), 'chapter content must load');
+assert.equal(content.chapters.length, 15, 'reader must contain exactly 15 chapters');
+assert.ok(content.chapters.every(c => c.n && c.title && c.intro && c.sections?.length && c.table?.length),
+  'every chapter must have a number, title, introduction, sections and reference table');
+
+assert.ok(registers && Array.isArray(registers.pdo), 'PDO register must load');
+assert.equal(registers.pdo.length, 76, 'PDO register must contain 76 entries');
+assert.equal(new Set(registers.pdo.map(r => r[0])).size, registers.pdo.length, 'PDO IDs must be unique');
+assert.deepEqual([...new Set(registers.pdo.map(r => r[0].split('-')[0]))].sort(),
+  ['FAC', 'FLE', 'FSB', 'HSE', 'LGS', 'MAR'], 'PDOs must cover all six divisions');
+assert.equal(registers.raci.length, 14, 'cross-division RACI must include header and 13 process rows');
+assert.equal(registers.divisionRaci.length, 32, 'division RACI must include header and 31 activity rows');
+for (const [name, rows] of [['cross-division', registers.raci], ['division', registers.divisionRaci]]) {
+  for (const row of rows.slice(1)) {
+    const assignments = row.slice(2).filter(v => v === 'A' || v === 'A/R' || v === 'R/A');
+    assert.equal(assignments.length, 1, name + ' RACI row must have exactly one primary A: ' + row.slice(0, 2).join(' / '));
+    assert.ok(row.slice(2).some(v => v === 'R' || v === 'A/R' || v === 'R/A'), name + ' RACI row must include an accountable executor');
+  }
+}
+
+const languageValues = [...html.matchAll(/<option value="([a-z]{2})">/g)].map(m => m[1]);
+assert.equal(new Set(languageValues).size, 13, 'language selector must expose 13 unique language choices');
+assert.ok(html.includes("l==='ar'||l==='he'"), 'Arabic and Hebrew must activate RTL direction');
+assert.ok(html.includes('localStorage.getItem') && html.includes('emap-deptop-theme'), 'theme preference must persist');
+assert.ok(html.includes('department-operation-architecture.svg'), 'architecture visual must be embedded');
+assert.ok(html.includes('No document download') || html.includes('tanpa fasilitas pengunduhan'), 'reader-only policy must be disclosed');
+assert.ok(!/<a[^>]+href=["'][^"']+\.(pdf|docx?|xlsx?|pptx?)(?:[?#][^"']*)?["']/i.test(html), 'reader must not link to downloadable office documents');
+assert.ok(!/download\s*=/i.test(html), 'reader must not expose download attributes');
+assert.ok(html.includes('./content.js') && html.includes('./registers.js'), 'reader must load both content and register data');
+
+console.log('Department Operation QA passed: 15 chapters, 76 PDO, 6 divisions, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
+console.log('Editorial gate: only Indonesian master content is approved in this build; complete 13-language chapter translations remain a separate required release gate.');
