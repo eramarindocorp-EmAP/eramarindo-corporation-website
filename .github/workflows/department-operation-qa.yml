@@ -1,0 +1,35 @@
+name: Department Operation QA
+on:
+  pull_request:
+    paths:
+      - 'department-operation/**'
+      - 'scripts/qa-department-operation.js'
+      - '.github/workflows/department-operation-qa.yml'
+  push:
+    branches:
+      - main
+      - feat/department-operation-reader
+    paths:
+      - 'department-operation/**'
+      - 'scripts/qa-department-operation.js'
+      - '.github/workflows/department-operation-qa.yml'
+permissions:
+  contents: read
+jobs:
+  reader-integrity:
+    name: Reader integrity and governance register checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: |
+          node --check department-operation/content.js
+          node --check department-operation/registers.js
+          node --check scripts/qa-department-operation.js
+      - name: Validate reader structure and registers
+        run: node scripts/qa-department-operation.js
