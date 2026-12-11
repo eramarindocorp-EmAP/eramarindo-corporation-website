@@ -5,7 +5,11 @@ on:
     branches: [main]
     paths:
       - "**/*.html"
-      - "ocean-protein-industry/**"\n      - "eramarindo-fish-factory-vessel/**"\n      - "scripts/validate-efv-vessel.mjs"
+      - "ocean-protein-industry/**"
+      - "eramarindo-fish-factory-vessel/**"
+      - "scripts/validate-efv-vessel.mjs"
+      - "eramarindo-fish-factory-vessel/**"
+      - "scripts/validate-efv-vessel.mjs"
       - "assets/emap-language-switcher.js"
       - "assets/emap-theme-manager.js"
       - "assets/emap-global-theme.css"
@@ -18,6 +22,8 @@ on:
     paths:
       - "**/*.html"
       - "ocean-protein-industry/**"
+      - "eramarindo-fish-factory-vessel/**"
+      - "scripts/validate-efv-vessel.mjs"
       - "assets/emap-language-switcher.js"
       - "assets/emap-theme-manager.js"
       - "assets/emap-global-theme.css"
@@ -46,6 +52,8 @@ jobs:
         run: node scripts/validate-global-website-standard.mjs
       - name: Validate Ocean Protein and OceanSight experience
         run: node scripts/validate-ocean-protein-experience.mjs
+      - name: Validate EFV-120 online reader
+        run: node scripts/validate-efv-vessel.mjs
       - name: Check global and OceanSight JavaScript syntax
         run: |
           node --check assets/emap-language-switcher.js
