@@ -8,8 +8,6 @@ on:
       - "ocean-protein-industry/**"
       - "eramarindo-fish-factory-vessel/**"
       - "scripts/validate-efv-vessel.mjs"
-      - "eramarindo-fish-factory-vessel/**"
-      - "scripts/validate-efv-vessel.mjs"
       - "assets/emap-language-switcher.js"
       - "assets/emap-theme-manager.js"
       - "assets/emap-global-theme.css"
