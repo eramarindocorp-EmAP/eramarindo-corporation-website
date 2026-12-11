@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "purpose": "Release gate for the Department Operation online reader. A language is complete only when all 15 chapters and supporting registers/source architecture are translated and editorially reviewed.",
+  "languages": [
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia",
+      "master": true,
+      "chapters": 15,
+      "registers": true,
+      "sourceArchitecture": true,
+      "editorialReview": "master-source"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "master": false,
+      "chapters": 15,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "partial"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "he",
+      "name": "Hebrew",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "master": false,
+      "chapters": 0,
+      "registers": false,
+      "sourceArchitecture": false,
+      "editorialReview": "not-started"
+    }
+  ],
+  "releaseCriteria": {
+    "everyLanguageHas15Chapters": true,
+    "everyChapterHasTranslatedTitleIntroSectionsAndTables": true,
+    "registersTranslated": true,
+    "sourceArchitectureTranslated": true,
+    "glossaryAndUiTranslated": true,
+    "rtlReviewedFor": [
+      "ar",
+      "he"
+    ],
+    "terminologyReview": true,
+    "automatedCoverageQa": true,
+    "manualBrowserAccessibilityMobileReview": true
+  },
+  "status": "blocked",
+  "note": "Do not merge or publish until every release criterion is verified. Interface localization does not count as chapter translation."
+}
