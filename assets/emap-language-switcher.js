@@ -227,6 +227,15 @@
     target.appendChild(link);
   }
 
+  function ensureYouthEmploymentProductivityNav() {
+    appendHomepageResourceLink(
+      "Command Center & Knowledge",
+      ROOT + "youth-employment-productivity/",
+      "Youth Employment & Productivity 2026–2045",
+      "Read the Youth Employment and Productivity strategic roadmap 2026–2045"
+    );
+  }
+
   function ensureEducationNav() {
     var path = window.location.pathname;
     if (path !== ROOT && path !== ROOT + "index.html") return;
@@ -459,6 +468,7 @@
     ensureSalaryIsADrugNav();
     appendHomepageResourceLink("Command Center & Knowledge", ROOT + "context-engineering/", "Eramarindo Context Engineering", "Read the Eramarindo Context Engineering knowledge center");
     ensureEducationNav();
+    ensureYouthEmploymentProductivityNav();
     ensureHumanCapitalNav();
     ensureSMEStrategicExpertiseNav();
     ensureLandAcquisitionNav();
