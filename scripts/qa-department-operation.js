@@ -53,6 +53,7 @@ assert.ok(!/download\s*=/i.test(html), 'reader must not expose download attribut
 assert.ok(html.includes('./content.js') && html.includes('./registers.js') && html.includes('./locales/en.js'), 'reader must load content, register data and English locale');
 assert.ok(html.includes('applyChapterLocale(l)'), 'language selector must apply chapter translations');
 assert.ok(html.includes('translated.sections') && html.includes('translated.table'), 'reader must render translated section paragraphs and reference tables');
+assert.ok(html.includes('(translated&&translated.sections)||c.sections') && html.includes('(translated&&translated.table)||c.table'), 'reader must restore Indonesian master sections and matrices when switching back to an untranslated language');
 const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
 assert.ok(inlineScripts.length >= 1, 'reader must contain its application script');
 inlineScripts.forEach((script, i) => new vm.Script(script, { filename: 'reader-inline-' + i + '.js' }));
