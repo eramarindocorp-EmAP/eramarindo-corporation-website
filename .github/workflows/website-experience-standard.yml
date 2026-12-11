@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "**/*.html"
-      - "ocean-protein-industry/**"
+      - "ocean-protein-industry/**"\n      - "eramarindo-fish-factory-vessel/**"\n      - "scripts/validate-efv-vessel.mjs"
       - "assets/emap-language-switcher.js"
       - "assets/emap-theme-manager.js"
       - "assets/emap-global-theme.css"
