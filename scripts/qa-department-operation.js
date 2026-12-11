@@ -27,11 +27,12 @@ assert.deepEqual([...new Set(registers.pdo.map(r => r[0].split('-')[0]))].sort()
   ['FAC', 'FLE', 'FSB', 'HSE', 'LGS', 'MAR'], 'PDOs must cover all six divisions');
 assert.equal(registers.raci.length, 14, 'cross-division RACI must include header and 13 process rows');
 assert.equal(registers.divisionRaci.length, 32, 'division RACI must include header and 31 activity rows');
-for (const [name, rows] of [['cross-division', registers.raci], ['division', registers.divisionRaci]]) {
+for (const [name, rows, roleStart] of [['cross-division', registers.raci, 1], ['division', registers.divisionRaci, 2]]) {
   for (const row of rows.slice(1)) {
-    const assignments = row.slice(2).filter(v => v === 'A' || v === 'A/R' || v === 'R/A');
-    assert.equal(assignments.length, 1, name + ' RACI row must have exactly one primary A: ' + row.slice(0, 2).join(' / '));
-    assert.ok(row.slice(2).some(v => v === 'R' || v === 'A/R' || v === 'R/A'), name + ' RACI row must include an accountable executor');
+    const roles = row.slice(roleStart);
+    const assignments = roles.filter(v => v === 'A' || v === 'A/R' || v === 'R/A');
+    assert.equal(assignments.length, 1, name + ' RACI row must have exactly one primary A: ' + row.slice(0, roleStart).join(' / '));
+    assert.ok(roles.some(v => v === 'R' || v === 'A/R' || v === 'R/A'), name + ' RACI row must include an accountable executor');
   }
 }
 
