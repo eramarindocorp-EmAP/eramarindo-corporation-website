@@ -44,7 +44,7 @@ assert.ok(html.includes('No document download') || html.includes('tanpa fasilita
 assert.ok(!/<a[^>]+href=["'][^"']+\.(pdf|docx?|xlsx?|pptx?)(?:[?#][^"']*)?["']/i.test(html), 'reader must not link to downloadable office documents');
 assert.ok(!/download\s*=/i.test(html), 'reader must not expose download attributes');
 assert.ok(html.includes('./content.js') && html.includes('./registers.js'), 'reader must load both content and register data');
-const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
+const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
 assert.ok(inlineScripts.length >= 1, 'reader must contain its application script');
 inlineScripts.forEach((script, i) => new vm.Script(script, { filename: 'reader-inline-' + i + '.js' }));
 assert.equal(registers.functionUnits.length, 9, 'shared-service register must include header and eight units');
