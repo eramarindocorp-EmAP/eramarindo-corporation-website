@@ -31,6 +31,7 @@ jobs:
           node --check department-operation/content.js
           node --check department-operation/registers.js
           node --check department-operation/source-architecture.js
+          node --check department-operation/locales/en.js
           node --check scripts/qa-department-operation.js
       - name: Validate reader structure and registers
         run: node scripts/qa-department-operation.js
