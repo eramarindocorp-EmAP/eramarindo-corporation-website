@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc">
+<title id="title">Sprung Structures architectural membrane engineering concept section</title>
+<desc id="desc">Conceptual cross-section labels the structural aluminum framework, outer architectural membrane, performance insulation, inner liner, clear-span interior, anchorage and service openings.</desc>
+<defs><style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#eef3f7}
+ .head{font-size:27px;font-weight:700;fill:#e7d2a6}
+ .sub{font-size:15px;fill:#adbdcc}
+ .call{font-size:16px;font-weight:700;fill:#f7e9cb}
+ .leader{stroke:#e7d2a6;stroke-width:2.5;fill:none}
+</style></defs>
+<rect width="1500" height="850" fill="#091a2c"/>
+<text x="55" y="65" class="head">SPRUNG-INSPIRED TENSIONED MEMBRANE BUILDING · SECTION CONCEPT</text>
+<text x="55" y="96" class="sub">TECHNICAL DESIGN BASIS FOR WAREHOUSE / DINING / SPORTS / RECREATION APPLICATIONS</text>
+<!-- Ground / slab -->
+<path d="M120 650H1380" stroke="#b9c5d2" stroke-width="14"/><path d="M120 664H1380" stroke="#60758b" stroke-width="8"/>
+<!-- outer membrane arch -->
+<path d="M180 650Q750 -5 1320 650" stroke="#d7e7ef" stroke-width="23" fill="none" stroke-linecap="round"/>
+<path d="M192 650Q750 25 1308 650" stroke="#80bdc9" stroke-width="5" fill="none" stroke-dasharray="8 7"/>
+<!-- inner liner / insulation band -->
+<path d="M238 650Q750 90 1262 650" stroke="#d7b875" stroke-width="16" fill="none" stroke-dasharray="18 5"/>
+<path d="M250 650Q750 115 1250 650" stroke="#eef2f4" stroke-width="5" fill="none"/>
+<!-- frame ribs -->
+<g stroke="#91b6c7" stroke-width="12" fill="none" opacity=".95">
+ <path d="M350 650Q750 160 1150 650"/><path d="M500 650Q750 290 1000 650"/><path d="M650 650Q750 430 850 650"/>
+</g>
+<!-- floor line / walls -->
+<path d="M180 650V560M1320 650V560" stroke="#d2e0e7" stroke-width="12"/>
+<rect x="650" y="520" width="200" height="130" fill="#173751" stroke="#e2c98f" stroke-width="3"/>
+<text x="750" y="585" text-anchor="middle" font-size="18" font-weight="700">CLEAR-SPAN</text><text x="750" y="612" text-anchor="middle" font-size="15">INTERIOR</text>
+<!-- labels -->
+<path class="leader" d="M360 170L220 100L80 100"/><text x="80" y="130" class="call">OUTER ARCHITECTURAL</text><text x="80" y="153" class="call">MEMBRANE</text>
+<path class="leader" d="M1110 220L1270 145L1410 145"/><text x="1410" y="125" text-anchor="end" class="call">STRUCTURAL ALUMINUM</text><text x="1410" y="148" text-anchor="end" class="call">FRAMEWORK</text>
+<path class="leader" d="M1150 365L1280 330L1420 330"/><text x="1420" y="310" text-anchor="end" class="call">PERFORMANCE</text><text x="1420" y="333" text-anchor="end" class="call">INSULATION PACKAGE</text>
+<path class="leader" d="M340 440L210 410L75 410"/><text x="75" y="390" class="call">INNER LINER /</text><text x="75" y="413" class="call">INTERNAL MEMBRANE</text>
+<path class="leader" d="M200 650L130 745L75 745"/><text x="75" y="770" class="call">FOUNDATION / BASE</text><text x="75" y="793" class="call">ANCHORAGE · SITE-SPECIFIC</text>
+<path class="leader" d="M1300 650L1370 735L1420 735"/><text x="1420" y="760" text-anchor="end" class="call">CARGO / PERSONNEL</text><text x="1420" y="783" text-anchor="end" class="call">OPENINGS / ACCESSORIES</text>
+<text x="750" y="705" text-anchor="middle" class="sub">Schematic cross-section only — geometry, member sizes and membrane build-up are vendor-engineered.</text>
+<rect x="55" y="815" width="1390" height="1" fill="#c9a96a"/>
+<text x="55" y="840" class="sub">DESIGN HOLD POINT: site wind / seismic / coastal exposure, fire performance, HVAC, penetrations, foundation reactions and local code compliance.</text>
+</svg>
