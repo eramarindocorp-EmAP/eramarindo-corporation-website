@@ -65,3 +65,62 @@ window.EMAP_DEPARTMENT_OPERATION_LOCALES.en = {
  {title:"Master Operating Governance Register & Controlled Reference Architecture",intro:"All governance elements must be recorded in controlled registers with an ID, owner, status, version, effective date, review date, evidence and audit trail."}
  ]
 };
+
+/* Full English editorial batch: Chapters XI–XV */
+Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[10], {
+ sections:[
+ ["Assurance Layers","Layer 1 Operational Self-Control; Layer 2 Management Control; Layer 3 Functional Assurance; Layer 4 Internal Audit; Layer 5 External/Regulatory Assurance."],
+ ["Three Lines","First Line: Operations/management performs and controls the work. Second Line: Risk/HSE/Compliance/Quality establishes frameworks and monitors. Third Line: Internal Audit provides independent assurance."],
+ ["Control Testing","Design effectiveness; implementation; operating effectiveness; evidence quality; outcome/effectiveness."],
+ ["Finding Severity","F0 Observation/Opportunity; F1 Minor; F2 Moderate; F3 Major; F4 Critical. Material findings must have an owner, root cause, action plan, due date, evidence and verification."],
+ ["CAPA Lifecycle","Finding → Root Cause → Immediate Correction → Corrective Action → Preventive Action → Verification → Effectiveness Review → Closure."],
+ ["Audit Evidence","Relevant, sufficient, reliable, traceable and timely. Evidence must be authentic, protected and connected to an audit trail."],
+ ["Continuous Improvement","Observe → Measure → Identify Gap → Analyze → Design Improvement → Approve → Implement → Verify → Standardize → Monitor. Material changes must update Process, PDO, RACI, Authority, KPI, SLA, Risk, Control, SOP, Workflow, System and Training."]
+ ],
+ table:[["Finding","Severity","Response Expectation"],["F0","Observation / opportunity","Improvement owner and target date"],["F1","Minor","Correction and local verification"],["F2","Moderate","Root cause analysis and documented corrective action"],["F3","Major","Management escalation and effectiveness test"],["F4","Critical","Immediate escalation, containment and executive oversight"]]
+});
+Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[11], {
+ sections:[
+ ["Integrated Governance Chain","Corporate Mandate → Operating Model → Organization → Process → PDO → RACI → Accountability → Authority → Decision Rights → Approval/Escalation → Risk → Control → Digital Workflow → KPI/SLA → PER/PS/RS → Decision Table → Action → Execution → Evidence → Assurance → Audit → CAPA → Verification → Improvement → Standardization."],
+ ["Accountability Rule","Each governed object has one primary accountable owner. Accountability is specific to the object; it does not automatically transfer because of escalation, delegation, handover or a change of executor."],
+ ["PER–PS–RS","PER is the Performance Integrated Record/lifecycle; PS is Performance Severity (Green, Amber, Red, Critical); RS is Response State (Monitoring, Action Required, Action Active, Escalated, Recovery, Verification, Response Complete, Closed). These are three distinct dimensions."],
+ ["Decision Table","The Decision Table converts combinations of PER, PS, RS, KPI/SLA, risk and control into required responses: monitor, prevent, correct, escalate, recover, verify, hold, suspend, stop or close."],
+ ["Transition Governance","No status exists without entry/exit criteria; no transition occurs without an owner, authority, RACI and evidence; no item is closed without verification."],
+ ["Integrated Management Review","Management Review examines performance, risk, authority gaps, exceptions, control failures, audit findings, CAPA, system health and the improvement backlog."]
+ ],
+ table:[["Governed Object","Primary Accountable Owner (Baseline)","Core Evidence"],["Process","Process Owner","Process map, SOP, KPI, risk/control"],["Decision","Decision Maker","Decision record and rationale"],["Approval","Authorized Approver","Approval record and DoA"],["Risk","Risk Owner","Risk assessment and treatment"],["Control","Control Owner","Control design/test evidence"],["Action","Action Owner","Action record and completion proof"],["Transition Gate","Transition Accountable","Gate checklist and acceptance"],["Data","Data Owner","Data definition and quality record"],["System","System Owner","System control and change record"]]
+});
+Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[12], {
+ sections:[
+ ["Phase 1 — Governance Foundation","Organization baseline; role and owner register; authority and status dictionary; document metadata; approval of scope and governance principles."],
+ ["Phase 2 — Process Integration","End-to-end process map; Process Owner; RACI; PDO; SOP/WI; transition gates; process and control register."],
+ ["Phase 3 — Group Company Alignment","Function Unit template; Business Unit configuration; shared service catalogue; SLA; modular JV/Consortium design."],
+ ["Phase 4 — Project Control","Project Control Tower; gate pack; KPI; RAID log; financial, resource, logistics, marine, fleet and HSE controls."],
+ ["Phase 5 — Digital Integration","Master data; System of Record; workflow; role-based access; dashboard; alerts; audit trail; data quality."],
+ ["Phase 6 — Assurance & Scale","Control testing; audit; CAPA; lessons learned; maturity assessment; replication to Group Companies, JVs and Consortia."],
+ ["Change Governance","Change Request → Impact Assessment → Risk → RACI → Authority → Approval → Implementation → Validation → Release → Training → Effectiveness Review. Classify impact CM0–CM5."]
+ ],
+ table:[["Phase","Focus","Deliverable / Gate"],["1","Foundation","Governance baseline and owner/authority registers"],["2","Process","End-to-end maps, RACI, PDO and gate packs"],["3","Entity alignment","Function template, service catalogue and SLA"],["4","Project control","Project Control Tower, KPI and RAID"],["5","Digital","Master data, workflow, dashboard and audit trail"],["6","Assurance & scale","Testing, CAPA, maturity and rollout"]]
+});
+Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[13], {
+ sections:[
+ ["Maturity Levels","1 Reactive; 2 Controlled; 3 Integrated; 4 Assured; 5 Predictive; 6 Adaptive."],
+ ["Maturity Dimensions","Governance; Process; RACI; PDO; Authority; Risk; Control; Digital; Data; Performance; Decision; Assurance; People; Improvement."],
+ ["Operating Scorecard","Governance Compliance; Process Compliance; RACI Integrity; Authority Compliance; Decision Cycle Time; Approval SLA; Escalation SLA; Transition SLA; Exception Rate; Control Effectiveness; KPI/SLA Achievement; PER Closure; CAPA Closure; Recurring Finding Rate; Data Quality; System Availability; Audit Trail Completeness; Continuous Improvement Rate."],
+ ["Executive Control Tower","Five executive lenses: Performance, Risk, Decision, Control and Continuity. Each panel shows status, trend, threshold, owner, action, due date and evidence."],
+ ["Early Warning","PS-AMR; SLA breach; increased risk; control degradation; recurring exceptions; authority gaps; overdue transitions; overdue CAPA; data-quality degradation; system degradation."],
+ ["Critical Alert","PS-CRT or a mandatory governance trigger requires an immediate response under the applicable risk, HSE, regulatory, emergency and authority protocols."]
+ ],
+ table:[["Level","Maturity State","Characteristics"],["1","Reactive","Ad hoc, incident-driven, limited evidence"],["2","Controlled","Basic standards, roles and controls"],["3","Integrated","Cross-functional process and data integration"],["4","Assured","Control testing and management assurance"],["5","Predictive","Trend analysis, early warning and predictive response"],["6","Adaptive","Continuous learning and adaptive governance"]]
+});
+Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[14], {
+ sections:[
+ ["Master Registers","Organization; Position; Process; Process Ownership; PDO; RACI; Owner; Authority; Decision Rights; Approval; Escalation; Risk; Control; KPI/SLA; PER; Exception; Decision; Action; Assurance; Audit; CAPA; Change; Transition; Data; System; Document."],
+ ["Minimum Metadata","Record ID; Object Type; Entity; Domain; Owner; Process/PDO link; RACI; Authority; Status; Effective Date; Review Date; System of Record; Evidence; Version; Audit Trail."],
+ ["Document Control","One Document — One ID — One Owner — One Version — One Status — One Source of Record. Status and version must remain consistent with approval and effective date."],
+ ["Reference Architecture","Corporate → Department → Division → Function → Process → Sub-process → Activity → Role → RACI → PDO → KPI/SLA → Risk → Control → Reporting → Review → Improvement."],
+ ["Governance Quality Gate","Every object must have a definition; owner; authority; RACI; evidence; system of record; review frequency; lifecycle; change control; and exception path."],
+ ["Final Operating Declaration","One Corporation; One Operating Architecture; One Standard; One Command; One Data; One Process; One Owner; One Accountability; One Authority; One Decision Path; One Control; One Evidence Trail; One Performance System; One Assurance System; One Continuous Improvement Loop."]
+ ],
+ table:[["Register","Primary Owner","Key Records"],["Process / PDO / RACI","Operations Governance / Process Owners","Process ID, PDO ID, owner, RACI, deliverable"],["Authority / Decision Rights","Corporate / Operations Governance","Authority level, limits, DR, approval, escalation"],["Risk / Control","Risk, HSE and Control Owners","Risk ID, control ID, test and treatment"],["KPI / SLA / PER","Performance Owner / Process Owner","Target, actual, severity, response state"],["Audit / CAPA / Change","Assurance / Audit / Change Owner","Finding, action, verification, release"],["Data / System / Document","Data, System and Document Owners","System of Record, metadata, version, access, audit trail"]]
+});
