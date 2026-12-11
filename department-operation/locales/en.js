@@ -124,3 +124,24 @@ Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[14], {
  ],
  table:[["Register","Primary Owner","Key Records"],["Process / PDO / RACI","Operations Governance / Process Owners","Process ID, PDO ID, owner, RACI, deliverable"],["Authority / Decision Rights","Corporate / Operations Governance","Authority level, limits, DR, approval, escalation"],["Risk / Control","Risk, HSE and Control Owners","Risk ID, control ID, test and treatment"],["KPI / SLA / PER","Performance Owner / Process Owner","Target, actual, severity, response state"],["Audit / CAPA / Change","Assurance / Audit / Change Owner","Finding, action, verification, release"],["Data / System / Document","Data, System and Document Owners","System of Record, metadata, version, access, audit trail"]]
 });
+
+
+/* Full English editorial batch: Chapter VI */
+Object.assign(window.EMAP_DEPARTMENT_OPERATION_LOCALES.en.chapters[5], {
+ sections:[
+  ["Five Control Layers","Preventive Control; Execution Control; Detective Control; Corrective Control; and Management Assurance. Every control must have an owner, objective, frequency, evidence and failure-response path."],
+  ["Operational Monitoring","Track Plan, Actual, Variance, Risk, Status, Trend, Action, Owner and Deadline. Every data point must have a traceable source of record and update timestamp."],
+  ["Operational Status","OPS-DFT Draft; OPS-PLN Planned; OPS-RED Ready; OPS-ACT Active; OPS-HLD Hold; OPS-DEV Deviation; OPS-ESC Escalated; OPS-REC Recovery; OPS-CMP Completed; OPS-CLS Closed; OPS-SUS Suspended; OPS-CNL Cancelled."],
+  ["Reporting Architecture","Daily; Shift; Weekly; Monthly; Exception; Incident; HSE; Performance; Risk; Management; Emergency; and Closure reports. Frequency is determined by criticality and contract requirements."],
+  ["KPI Families","SAF Safety; QLT Quality; CST Cost; DLV Delivery; PRD Productivity; AVA Availability; REL Reliability; COM Compliance; FIN Financial; CUS Customer; PPL People."],
+  ["Variance and CAPA","Classify each variance, assign an owner and due date, perform root-cause analysis, implement corrective/preventive action, verify effectiveness and close with evidence. Performance status must never be manipulated to improve a scorecard."]
+ ],
+ table:[
+  ["Control Layer","Focus","Evidence"],
+  ["Preventive","Prevent deviation","Risk assessment, permit and readiness checklist"],
+  ["Execution","Control work as performed","Checklist, operating log and supervision record"],
+  ["Detective","Identify deviation","Inspection, reconciliation and alerts"],
+  ["Corrective","Restore control and performance","CAPA, repair and recovery record"],
+  ["Management Assurance","Confirm governance effectiveness","Management review minutes, audit and assurance report"]
+ ]
+});
