@@ -61,6 +61,8 @@ const sourceSandbox = { window: {} };
 vm.runInNewContext(sourceArchitectureJs, sourceSandbox, { filename: 'source-architecture.js' });
 const source = sourceSandbox.window.EMAP_SOURCE_ARCHITECTURE;
 assert.ok(source && source.divisions.length === 6, 'source architecture must include all six divisions');
+assert.ok(source.background && source.scope && source.systematics, 'source background, scope and document structure must be migrated');
+assert.ok(html.includes('sourceBackground') && html.includes('sourceScope') && html.includes('sourceSystematics'), 'reader must render source introduction sections');
 assert.deepEqual(source.divisions.map(d => d.sub.length), [5,4,2,4,6,4], 'source architecture must preserve all sub-division counts');
 assert.equal(source.hierarchy.length, 7, 'source hierarchy must include header and six levels');
 assert.equal(source.groupFunctions.length, 8, 'source Group Company function-unit table must include header and seven units');
