@@ -20,6 +20,7 @@ const registers = sandbox.window.EMAP_OPERATION_REGISTERS;
 const englishLocale = sandbox.window.EMAP_DEPARTMENT_OPERATION_LOCALES?.en;
 assert.ok(content && Array.isArray(content.chapters), 'chapter content must load');
 assert.ok(englishLocale && englishLocale.chapters.length === 15, 'English locale must translate all 15 chapter titles and summaries');
+assert.ok(englishLocale.chapters.slice(0,5).every(c => c.sections?.length && c.table?.length), 'English Chapters I–V must include translated sections and reference matrices');
 assert.ok(englishLocale.coverage.includes('remain in Indonesian'), 'English locale must disclose its partial translation coverage');
 assert.equal(content.chapters.length, 15, 'reader must contain exactly 15 chapters');
 assert.ok(content.chapters.every(c => c.n && c.title && c.intro && c.sections?.length && c.table?.length),
@@ -51,6 +52,7 @@ assert.ok(!/<a[^>]+href=["'][^"']+\.(pdf|docx?|xlsx?|pptx?)(?:[?#][^"']*)?["']/i
 assert.ok(!/download\s*=/i.test(html), 'reader must not expose download attributes');
 assert.ok(html.includes('./content.js') && html.includes('./registers.js') && html.includes('./locales/en.js'), 'reader must load content, register data and English locale');
 assert.ok(html.includes('applyChapterLocale(l)'), 'language selector must apply chapter translations');
+assert.ok(html.includes('translated.sections') && html.includes('translated.table'), 'reader must render translated section paragraphs and reference tables');
 const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
 assert.ok(inlineScripts.length >= 1, 'reader must contain its application script');
 inlineScripts.forEach((script, i) => new vm.Script(script, { filename: 'reader-inline-' + i + '.js' }));
