@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Department Operation Architecture</title><desc id="desc">Corporate governance directs operations governance, six operating divisions, shared services, field execution and the Trinity command center.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b3a"/><stop offset="1" stop-color="#0c4d8b"/></linearGradient><linearGradient id="gold" x1="0" x2="1"><stop stop-color="#c8a96b"/><stop offset="1" stop-color="#f0dcae"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#8bd7ff" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="760" rx="26" fill="url(#bg)"/>
+<g fill="none" stroke="#8bd7ff" stroke-width="3" marker-end="url(#arrow)">
+<path d="M600 105 V145"/><path d="M600 225 V268 H200 V320"/><path d="M600 268 V320"/><path d="M600 268 H1000 V320"/><path d="M200 475 V520 H600 V565"/><path d="M600 475 V565"/><path d="M1000 475 V520 H600"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="365" y="35" width="470" height="70" rx="15" fill="#0c69b4" stroke="#b6e5ff" stroke-width="2"/><text x="600" y="77" fill="#fff" font-size="24" font-weight="700">CORPORATE GOVERNANCE</text>
+<rect x="365" y="145" width="470" height="80" rx="15" fill="#0b5a9c" stroke="url(#gold)" stroke-width="3"/><text x="600" y="178" fill="#fff" font-size="23" font-weight="700">DEPARTMENT OPERATION</text><text x="600" y="204" fill="#d5eaff" font-size="15">CENTRAL GOVERNANCE · INTEGRATED CONTROL</text>
+<g fill="#103b68" stroke="#83d4ff" stroke-width="2">
+<rect x="35" y="320" width="330" height="155" rx="14"/><rect x="435" y="320" width="330" height="155" rx="14"/><rect x="835" y="320" width="330" height="155" rx="14"/>
+</g>
+<g fill="#fff"><text x="200" y="355" font-size="20" font-weight="700">OPERATING DIVISIONS</text><text x="200" y="388" font-size="15">01 Logistics &amp; Warehouse</text><text x="200" y="413" font-size="15">02 Shipping &amp; Mother Vessel</text><text x="200" y="438" font-size="15">03 Fuel, Storage &amp; Bunker</text><text x="600" y="355" font-size="20" font-weight="700">GOVERNANCE ENGINE</text><text x="600" y="388" font-size="15">Process · PDO · RACI</text><text x="600" y="413" font-size="15">Accountability · Authority</text><text x="600" y="438" font-size="15">Decision · Approval · Escalation</text><text x="1000" y="355" font-size="20" font-weight="700">OPERATING EXECUTION</text><text x="1000" y="388" font-size="15">04 Fleet &amp; Heavy Equipment</text><text x="1000" y="413" font-size="15">05 HSE &amp; Assurance</text><text x="1000" y="438" font-size="15">06 Camp &amp; Facility</text></g>
+<rect x="235" y="565" width="730" height="130" rx="16" fill="#092746" stroke="url(#gold)" stroke-width="2"/>
+<text x="600" y="600" fill="#f0dcae" font-size="22" font-weight="700">TRINITY COMMAND CENTER · INTEGRATED CONTROL</text>
+<text x="600" y="635" fill="#fff" font-size="17">KPI / SLA · RISK / CONTROL · DIGITAL WORKFLOW · DATA</text>
+<text x="600" y="663" fill="#c8dff5" font-size="16">EVIDENCE · ASSURANCE · AUDIT · CAPA · IMPROVEMENT</text>
+</g></svg>
