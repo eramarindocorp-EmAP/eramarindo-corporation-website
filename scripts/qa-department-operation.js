@@ -81,5 +81,21 @@ assert.equal(source.purposes.length, 4, 'source document purposes must be migrat
 assert.ok(html.includes('./source-architecture.js') && html.includes('id="sourceArchitecture"'), 'reader must load and display full source architecture');
 assert.ok(html.includes('sourceDivisions') && html.includes('sourceGroupFunctions') && html.includes('sourceJV'), 'reader must render detailed source structures');
 
+
+const translationCoverage = JSON.parse(read('department-operation/translation-coverage.json'));
+assert.equal(translationCoverage.languages.length, 13, 'translation coverage register must list all 13 languages');
+assert.equal(new Set(translationCoverage.languages.map(x => x.code)).size, 13, 'translation language codes must be unique');
+const expectedLanguageCodes = ['id','en','zh','ar','he','de','fr','es','pt','ja','ko','ru','hi'];
+assert.deepEqual(translationCoverage.languages.map(x => x.code), expectedLanguageCodes, 'translation coverage must match the reader language selector');
+const incompleteLanguages = translationCoverage.languages.filter(x =>
+  x.chapters !== 15 || !x.registers || !x.sourceArchitecture ||
+  !['approved','master-source'].includes(x.editorialReview)
+);
+if (incompleteLanguages.length) {
+  console.error('RELEASE BLOCKED — incomplete full-content translations:', incompleteLanguages.map(x => x.code + ':' + x.name).join(', '));
+  console.error('Interface localization is not full translation. Complete all 15 chapters, registers, source architecture and editorial review for every language.');
+  process.exitCode = 1;
+}
+
 console.log('Department Operation QA passed: 15 chapters, English titles and executive summaries, 76 PDO, 6 divisions, original source architecture, all sub-divisions, Group Company/JV structures, RACI integrity, 13 language options, RTL, theme persistence and reader-only checks.');
 console.log('Editorial gate: only Indonesian master content is approved in this build; complete 13-language chapter translations remain a separate required release gate.');
