@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Galanti 10-hectare Workforce and Remote Support Campus – preliminary plot plan</title>
+<desc id="desc">Schematic campus arrangement including 12 dormitory blocks for 1,500 occupants, office, clinic, Sprung warehouse, dining, sports, recreation, utilities, roads, parking, firewater and green buffers. Not to scale and not a surveyed parcel plan.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#12334a"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d2b77b" stroke-opacity=".13"/></pattern>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e7d2a6"/></marker>
+ <style>
+  text{font-family:Arial,Helvetica,sans-serif;fill:#f4f7fa}
+  .title{font-size:34px;font-weight:700;letter-spacing:2px}
+  .sub{font-size:18px;fill:#d7c59f}
+  .zone{stroke:#d5c08f;stroke-width:2.5;rx:12}
+  .label{font-size:18px;font-weight:700}
+  .small{font-size:14px;fill:#d4e0e9}
+  .tiny{font-size:11px;fill:#c3d0dc}
+  .room{stroke:#eaf1f4;stroke-width:1.8;rx:5}
+  .road{fill:none;stroke:#c3d0dc;stroke-width:34;stroke-linecap:round;opacity:.42}
+  .walk{fill:none;stroke:#d4bd82;stroke-width:5;stroke-dasharray:12 9}
+ </style>
+</defs>
+<rect width="1600" height="980" fill="url(#bg)"/><rect width="1600" height="980" fill="url(#grid)"/>
+<text x="70" y="70" class="title">ERAMARINDO GALANTI INTERNATIONAL SHOREBASE</text>
+<text x="72" y="108" class="sub">10 HA WORKFORCE & REMOTE SUPPORT CAMPUS · PRELIMINARY DRAFT PLOT PLAN · BUTON</text>
+<rect x="65" y="145" width="1470" height="735" rx="26" fill="#0b2034" stroke="#e1c98f" stroke-width="4" stroke-dasharray="15 10"/>
+<text x="95" y="182" class="small">PLANNING ENVELOPE 100,000 m² · BOUNDARY / ORIENTATION / SCALE NOT SURVEYED</text>
+<g transform="translate(1470 185)">
+ <path d="M0 50V0" stroke="#e7d2a6" stroke-width="5" marker-end="url(#arrow)"/><text x="0" y="72" text-anchor="middle" class="label">N</text>
+</g>
+<!-- Internal circulation loop -->
+<path class="road" d="M100 430H1495M100 690H1495M100 430V690M1495 430V690"/>
+<path class="walk" d="M120 405H1465M350 405V720M770 405V720M1180 405V720"/>
+<!-- Residential groups -->
+<text x="105" y="225" class="label">P · PERMANENT EMPLOYEES · 700 BEDS</text>
+<g>
+ <rect class="zone" x="105" y="245" width="120" height="125" fill="#1767a6"/><text x="165" y="300" text-anchor="middle" class="label">P-01</text><text x="165" y="328" text-anchor="middle" class="small">140 beds</text>
+ <rect class="zone" x="240" y="245" width="120" height="125" fill="#1767a6"/><text x="300" y="300" text-anchor="middle" class="label">P-02</text><text x="300" y="328" text-anchor="middle" class="small">140 beds</text>
+ <rect class="zone" x="375" y="245" width="120" height="125" fill="#1767a6"/><text x="435" y="300" text-anchor="middle" class="label">P-03</text><text x="435" y="328" text-anchor="middle" class="small">140 beds</text>
+ <rect class="zone" x="510" y="245" width="120" height="125" fill="#1767a6"/><text x="570" y="300" text-anchor="middle" class="label">P-04</text><text x="570" y="328" text-anchor="middle" class="small">140 beds</text>
+ <rect class="zone" x="645" y="245" width="120" height="125" fill="#1767a6"/><text x="705" y="300" text-anchor="middle" class="label">P-05</text><text x="705" y="328" text-anchor="middle" class="small">140 beds</text>
+</g>
+<text x="805" y="225" class="label">C · CONTRACTORS & OPERATIONAL · 600 BEDS</text>
+<g>
+ <rect class="zone" x="805" y="245" width="115" height="125" fill="#087b68"/><text x="862" y="300" text-anchor="middle" class="label">C-01</text><text x="862" y="328" text-anchor="middle" class="small">120 beds</text>
+ <rect class="zone" x="930" y="245" width="115" height="125" fill="#087b68"/><text x="987" y="300" text-anchor="middle" class="label">C-02</text><text x="987" y="328" text-anchor="middle" class="small">120 beds</text>
+ <rect class="zone" x="1055" y="245" width="115" height="125" fill="#087b68"/><text x="1112" y="300" text-anchor="middle" class="label">C-03</text><text x="1112" y="328" text-anchor="middle" class="small">120 beds</text>
+ <rect class="zone" x="1180" y="245" width="115" height="125" fill="#087b68"/><text x="1237" y="300" text-anchor="middle" class="label">C-04</text><text x="1237" y="328" text-anchor="middle" class="small">120 beds</text>
+ <rect class="zone" x="1305" y="245" width="115" height="125" fill="#087b68"/><text x="1362" y="300" text-anchor="middle" class="label">C-05</text><text x="1362" y="328" text-anchor="middle" class="small">120 beds</text>
+</g>
+<!-- Guest accommodation -->
+<text x="105" y="402" class="small">G · VISITORS / MANAGEMENT / SPECIALISTS · 200 BEDS</text>
+<rect class="zone" x="105" y="450" width="165" height="105" fill="#9a7837"/><text x="187" y="493" text-anchor="middle" class="label">G-01</text><text x="187" y="521" text-anchor="middle" class="small">100 beds</text>
+<rect class="zone" x="285" y="450" width="165" height="105" fill="#9a7837"/><text x="367" y="493" text-anchor="middle" class="label">G-02</text><text x="367" y="521" text-anchor="middle" class="small">100 beds</text>
+<!-- Support facilities -->
+<rect class="zone" x="480" y="450" width="225" height="105" fill="#315a7c"/><text x="592" y="492" text-anchor="middle" class="label">OFFICE & CLINIC</text><text x="592" y="521" text-anchor="middle" class="small">8,000 m²</text>
+<rect class="zone" x="725" y="450" width="220" height="105" fill="#9a6a3b"/><text x="835" y="492" text-anchor="middle" class="label">DINING / LUNCHROOM</text><text x="835" y="521" text-anchor="middle" class="small">4,500 m² · 500–600 seats</text>
+<rect class="zone" x="965" y="450" width="220" height="105" fill="#685087"/><text x="1075" y="492" text-anchor="middle" class="label">SPORTS COMPLEX</text><text x="1075" y="521" text-anchor="middle" class="small">7,500 m²</text>
+<rect class="zone" x="1205" y="450" width="255" height="105" fill="#39705f"/><text x="1332" y="492" text-anchor="middle" class="label">RECREATION / GREEN</text><text x="1332" y="521" text-anchor="middle" class="small">9,000 m²</text>
+<rect class="zone" x="105" y="590" width="300" height="100" fill="#276d84"/><text x="255" y="632" text-anchor="middle" class="label">SPRUNG WAREHOUSE</text><text x="255" y="660" text-anchor="middle" class="small">16,000 m² · support logistics</text>
+<rect class="zone" x="425" y="590" width="235" height="100" fill="#5b6c57"/><text x="542" y="632" text-anchor="middle" class="label">UTILITIES</text><text x="542" y="660" text-anchor="middle" class="small">8,000 m²</text>
+<rect class="zone" x="680" y="590" width="235" height="100" fill="#72534a"/><text x="797" y="632" text-anchor="middle" class="label">DRAINAGE / FIREWATER</text><text x="797" y="660" text-anchor="middle" class="small">7,000 m²</text>
+<rect class="zone" x="935" y="590" width="245" height="100" fill="#46566c"/><text x="1057" y="632" text-anchor="middle" class="label">ROADS / PARKING</text><text x="1057" y="660" text-anchor="middle" class="small">17,000 m²</text>
+<rect class="zone" x="1200" y="590" width="260" height="100" fill="#4f684b"/><text x="1330" y="632" text-anchor="middle" class="label">FUTURE EXPANSION</text><text x="1330" y="660" text-anchor="middle" class="small">5,000 m²</text>
+<!-- Access -->
+<rect x="570" y="755" width="260" height="75" rx="12" fill="#c9a96a" stroke="#fff0cc" stroke-width="2"/><text x="700" y="786" text-anchor="middle" fill="#071426" font-size="18" font-weight="700">MAIN GATE / SECURITY</text><text x="700" y="811" text-anchor="middle" fill="#071426" font-size="13">Visitor & pedestrian control</text>
+<rect x="1150" y="755" width="260" height="75" rx="12" fill="#315b79" stroke="#c9a96a" stroke-width="2"/><text x="1280" y="786" text-anchor="middle" class="label">SERVICE ACCESS</text><text x="1280" y="811" text-anchor="middle" class="small">Warehouse / emergency</text>
+<path d="M700 755V710M1280 755V710" stroke="#e7d2a6" stroke-width="5" stroke-dasharray="10 7"/>
+<text x="90" y="915" class="small">DRAFT PLOT PLAN · NOT TO SCALE · NO SURVEYED BEARINGS / COORDINATES / COASTLINE SHOWN</text>
+<text x="1510" y="915" text-anchor="end" class="small">LAND ALLOCATION TOTAL: 100,000 m²</text>
+</svg>
