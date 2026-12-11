@@ -11,41 +11,41 @@ window.EMAP_SOURCE_ARCHITECTURE = {
   ],
   "divisions":[
     {"no":"01","name":"Logistic & Warehouse","entity":"Eramarindo Logistics","sub":[
-      ["1.1","Remote Site / Supply Base Services Management","Inventory & Procurement Support; Resource Scheduling; Inbound-Outbound Coordination; Dockside Operations"],
-      ["1.2","Warehouse Management Services","Dedicated/Custom Built Warehousing; Multi-user Warehousing; Facility Operations; Value Added Services (kitting, bar-coding, pick & pack); Warehouse Management System (WMS) & IT Support"],
-      ["1.3","Project Logistics Management","Route Survey & Feasibility; Vessel/Aircraft/Barge Chartering; Load-Discharge Engineering (crane, jacking, rolling); Lashing & Surveyor Service"],
-      ["1.4","Freight Management","Sea Freight Transportation (Domestic & International); Air Freight Transportation (Domestic & International); Land Freight Transportation; Customs Brokerage"],
-      ["1.5","Bonded Logistics Center Management","PLB Warehouse & Inventory; Customs Clearance PLB; Electronic Manifest & E-Seal Monitoring"]
+      ["1.1","Remote Site / Supply Base Services Management","Unit Inventory & Procurement Support; Unit Resource Scheduling; Unit Inbound-Outbound Coordination; Unit Dockside Operations"],
+      ["1.2","Warehouse Management Services","Unit Dedicated/Custom Built Warehousing; Unit Multi-user Warehousing; Unit Facility Operations; Unit Value Added Services (kitting, bar-coding, pick & pack, dll.); Unit Warehouse Management System (WMS) & IT Support"],
+      ["1.3","Project Logistics Management","Unit Route Survey & Feasibility; Unit Vessel/Aircraft/Barge Chartering; Unit Load-Discharge Engineering (crane, jacking, rolling); Unit Lashing & Surveyor Service"],
+      ["1.4","Freight Management","Unit Sea Freight Transportation (Domestik & Internasional); Unit Air Freight Transportation (Domestik & Internasional); Unit Land Freight Transportation; Unit Customs Brokerage"],
+      ["1.5","Bonded Logistics Center Management","Unit PLB Warehouse & Inventory; Unit Customs Clearance PLB; Unit Electronic Manifest & E-Seal Monitoring"]
     ],"support":"Cargo Insurance & Claim; Online Tracking/Booking System; Documentation & Customs"},
     {"no":"02","name":"Shipping & Mother Vessel Management","entity":"Eramarindo Trans","sub":[
-      ["2.1","Pelayaran (Shipping)","Cargo Shipping (Container, Tanker, Bulk Carrier, RoRo); Passenger Shipping; Ship Chartering (Voyage & Time Charter); Marine Safety & IMO/SOLAS Compliance"],
-      ["2.2","Mother Vessel Services & Management","Transshipment & Midstream Operations (Barging & Feeder Connection); Stevedoring (Floating Crane/Loading Facility); Ship Husbandry (Bunkering, Fresh Water & Provisions, Cash to Master)"],
-      ["2.3","Shipping Agency","In/Out Port Clearance; Pilotage, Towage & Berthing Coordination"],
-      ["2.4","Marine Crew Management","Crew Recruitment & Manning; Crew Certification & Documents; Crew Rotation & Welfare"]
+      ["2.1","Pelayaran (Shipping)","Unit Cargo Shipping (Container, Tanker, Bulk Carrier, RoRo); Unit Passenger Shipping; Unit Ship Chartering (Voyage & Time Charter); Unit Marine Safety & IMO/SOLAS Compliance"],
+      ["2.2","Mother Vessel Services & Management","Unit Transshipment & Midstream Operations (Barging & Feeder Connection); Unit Stevedoring (Floating Crane/Loading Facility); Unit Ship Husbandry (Bunkering, Fresh Water & Provisions, Cash to Master)"],
+      ["2.3","Shipping Agency","Unit In/Out Port Clearance; Unit Pilotage, Towage & Berthing Coordination"],
+      ["2.4","Marine Crew Management","Unit Crew Recruitment & Manning; Unit Sertifikasi & Dokumen Kru; Unit Crew Rotation & Welfare"]
     ]},
     {"no":"03","name":"Fuel & Storage Tank and Bunker Services Management","entity":"Operating entity to be designated according to portfolio","sub":[
-      ["3.1","Fuel & Storage Tank Services","Tank Storage Rental (Fixed Roof, Floating Roof, Spherical Tank); Tank Maintenance & Inspection; Monitoring System (volume, temperature, quality)"],
-      ["3.2","Bunker Services","Ship-to-Ship (STS) Bunkering; Port-to-Ship/Shore-to-Ship Bunkering; Truck-to-Ship Bunkering; Bunker Survey & Compliance (MARPOL, ISO 8217)"]
+      ["3.1","Fuel & Storage Tank Services","Unit Tank Storage Rental (Fixed Roof, Floating Roof, Spherical Tank); Unit Tank Maintenance & Inspection; Unit Monitoring System (volume, suhu, kualitas)"],
+      ["3.2","Bunker Services","Unit Ship-to-Ship (STS) Bunkering; Unit Port-to-Ship/Shore-to-Ship Bunkering; Unit Truck-to-Ship Bunkering; Unit Bunker Survey & Compliance (MARPOL, ISO 8217)"]
     ],"support":"Product Management (MGO/HSD/Biosolar, LSFO/VLSFO, HSFO)"},
     {"no":"04","name":"Fleet & Heavy Equipment Management","entity":"Operating entity to be designated according to portfolio","sub":[
-      ["4.1","Fleet Management","Vehicle Procurement; GPS/Telematics & Route Optimization; Driver Management"],
-      ["4.2","Heavy Equipment Management","Heavy Equipment Allocation & Mobilization; Asset Lifecycle Management"],
-      ["4.3","Maintenance & Repair","Preventive Maintenance (PM); Corrective/Emergency Repair; Workshop & Spare Part Management"],
-      ["4.4","Administration, Compliance & Cost","Legalities & Certification (STNK, KIR, SIA/SIO); Cost Control & TCO Analysis"]
+      ["4.1","Fleet Management","Unit Pengadaan Kendaraan; Unit GPS/Telematika & Optimasi Rute; Unit Manajemen Pengemudi"],
+      ["4.2","Heavy Equipment Management","Unit Alokasi & Mobilisasi Alat Berat; Unit Asset Lifecycle Management"],
+      ["4.3","Maintenance & Repair","Unit Preventive Maintenance (PM); Unit Corrective/Emergency Repair; Unit Bengkel & Spare Part Management"],
+      ["4.4","Administration, Compliance & Cost","Unit Legalitas & Sertifikasi (STNK, KIR, SIA/SIO); Unit Cost Control & TCO Analysis"]
     ]},
     {"no":"05","name":"HSE (Health, Safety & Environment)","entity":"Corporate / Operating HSE","sub":[
-      ["5.1","HSE Management","HIRADC & Risk Assessment; Accident Investigation; Emergency Response; Industrial Hygiene & Ergonomics; ISO 45001/14001 Certification; Audit & HSE Culture"],
-      ["5.2","Waste Management","Waste Reduction & Prevention; Collection & Transport; Recycling & Recovery; Composting/Anaerobic Digestion; Final Disposal (TPA); Hazardous Waste (Limbah B3)"],
-      ["5.3","Security & Patrol Management","Patrol Planning & Execution; Incident Response; Access Control & CCTV Monitoring; Asset Protection"],
-      ["5.4","Medic & Clinic Management","Clinic Operations; Healthcare Compliance; Medical Supply Chain; Medevac & Emergency Response; Health Record Management (EMR)"],
-      ["5.5","Search and Rescue (SAR) Management","SAR Intel & Information; Operations & Tactics (CSSR, HART, Water Rescue); SAR Logistics & Communications; Medical First Responder"],
-      ["5.6","Designated Person Ashore (DPA Marine) Management","SMS Implementation; ISM Code Audit & Inspection; Marine Risk Assessment & Investigation; Marine Emergency Preparedness"]
+      ["5.1","HSE Management","Unit HIRADC & Risk Assessment; Unit Investigasi Kecelakaan; Unit Emergency Response; Unit Industrial Hygiene & Ergonomi; Unit Sertifikasi ISO 45001/14001; Unit Audit & HSE Culture"],
+      ["5.2","Waste Management","Unit Waste Reduction & Prevention; Unit Collection & Transport; Unit Recycling & Recovery; Unit Composting/Anaerobic Digestion; Unit Final Disposal (TPA); Unit Limbah B3"],
+      ["5.3","Security & Patrol Management","Unit Patrol Planning & Execution; Unit Incident Response; Unit Access Control & CCTV Monitoring; Unit Asset Protection"],
+      ["5.4","Medic & Clinic Management","Unit Clinic Operations; Unit Healthcare Compliance; Unit Medical Supply Chain; Unit Medevac & Emergency Response; Unit Health Record Management (EMR)"],
+      ["5.5","Search and Rescue (SAR) Management","Unit SAR Intel & Informasi; Unit Operasi & Taktis (CSSR, HART, Water Rescue); Unit Logistik & Komunikasi SAR; Unit Medical First Responder"],
+      ["5.6","Designated Person Ashore (DPA Marine) Management","Unit SMS Implementation; Unit Audit & Inspeksi ISM Code; Unit Risk Assessment & Investigasi Marine; Unit Emergency Preparedness Marine"]
     ]},
     {"no":"06","name":"Camp Facility Management","entity":"Operating entity to be designated according to portfolio","sub":[
-      ["6.1","Building & Camp Facility Management","Infrastructure & Maintenance (structure, electrical, plumbing, HVAC); Camp Asset Management; Power & Water Utilities; Recreation Management"],
-      ["6.2","Laundry Facility Management","Receiving & Sorting; Washing & Drying Process; Finishing & Distribution; Machine & Utility Maintenance; Quality & Sanitation Control"],
-      ["6.3","F&B & Catering Facility Management","Kitchen & Mess Management; Catering Services & Menu Planning; Food Supply Logistics; HACCP/ISO 22000 Compliance; F&B Personnel Management"],
-      ["6.4","Travel Management","Business Transportation; Accommodation & Logistics; Travel Documents (passport, visa, insurance); Travel Vendor & Finance Management; 24/7 Duty of Care & Emergency Services"]
+      ["6.1","Building & Camp Facility Management","Unit Infrastructure & Maintenance (struktur, listrik, plumbing, HVAC); Unit Camp Asset Management; Unit Power & Water Utilities; Unit Recreation Management"],
+      ["6.2","Laundry Facility Management","Unit Penerimaan & Sortir; Unit Proses Cuci & Pengeringan; Unit Finishing & Distribusi; Unit Perawatan Mesin & Utilitas; Unit Kendali Mutu & Sanitasi"],
+      ["6.3","F&B & Catering Facility Management","Unit Kitchen & Mess Management; Unit Catering Services & Perencanaan Menu; Unit Logistik Bahan Makanan; Unit HACCP/ISO 22000 Compliance; Unit Manajemen Personel F&B"],
+      ["6.4","Travel Management","Unit Pengaturan Transportasi Dinas; Unit Akomodasi & Logistik; Unit Administrasi Dokumen Perjalanan (paspor, visa, asuransi); Unit Manajemen Vendor & Finansial Perjalanan; Unit Duty of Care & Layanan Darurat 24/7"]
     ]}
   ],
   "groupFunctions":[
