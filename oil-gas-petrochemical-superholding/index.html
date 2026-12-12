@@ -45,6 +45,131 @@
 @media(max-width:760px){.visual-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.process-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.process-step:last-child{grid-column:1/-1}}
 @media(max-width:480px){.photo-grid{grid-template-columns:1fr}.photo-card img{height:205px}.stacked-row{grid-template-columns:36px minmax(75px,1fr) 48px;gap:6px}.chart-card{padding:13px}}
 
+
+/* ERAMARINDO OIL & GAS — orderly, responsive two-tier corporate header */
+html{scroll-padding-top:124px}
+.top .bar{
+  display:grid!important;
+  grid-template-columns:minmax(245px,300px) minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  padding:11px 22px;
+}
+.top .bar>.brand{
+  min-width:0;
+  max-width:100%;
+  align-self:center;
+}
+.top .bar .controls{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+}
+.top .bar .controls>.emap-header-services{
+  flex:1 0 100%!important;
+  min-width:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+}
+.top .bar .emap-service-chip{
+  min-width:120px;
+  max-width:180px;
+  flex:0 1 auto!important;
+  padding:7px 10px;
+  white-space:normal;
+}
+.top .bar .emap-service-chip b{white-space:nowrap}
+.top .bar .controls>.ctrl{
+  flex:0 0 auto;
+  min-height:38px;
+  padding:7px 11px;
+  white-space:nowrap;
+  text-decoration:none;
+  line-height:1.25;
+}
+.top .bar #emap-language-control{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.top .bar #emap-language-switcher select{
+  width:170px!important;
+  min-width:150px!important;
+  max-width:180px!important;
+  min-height:38px!important;
+}
+.top .bar .emap-site-tools-launcher{
+  min-height:38px!important;
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  padding:7px 10px!important;
+}
+.side{top:132px;max-height:calc(100vh - 152px)}
+@media(max-width:1100px){
+  .top .bar{
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+    padding:10px 18px;
+  }
+  .top .bar>.brand{grid-column:1;grid-row:1}
+  .top .bar .controls{
+    grid-column:1;
+    grid-row:2;
+    justify-content:flex-start!important;
+  }
+  .top .bar .controls>.emap-header-services{justify-content:flex-start}
+  .top .bar .controls>.ctrl{flex:0 0 auto}
+  .side{position:relative;top:auto;max-height:none}
+}
+@media(max-width:620px){
+  .top .bar{padding:10px 14px;gap:9px}
+  .top .bar>.brand{width:100%;gap:10px}
+  .top .bar .controls{
+    justify-content:flex-start!important;
+    gap:7px!important;
+  }
+  .top .bar .controls>.emap-header-services{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    flex:1 0 100%!important;
+    justify-content:stretch;
+    gap:6px;
+  }
+  .top .bar .emap-service-chip{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    padding:7px 8px;
+  }
+  .top .bar .emap-service-chip b{white-space:normal;font-size:8px}
+  .top .bar .emap-service-chip small{font-size:8px}
+  .top .bar .controls>.ctrl{padding:7px 9px;font-size:11px}
+  .top .bar #emap-language-switcher select{
+    width:auto!important;
+    min-width:130px!important;
+    max-width:160px!important;
+  }
+  .wrap{padding:12px;gap:12px}
+  .side{padding:12px}
+}
+@media(max-width:380px){
+  .top .bar .controls>.ctrl{font-size:10px;padding:7px 8px}
+  .top .bar .emap-service-chip{padding:6px}
+  .top .bar #emap-language-switcher select{min-width:118px!important}
+}
+
 </style></head>
 <body>
 <header class="top"><div class="bar">
