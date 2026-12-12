@@ -336,6 +336,16 @@
     );
   }
 
+
+  function ensureSiagaPenuhOperasiNav() {
+    appendHomepageResourceLink(
+      "Governance & Culture",
+      ROOT + "siaga-penuh-operasi/",
+      "Siaga Penuh Operasi (SPO)",
+      "Read the Eramarindo Corporation Siaga Penuh Operasi readiness culture and commitment"
+    );
+  }
+
   function ensureSharpenTheAxeNav() {
     appendHomepageResourceLink(
       "Governance & Culture",
@@ -479,6 +489,7 @@
     ensureTaliDoaNav();
     ensure4PManagementNav();
     ensureSharpenTheAxeNav();
+    ensureSiagaPenuhOperasiNav();
     appendHomepageResourceLink("Operations & Departments", ROOT + "water-desalination-ntt/", "NTT Water Security & Desalination", "Read the Kupang seawater desalination pre-feasibility study and water security roadmap");
 
     var control = document.getElementById("emap-language-control");
