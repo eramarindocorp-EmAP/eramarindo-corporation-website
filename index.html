@@ -130,6 +130,15 @@ body[data-theme="light"] .footer-meta{color:#5d6d80}
 @media(max-width:480px){.hero{min-height:620px}.hero:before{background-position:58% center}.hero-content{padding-top:76px;padding-bottom:110px}.hero-copy{font-size:14px}.brand-logo{width:46px;height:46px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.header-actions .theme-toggle,.header-actions .menu-toggle{padding:8px 10px;font-size:9px}.emap-language-label{font-size:8px}.sector-grid,.pillar-grid,.access-grid,.principle-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}.trust-item{padding:17px 14px}.trust-item b{font-size:13px}.trust-item span{font-size:10px}.hero-note{margin-top:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* eIPAUM Knowledge Center — featured ecosystem access card */
+.eipaum-feature-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-color:rgba(201,169,106,.55);background:linear-gradient(145deg,rgba(8,123,98,.20),rgba(17,36,59,.96) 58%,rgba(11,25,43,.98));}
+.eipaum-feature-card .card-index{color:var(--gold2);}
+.eipaum-card-cta{display:inline-flex;align-items:center;margin-top:auto;padding-top:20px;color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.12em;}
+.eipaum-feature-card:hover .eipaum-card-cta{color:#fff;}
+body[data-theme="light"] .eipaum-feature-card{background:linear-gradient(145deg,#e3f2ed,#fff 72%);border-color:#b8a06e;}
+body[data-theme="light"] .eipaum-card-cta{color:#73551f;}
+
 /* ERAMARINDO RESPONSIVE HOTFIX — 2026-12-08
    Keep the full navigation accessible without allowing it to collide with content. */
 @media (max-width: 980px) {
@@ -835,6 +844,7 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
 <section class="section-dark" id="access"><div class="content-section">
  <div class="section-kicker">Digital Access · Knowledge</div><h2 class="section-title">Explore the Eramarindo ecosystem.</h2><p class="section-lead">Access selected corporate frameworks, learning resources and strategic knowledge pages.</p>
  <div class="access-grid">
+  <a class="access-card eipaum-feature-card" href="https://eramarindo-eipaum-vercel-deploy.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open EIPAUM Knowledge Center in a new tab"><span class="card-index">ERAMARINDO ACADEMIC NETWORK · KNOWLEDGE CENTER</span><h3>eIPAUM Knowledge Center</h3><p>Integrated academic knowledge portal with 16 volumes, 155 chapters and 26,640 structured content blocks. Explore the knowledge library through volume and chapter navigation, search, deep links, presentation resources, and a responsive reader experience.</p><span class="eipaum-card-cta">ENTER KNOWLEDGE CENTER ↗</span></a>
   <a class="access-card" href="/eramarindo-corporation-website/team-eramarindo-photo-gallery/"><span class="card-index">OUR PEOPLE · TEAM &amp; CORPORATE HERITAGE</span><h3>Team Eramarindo Photo Gallery</h3><p>Galeri resmi aktivitas Eramarindo Corporation &amp; Group Team: dokumentasi kebersamaan, kolaborasi, rapat, dan identitas korporasi. Sepuluh foto pilihan, 13 bahasa, Day/Night Mode, pencarian, filter kategori, dan photo viewer.</p></a>
   <a class="access-card" href="/eramarindo-corporation-website/market-intelligence/"><span class="card-index">MARKET INTELLIGENCE · CORPORATE MEDIA</span><h3>Market &amp; News Intelligence Hub</h3><p>Direktori tujuh sumber berita ekonomi, bisnis, pasar dan internasional; tautan resmi IDX; grafik IHSG TradingView; peta alur verifikasi; matriks pemanfaatan sumber dan tata kelola informasi. 13 bahasa, Day/Night Mode, mobile responsive; tanpa unduhan dokumen.</p></a>
   <a class="access-card" href="/eramarindo-corporation-website/oil-gas-petrochemical-superholding/"><span class="card-index">ENERGY · INTEGRATED HOLDING</span><h3>Oil, Gas &amp; Petrochemical Superholding</h3><p>Integrated corporate masterpage with cross-portfolio correlation to Oil &amp; Gas Strategy, Oil &amp; Gas Management, SPR Sulabesi, Galanti Shorebase, financial command center, renewable energy, SCM and Trinity governance; includes tables, national industry charts, process diagrams and facility reference gallery. 13-language site switcher, Day/Night Mode and reader-only access.</p></a>
