@@ -16,6 +16,7 @@
   window.gtranslateSettings = {
     default_language: source,
     languages: LANGUAGE_CODES,
+    native_language_names: true,
     wrapper_selector: "#emap-language-switcher"
   };
 
@@ -508,7 +509,7 @@
       wrapper = document.createElement("div");
       wrapper.id = "emap-language-switcher";
       wrapper.className = "gtranslate_wrapper";
-      wrapper.setAttribute("aria-label", "Pilih bahasa situs / Choose website language");
+      wrapper.setAttribute("aria-label", "Pilih bahasa situs / Choose website language — 13 languages");
       control.appendChild(wrapper);
     }
 
