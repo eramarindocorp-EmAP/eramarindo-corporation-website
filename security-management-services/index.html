@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Security Management & Services — public online reader for security governance, BUJP service architecture, workforce competence, operating procedures and Trinity Security Command Center.">
+<title>Security Management & Services | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<style>
+:root{--n:#071426;--n2:#10243c;--g:#c9a96a;--g2:#ead8b2;--e:#087b62;--ink:#edf2f7;--muted:#b8c5d2;--line:rgba(201,169,106,.25);--panel:#0d1d31}
+*{box-sizing:border-box}body{margin:0;background:var(--n);color:var(--ink);font:15px/1.8 Inter,Arial,sans-serif}.wrap{width:min(1240px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:10px 0}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--g)}.brand strong{display:block;font-size:11px;letter-spacing:.14em}.brand small{display:block;font-size:9px;color:var(--g2);letter-spacing:.1em}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.back,.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;text-decoration:none;color:var(--g2);font-size:11px}
+.hero{padding:72px 0 60px;background:radial-gradient(ellipse at 82% 8%,rgba(8,123,98,.4),transparent 42%),linear-gradient(130deg,#071426,#10243c);border-bottom:1px solid var(--line)}.kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--g);font-weight:800}h1{font:500 clamp(38px,6vw,70px)/1.05 Georgia,serif;color:#fff;max-width:1000px;margin:18px 0}h1 em{font-style:normal;color:var(--g2)}.hero p{max-width:900px;color:#c5d0dc;font-size:16px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chip{border:1px solid rgba(201,169,106,.4);border-radius:30px;padding:5px 11px;color:var(--g2);font-size:10px}
+main{padding-bottom:70px}.intro{padding:38px 0 20px}.lead{max-width:950px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(145deg,#102944,#0b192b);border:1px solid var(--line);border-radius:9px;padding:20px;min-width:0}.card h3{color:var(--g2);font:500 21px Georgia,serif;margin:8px 0}.card p,.muted{color:var(--muted);font-size:13px}.num{font:500 30px Georgia,serif;color:var(--g2)}section.chapter{padding:48px 0;border-top:1px solid rgba(201,169,106,.16)}h2{font:500 clamp(28px,4vw,42px)/1.15 Georgia,serif;color:var(--g2);margin:8px 0 15px}h3{color:var(--g2)}.chapter-intro{max-width:920px;color:var(--muted)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:19px;min-width:0}.panel h3{margin:0 0 8px;font:500 21px Georgia,serif}.list{padding-left:20px;color:#d2dbe4}.list li{margin:6px 0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:20px 0}table{width:100%;min-width:700px;border-collapse:collapse;background:#0c1d31}th,td{padding:12px 14px;text-align:left;border:1px solid rgba(201,169,106,.18);vertical-align:top;font-size:13px}th{color:var(--g2);background:#132b45}td{color:#d0d8e1}.callout{border-left:3px solid var(--g);background:#10243a;padding:16px 18px;border-radius:0 7px 7px 0;color:#e5d8bf;margin:20px 0}.metric{font:500 30px Georgia,serif;color:var(--g2)}.metric-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.bar{height:9px;background:#20364d;border-radius:20px;overflow:hidden;margin:8px 0 14px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{background:transparent;border:1px solid var(--line);border-radius:30px;color:var(--g2);padding:9px 14px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--g);color:#101b2a}.tab-panel{display:none}.tab-panel.active{display:block}.footer{border-top:1px solid var(--line);padding:28px 0;color:#9eafc0;font-size:12px}.brand-footer{display:flex;align-items:center;gap:12px}.brand-footer img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:white}
+@media(max-width:850px){.grid,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}@media(max-width:560px){.wrap{width:min(100% - 28px,1240px)}.grid,.three{grid-template-columns:1fr}.hero{padding:48px 0}.head{align-items:flex-start}.brand img{width:40px;height:40px}}
+body[data-theme=light] .card,body[data-theme=light] .panel{background:#fff;color:#172940}body[data-theme=light] .card p,body[data-theme=light] .panel p,body[data-theme=light] .list,body[data-theme=light] td{color:#53657a}body[data-theme=light] table{background:#fff}body[data-theme=light] th{background:#e9eff5;color:#795a22}body[data-theme=light] .callout{background:#f4f0e7;color:#3c4652}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><span><strong>ERAMARINDO CORPORATION</strong><small>SECURITY MANAGEMENT & SERVICES</small></span></a>
+<div class="actions"><a class="back" href="/eramarindo-corporation-website/">← CORPORATE HOME</a><div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Pilih bahasa situs"></div></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="kicker">AFFILIATED BUSINESS · SECURITY MANAGEMENT · BUJP</div>
+<h1>ERAMARINDO <em>SECURITY MANAGEMENT</em> & SERVICES</h1>
+<p>Integrated professional security management and asset protection: competent security personnel, site services, monitoring governance, incident accountability and technology-enabled management. This public library explains the proposed operating model and service framework; it is not an announcement that a company, permit or operational service is already active.</p>
+<div class="chips"><span class="chip">COMMITMENT</span><span class="chip">EXCELLENT</span><span class="chip">TRUSTED</span><span class="chip">ONE GATE · ONE STANDARD · ONE COMMAND</span></div>
+</div></section>
+<main class="wrap">
+<section class="intro"><div class="kicker">PUBLIC ONLINE READER</div><h2>Integrated Security Services Platform</h2><p class="lead">A structured overview of the ESMS Master SOP Manual, Trinity Security Command Center Functional Specification, Application Blueprint and the ESMS prototype. Chapters are readable directly on this website. Controlled internal procedures, personal data, client security plans, credentials, live feeds and confidential financial assumptions are not published here.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Professional Guarding</h3><p>Guard force planning, access governance, patrol management, shift supervision and service quality.</p></div>
+<div class="card"><div class="num">02</div><h3>Asset Protection & Escort</h3><p>Risk-based protection planning and authorized escort services, subject to the applicable license and legal boundaries.</p></div>
+<div class="card"><div class="num">03</div><h3>Security Technology</h3><p>Governance of CCTV/VMS, access control, alarm, fleet location and security monitoring systems.</p></div>
+<div class="card"><div class="num">04</div><h3>Security Risk & Advisory</h3><p>Security assessment, facility risk reviews, management plans and assurance activities within the permitted scope.</p></div>
+<div class="card"><div class="num">05</div><h3>Workforce Competence</h3><p>Recruitment, Gada qualifications, KTA administration, training, welfare and workforce eligibility controls.</p></div>
+<div class="card"><div class="num">06</div><h3>Command & Accountability</h3><p>Incident reporting, escalation, service-level monitoring, audit evidence and management oversight.</p></div>
+</div></section>
+
+<section class="chapter" id="governance"><div class="kicker">CHAPTER 01</div><h2>Corporate Governance & Operating Structure</h2><p class="chapter-intro">The proposed group separates strategic ownership, licensed service delivery and technology support. Each legal entity remains accountable for its own activities, personnel, contracts, records and regulatory obligations.</p>
+<div class="two">
+<div class="panel"><h3>Holding responsibilities</h3><ul class="list"><li>Group strategy, investment oversight and capital allocation.</li><li>Governance standards, risk appetite and performance review.</li><li>Group policy, assurance, finance oversight and management reporting.</li><li>Approval of material commitments under a documented Delegation of Authority.</li></ul></div>
+<div class="panel"><h3>Operating company responsibilities</h3><ul class="list"><li>BUJP licensing and permitted service scope.</li><li>Employment, competence, KTA and deployment eligibility.</li><li>Client contracts, site instructions, supervision and incident accountability.</li><li>Operational records, statutory reporting and corrective action.</li></ul></div>
+</div>
+<div class="callout"><strong>Status disclosure:</strong> PT names, shareholding, directors, business domicile, NIB, SIO and service commencement remain subject to corporate approval, AHU/OSS/Polri verification and actual issuance. This page describes a proposed model.</div></section>
+
+<section class="chapter" id="services"><div class="kicker">CHAPTER 02</div><h2>Service Catalogue & Service Boundaries</h2><p class="chapter-intro">Services are packaged by client requirement and legal scope. No service line is activated merely because it appears in this catalogue.</p>
+<div class="table-wrap"><table><thead><tr><th>Service family</th><th>Service components</th><th>Control gate</th></tr></thead><tbody>
+<tr><td>Guarding & site services</td><td>Post management, access control, visitor administration, patrol records, shift handover and site supervision.</td><td>BUJP scope, competent personnel, approved contract and site post orders.</td></tr>
+<tr><td>Asset protection & escort</td><td>Risk assessment, movement coordination, authorized escort and client reporting.</td><td>Specific legal scope, approved operating plan and relevant permissions.</td></tr>
+<tr><td>Security technology & monitoring</td><td>CCTV/VMS governance, alarm/event handling, access systems and monitoring support.</td><td>Correct KBLI/licensing interpretation, privacy assessment, client authorization and cyber controls.</td></tr>
+<tr><td>Risk & advisory</td><td>Facility review, risk register, security management plan and assurance report.</td><td>Qualified personnel, defined engagement scope and applicable authorization.</td></tr>
+<tr><td>Specialized services</td><td>K9 or other specialized capability where relevant.</td><td>Additional competence, animal welfare, equipment and service-specific approvals.</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="workforce"><div class="kicker">CHAPTER 03</div><h2>HRIS, Workforce & Competence Management</h2><p class="chapter-intro">The workforce register is the controlled source for personnel status, assignment eligibility and training. Sensitive personal records are not part of this public website.</p>
+<div class="three">
+<div class="panel"><h3>Identity & employment</h3><p>Unique personnel ID, employment status, role, location, contract and authorized HR record owner.</p></div>
+<div class="panel"><h3>Credentials</h3><p>Gada Pratama, Madya or Utama as applicable, KTA status, evidence, verification and expiry monitoring.</p></div>
+<div class="panel"><h3>Welfare & readiness</h3><p>Roster, working time, leave, BPJS administration, training, occupational safety and deployment fitness.</p></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Required evidence</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Recruitment completion</td><td>Verified identity, lawful screening, employment documents and consent where required.</td><td>HR approval before onboarding.</td></tr>
+<tr><td>Credential validity</td><td>Training certificate, KTA and verification record.</td><td>Eligible only for a role consistent with valid competence.</td></tr>
+<tr><td>Deployment readiness</td><td>Contract demand, roster, site induction and applicable HSE requirements.</td><td>Supervisor and Operations approval.</td></tr>
+<tr><td>Working time and welfare</td><td>Attendance, shifts, rest, overtime, leave and statutory benefits.</td><td>HR/payroll review and exception escalation.</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="operations"><div class="kicker">CHAPTER 04</div><h2>Guard Operations & Site Management</h2><p class="chapter-intro">Operations are governed by approved contracts, site-specific post orders, supervision, documented handover and verifiable records.</p>
+<div class="two">
+<div class="panel"><h3>Daily operating cycle</h3><ol class="list"><li>Validate approved contract and site scope.</li><li>Confirm eligible personnel and roster.</li><li>Conduct briefing, induction and equipment check.</li><li>Record attendance and shift handover.</li><li>Perform assigned duties and authorized patrols.</li><li>Report exceptions and incidents through approved channels.</li><li>Review shift records and close outstanding actions.</li></ol></div>
+<div class="panel"><h3>Site management controls</h3><ul class="list"><li>Approved post orders and site contact tree.</li><li>Access rights and visitor records governed by client policy.</li><li>Patrol completion evidence and exception logging.</li><li>Equipment issue/return and maintenance records.</li><li>Supervisor checks and client service review.</li><li>Escalation without exceeding Satpam authority.</li></ul></div>
+</div></section>
+
+<section class="chapter" id="incidents"><div class="kicker">CHAPTER 05</div><h2>Incident Management & Accountability</h2><p class="chapter-intro">Incident handling prioritizes life safety, lawful conduct, timely notification, evidence integrity and learning. Security personnel do not replace emergency services or law-enforcement authorities.</p>
+<div class="table-wrap"><table><thead><tr><th>Severity</th><th>Illustrative definition</th><th>Management response</th></tr></thead><tbody>
+<tr><td>SEV-1</td><td>Immediate threat to life, major emergency or critical service disruption.</td><td>Immediate emergency escalation, protect life, notify authorized client contacts and authorities as required.</td></tr>
+<tr><td>SEV-2</td><td>Serious safety, security or operational event requiring urgent management intervention.</td><td>Urgent supervisor/manager escalation and documented response coordination.</td></tr>
+<tr><td>SEV-3</td><td>Material service deviation or localized incident without immediate critical threat.</td><td>Supervisor-led response, client notification under SLA and corrective action.</td></tr>
+<tr><td>SEV-4</td><td>Minor issue, observation or administrative nonconformity.</td><td>Record, assign owner, correct and trend for prevention.</td></tr>
+</tbody></table></div>
+<div class="callout">Severity definitions and notification times must be finalized in each client SLA and emergency plan. This public summary does not disclose client-specific response procedures, facility vulnerabilities or security configurations.</div></section>
+
+<section class="chapter" id="command"><div class="kicker">CHAPTER 06</div><h2>Trinity Security Command Center</h2><p class="chapter-intro">The Command Center is designed as a management and coordination layer for authorized operational information. Live surveillance, client-specific data and sensitive location information must remain in authenticated, access-controlled systems—not in the public website.</p>
+<div class="three">
+<div class="panel"><h3>Operations view</h3><p>Service status, roster readiness, site exceptions, unresolved incidents and escalation ownership.</p></div>
+<div class="panel"><h3>Compliance view</h3><p>Permit gates, credential expiry, audit findings, corrective actions and policy attestations.</p></div>
+<div class="panel"><h3>Executive view</h3><p>Portfolio service performance, contract health, workforce readiness, risk trends and management decisions.</p></div>
+</div>
+<div class="callout"><strong>Security boundary:</strong> no public CCTV stream, GPS feed, guard roster, personnel identity, client site map or operational command control is exposed through this public reader.</div></section>
+
+<section class="chapter" id="application"><div class="kicker">CHAPTER 07</div><h2>ESMS Application Blueprint & Prototype</h2><p class="chapter-intro">The proposed application architecture connects five initial modules. The prototype is a demonstration with synthetic data only; it is not a production HRIS, dispatch system or authenticated command platform.</p>
+<div class="tabs" role="tablist" aria-label="ESMS application modules">
+<button role="tab" aria-selected="true" data-tab="tab-exec">Executive Dashboard</button><button role="tab" aria-selected="false" data-tab="tab-hris">HRIS</button><button role="tab" aria-selected="false" data-tab="tab-contract">Contracts</button><button role="tab" aria-selected="false" data-tab="tab-guard">Guard Operations</button><button role="tab" aria-selected="false" data-tab="tab-incident">Incidents</button>
+</div>
+<div id="tab-exec" class="tab-panel active"><div class="three"><div class="panel"><div class="metric">—</div><div class="metric-label">Live workforce</div><p>Production data not connected.</p></div><div class="panel"><div class="metric">—</div><div class="metric-label">Active contracts</div><p>Production data not connected.</p></div><div class="panel"><div class="metric">—</div><div class="metric-label">Open incidents</div><p>Production data not connected.</p></div></div><p class="muted">Executive metrics will populate only after approved backend integration and verified data governance.</p></div>
+<div id="tab-hris" class="tab-panel"><div class="panel"><h3>HRIS & credentials</h3><p>Personnel master, employment status, competence evidence, Gada/KTA validity, training and eligibility checks.</p></div></div>
+<div id="tab-contract" class="tab-panel"><div class="panel"><h3>Contract management</h3><p>Client master, scope of work, service authorization, permit gate, SLA, contract owner and review dates.</p></div></div>
+<div id="tab-guard" class="tab-panel"><div class="panel"><h3>Guard operations</h3><p>Approved site assignments, roster, attendance, shift handover, patrol records and supervisor review.</p></div></div>
+<div id="tab-incident" class="tab-panel"><div class="panel"><h3>Incident management</h3><p>Incident intake, severity, owner, escalation, evidence register, corrective action and closure approval.</p></div></div>
+</section>
+
+<section class="chapter" id="access"><div class="kicker">CHAPTER 08</div><h2>Roles, Access & Segregation of Duties</h2><p class="chapter-intro">Access follows least privilege, role assignment and organizational context. A user must not approve their own material transaction or alter audit evidence without traceability.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Permitted management scope</th><th>Restricted actions</th></tr></thead><tbody>
+<tr><td>Board / Executive</td><td>Group-level summaries, approvals within authority and risk oversight.</td><td>No unrestricted access to personal records or raw surveillance footage by default.</td></tr>
+<tr><td>Operations Director</td><td>Operational portfolio, approved sites, service exceptions and staffing summaries.</td><td>Cannot alter independent audit evidence or self-approve reserved matters.</td></tr>
+<tr><td>HR Manager</td><td>Personnel records, credentials, training and employment administration.</td><td>No access to unrelated client surveillance or finance approvals.</td></tr>
+<tr><td>SOC Manager</td><td>Authorized incidents, monitoring status and escalation records.</td><td>No access beyond assigned client/site permissions.</td></tr>
+<tr><td>Site Supervisor</td><td>Assigned site roster, attendance, shift and incident reporting.</td><td>No cross-site personnel or client data access without authorization.</td></tr>
+<tr><td>Client User</td><td>Own contract service reports and approved SLA summaries.</td><td>No access to other clients, internal HR records or group-wide data.</td></tr>
+<tr><td>Compliance / Auditor</td><td>Read-only evidence, control testing and assigned audit records.</td><td>Cannot edit source operational records under audit.</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" id="audit"><div class="kicker">CHAPTER 09</div><h2>Audit, Quality & Performance Management</h2><p class="chapter-intro">Performance is measured through evidence, not unsupported claims. KPI definitions, denominators, data owners, review cadence and exception thresholds must be approved before publication.</p>
+<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Definition</th><th>Evidence owner</th></tr></thead><tbody>
+<tr><td>Credential validity</td><td>Share of assigned personnel whose required credentials are verified and valid.</td><td>HR / Compliance</td></tr>
+<tr><td>Roster fulfilment</td><td>Approved shifts filled by eligible personnel against planned shifts.</td><td>Operations</td></tr>
+<tr><td>Patrol record completion</td><td>Completed and reviewed patrol records against approved schedule.</td><td>Site Supervisor</td></tr>
+<tr><td>Incident notification</td><td>Events notified within the applicable client SLA.</td><td>SOC / Operations</td></tr>
+<tr><td>Corrective action closure</td><td>Actions closed by due date with evidence and reviewer sign-off.</td><td>Process Owner / QA</td></tr>
+<tr><td>Client service review</td><td>Documented SLA review and customer feedback cycle.</td><td>Contract Manager</td></tr>
+</tbody></table></div>
+<div class="callout">Internal audit, compliance assurance and operational management must retain appropriate independence. Findings require an owner, due date, root-cause analysis, evidence and closure verification.</div></section>
+
+<section class="chapter" id="technology"><div class="kicker">CHAPTER 10</div><h2>Technology, Data Protection & Resilience</h2><div class="two">
+<div class="panel"><h3>Security controls</h3><ul class="list"><li>SSO and MFA for production access.</li><li>Server-side RBAC/ABAC enforcement.</li><li>Encryption in transit and at rest.</li><li>Immutable or tamper-evident audit evidence.</li><li>Backup, recovery and tested continuity procedures.</li><li>Vendor, API and vulnerability management.</li></ul></div>
+<div class="panel"><h3>Privacy controls</h3><ul class="list"><li>Documented purpose and lawful basis for personal data processing.</li><li>Notice, access control and data minimization.</li><li>Defined CCTV retention and access authorization.</li><li>Data-subject request and incident-breach process.</li><li>Data processor agreements and cross-border review where applicable.</li><li>Secure disposal and retention evidence.</li></ul></div>
+</div></section>
+
+<section class="chapter" id="roadmap"><div class="kicker">CHAPTER 11</div><h2>Implementation Roadmap & Stage Gates</h2><div class="table-wrap"><table><thead><tr><th>Release</th><th>Scope</th><th>Acceptance gate</th></tr></thead><tbody>
+<tr><td>R0 — Foundation</td><td>Identity, MFA, PostgreSQL, API baseline, environments, backup and audit service.</td><td>Security architecture approved; access tests and migration checks pass.</td></tr>
+<tr><td>R1 — Workforce</td><td>HRIS, credentials, eligibility, roster and site assignment.</td><td>HR data ownership, credential verification and privacy controls accepted.</td></tr>
+<tr><td>R2 — Contracts</td><td>Client, contract, scope, permit gates, SLA and approvals.</td><td>Maker-checker, legal gate and contract audit trail pass.</td></tr>
+<tr><td>R3 — Operations</td><td>Guard operations, incident management and SOC workflow.</td><td>UAT, escalation simulation and site pilot acceptance pass.</td></tr>
+<tr><td>R4 — Executive</td><td>Executive dashboard, KPI, risk and compliance reporting.</td><td>Data reconciliation, role tests and management sign-off.</td></tr>
+<tr><td>R5 — Integrations</td><td>Approved CCTV/VMS, GPS, finance and external systems.</td><td>Vendor assessment, privacy/security test and client authorization.</td></tr>
+</tbody></table></div>
+<div class="three"><div class="panel"><div class="metric">R0</div><p>Production foundation</p></div><div class="panel"><div class="metric">R1–R3</div><p>Core operating modules</p></div><div class="panel"><div class="metric">R4–R5</div><p>Executive intelligence & integrations</p></div></div></section>
+
+<section class="chapter" id="regulatory"><div class="kicker">CHAPTER 12</div><h2>Regulatory Framework & Publication Status</h2><p class="chapter-intro">The operating model is designed for legal review against the applicable Indonesian requirements. Final classification, licensing scope and implementation must be verified by qualified legal counsel and the competent authorities before business commencement.</p>
+<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Relevance</th><th>Implementation note</th></tr></thead><tbody>
+<tr><td>PP 28/2025</td><td>Risk-based business licensing.</td><td>Confirm current OSS requirements and risk classification.</td></tr>
+<tr><td>Perpol 4/2020 jo. Perpol 1/2023</td><td>Pengamanan Swakarsa and Satpam framework.</td><td>Observe professional scope and authority boundaries.</td></tr>
+<tr><td>Perpol 6/2021</td><td>Standards for security subsector business activities.</td><td>Reconcile legacy KBLI references with KBLI 2025 and OSS/Polri guidance.</td></tr>
+<tr><td>UU 27/2022</td><td>Personal data protection.</td><td>Apply to HRIS, CCTV, access logs and client data.</td></tr>
+<tr><td>PP 35/2021</td><td>Employment agreements, working time and related employment matters.</td><td>Validate roster, rest, overtime and employment obligations.</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Publication classification:</strong> Public information only. Controlled SOPs, site post orders, client risk assessments, personal data, credentials, operational locations, live feeds, internal incident evidence and confidential financial models remain restricted to authorized internal systems.</div></section>
+
+<section class="chapter" id="documents"><div class="kicker">DOCUMENT LIBRARY · ONLINE READING</div><h2>Connected ESMS Knowledge Materials</h2><p class="chapter-intro">The following workstreams are represented in the chapters above and will be maintained as online reader content. No public document-download facility is provided.</p>
+<div class="grid">
+<div class="card"><h3>ESMS Master SOP Manual</h3><p>Governance, workforce, contract, site operations, incidents, audit, forms and controlled procedure architecture.</p><a href="#operations">Read operating chapters →</a></div>
+<div class="card"><h3>Trinity Security Command Center Specification</h3><p>Functional modules, roles, access control, audit events, data architecture, integrations and UAT.</p><a href="#command">Read command center chapter →</a></div>
+<div class="card"><h3>ESMS Application Blueprint</h3><p>Application modules, API architecture, data domains, security boundaries and release roadmap.</p><a href="#application">Read application chapter →</a></div>
+<div class="card"><h3>Advanced Management & Services Blueprint</h3><p>Service architecture, corporate management, client lifecycle, organization, performance and governance.</p><a href="#services">Read service catalogue →</a></div>
+<div class="card"><h3>Implementation Package v0.2</h3><p>Prototype design, OpenAPI contract, database design, access matrix, audit catalogue and QA plan.</p><a href="#roadmap">Read implementation roadmap →</a></div>
+<div class="card"><h3>Corporate Establishment Framework</h3><p>Proposed holding structure, operating company, licensing gates and board approval requirements.</p><a href="#governance">Read governance chapter →</a></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="brand-footer"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo official logo"><div><strong>ERAMARINDO CORPORATION</strong><br><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span></div></div><p>© <span id="year"></span> Eramarindo Corporation · Security Management & Services public information library.</p><p>Proposed business framework. No representation of issued permits, active contracts or operational deployment.</p></div></footer>
+<script>
+(function(){
+var buttons=[].slice.call(document.querySelectorAll('[data-tab]'));
+buttons.forEach(function(b){b.addEventListener('click',function(){buttons.forEach(function(x){x.setAttribute('aria-selected',String(x===b));});document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.id===b.getAttribute('data-tab'));});});});
+document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body></html>
