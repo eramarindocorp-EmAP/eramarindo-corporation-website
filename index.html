@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="Eramarindo Corporation — strategic holding, investment management, integrated projects and long-term value creation.">
+<meta name="description" content="Eramarindo Corporation — Indonesian strategic holding and investment management, integrated projects, responsible partnerships and long-term value creation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eramarindo Corporation | BUILD THE SYSTEM. STRENGTHEN THE NATION.">
+<meta property="og:description" content="Strategic holding, investment management, integrated projects and responsible partnerships. One Gate · One Standard · One Command.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071426">
 <link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
 <title>Eramarindo Corporation | Sovereign. Powerful. Global.</title>
 <style>
@@ -30,6 +35,10 @@ button,input,select,textarea{font:inherit}
 .theme-toggle,.menu-toggle{border:1px solid rgba(201,169,106,.7);border-radius:999px;padding:9px 13px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
 .menu-toggle{display:none}
 .hero{min-height:760px;position:relative;display:flex;align-items:center;overflow:hidden;background:#06101f}
+.skip-link{position:fixed;z-index:9999;top:10px;left:10px;transform:translateY(-160%);padding:12px 16px;background:var(--gold2);color:#071426;border-radius:4px;font-weight:800;font-size:13px}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+#main-content:focus{outline:none}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,20,.98) 0%,rgba(3,10,20,.88) 32%,rgba(3,10,20,.32) 72%,rgba(3,10,20,.12) 100%),linear-gradient(0deg,rgba(3,10,20,.85),transparent 45%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85') center 54%/cover no-repeat;transform:scale(1.015)}
 .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 35%,rgba(201,169,106,.12),transparent 38%);pointer-events:none}
 .hero-content{position:relative;z-index:1;max-width:1440px;width:100%;margin:auto;padding:110px clamp(22px,6vw,92px) 155px}
@@ -119,7 +128,7 @@ body[data-theme="light"] .footer-brand strong{color:#233b57}
 body[data-theme="light"] .footer-meta{color:#5d6d80}
 @media(max-width:1080px){.nav-row{column-gap:7px}.nav-links a{font-size:9px;padding-inline:5px}.sector-grid,.pillar-grid,.access-grid{grid-template-columns:repeat(2,1fr)}.trust-item{padding:22px 17px}}
 @media(min-width:761px) and (max-width:980px){.header-inner{padding-inline:18px}.nav-links{width:100%;max-width:100%;overflow:visible}.nav-row{width:100%;min-width:0;max-width:100%;justify-content:center;flex-wrap:wrap;row-gap:5px;column-gap:6px}.nav-links a{white-space:normal;text-align:center;font-size:9px;padding:5px 5px;max-width:100%}}@media(max-width:760px){.header-inner{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px}.header-top{width:100%;flex-wrap:wrap;gap:12px}.header-actions{width:100%;justify-content:flex-start;gap:8px}.header-actions .menu-toggle{display:inline-flex;order:0}.header-actions .theme-toggle{order:1}.header-actions .emap-language-control{order:2}.nav-links{display:none;order:3;width:100%;padding:12px 0 5px;border-top:1px solid rgba(201,169,106,.22)}.nav-links.open{display:flex}.nav-row{flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(201,169,106,.14);padding-top:6px}.nav-row:first-child{border-top:0}.nav-links a{display:flex;min-height:40px;padding:9px 8px;font-size:11px;white-space:normal;border-bottom:1px solid rgba(201,169,106,.1)}.nav-links a.active{border-bottom:1px solid var(--gold);padding-bottom:9px}.hero{min-height:680px}.hero-content{padding-top:90px;padding-bottom:130px}.hero h1{font-size:clamp(48px,12vw,72px)}.trust-strip{margin-top:-60px}.trust-panel{grid-template-columns:repeat(2,1fr)}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid rgba(201,169,106,.17)}.split,.contact-wrap{grid-template-columns:1fr;gap:28px}.content-section{padding-top:75px;padding-bottom:75px}.principle-grid{grid-template-columns:repeat(2,1fr)}.initiative-banner{align-items:flex-start;flex-direction:column}}
-@media(max-width:480px){.brand-logo{width:46px;height:46px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.header-actions .theme-toggle,.header-actions .menu-toggle{padding:8px 10px;font-size:9px}.emap-language-label{font-size:8px}.sector-grid,.pillar-grid,.access-grid,.principle-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}.trust-item{padding:17px 14px}.trust-item b{font-size:13px}.trust-item span{font-size:10px}.hero-note{margin-top:42px}}
+@media(max-width:480px){.hero{min-height:620px}.hero:before{background-position:58% center}.hero-content{padding-top:76px;padding-bottom:110px}.hero-copy{font-size:14px}.brand-logo{width:46px;height:46px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.header-actions .theme-toggle,.header-actions .menu-toggle{padding:8px 10px;font-size:9px}.emap-language-label{font-size:8px}.sector-grid,.pillar-grid,.access-grid,.principle-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}.trust-item{padding:17px 14px}.trust-item b{font-size:13px}.trust-item span{font-size:10px}.hero-note{margin-top:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 /* ERAMARINDO RESPONSIVE HOTFIX — 2026-12-08
@@ -669,6 +678,7 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
  <div class="header-inner">
   <div class="header-top">
@@ -678,12 +688,12 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
    </a>
    <div class="header-actions">
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">☀ DAY MODE</button>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">MENU ☰</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">MENU ☰</button>
    </div>
   </div>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
    <div class="nav-row nav-primary" aria-label="Main pages">
-    <a class="active" href="#home">Home</a>
+    <a class="active" href="#home" aria-current="page">Home</a>
     <a href="#about">About</a>
     <a href="#business">Business</a>
     <a href="#initiatives">Initiatives</a>
@@ -762,7 +772,7 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
   </nav>
  </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="hero" id="home">
  <div class="hero-content">
   <div class="eyebrow">Holding &amp; Investment Manager Global</div>
@@ -897,12 +907,13 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
 <script>
 (function(){
  const key='emap-theme',saved=localStorage.getItem(key),pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
- const btn=document.getElementById('themeToggle'),menu=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+ const btn=document.getElementById('themeToggle'),menu=document.getElementById('menuToggle'),nav=document.getElementById('navLinks'),resourceMenu=document.getElementById('resourceMenu');
  function paint(t){document.body.dataset.theme=t;btn.textContent=t==='light'?'☾ NIGHT MODE':'☀ DAY MODE';btn.setAttribute('aria-pressed',String(t==='light'));btn.setAttribute('aria-label',t==='light'?'Switch to night mode':'Switch to day mode')}
  paint(saved||pref);
  btn.addEventListener('click',()=>{const next=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem(key,next);paint(next)});
  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE ✕':'MENU ☰'});
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU ☰'}));
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');menu.textContent='MENU ☰';if(resourceMenu)resourceMenu.removeAttribute('open')}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(resourceMenu)resourceMenu.removeAttribute('open');if(nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');menu.textContent='MENU ☰';menu.focus()}}});
  document.getElementById('year').textContent=new Date().getFullYear();
  const form=document.getElementById('corporateContactForm');
  form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const body=['ERAMARINDO CORPORATION — WEBSITE ENQUIRY','', 'Name: '+d.get('name'),'Email: '+d.get('email'),'Organization: '+(d.get('organization')||'-'),'Enquiry type: '+d.get('topic'),'','Message:',d.get('message'),'','Consent: Provided'].join('\n');location.href='mailto:eramarindo.operation@gmail.com?subject='+encodeURIComponent('Website enquiry — '+d.get('topic'))+'&body='+encodeURIComponent(body)});
