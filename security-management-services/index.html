@@ -18,6 +18,35 @@ header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bot
 main{padding-bottom:70px}.intro{padding:38px 0 20px}.lead{max-width:950px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(145deg,#102944,#0b192b);border:1px solid var(--line);border-radius:9px;padding:20px;min-width:0}.card h3{color:var(--g2);font:500 21px Georgia,serif;margin:8px 0}.card p,.muted{color:var(--muted);font-size:13px}.num{font:500 30px Georgia,serif;color:var(--g2)}section.chapter{padding:48px 0;border-top:1px solid rgba(201,169,106,.16)}h2{font:500 clamp(28px,4vw,42px)/1.15 Georgia,serif;color:var(--g2);margin:8px 0 15px}h3{color:var(--g2)}.chapter-intro{max-width:920px;color:var(--muted)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:19px;min-width:0}.panel h3{margin:0 0 8px;font:500 21px Georgia,serif}.list{padding-left:20px;color:#d2dbe4}.list li{margin:6px 0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:20px 0}table{width:100%;min-width:700px;border-collapse:collapse;background:#0c1d31}th,td{padding:12px 14px;text-align:left;border:1px solid rgba(201,169,106,.18);vertical-align:top;font-size:13px}th{color:var(--g2);background:#132b45}td{color:#d0d8e1}.callout{border-left:3px solid var(--g);background:#10243a;padding:16px 18px;border-radius:0 7px 7px 0;color:#e5d8bf;margin:20px 0}.metric{font:500 30px Georgia,serif;color:var(--g2)}.metric-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.bar{height:9px;background:#20364d;border-radius:20px;overflow:hidden;margin:8px 0 14px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{background:transparent;border:1px solid var(--line);border-radius:30px;color:var(--g2);padding:9px 14px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--g);color:#101b2a}.tab-panel{display:none}.tab-panel.active{display:block}.footer{border-top:1px solid var(--line);padding:28px 0;color:#9eafc0;font-size:12px}.brand-footer{display:flex;align-items:center;gap:12px}.brand-footer img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:white}
 @media(max-width:850px){.grid,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}@media(max-width:560px){.wrap{width:min(100% - 28px,1240px)}.grid,.three{grid-template-columns:1fr}.hero{padding:48px 0}.head{align-items:flex-start}.brand img{width:40px;height:40px}}
 body[data-theme=light] .card,body[data-theme=light] .panel{background:#fff;color:#172940}body[data-theme=light] .card p,body[data-theme=light] .panel p,body[data-theme=light] .list,body[data-theme=light] td{color:#53657a}body[data-theme=light] table{background:#fff}body[data-theme=light] th{background:#e9eff5;color:#795a22}body[data-theme=light] .callout{background:#f4f0e7;color:#3c4652}
+
+/* Professional visual system */
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:34px;align-items:center}
+.hero-art{width:100%;max-width:520px;margin:auto;filter:drop-shadow(0 18px 35px rgba(0,0,0,.22))}
+.visual-block{margin:26px 0 8px;background:linear-gradient(145deg,rgba(16,41,68,.96),rgba(8,22,39,.96));border:1px solid var(--line);border-radius:12px;padding:22px;overflow:hidden}
+.visual-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.visual-title h3{margin:0;font:500 22px Georgia,serif;color:var(--g2)}
+.visual-title span{font-size:10px;letter-spacing:.12em;color:var(--g);text-transform:uppercase}
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:Arial,sans-serif}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.chart-card{background:linear-gradient(145deg,#102944,#0b192b);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.chart-card h3{font:500 19px Georgia,serif;margin:0 0 5px;color:var(--g2)}
+.chart-card p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.flowline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.flowstep{position:relative;background:#142e49;border:1px solid rgba(201,169,106,.35);border-radius:8px;padding:12px 8px;text-align:center;min-width:0}
+.flowstep b{display:block;color:var(--g2);font-size:12px}
+.flowstep small{display:block;color:#b8c5d2;font-size:10px;line-height:1.4;margin-top:5px}
+.flowstep em{display:block;font-style:normal;color:#56c7a6;font-size:9px;letter-spacing:.1em;margin-bottom:6px}
+.kpi-formula{font:12px/1.6 ui-monospace,monospace;color:#d5e3ed;background:#091827;border:1px solid rgba(201,169,106,.2);border-radius:6px;padding:9px 10px;overflow-wrap:anywhere}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#0c9b79}
+body[data-theme=light] .visual-block,body[data-theme=light] .chart-card{background:#fff}
+body[data-theme=light] .flowstep{background:#edf3f7}
+body[data-theme=light] .flowstep small{color:#53657a}
+body[data-theme=light] .kpi-formula{background:#eef3f6;color:#26384b}
+@media(max-width:850px){.hero-layout{grid-template-columns:1fr}.hero-art{max-width:460px}.chart-grid{grid-template-columns:1fr}.flowline{grid-template-columns:repeat(2,minmax(0,1fr))}.flowstep:last-child{grid-column:1/-1}}
+@media(max-width:560px){.visual-block{padding:14px}.flowline{grid-template-columns:1fr}.flowstep:last-child{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -25,12 +54,27 @@ body[data-theme=light] .card,body[data-theme=light] .panel{background:#fff;color
 <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><span><strong>ERAMARINDO CORPORATION</strong><small>SECURITY MANAGEMENT & SERVICES</small></span></a>
 <div class="actions"><a class="back" href="/eramarindo-corporation-website/">← CORPORATE HOME</a><div id="emap-language-switcher" class="gtranslate_wrapper" aria-label="Pilih bahasa situs"></div></div>
 </div></header>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-layout"><div>
 <div class="kicker">AFFILIATED BUSINESS · SECURITY MANAGEMENT · BUJP</div>
 <h1>ERAMARINDO <em>SECURITY MANAGEMENT</em> & SERVICES</h1>
 <p>Integrated professional security management and asset protection: competent security personnel, site services, monitoring governance, incident accountability and technology-enabled management. This public library explains the proposed operating model and service framework; it is not an announcement that a company, permit or operational service is already active.</p>
 <div class="chips"><span class="chip">COMMITMENT</span><span class="chip">EXCELLENT</span><span class="chip">TRUSTED</span><span class="chip">ONE GATE · ONE STANDARD · ONE COMMAND</span></div>
-</div></section>
+</div>
+<div class="hero-art" role="img" aria-label="Illustration of integrated security management operations, protected facilities and command center">
+<svg viewBox="0 0 560 410" xmlns="http://www.w3.org/2000/svg" class="diagram">
+<defs><linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c9b79"/><stop offset="1" stop-color="#c9a96a"/></linearGradient><radialGradient id="halo"><stop stop-color="#0c9b79" stop-opacity=".35"/><stop offset="1" stop-color="#0c9b79" stop-opacity="0"/></radialGradient></defs>
+<circle cx="280" cy="195" r="190" fill="url(#halo)"/><circle cx="280" cy="195" r="145" fill="none" stroke="#c9a96a" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="4 8"/><circle cx="280" cy="195" r="108" fill="none" stroke="#0c9b79" stroke-opacity=".45" stroke-width="1.5"/>
+<path d="M280 50V340M135 195H425M177 92L383 298M383 92L177 298" stroke="#c9a96a" stroke-opacity=".22" stroke-width="1"/>
+<rect x="184" y="126" width="192" height="139" rx="14" fill="#102944" stroke="#c9a96a" stroke-width="1.5"/>
+<rect x="202" y="144" width="156" height="90" rx="7" fill="#071426" stroke="#0c9b79" stroke-width="1.5"/>
+<path d="M218 211V183H237V211M245 211V165H264V211M272 211V176H291V211M299 211V157H318V211M326 211V188H344V211" fill="none" stroke="url(#heroGrad)" stroke-width="5" stroke-linecap="round"/>
+<path d="M264 265V286H296V265M241 287H319" stroke="#c9a96a" stroke-width="4" stroke-linecap="round"/>
+<g fill="#ead8b2"><circle cx="280" cy="76" r="22"/><circle cx="430" cy="195" r="22"/><circle cx="280" cy="334" r="22"/><circle cx="130" cy="195" r="22"/></g>
+<g fill="#071426" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle"><text x="280" y="80">GOV</text><text x="430" y="199">OPS</text><text x="280" y="338">RISK</text><text x="130" y="199">TECH</text></g>
+<g stroke="#c9a96a" stroke-width="1.5" fill="none"><path d="M280 98V126M376 195H408M280 265V312M152 195H184"/></g>
+<text x="280" y="370" text-anchor="middle" fill="#ead8b2" font-size="12" letter-spacing="3">TRINITY SECURITY COMMAND</text>
+<text x="280" y="390" text-anchor="middle" fill="#9fb0c0" font-size="9" letter-spacing="2">GOVERNANCE · PEOPLE · TECHNOLOGY</text>
+</svg></div></div></section>
 <main class="wrap">
 <section class="intro"><div class="kicker">PUBLIC ONLINE READER</div><h2>Integrated Security Services Platform</h2><p class="lead">A structured overview of the ESMS Master SOP Manual, Trinity Security Command Center Functional Specification, Application Blueprint and the ESMS prototype. Chapters are readable directly on this website. Controlled internal procedures, personal data, client security plans, credentials, live feeds and confidential financial assumptions are not published here.</p>
 <div class="grid">
@@ -42,6 +86,41 @@ body[data-theme=light] .card,body[data-theme=light] .panel{background:#fff;color
 <div class="card"><div class="num">06</div><h3>Command & Accountability</h3><p>Incident reporting, escalation, service-level monitoring, audit evidence and management oversight.</p></div>
 </div></section>
 
+<section class="chapter" id="visual-framework"><div class="kicker">VISUAL FRAMEWORK · MANAGEMENT MODEL</div><h2>Integrated Security Management Architecture</h2><p class="chapter-intro">A single management framework connects corporate governance, licensed service operations, competent people, risk controls and technology. The diagrams below describe the proposed design—not live operating performance or actual deployment.</p>
+<div class="visual-block"><div class="visual-title"><h3>Enterprise governance architecture</h3><span>Conceptual operating model</span></div>
+<svg class="diagram" viewBox="0 0 1000 340" role="img" aria-label="Architecture from board governance through operating management to site delivery and assurance">
+<defs><linearGradient id="archG" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+<g stroke="#c9a96a" stroke-opacity=".65" stroke-width="2" fill="none"><path d="M500 78V112M500 190V225M170 225H830M170 225V250M390 225V250M610 225V250M830 225V250"/></g>
+<rect x="330" y="18" width="340" height="60" rx="10" fill="#173653" stroke="#c9a96a"/><text x="500" y="43" text-anchor="middle" fill="#ead8b2" font-size="16" font-weight="700">BOARD & GROUP GOVERNANCE</text><text x="500" y="62" text-anchor="middle" fill="#b8c5d2" font-size="11">Strategy · Policy · Risk appetite · Delegation</text>
+<rect x="300" y="112" width="400" height="78" rx="10" fill="#0c6e59" stroke="#54c6a5"/><text x="500" y="142" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">OPERATING MANAGEMENT</text><text x="500" y="164" text-anchor="middle" fill="#e4f4ef" font-size="12">BUJP compliance · Contract control · HR · Operations · Quality</text>
+<g><rect x="70" y="250" width="200" height="70" rx="9" fill="#173653" stroke="#c9a96a"/><rect x="290" y="250" width="200" height="70" rx="9" fill="#173653" stroke="#c9a96a"/><rect x="510" y="250" width="200" height="70" rx="9" fill="#173653" stroke="#c9a96a"/><rect x="730" y="250" width="200" height="70" rx="9" fill="#173653" stroke="#c9a96a"/></g>
+<g fill="#ead8b2" text-anchor="middle" font-size="14" font-weight="700"><text x="170" y="278">SITE DELIVERY</text><text x="390" y="278">PEOPLE & SKILLS</text><text x="610" y="278">TECHNOLOGY</text><text x="830" y="278">ASSURANCE</text></g><g fill="#b8c5d2" text-anchor="middle" font-size="10"><text x="170" y="299">Post orders · Supervision</text><text x="390" y="299">HRIS · Credentials · Welfare</text><text x="610" y="299">SOC · Access · Data</text><text x="830" y="299">Audit · KPI · Corrective action</text></g>
+</svg></div>
+<div class="visual-block"><div class="visual-title"><h3>Service delivery lifecycle</h3><span>Control gates at every stage</span></div>
+<div class="flowline"><div class="flowstep"><em>01 · DEFINE</em><b>Client need</b><small>Scope, site context and risk review</small></div><div class="flowstep"><em>02 · AUTHORIZE</em><b>Legal & contract</b><small>Permit, agreement and SLA gate</small></div><div class="flowstep"><em>03 · PREPARE</em><b>People & site</b><small>Competence, roster and induction</small></div><div class="flowstep"><em>04 · DELIVER</em><b>Supervised service</b><small>Records, handover and escalation</small></div><div class="flowstep"><em>05 · ASSURE</em><b>Review & improve</b><small>KPI, audit and corrective action</small></div></div></div>
+<div class="chart-grid">
+<div class="chart-card"><h3>Implementation roadmap</h3><p>Sequence and dependencies; not a calendar commitment.</p>
+<svg class="diagram" viewBox="0 0 560 210" role="img" aria-label="Six release stages from foundation to integrations"><path d="M48 30V180" stroke="#c9a96a" stroke-opacity=".55" stroke-width="2"/>
+<g font-family="Arial"><g fill="#0c9b79"><circle cx="48" cy="35" r="8"/><circle cx="48" cy="64" r="8"/><circle cx="48" cy="93" r="8"/><circle cx="48" cy="122" r="8"/><circle cx="48" cy="151" r="8"/><circle cx="48" cy="180" r="8"/></g><g fill="#ead8b2" font-size="12" font-weight="700"><text x="70" y="39">R0 · Foundation</text><text x="70" y="68">R1 · Workforce</text><text x="70" y="97">R2 · Contracts</text><text x="70" y="126">R3 · Operations</text><text x="70" y="155">R4 · Executive insight</text><text x="70" y="184">R5 · Integrations</text></g><g fill="#b8c5d2" font-size="10"><text x="260" y="39">Identity, MFA, database, audit</text><text x="260" y="68">HRIS, credentials, roster</text><text x="260" y="97">Client, permits, SLA, approvals</text><text x="260" y="126">Guard operations, incidents, SOC</text><text x="260" y="155">KPI, risk and compliance</text><text x="260" y="184">Approved external systems</text></g></g></svg>
+</div>
+<div class="chart-card"><h3>Performance measurement model</h3><p>Illustrative KPI definitions. No actual company performance data is represented.</p>
+<div style="display:grid;gap:12px"><div><div style="display:flex;justify-content:space-between;color:#ead8b2;font-size:12px"><b>Credential validity</b><span>Verified / assigned</span></div><div class="bar"><span style="width:100%"></span></div></div><div><div style="display:flex;justify-content:space-between;color:#ead8b2;font-size:12px"><b>Roster fulfilment</b><span>Filled / planned shifts</span></div><div class="bar"><span style="width:82%"></span></div></div><div><div style="display:flex;justify-content:space-between;color:#ead8b2;font-size:12px"><b>Incident SLA</b><span>On-time / reportable events</span></div><div class="bar"><span style="width:72%"></span></div></div><div><div style="display:flex;justify-content:space-between;color:#ead8b2;font-size:12px"><b>Corrective action</b><span>Closed / due actions</span></div><div class="bar"><span style="width:64%"></span></div></div></div><div class="callout" style="margin-bottom:0">Bars are visual placeholders only—not measured results or targets.</div>
+</div></div>
+<div class="visual-block"><div class="visual-title"><h3>Management KPI dictionary</h3><span>Formula & evidence owner</span></div>
+<div class="table-wrap"><table><thead><tr><th>KPI</th><th>Calculation basis</th><th>Evidence source</th><th>Review owner</th></tr></thead><tbody>
+<tr><td>Credential validity</td><td>Valid verified assigned credentials ÷ all required assigned credentials × 100%</td><td>HRIS credential register</td><td>HR & Compliance</td></tr>
+<tr><td>Roster fulfilment</td><td>Eligible shifts filled ÷ approved planned shifts × 100%</td><td>Approved roster and attendance</td><td>Operations</td></tr>
+<tr><td>Patrol completion</td><td>Reviewed completed patrol records ÷ scheduled patrol records × 100%</td><td>Authorized patrol log</td><td>Site Supervisor</td></tr>
+<tr><td>Incident SLA compliance</td><td>Events notified within SLA ÷ events requiring notification × 100%</td><td>Incident register and notification timestamps</td><td>SOC / Operations</td></tr>
+<tr><td>Corrective action closure</td><td>Actions verified closed by due date ÷ actions due × 100%</td><td>CAPA register and closure evidence</td><td>QA / Process Owner</td></tr>
+</tbody></table></div></div>
+<div class="visual-block"><div class="visual-title"><h3>Illustrative incident severity matrix</h3><span>Final timing set by client SLA</span></div>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Risk description</th><th>Escalation principle</th><th>Required evidence</th></tr></thead><tbody>
+<tr><td><b style="color:#e8a1a1">SEV-1 · Critical</b></td><td>Immediate threat to life, major emergency or critical disruption.</td><td>Emergency services and authorized management escalation immediately.</td><td>Time-stamped event log, notification record, actions and review.</td></tr>
+<tr><td><b style="color:#f0c27a">SEV-2 · High</b></td><td>Serious security, safety or service event.</td><td>Urgent supervisor and management coordination.</td><td>Incident report, decision log and corrective action.</td></tr>
+<tr><td><b style="color:#8fc8dc">SEV-3 · Moderate</b></td><td>Localized event or material service deviation.</td><td>Supervisor response and client notification under SLA.</td><td>Case record, evidence references and owner.</td></tr>
+<tr><td><b style="color:#9bd5bf">SEV-4 · Low</b></td><td>Minor issue, observation or administrative nonconformity.</td><td>Record, assign, correct and trend.</td><td>Observation log and closure verification.</td></tr>
+</tbody></table></div></div></section>
 <section class="chapter" id="governance"><div class="kicker">CHAPTER 01</div><h2>Corporate Governance & Operating Structure</h2><p class="chapter-intro">The proposed group separates strategic ownership, licensed service delivery and technology support. Each legal entity remains accountable for its own activities, personnel, contracts, records and regulatory obligations.</p>
 <div class="two">
 <div class="panel"><h3>Holding responsibilities</h3><ul class="list"><li>Group strategy, investment oversight and capital allocation.</li><li>Governance standards, risk appetite and performance review.</li><li>Group policy, assurance, finance oversight and management reporting.</li><li>Approval of material commitments under a documented Delegation of Authority.</li></ul></div>
