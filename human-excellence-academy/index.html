@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Human Excellence Academy — human excellence, leadership, resilience, professional development and people wellbeing governance 2027–2045.">
+<title>Eramarindo Human Excellence Academy | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--ink:#14243a;--muted:#aeb9c7;--line:rgba(201,169,106,.28);--panel:#10233a;--paper:#f4f6f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--navy);color:#f6f4ef;font:16px/1.72 Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit}.site-header{position:sticky;top:0;z-index:50;background:rgba(4,13,25,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1380px;margin:auto;padding:12px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand-lockup{display:flex;align-items:center;gap:12px}.brand-logo{width:48px;height:48px;border-radius:50%;object-fit:contain;background:white;border:1px solid var(--gold)}.brand-copy strong{display:block;font-size:11px;letter-spacing:.15em}.brand-copy small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.12em}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.theme-toggle,.menu-toggle{border:1px solid var(--gold);border-radius:99px;background:transparent;color:var(--gold2);padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer}.menu-toggle{display:none}
+#emap-language-switcher select{min-height:36px;max-width:180px;background:#10233a;color:#f6f4ef;border:1px solid var(--gold);border-radius:5px;padding:6px}
+nav{max-width:1380px;margin:auto;padding:0 clamp(16px,4vw,48px) 10px;display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#d9e0e9}nav a:hover{color:var(--gold2)}
+.hero{min-height:590px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(105deg,rgba(3,10,20,.97),rgba(3,10,20,.72)),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero-inner{width:min(1250px,100%);margin:auto;padding:100px clamp(22px,6vw,80px);position:relative}.eyebrow,.kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+h1{font:500 clamp(44px,7vw,82px)/1.02 Georgia,serif;max-width:900px;margin:22px 0;color:#f7f5f0;letter-spacing:-.04em}h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:780px;color:#d1d8e1;font-size:16px;line-height:1.9}.tagline{margin-top:26px;color:var(--gold2);font-size:11px;letter-spacing:.16em;font-weight:800}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;padding:13px 18px;border:1px solid var(--gold);border-radius:3px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.btn.primary{background:var(--gold);color:#101b2a}
+main{overflow:hidden}.section{max-width:1280px;margin:auto;padding:78px clamp(20px,5vw,64px)}.section.alt{max-width:none;background:#09182b;border-block:1px solid rgba(201,169,106,.15)}.section.alt>.inner{max-width:1280px;margin:auto}
+h2{font:500 clamp(30px,4vw,48px)/1.12 Georgia,serif;color:#f2ead9;margin:12px 0 18px}h3{font:500 22px/1.2 Georgia,serif;color:var(--gold2);margin:8px 0 12px}p{margin:0 0 14px;color:#bac5d2}.lead{font-size:15px;max-width:920px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:8px;padding:24px;min-width:0}.card p,.card li{font-size:13px;line-height:1.8;color:#b9c4d1}.num{color:var(--gold);font-size:10px;letter-spacing:.2em;font-weight:800}.pill{display:inline-block;padding:5px 9px;border:1px solid rgba(201,169,106,.55);border-radius:99px;color:var(--gold2);font-size:9px;letter-spacing:.08em;text-transform:uppercase;margin:4px 5px 4px 0}
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}.stat{padding:18px;border-left:2px solid var(--gold);background:rgba(255,255,255,.035)}.stat b{display:block;font:500 26px Georgia,serif;color:var(--gold2)}.stat span{font-size:10px;color:#aeb9c7}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(201,169,106,.2);vertical-align:top}th{color:var(--gold2);font-weight:800;background:rgba(255,255,255,.035)}td{color:#c0cad5}
+.callout{border-left:3px solid var(--emerald);padding:18px 22px;background:rgba(8,123,98,.12);margin:24px 0;color:#d9e6e1}
+.roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}.phase{padding:18px 14px;border-top:2px solid var(--gold);background:rgba(255,255,255,.035)}.phase b{display:block;color:var(--gold2);font:500 19px Georgia,serif;margin-bottom:8px}.phase span{font-size:11px;color:#b7c2cf}
+details{border:1px solid var(--line);border-radius:7px;padding:15px 18px;margin:10px 0;background:rgba(255,255,255,.025)}summary{cursor:pointer;color:var(--gold2);font-weight:700}details p,details li{font-size:13px}
+.link-list{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.link-list a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.footer{padding:28px clamp(20px,5vw,64px);border-top:1px solid var(--line);background:#040c17;color:#95a2b2;font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+body[data-theme="light"]{background:#f3f5f8;color:#17263b}body[data-theme="light"] .site-header{background:rgba(248,250,252,.95)}body[data-theme="light"] nav{color:#33465c}body[data-theme="light"] h2{color:#162b45}body[data-theme="light"] h3{color:#795c27}body[data-theme="light"] p,body[data-theme="light"] .lead,body[data-theme="light"] .card p,body[data-theme="light"] .card li,body[data-theme="light"] td{color:#4f6176}body[data-theme="light"] .section.alt{background:#e8edf3}body[data-theme="light"] .card{background:#fff;border-color:#d7e0e8}body[data-theme="light"] .stat{background:#fff}body[data-theme="light"] .stat span,body[data-theme="light"] .phase span{color:#596b80}body[data-theme="light"] details{background:#fff}body[data-theme="light"] .footer{background:#e7edf3;color:#53647a}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:repeat(2,1fr)}.statbar{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.header-inner{align-items:flex-start}.header-actions{width:100%;justify-content:flex-start}.menu-toggle{display:inline-flex}nav{display:none;flex-direction:column;padding-bottom:14px}nav.open{display:flex}.grid,.grid.two{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}.hero{min-height:560px}.section{padding-top:58px;padding-bottom:58px}table{display:block;overflow-x:auto;white-space:normal}.statbar{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261213-academy" defer></script>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand-lockup" href="/eramarindo-corporation-website/">
+   <img class="brand-logo" src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo">
+   <span class="brand-copy"><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM · STRENGTHEN THE NATION</small></span>
+  </a>
+  <div class="header-actions">
+   <button class="theme-toggle" id="themeToggle" type="button">DAY / NIGHT MODE</button>
+   <button class="menu-toggle" id="academyMenuToggle" type="button" aria-expanded="false">MENU ☰</button>
+   <div id="emap-language-switcher" aria-label="Select website language"></div>
+  </div>
+ </div>
+ <nav id="academyNav">
+  <a href="/eramarindo-corporation-website/">Corporate Home</a><a href="#overview">Academy</a><a href="#schools">Six Schools</a><a href="#curriculum">Curriculum</a><a href="#eprwp">EPRWP</a><a href="#governance">Governance</a><a href="#trinity">Trinity Integration</a><a href="#research">Research</a><a href="#roadmap">Roadmap</a>
+ </nav>
+</header>
+<main>
+<section class="hero" id="overview"><div class="hero-inner">
+ <div class="eyebrow">ERAMARINDO HUMAN EXCELLENCE ACADEMY · 2027–2045</div>
+ <h1>BUILD PEOPLE.<br><em>BUILD LEADERS.</em></h1>
+ <p>Akademi pengembangan manusia, kepemimpinan, ketahanan psikologis, nilai, dan keunggulan profesional untuk membangun organisasi yang sehat, kompeten, produktif, dan bertanggung jawab.</p>
+ <div class="tagline">BUILD THE SYSTEM. STRENGTHEN THE NATION.</div>
+ <div class="actions"><a class="btn primary" href="#schools">Explore Competency Schools</a><a class="btn" href="#eprwp">People Resilience Program</a><a class="btn" href="https://github.com/eramarindocorp-EmAP/human-excellence-academy">Academy Source Repository ↗</a></div>
+</div></section>
+
+<section class="section"><div class="kicker">Institutional proposition</div><h2>Human excellence as a strategic capability.</h2><p class="lead">Eramarindo Human Excellence Academy (EHExA) dirancang sebagai kerangka pembelajaran dan pengembangan kompetensi untuk mendukung Human Capital, budaya organisasi, kualitas kepemimpinan, dan produktivitas berkelanjutan. Periode strategis 2027–2045 diselaraskan dengan agenda pengembangan SDM Eramarindo.</p>
+<div class="statbar"><div class="stat"><b>6</b><span>COMPETENCY SCHOOLS</span></div><div class="stat"><b>10</b><span>CORE LEARNING MODULES</span></div><div class="stat"><b>140</b><span>PROPOSED LEARNING HOURS</span></div><div class="stat"><b>2027–2045</b><span>STRATEGIC PERIOD</span></div></div>
+<div class="callout"><strong>Status publikasi:</strong> seluruh kerangka akademik, kurikulum, tata kelola, sertifikasi internal, dan rencana pelaksanaan pada halaman ini berstatus rancangan/proposal untuk review dan persetujuan. Publikasi bukan bukti bahwa akademi telah memperoleh akreditasi eksternal atau telah memulai operasional.</div>
+</section>
+
+<section class="section alt" id="schools"><div class="inner section">
+ <div class="kicker">Six competency schools</div><h2>Six schools. One integrated human development framework.</h2><p class="lead">Enam sekolah kompetensi menghubungkan pengembangan diri, relasi, kecakapan berpikir, kepemimpinan, nilai, dan profesionalisme.</p>
+ <div class="grid">
+  <article class="card"><span class="num">SCHOOL 01</span><h3>Human Psychology &amp; Resilience</h3><p>Memahami perilaku manusia, respons stres, adaptasi, pemulihan, batas sehat, dan dukungan di lingkungan kerja.</p></article>
+  <article class="card"><span class="num">SCHOOL 02</span><h3>Emotional Intelligence</h3><p>Kesadaran diri, regulasi emosi, empati, keterampilan relasi, komunikasi, dan percakapan yang konstruktif.</p></article>
+  <article class="card"><span class="num">SCHOOL 03</span><h3>Critical Thinking &amp; Intelligence</h3><p>Evaluasi bukti, logika, systems thinking, identifikasi bias, perumusan masalah, dan keputusan yang rasional.</p></article>
+  <article class="card"><span class="num">SCHOOL 04</span><h3>Leadership &amp; Governance</h3><p>Akuntabilitas, etika, delegasi, pengelolaan tim, kesadaran risiko, dan pelaksanaan tanggung jawab.</p></article>
+  <article class="card"><span class="num">SCHOOL 05</span><h3>Values &amp; Meaningful Life</h3><p>Integritas, tujuan, martabat manusia, pelayanan, refleksi, dan penghormatan terhadap hati nurani serta keberagaman.</p></article>
+  <article class="card"><span class="num">SCHOOL 06</span><h3>Professional Excellence</h3><p>Komunikasi, kolaborasi, disiplin eksekusi, peningkatan berkelanjutan, dan penyelesaian proyek terapan.</p></article>
+ </div>
+</div></section>
+
+<section class="section" id="curriculum"><div class="kicker">Academic framework</div><h2>Core curriculum catalogue — 140 hours.</h2><p class="lead">Rancangan sepuluh modul inti dengan hasil belajar terukur. Materi lengkap, workbook, instruktur, asesmen, dan bank soal dikembangkan serta divalidasi bertahap sebelum digunakan.</p>
+<table><thead><tr><th>Code</th><th>Core module</th><th>Hours</th><th>Learning focus</th></tr></thead><tbody>
+<tr><td>HCA-01</td><td>Understanding Human Psychology</td><td>12</td><td>Dasar psikologi, perbedaan individu, observasi dan batas diagnosis.</td></tr>
+<tr><td>HCA-02</td><td>Stress Awareness &amp; Resilience</td><td>16</td><td>Stres harian/kronis, coping sehat, pemulihan, faktor risiko organisasi.</td></tr>
+<tr><td>HCA-03</td><td>Emotional Intelligence</td><td>16</td><td>Kesadaran diri, regulasi respons, empati, hubungan dan percakapan sulit.</td></tr>
+<tr><td>HCA-04</td><td>Critical &amp; Rational Thinking</td><td>16</td><td>Fakta dan asumsi, evaluasi bukti, bias, pemecahan masalah.</td></tr>
+<tr><td>HCA-05</td><td>Communication &amp; Conflict Resolution</td><td>12</td><td>Mendengar aktif, umpan balik, konflik konstruktif, eskalasi.</td></tr>
+<tr><td>HCA-06</td><td>Accountability &amp; Integrity</td><td>12</td><td>Etika, tanggung jawab, konflik kepentingan, kepercayaan.</td></tr>
+<tr><td>HCA-07</td><td>Leadership &amp; Decision-Making</td><td>20</td><td>Arah, delegasi, keputusan berbasis bukti, risiko dan kepemimpinan bermartabat.</td></tr>
+<tr><td>HCA-08</td><td>Professional Excellence</td><td>16</td><td>Perencanaan kerja, kolaborasi, mutu, dan perbaikan proses.</td></tr>
+<tr><td>HCA-09</td><td>Values &amp; Meaningful Work</td><td>8</td><td>Tujuan, nilai, penghormatan keyakinan dan kontribusi.</td></tr>
+<tr><td>HCA-10</td><td>Applied Leadership Project</td><td>12</td><td>Proyek tantangan kerja, risiko, pemangku kepentingan, bukti dan refleksi.</td></tr>
+<tr><th colspan="2">TOTAL PROPOSED LEARNING HOURS</th><th>140</th><th>Subject to academic review and approval</th></tr>
+</tbody></table>
+<div class="grid two">
+ <article class="card"><h3>Assessment framework</h3><p>Rancangan pembobotan: knowledge check 20%; case study 20%; practical simulation 25%; collaboration &amp; accountability 15%; applied project 20%. Ambang lulus 75% masih berupa proposal dan harus divalidasi dari sisi reliabilitas, keadilan, aksesibilitas, dan beban peserta.</p></article>
+ <article class="card"><h3>Learning evaluation</h3><p>Evaluasi mencakup pengalaman peserta, peningkatan pengetahuan/keterampilan, penerapan dalam pekerjaan, dan hasil organisasi. Pelaporan harus menyertakan ukuran sampel, tingkat respons, keterbatasan, serta faktor pengganggu.</p></article>
+</div>
+</section>
+
+<section class="section alt" id="eprwp"><div class="inner section">
+ <div class="kicker">Integrated people program</div><h2>EPRWP 2027–2045</h2><p class="lead"><strong>Eramarindo People Resilience &amp; Wellbeing Program</strong> menghubungkan pengembangan ketahanan individu dengan tanggung jawab organisasi dalam menciptakan lingkungan kerja yang aman, sehat, adil, dan produktif.</p>
+ <div class="callout"><strong>Prinsip utama:</strong> manusia tidak boleh dituntut menjadi tangguh untuk menutupi kelemahan sistem. Organisasi juga wajib menghilangkan sumber tekanan kerja yang tidak sehat.</div>
+ <div class="grid">
+  <article class="card"><span class="num">PILLAR 01</span><h3>Psychological Resilience</h3><p>Literasi stres, adaptasi, coping sehat, pemulihan, dan pencarian bantuan.</p></article>
+  <article class="card"><span class="num">PILLAR 02</span><h3>Emotional Intelligence</h3><p>Regulasi emosi, empati, komunikasi, relasi dan penyelesaian konflik.</p></article>
+  <article class="card"><span class="num">PILLAR 03</span><h3>Healthy Workplace</h3><p>Identifikasi dan pengendalian risiko psikososial pada desain dan kondisi kerja.</p></article>
+  <article class="card"><span class="num">PILLAR 04</span><h3>Leadership Responsibility</h3><p>Akuntabilitas pemimpin atas iklim kerja, keadilan, dukungan, dan keamanan psikologis.</p></article>
+  <article class="card"><span class="num">PILLAR 05</span><h3>Workload &amp; Fatigue Management</h3><p>Pengelolaan beban, jam kerja, rotasi, istirahat, dan kesiapan kerja.</p></article>
+  <article class="card"><span class="num">PILLAR 06</span><h3>People Wellbeing Governance</h3><p>Kebijakan, pelaporan, perlindungan data, audit, evaluasi, dan perbaikan berkelanjutan.</p></article>
+ </div>
+ <h3 style="margin-top:34px">EPRWP KPI framework</h3>
+ <table><thead><tr><th>Indicator</th><th>Measurement</th><th>Frequency</th></tr></thead><tbody>
+ <tr><td>Psychosocial Risk Assessment Coverage</td><td>Unit yang dinilai dibanding unit dalam lingkup.</td><td>Semester</td></tr>
+ <tr><td>Mitigation Action Closure</td><td>Tindakan mitigasi selesai dibanding jatuh tempo.</td><td>Bulanan</td></tr>
+ <tr><td>Workload Review Compliance</td><td>Unit yang menyelesaikan evaluasi beban kerja.</td><td>Triwulan</td></tr>
+ <tr><td>Fatigue Control Compliance</td><td>Kepatuhan terhadap kontrol kelelahan kerja.</td><td>Bulanan</td></tr>
+ <tr><td>Training Completion</td><td>Penyelesaian modul wajib sesuai peran.</td><td>Triwulan</td></tr>
+ <tr><td>Grievance Response Time</td><td>Waktu respons dan penyelesaian pengaduan.</td><td>Bulanan</td></tr>
+ <tr><td>Repeat Incident Rate</td><td>Insiden berulang setelah tindakan korektif.</td><td>Triwulan</td></tr>
+ <tr><td>Wellbeing Trend</td><td>Tren survei sukarela anonim yang tervalidasi.</td><td>Semester</td></tr>
+ </tbody></table>
+ <p><small>Target KPI ditetapkan setelah baseline dan pilot. Penurunan jumlah keluhan tidak otomatis menunjukkan perbaikan jika kepercayaan untuk melapor rendah.</small></p>
+</div></section>
+
+<section class="section" id="governance"><div class="kicker">Governance &amp; assurance</div><h2>Policy, SOP and accountability framework.</h2><p class="lead">Pelaksanaan memerlukan mandat Direksi, struktur penanggung jawab lintas fungsi, dokumen terkendali, konsultasi pekerja, dan pengawasan independen sesuai kewenangan.</p>
+<div class="grid two">
+ <article class="card"><h3>Governance structure</h3><p>Direksi → EPRWP Steering Committee → PMO → Human Capital, K3/ESMS, Legal &amp; Compliance, EHExA, IT/Trinity → Unit dan Group Company. Jalur pengaduan terhadap pimpinan senior harus dapat dieskalasikan secara independen.</p></article>
+ <article class="card"><h3>12 SOP register</h3><ol><li>Identifikasi bahaya psikososial</li><li>Penilaian dan pengendalian risiko</li><li>Pengelolaan beban dan jam kerja</li><li>Fatigue management</li><li>Pelaporan keluhan dan insiden</li><li>Anti-bullying dan anti-harassment</li><li>Dukungan dan rujukan profesional</li><li>Pelatihan resilience dan EI</li><li>Leadership wellbeing accountability</li><li>Perlindungan data kesejahteraan</li><li>Return-to-work dan akomodasi</li><li>Audit dan continuous improvement</li></ol></article>
+</div>
+<div class="grid">
+ <article class="card"><h3>Human Capital</h3><p>Pengembangan pekerja, standar pembelajaran, dan dukungan people governance.</p></article>
+ <article class="card"><h3>K3 / ESMS</h3><p>Penilaian bahaya, kontrol risiko psikososial, dan verifikasi tindakan.</p></article>
+ <article class="card"><h3>Legal &amp; Compliance</h3><p>Kepatuhan, perlindungan hak, mekanisme pengaduan, dan tinjauan regulasi.</p></article>
+ <article class="card"><h3>EHExA</h3><p>Kurikulum, faculty standards, evaluasi pembelajaran, dan quality assurance.</p></article>
+ <article class="card"><h3>IT / Trinity</h3><p>Arsitektur aplikasi, keamanan informasi, akses, dan audit trail.</p></article>
+ <article class="card"><h3>PMO</h3><p>Rencana kerja, koordinasi, RAB, risiko program, dan laporan kemajuan.</p></article>
+</div>
+<div class="callout"><strong>Safeguarding:</strong> HR, atasan, trainer, dan mentor tidak melakukan diagnosis klinis. Dukungan klinis hanya oleh tenaga profesional kompeten. Partisipasi refleksi pribadi bersifat sukarela. Tidak boleh ada pembalasan terhadap pekerja yang meminta bantuan atau menyampaikan keluhan.</div>
+</section>
+
+<section class="section alt" id="trinity"><div class="inner section">
+ <div class="kicker">Digital enablement</div><h2>Trinity People Governance System integration.</h2><p class="lead">Trinity Command Center menjadi rancangan pusat pengelolaan indikator agregat, risiko, tindakan mitigasi, pembelajaran, dan laporan eksekutif. Modul di bawah merupakan spesifikasi konseptual, bukan aplikasi produksi yang telah aktif.</p>
+ <div class="grid">
+  <article class="card"><h3>People Wellbeing Dashboard</h3><p>Indikator agregat, tren, dan status tindak lanjut.</p></article>
+  <article class="card"><h3>Psychosocial Risk Register</h3><p>Bahaya, penilaian, kontrol, pemilik risiko, dan bukti verifikasi.</p></article>
+  <article class="card"><h3>Workload &amp; Fatigue</h3><p>Review jadwal, jam kerja, beban, dan kontrol kelelahan.</p></article>
+  <article class="card"><h3>Learning Management</h3><p>Katalog materi, jadwal, progres pembelajaran, dan QA.</p></article>
+  <article class="card"><h3>Grievance Management</h3><p>Saluran pengaduan terbatas, eskalasi, dan tindak lanjut.</p></article>
+  <article class="card"><h3>Corrective Action Tracker</h3><p>Rencana perbaikan, tenggat, pemilik, dan verifikasi.</p></article>
+ </div>
+ <div class="callout"><strong>GitHub-only boundary:</strong> GitHub Pages cocok untuk materi publik dan demo non-sensitif. Ia bukan backend privat untuk akun peserta, nilai, absensi, catatan konseling, data kesehatan, atau data HR. Jangan menaruh data pribadi atau sensitif di repository publik.</div>
+</div></section>
+
+<section class="section" id="research"><div class="kicker">Research &amp; evidence</div><h2>Stress across cultures: Indonesia and Western countries.</h2><p class="lead">Kajian ini menguji persepsi bahwa orang Indonesia lebih mudah stres dibandingkan orang Barat. Kesimpulan yang bertanggung jawab: generalisasi tersebut tidak terbukti sebagai karakter bawaan bangsa. Data survei mengukur populasi, pertanyaan, dan periode yang berbeda sehingga tidak boleh disamakan.</p>
+<div class="grid two">
+ <article class="card"><h3>Gallup — daily stress among employees, 2025</h3><p>Angka yang dilaporkan dalam State of the Global Workplace 2026: Indonesia 14%, Asia Tenggara 25%, global 40%, Eropa 39%, Amerika Serikat dan Kanada 50%. Ini adalah indikator pengalaman stres pada sebagian besar hari sebelumnya di kalangan pekerja, bukan diagnosis klinis atau survei seluruh penduduk.</p><a href="https://www.gallup.com/workplace/705674/state-global-workplace-indonesia-country-level-data.aspx" class="link-list">Gallup Indonesia data ↗</a></article>
+ <article class="card"><h3>Ipsos — perceived health problem</h3><p>Ipsos 2025 melaporkan 36% responden Indonesia menyebut stres sebagai salah satu masalah kesehatan utama di negaranya; ukuran ini adalah persepsi publik, bukan proporsi responden yang mengalami stres pribadi. Karena definisinya berbeda, angka ini tidak dapat dibandingkan langsung dengan Gallup.</p><a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2025-10/Ipsos_health_service_report_2025-final_0.pdf" class="link-list">Ipsos Health Service Report ↗</a></article>
+ <article class="card"><h3>Determinants of stress</h3><p>Faktor yang perlu dianalisis mencakup ketidakpastian ekonomi, tanggung jawab perawatan keluarga, norma dan batas relasi, ekspektasi sosial, stigma, akses layanan, beban kerja, serta kualitas kepemimpinan. Faktor tersebut berbeda menurut individu, komunitas, dan organisasi.</p></article>
+ <article class="card"><h3>Responsible interpretation</h3><p>Stres harian, stres kronis, gejala kecemasan/depresi, diagnosis klinis, dan persepsi publik merupakan konstruk berbeda. Penampilan tenang tidak membuktikan tidak adanya stres; ekspresi emosi tidak membuktikan kelemahan.</p></article>
+</div>
+<div class="callout">Resiliensi bukan menekan emosi, bukan menerima kekerasan, bukan toleransi terhadap pelecehan, dan bukan alasan untuk mempertahankan beban kerja yang tidak aman. Individu dan organisasi sama-sama memiliki peran.</div>
+<h3>Evidence references</h3>
+<div class="link-list">
+<a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response/">WHO — Mental health</a>
+<a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work">WHO — Mental health at work</a>
+<a href="https://www.ilo.org/resource/psychosocial-risks-and-stress-work">ILO — Psychosocial risks</a>
+<a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2025-10/Ipsos_health_service_report_2025-final_0.pdf">Ipsos — Health Service Report 2025</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/40928181/">ASEAN help-seeking systematic review</a>
+</div>
+</section>
+
+<section class="section alt" id="roadmap"><div class="inner section">
+ <div class="kicker">Strategic implementation</div><h2>2027–2045 roadmap.</h2><p class="lead">Ekspansi bertahap berdasarkan persetujuan, kapasitas, kesiapan SDM, hasil evaluasi, dan ketersediaan anggaran.</p>
+ <div class="roadmap">
+  <div class="phase"><b>2027</b><span>Foundation &amp; pilot. Kebijakan, baseline, SOP prioritas, pilot, evaluasi.</span></div>
+  <div class="phase"><b>2028–2030</b><span>Standardization. Perbaikan kurikulum, SOP, KPI, dan integrasi sistem.</span></div>
+  <div class="phase"><b>2031–2035</b><span>Group expansion. Penerapan bertahap di entitas dan sektor terkait.</span></div>
+  <div class="phase"><b>2036–2040</b><span>Advanced governance. Analitik, suksesi, pencegahan, dan evaluasi independen.</span></div>
+  <div class="phase"><b>2041–2045</b><span>Sustainable excellence. Tinjauan dampak, pembaruan kompetensi, dan keberlanjutan.</span></div>
+ </div>
+ <h3 style="margin-top:34px">90-day pilot preparation</h3>
+ <table><thead><tr><th>Period</th><th>Work package</th><th>Deliverable</th></tr></thead><tbody>
+ <tr><td>Day 1–15</td><td>Mandat dan tim lintas fungsi</td><td>Program charter</td></tr>
+ <tr><td>Day 16–30</td><td>Pemetaan dan baseline</td><td>Baseline &amp; initial risk register</td></tr>
+ <tr><td>Day 31–45</td><td>Policy dan SOP prioritas</td><td>Controlled draft documents</td></tr>
+ <tr><td>Day 46–60</td><td>Pelatihan pimpinan dan petugas</td><td>Competency records</td></tr>
+ <tr><td>Day 61–75</td><td>Uji alur Trinity</td><td>System test evidence</td></tr>
+ <tr><td>Day 76–90</td><td>Evaluasi dan audit pilot</td><td>Pilot evaluation report</td></tr>
+ </tbody></table>
+ <div class="callout">Rencana 90 hari dimulai setelah persetujuan Direksi, penetapan unit pilot, kesiapan personel, anggaran, dan mekanisme dukungan. Tidak ada asumsi bahwa dana telah disetujui atau dicairkan.</div>
+</div></section>
+
+<section class="section" id="resources"><div class="kicker">Knowledge and document library</div><h2>Read the Academy source materials.</h2><p class="lead">Website ini menyediakan ringkasan strategis yang dapat dibaca langsung. Dokumen kerja akademik dan riwayat pengembangannya tetap dikelola secara version-controlled pada repository Academy.</p>
+<div class="grid two">
+ <article class="card"><h3>Academy Knowledge Library</h3><p>Katalog kebijakan, SOP, kurikulum, arsitektur, dan kajian akademik.</p><a href="https://eramarindocorp-emap.github.io/human-excellence-academy/academy-library.html" class="link-list">Open Academy Library ↗</a></article>
+ <article class="card"><h3>Academy Dashboard Prototype</h3><p>Dashboard konsep THEAMS. Tampilan demo bukan data operasional peserta.</p><a href="https://eramarindocorp-emap.github.io/human-excellence-academy/" class="link-list">Open THEAMS Prototype ↗</a></article>
+ <article class="card"><h3>Academic Framework &amp; Curriculum</h3><p>Enam sekolah kompetensi, sepuluh modul, hasil belajar, asesmen, dan roadmap akademik.</p><a href="https://github.com/eramarindocorp-EmAP/human-excellence-academy/blob/main/docs/academic-framework-curriculum.md" class="link-list">Read source document ↗</a></article>
+ <article class="card"><h3>Master Policy &amp; Governance Manual</h3><p>Mandat, struktur, kebijakan, safeguards, dan tata kelola akademi.</p><a href="https://github.com/eramarindocorp-EmAP/human-excellence-academy/blob/main/docs/master-policy-governance-manual.md" class="link-list">Read source document ↗</a></article>
+ <article class="card"><h3>Master SOP Register</h3><p>Register SOP akademi dan kerangka prosedur pengendalian.</p><a href="https://github.com/eramarindocorp-EmAP/human-excellence-academy/blob/main/docs/master-sop-register.md" class="link-list">Read source document ↗</a></article>
+ <article class="card"><h3>Stress Across Cultures Analysis</h3><p>Kajian lintas budaya, interpretasi data, determinan stres, dan rekomendasi EHExA.</p><a href="https://github.com/eramarindocorp-EmAP/human-excellence-academy/blob/main/docs/analysis-stress-indonesia-western-comparison.md" class="link-list">Read full analysis ↗</a></article>
+ <article class="card"><h3>THEAMS Architecture Baseline</h3><p>Batasan implementasi GitHub-only, fungsi yang dapat dipublikasikan, dan keamanan data.</p><a href="https://github.com/eramarindocorp-EmAP/human-excellence-academy/blob/main/docs/architecture-baseline.md" class="link-list">Read architecture ↗</a></article>
+ <article class="card"><h3>Academy Source Repository</h3><p>Repositori sumber, versi dokumen, workflow validasi, dan riwayat perubahan.</p><a href="https://github.com/eramarindocorp-EmAP/human-excellence-academy" class="link-list">Open GitHub Repository ↗</a></article>
+</div>
+</section>
+</main>
+<footer class="footer"><span>ERAMARINDO HUMAN EXCELLENCE ACADEMY · 2027–2045</span><span>BUILD PEOPLE. BUILD LEADERS. BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><a href="/eramarindo-corporation-website/">ERAMARINDO CORPORATION HOME</a></footer>
+<script>
+(function(){
+ const nav=document.getElementById('academyNav'),menu=document.getElementById('academyMenuToggle');
+ if(menu&&nav)menu.addEventListener('click',function(){const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+ const toggle=document.getElementById('themeToggle');
+ if(toggle)toggle.addEventListener('click',function(){const light=document.body.getAttribute('data-theme')!=='light';document.body.setAttribute('data-theme',light?'light':'dark');document.documentElement.setAttribute('data-theme',light?'light':'dark');toggle.textContent=light?'NIGHT MODE':'DAY MODE';});
+})();
+</script>
+</body></html>
