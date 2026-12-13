@@ -39,7 +39,35 @@ body[data-theme="light"]{background:#f3f5f8;color:#17263b}body[data-theme="light
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261213-academy" defer></script>
 <style id="ehxa-readonly-reader-style">
 .reader-notice{margin:18px 0;padding:16px 18px;border-left:4px solid #c5a45b;background:rgba(17,43,68,.07);border-radius:10px;line-height:1.65}.reader-index{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.reader-index a{display:inline-block;padding:9px 13px;border:1px solid rgba(130,150,170,.35);border-radius:999px;color:inherit;text-decoration:none;font-size:.88rem}.document-reader{margin:14px 0;border:1px solid rgba(130,150,170,.32);border-radius:15px;background:var(--card,rgba(255,255,255,.04));overflow:hidden}.document-reader summary{display:flex;align-items:center;gap:14px;padding:17px 18px;cursor:pointer;list-style:none}.document-reader summary::-webkit-details-marker{display:none}.reader-number{display:grid;place-items:center;min-width:42px;height:42px;border-radius:12px;background:rgba(22,112,91,.14);color:#16836a;font-weight:800}.reader-title{display:flex;flex:1;flex-direction:column;gap:4px}.reader-title strong{font-size:1rem}.reader-title small{font-size:.84rem;opacity:.78;line-height:1.45}.reader-state{font-size:.7rem;letter-spacing:.06em;font-weight:800;opacity:.7;white-space:nowrap}.document-reader[open] .reader-state{color:#16836a}.reader-content{padding:6px clamp(16px,3vw,30px) 26px;border-top:1px solid rgba(130,150,170,.22);line-height:1.75;overflow-wrap:anywhere}.reader-content h3,.reader-content h4,.reader-content h5{margin:25px 0 10px;line-height:1.35}.reader-content p,.reader-content li{font-size:.94rem}.reader-content ul,.reader-content ol{padding-left:1.5rem}.reader-content li{margin:5px 0}.reader-content blockquote{margin:16px 0;padding:12px 17px;border-left:3px solid #c5a45b;background:rgba(130,150,170,.08);border-radius:7px}.reader-content code{font-size:.88em;padding:2px 5px;border-radius:5px;background:rgba(130,150,170,.15)}.read-table-wrap{max-width:100%;overflow-x:auto;margin:16px 0}.read-table{border-collapse:collapse;width:100%;min-width:620px;font-size:.87rem}.read-table th,.read-table td{padding:10px 12px;border:1px solid rgba(130,150,170,.3);text-align:left;vertical-align:top}.read-table th{background:rgba(22,112,91,.12)}@media(max-width:640px){.document-reader summary{gap:10px;padding:14px 12px}.reader-state{font-size:.6rem}.reader-title small{font-size:.77rem}.reader-content{padding:5px 14px 20px}}
-</style></head>
+</style>
+<style id="ehxa-visual-upgrade">
+.visual-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0}
+.visual-card{position:relative;min-height:245px;overflow:hidden;border:1px solid rgba(201,169,106,.35);border-radius:12px;background:#10233a}
+.visual-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.visual-card:hover img{transform:scale(1.045)}
+.visual-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,10,20,.94),rgba(3,10,20,.04) 75%)}
+.visual-card figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;color:#fff}
+.visual-card figcaption b{display:block;color:#f2dfb5;font:500 21px Georgia,serif;margin-bottom:5px}
+.visual-card figcaption span{font-size:11px;color:#e2e8ef}
+.chart-panel{margin:28px 0;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+.chart-panel h3{margin-top:0}.chart-note{font-size:11px;color:#aeb9c7;margin-top:12px}
+.hours-chart{display:grid;gap:12px;margin-top:20px}
+.hours-row{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(100px,3fr) 38px;gap:12px;align-items:center}
+.hours-label{font-size:12px;color:#dce4ed}.hours-track{height:13px;border-radius:99px;background:rgba(160,180,200,.17);overflow:hidden}
+.hours-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#087b62,#c9a96a)}
+.hours-value{font-size:12px;color:var(--gold2);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:#b9c4d1}
+.chart-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:#c9a96a;margin-right:7px}
+.visual-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.visual-principle{padding:17px;border:1px solid rgba(201,169,106,.25);border-radius:9px;background:rgba(255,255,255,.03)}
+.visual-principle b{display:block;color:var(--gold2);font:500 18px Georgia,serif;margin-bottom:6px}
+.visual-principle span{font-size:11px;color:#b9c4d1;line-height:1.65}
+body[data-theme="light"] .chart-panel,body[data-theme="light"] .visual-principle{background:#fff;border-color:#d7e0e8}
+body[data-theme="light"] .hours-label,body[data-theme="light"] .chart-legend,body[data-theme="light"] .chart-note,body[data-theme="light"] .visual-principle span{color:#52647a}
+@media(max-width:760px){.visual-gallery{grid-template-columns:1fr}.visual-card{min-height:220px}.visual-principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.hours-row{grid-template-columns:1fr 34px;gap:6px}.hours-label{grid-column:1/-1}.hours-track{grid-column:1}.hours-value{grid-column:2;grid-row:2}.visual-principles{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <header class="site-header">
  <div class="header-inner">
@@ -54,7 +82,7 @@ body[data-theme="light"]{background:#f3f5f8;color:#17263b}body[data-theme="light
   </div>
  </div>
  <nav id="academyNav">
-  <a href="/eramarindo-corporation-website/">Corporate Home</a><a href="#overview">Academy</a><a href="#schools">Six Schools</a><a href="#curriculum">Curriculum</a><a href="#eprwp">EPRWP</a><a href="#governance">Governance</a><a href="#trinity">Trinity Integration</a><a href="#research">Research</a><a href="#roadmap">Roadmap</a>
+  <a href="/eramarindo-corporation-website/">Corporate Home</a><a href="#overview">Academy</a><a href="#academy-visuals">Visuals</a><a href="#curriculum-chart">Charts</a><a href="#schools">Six Schools</a><a href="#curriculum">Curriculum</a><a href="#eprwp">EPRWP</a><a href="#governance">Governance</a><a href="#trinity">Trinity Integration</a><a href="#research">Research</a><a href="#roadmap">Roadmap</a>
  </nav>
 </header>
 <main>
@@ -69,6 +97,54 @@ body[data-theme="light"]{background:#f3f5f8;color:#17263b}body[data-theme="light
 <section class="section"><div class="kicker">Institutional proposition</div><h2>Human excellence as a strategic capability.</h2><p class="lead">Eramarindo Human Excellence Academy (EHExA) dirancang sebagai kerangka pembelajaran dan pengembangan kompetensi untuk mendukung Human Capital, budaya organisasi, kualitas kepemimpinan, dan produktivitas berkelanjutan. Periode strategis 2027–2045 diselaraskan dengan agenda pengembangan SDM Eramarindo.</p>
 <div class="statbar"><div class="stat"><b>6</b><span>COMPETENCY SCHOOLS</span></div><div class="stat"><b>10</b><span>CORE LEARNING MODULES</span></div><div class="stat"><b>140</b><span>PROPOSED LEARNING HOURS</span></div><div class="stat"><b>2027–2045</b><span>STRATEGIC PERIOD</span></div></div>
 <div class="callout"><strong>Status publikasi:</strong> seluruh kerangka akademik, kurikulum, tata kelola, sertifikasi internal, dan rencana pelaksanaan pada halaman ini berstatus rancangan/proposal untuk review dan persetujuan. Publikasi bukan bukti bahwa akademi telah memperoleh akreditasi eksternal atau telah memulai operasional.</div>
+</section>
+
+
+<section class="section alt" id="academy-visuals"><div class="inner section">
+ <div class="kicker">Visual learning environment</div><h2>Human excellence, brought to life.</h2>
+ <p class="lead">Visualisasi pendukung menggambarkan ruang belajar, kepemimpinan kolaboratif, dan lingkungan kerja yang sehat. Foto bersifat ilustratif, bukan dokumentasi kegiatan operasional EHExA.</p>
+ <div class="visual-gallery">
+  <figure class="visual-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Tim profesional berkolaborasi dalam sesi kerja" loading="lazy"><figcaption><b>Collaborative Learning</b><span>Pembelajaran aktif, dialog, dan pertukaran pengetahuan.</span></figcaption></figure>
+  <figure class="visual-card"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=85" alt="Kelompok profesional berdiskusi bersama" loading="lazy"><figcaption><b>Leadership in Action</b><span>Kepemimpinan, kerja tim, dan keputusan bersama.</span></figcaption></figure>
+  <figure class="visual-card"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Ruang kerja modern yang terang dan tertata" loading="lazy"><figcaption><b>Healthy Work Environment</b><span>Lingkungan kerja yang mendukung fokus dan kesejahteraan.</span></figcaption></figure>
+ </div>
+ <div class="visual-principles">
+  <div class="visual-principle"><b>01 · Learn</b><span>Bangun pengetahuan dan keterampilan melalui pengalaman belajar terarah.</span></div>
+  <div class="visual-principle"><b>02 · Apply</b><span>Uji penerapan kompetensi pada studi kasus dan proyek kerja.</span></div>
+  <div class="visual-principle"><b>03 · Improve</b><span>Gunakan umpan balik dan evaluasi untuk perbaikan berkelanjutan.</span></div>
+  <div class="visual-principle"><b>04 · Protect</b><span>Jaga martabat manusia, keselamatan, privasi, dan batas profesional.</span></div>
+ </div>
+</div></section>
+
+<section class="section" id="curriculum-chart"><div class="kicker">Curriculum analytics</div><h2>Proposed learning-hour distribution.</h2>
+ <p class="lead">Grafik berikut memvisualisasikan alokasi jam dari sepuluh modul kurikulum yang tercantum pada katalog akademik. Angka merupakan rancangan kurikulum, bukan realisasi pelatihan.</p>
+ <div class="chart-panel">
+  <h3>Core modules · learning hours</h3>
+  <div class="hours-chart" role="img" aria-label="Grafik batang alokasi jam modul kurikulum: HCA-01 12, HCA-02 16, HCA-03 16, HCA-04 16, HCA-05 12, HCA-06 12, HCA-07 20, HCA-08 16, HCA-09 8, HCA-10 12 jam.">
+   <div class="hours-row"><span class="hours-label">HCA-01 · Human Psychology</span><span class="hours-track"><span class="hours-fill" style="display:block;width:60%"></span></span><span class="hours-value">12</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-02 · Stress &amp; Resilience</span><span class="hours-track"><span class="hours-fill" style="display:block;width:80%"></span></span><span class="hours-value">16</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-03 · Emotional Intelligence</span><span class="hours-track"><span class="hours-fill" style="display:block;width:80%"></span></span><span class="hours-value">16</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-04 · Critical Thinking</span><span class="hours-track"><span class="hours-fill" style="display:block;width:80%"></span></span><span class="hours-value">16</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-05 · Communication</span><span class="hours-track"><span class="hours-fill" style="display:block;width:60%"></span></span><span class="hours-value">12</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-06 · Integrity</span><span class="hours-track"><span class="hours-fill" style="display:block;width:60%"></span></span><span class="hours-value">12</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-07 · Leadership</span><span class="hours-track"><span class="hours-fill" style="display:block;width:100%"></span></span><span class="hours-value">20</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-08 · Professional Excellence</span><span class="hours-track"><span class="hours-fill" style="display:block;width:80%"></span></span><span class="hours-value">16</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-09 · Values &amp; Meaning</span><span class="hours-track"><span class="hours-fill" style="display:block;width:40%"></span></span><span class="hours-value">8</span></div>
+   <div class="hours-row"><span class="hours-label">HCA-10 · Applied Project</span><span class="hours-track"><span class="hours-fill" style="display:block;width:60%"></span></span><span class="hours-value">12</span></div>
+  </div>
+  <div class="chart-legend"><span>Alokasi jam yang diusulkan</span><span>Skala maksimum 20 jam per modul</span></div>
+  <p class="chart-note">Total kurikulum: 140 jam. Sumber angka: tabel Core Curriculum Catalogue pada halaman ini. Skala batang dinormalisasi terhadap modul dengan alokasi tertinggi.</p>
+ </div>
+ <div class="chart-panel">
+  <h3>Curriculum summary</h3>
+  <table><thead><tr><th>Ukuran</th><th>Nilai rancangan</th><th>Interpretasi</th></tr></thead><tbody>
+   <tr><td>Jumlah modul inti</td><td>10</td><td>Katalog pembelajaran inti</td></tr>
+   <tr><td>Total jam pembelajaran</td><td>140 jam</td><td>Akumulasi alokasi sepuluh modul</td></tr>
+   <tr><td>Alokasi modul tertinggi</td><td>20 jam</td><td>Leadership &amp; Decision-Making</td></tr>
+   <tr><td>Alokasi modul terendah</td><td>8 jam</td><td>Values &amp; Meaningful Work</td></tr>
+   <tr><td>Status</td><td>Proposal</td><td>Menunggu review dan persetujuan akademik</td></tr>
+  </tbody></table>
+ </div>
 </section>
 
 <section class="section alt" id="schools"><div class="inner section">
