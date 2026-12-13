@@ -138,6 +138,60 @@ body[data-theme="light"] .sources a{color:#73551f;border-color:#d1c19e}
 @media(max-width:900px){.flow,.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.governance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.position-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding:64px 0 58px}section{padding:54px 0}.corridors,.priority-grid,.flow,.roadmap,.governance-grid{grid-template-columns:1fr}.head{flex-wrap:wrap;padding:10px 0}.header-actions{width:100%;justify-content:flex-start}.lead{font-size:14px}.panel{padding:20px}.corridor{padding:20px}.foot{display:block}.backtop{display:inline-block;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto;transition:none!important}}
+
+/* PREMIUM VISUAL LAYER */
+.visual-band{padding:0 0 62px;background:#071426}
+.visual-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;min-height:300px;background:#0a1a2c}
+.visual-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.visual-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061323ef 0%,#061323a8 46%,#06132318 100%)}
+.visual-hero-copy{position:relative;z-index:1;max-width:660px;padding:42px}
+.visual-hero-copy h2{font:500 clamp(27px,4vw,40px)/1.12 Georgia,serif;color:#fff;margin:10px 0}
+.visual-hero-copy p{font-size:13px;color:#e0e8ed;max-width:550px}
+.visual-hero-copy small{color:#e6d3a5;font-size:9px;letter-spacing:.16em;font-weight:900}
+.photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.photo-card{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.photo-card img{width:100%;height:150px;display:block;object-fit:cover}
+.photo-card div{padding:13px 14px}
+.photo-card b{display:block;color:var(--gold2);font-size:11px}
+.photo-card span{display:block;color:#aebdca;font-size:10px;margin-top:4px}
+.visual-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.visual-panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px;min-width:0}
+.visual-panel h3{font:500 21px Georgia,serif;color:#efdfbb;margin:0 0 7px}
+.visual-panel p{font-size:11px;color:#aebdca;margin:0 0 14px}
+.corridor-map{width:100%;height:auto;display:block}
+.chart-bars{display:grid;gap:13px;margin-top:15px}
+.chart-row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center}
+.chart-row label{font-size:10px;color:#d9e1e7}
+.chart-track{height:13px;border-radius:30px;background:#ffffff12;overflow:hidden}
+.chart-fill{height:100%;border-radius:30px;background:linear-gradient(90deg,#087b62,#c9a96a)}
+.chart-note{font-size:9px!important;color:#8fa0ae!important;margin-top:12px!important}
+.gate-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:17px}
+.gate{position:relative;padding:13px 10px;background:#ffffff08;border:1px solid var(--line);border-radius:7px;text-align:center}
+.gate strong{display:block;font:500 19px Georgia,serif;color:var(--gold2)}
+.gate b{display:block;font-size:10px;color:#f3ead7;margin:4px 0}
+.gate span{font-size:9px;color:#aebdca}
+.table-shell{overflow:auto;border:1px solid var(--line);border-radius:9px}
+.visual-table{width:100%;min-width:720px;border-collapse:collapse;background:var(--panel)}
+.visual-table th,.visual-table td{padding:13px 14px;text-align:left;border-bottom:1px solid #ffffff14;font-size:10px;vertical-align:top}
+.visual-table th{background:#c9a96a19;color:#f0dfb9;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.visual-table td{color:#c4ced7}
+.visual-table tr:last-child td{border-bottom:0}
+.stage{display:inline-block;padding:4px 8px;border:1px solid #c9a96a66;border-radius:30px;color:#f0dfb9;font-size:9px;white-space:nowrap}
+.source-note{font-size:10px;color:#91a1ae;margin-top:12px}
+body[data-theme="light"] .visual-band{background:#e8eef3}
+body[data-theme="light"] .visual-panel,body[data-theme="light"] .photo-card{background:#fff;border-color:#d4dee7}
+body[data-theme="light"] .visual-panel h3,body[data-theme="light"] .photo-card b{color:#263c55}
+body[data-theme="light"] .visual-panel p,body[data-theme="light"] .photo-card span{color:#586b80}
+body[data-theme="light"] .chart-row label,body[data-theme="light"] .gate b{color:#354c65}
+body[data-theme="light"] .chart-track{background:#dce5eb}
+body[data-theme="light"] .gate{background:#f5f7f8;border-color:#d4dee7}
+body[data-theme="light"] .gate span{color:#5d7186}
+body[data-theme="light"] .visual-table{background:#fff}
+body[data-theme="light"] .visual-table th{background:#f2ead8;color:#705624}
+body[data-theme="light"] .visual-table td{color:#475d72}
+@media(max-width:850px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.visual-hero{min-height:330px}.visual-hero-copy{padding:25px 20px}.photo-grid{grid-template-columns:1fr 1fr}.photo-card img{height:115px}.gate-flow{grid-template-columns:1fr}.chart-row{grid-template-columns:105px 1fr}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -265,6 +319,97 @@ body[data-theme="light"] .sources a{color:#73551f;border-color:#d1c19e}
 </div>
 </div>
 </section>
+
+<section class="visual-band" id="visual-overview">
+<div class="wrap">
+<div class="visual-hero">
+<img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85" alt="Ilustrasi fotografi aktivitas pelabuhan dan logistik maritim" loading="lazy">
+<div class="visual-hero-copy"><small>VISUAL STRATEGIC INFRASTRUCTURE</small><h2>Connecting infrastructure, industry and long-term value.</h2><p>Gambaran referensi visual untuk konteks pengembangan pelabuhan, energi, logistik, agribisnis, dan infrastruktur digital. Foto ini bersifat ilustratif, bukan dokumentasi aset atau proyek Eramarindo.</p></div>
+</div>
+</div>
+</section>
+<section id="visual-gallery">
+<div class="wrap">
+<div class="section-head"><div class="section-no">VISUAL REFERENCE · 01</div><h2>Referensi visual lintas sektor.</h2><p>Foto ilustratif untuk membantu pembaca memahami karakter infrastruktur yang dibahas. Bukan foto lokasi proyek Eramarindo atau bukti pembangunan.</p></div>
+<div class="photo-grid">
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=82" alt="Kapal dan fasilitas pelabuhan" loading="lazy"><div><b>Maritime &amp; Port Logistics</b><span>Pelabuhan, kapal, kontainer dan konektivitas logistik.</span></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=82" alt="Panel surya untuk energi terbarukan" loading="lazy"><div><b>Energy Transition</b><span>Referensi visual pembangkit energi surya.</span></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=82" alt="Lanskap pertanian dan lahan produktif" loading="lazy"><div><b>Food &amp; Agribusiness</b><span>Lanskap pertanian dan pengembangan rantai nilai pangan.</span></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=82" alt="Infrastruktur pusat data dan teknologi" loading="lazy"><div><b>Digital Infrastructure</b><span>Infrastruktur pusat data dan sistem digital.</span></div></article>
+</div>
+<p class="source-note">Sumber foto ilustratif: Unsplash image CDN. Penggunaan foto tidak menyatakan kepemilikan, afiliasi, atau keterlibatan pihak yang ditampilkan.</p>
+</div>
+</section>
+<section class="section-dark" id="portfolio-visuals">
+<div class="wrap">
+<div class="section-head"><div class="section-no">VISUAL STRATEGY · 02</div><h2>Peta integrasi tujuh koridor.</h2><p>Diagram konseptual hubungan antar-koridor dalam kerangka pengembangan internal Eramarindo.</p></div>
+<div class="visual-grid">
+<div class="visual-panel">
+<h3>Integrated Corridor Architecture</h3><p>Seluruh koridor ditata melalui satu tata kelola portofolio, dengan gerbang keputusan yang sama.</p>
+<svg class="corridor-map" viewBox="0 0 760 500" role="img" aria-label="Diagram konseptual tujuh koridor terhubung dengan pusat tata kelola Eramarindo">
+<defs><linearGradient id="goldline" x1="0" x2="1"><stop stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+<g stroke="url(#goldline)" stroke-width="3" fill="none" opacity=".9"><path d="M380 250 L160 78 M380 250 L380 55 M380 250 L600 78 M380 250 L650 250 M380 250 L600 420 M380 250 L380 445 M380 250 L160 420"/></g>
+<circle cx="380" cy="250" r="88" fill="#102d3b" stroke="#c9a96a" stroke-width="3"/><circle cx="380" cy="250" r="73" fill="none" stroke="#c9a96a" stroke-opacity=".35"/>
+<text x="380" y="238" text-anchor="middle" fill="#f2dfb6" font-size="20" font-weight="700">ERAMARINDO</text><text x="380" y="264" text-anchor="middle" fill="#d3e0e5" font-size="13">PORTFOLIO GOVERNANCE</text><text x="380" y="287" text-anchor="middle" fill="#c9a96a" font-size="11">ONE GATE · ONE STANDARD</text>
+<g fill="#10283a" stroke="#c9a96a" stroke-width="2">
+<rect x="65" y="38" width="190" height="78" rx="12"/><rect x="285" y="12" width="190" height="78" rx="12"/><rect x="505" y="38" width="190" height="78" rx="12"/><rect x="555" y="210" width="190" height="78" rx="12"/><rect x="505" y="382" width="190" height="78" rx="12"/><rect x="285" y="410" width="190" height="78" rx="12"/><rect x="65" y="382" width="190" height="78" rx="12"/>
+</g>
+<g fill="#ead7ad" font-size="13" font-weight="700" text-anchor="middle"><text x="160" y="68">01 · ENERGY</text><text x="160" y="91" font-size="10" font-weight="400">Security &amp; Transition</text><text x="380" y="42">02 · MARITIME</text><text x="380" y="65" font-size="10" font-weight="400">Shorebase &amp; Logistics</text><text x="600" y="68">03 · INDUSTRIAL</text><text x="600" y="91" font-size="10" font-weight="400">Minerals &amp; Support</text><text x="650" y="240">04 · AGRIBUSINESS</text><text x="650" y="263" font-size="10" font-weight="400">Food Value Chain</text><text x="600" y="412">05 · DIGITAL</text><text x="600" y="435" font-size="10" font-weight="400">Data &amp; Governance</text><text x="380" y="440">06 · PAPUA</text><text x="380" y="463" font-size="10" font-weight="400">Social &amp; Human Capital</text><text x="160" y="412">07 · UTILITIES</text><text x="160" y="435" font-size="10" font-weight="400">Circular Economy</text></g>
+</svg>
+</div>
+<div class="visual-panel">
+<h3>Project Development Gate Model</h3><p>Model gerbang keputusan yang digunakan untuk memeriksa kematangan setiap proyek. Status aktual ditetapkan per proyek berdasarkan bukti.</p>
+<div class="gate-flow">
+<div class="gate"><strong>G0</strong><b>Idea</b><span>Konsep &amp; sponsor</span></div>
+<div class="gate"><strong>G1</strong><b>Screening</b><span>Legal &amp; awal data</span></div>
+<div class="gate"><strong>G2</strong><b>Feasibility</b><span>Teknis &amp; komersial</span></div>
+<div class="gate"><strong>G3</strong><b>Structuring</b><span>Risiko &amp; pendanaan</span></div>
+<div class="gate"><strong>G4</strong><b>Readiness</b><span>Persetujuan &amp; eksekusi</span></div>
+</div>
+<div class="reference"><b>Aturan kenaikan gerbang</b><p>Proyek tidak otomatis berpindah tahap berdasarkan jadwal. Setiap kenaikan harus didukung dokumen, verifikasi, persetujuan dan keputusan pemilik kewenangan.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="project-matrix">
+<div class="wrap">
+<div class="section-head"><div class="section-no">PORTFOLIO CONTROL · 03</div><h2>Matriks status dan kebutuhan verifikasi proyek.</h2><p>Tabel kontrol awal untuk membedakan fokus kerja, status yang diketahui, dan bukti yang harus disiapkan sebelum promosi atau penjajakan eksternal.</p></div>
+<div class="table-shell"><table class="visual-table"><thead><tr><th>Program / Project</th><th>Koridor</th><th>Status yang dinyatakan</th><th>Prioritas verifikasi berikutnya</th></tr></thead><tbody>
+<tr><td>Galanti International Shorebase</td><td>Maritime &amp; Logistics</td><td><span class="stage">Masterplan / planning basis</span></td><td>Hak lahan, tata ruang, survei teknis, kebutuhan pasar, utilitas dan pra-FS.</td></tr>
+<tr><td>Strategic Petroleum Reserve</td><td>Energy Security</td><td><span class="stage">Candidate feasibility</span></td><td>Opsi lokasi, kebutuhan, standar keselamatan, regulasi, pasokan dan model operasi.</td></tr>
+<tr><td>SFIPDS v1.1.0</td><td>Digital Governance</td><td><span class="stage">Controlled MVP</span></td><td>Independent security review, SSO/MFA, data isolation, backup/DR, UAT dan go-live approval.</td></tr>
+<tr><td>Papua Strategic Initiative</td><td>Social &amp; Human Capital</td><td><span class="stage">Masterplan preparation</span></td><td>Konsultasi masyarakat, safeguards HAM, izin, procurement plan, PMO dan bukti pendanaan.</td></tr>
+<tr><td>Banana &amp; Vanilla Roadmaps</td><td>Food &amp; Agribusiness</td><td><span class="stage">Roadmap / pilot preparation</span></td><td>Validasi lahan, produktivitas, pascapanen, offtake, logistik dan pasar.</td></tr>
+</tbody></table></div>
+<p class="source-note">Status diringkas dari konteks program Eramarindo yang telah dinyatakan. Tabel ini bukan sertifikasi, persetujuan, atau hasil due diligence pihak ketiga.</p>
+</div>
+</section>
+<section class="section-dark" id="kpi-visual">
+<div class="wrap">
+<div class="section-head"><div class="section-no">PERFORMANCE CONTROL · 04</div><h2>Dashboard KPI dan pengukuran dampak.</h2><p>Kerangka indikator untuk pemantauan portofolio. Target numerik ditetapkan setelah baseline, definisi, pemilik data dan metode verifikasi disepakati.</p></div>
+<div class="visual-grid">
+<div class="visual-panel"><h3>Portfolio Performance Dimensions</h3><p>Dimensi penilaian yang digunakan untuk seluruh koridor. Diagram ini menunjukkan kategori pengukuran, bukan skor atau capaian aktual.</p>
+<div class="chart-bars">
+<div class="chart-row"><label>Legal readiness</label><div class="chart-track"><div class="chart-fill" style="width:100%"></div></div></div>
+<div class="chart-row"><label>Technical feasibility</label><div class="chart-track"><div class="chart-fill" style="width:100%"></div></div></div>
+<div class="chart-row"><label>Financial integrity</label><div class="chart-track"><div class="chart-fill" style="width:100%"></div></div></div>
+<div class="chart-row"><label>ESG &amp; safeguards</label><div class="chart-track"><div class="chart-fill" style="width:100%"></div></div></div>
+<div class="chart-row"><label>Delivery governance</label><div class="chart-track"><div class="chart-fill" style="width:100%"></div></div></div>
+</div><p class="chart-note">Setiap bar mewakili satu dimensi yang wajib diperiksa; panjang yang sama tidak menyatakan skor proyek.</p>
+</div>
+<div class="visual-panel"><h3>Executive KPI Register</h3><p>Contoh KPI inti untuk dipantau melalui Trinity Command Center.</p>
+<div class="table-shell"><table class="visual-table"><thead><tr><th>KPI</th><th>Definisi ringkas</th><th>Target</th></tr></thead><tbody>
+<tr><td>Verified Readiness</td><td>Persentase checklist kesiapan dengan bukti tervalidasi.</td><td>Setelah baseline</td></tr>
+<tr><td>Permit Compliance</td><td>Status izin wajib sesuai tahapan proyek.</td><td>100% sebelum aktivitas terkait</td></tr>
+<tr><td>Cost &amp; Schedule Variance</td><td>Deviasi biaya dan jadwal terhadap baseline disetujui.</td><td>Baseline per proyek</td></tr>
+<tr><td>ESG Action Closure</td><td>Tindakan mitigasi dan keluhan yang ditutup dengan bukti.</td><td>Target per ESMS</td></tr>
+<tr><td>Audit Action Closure</td><td>Temuan audit yang diselesaikan dan diverifikasi.</td><td>Target per audit plan</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 <footer><div class="wrap foot"><div><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM. STRENGTHEN THE NATION. · ONE GATE · ONE STANDARD · ONE COMMAND.</small></div><a class="backtop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">KEMBALI KE ATAS ↑</a></div></footer>
 </body>
