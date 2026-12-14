@@ -240,6 +240,7 @@ if (!fs.existsSync(heritageVideoPath)) {
   const embedCount = heritageVideoHtml.split(approvedVideoEmbed).length - 1;
   if (!heritageVideoHtml.includes('id="kasih-setia-mu-akan-mengikutiku"')) failures.push("Corporate Video & Heritage Center is missing the Kasih Setia-Mu feature anchor.");
   if (embedCount !== 1) failures.push("Kasih Setia-Mu video must be embedded exactly once in the heritage center; found " + embedCount + ".");
+  if (!heritageVideoHtml.includes("Kasih Setia Mu Akan Mengikutiku")) failures.push("Featured video title must match the source title: Kasih Setia Mu Akan Mengikutiku.");
   if (!heritageVideoHtml.includes("Mazmur 23:6")) failures.push("Kasih Setia-Mu video entry must include its source-backed scripture reference.");
   if (!heritageVideoHtml.includes("youtube-nocookie.com")) failures.push("Featured video must use the privacy-enhanced YouTube embed host.");
 }
