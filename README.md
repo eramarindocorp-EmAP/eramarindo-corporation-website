@@ -8,6 +8,7 @@ Public corporate website and static microsites for Eramarindo Corporation.
 
 
 - `index.html` — Corporate homepage, business portfolio, strategic initiatives, governance, Integrated Holding entry point, Learning Center and Contact Us.
+- `eramarindo-space-2035/` — ERAMARINDO SPACE 2035™ microsite and online master-plan reader: official cover artwork, investment strategy, chapter summaries XVII–XLII, 2026–2035 roadmap, industry solutions, investment-entry matrix, illustrative charts, governance and Board decision framework. Strategic planning status is explicitly disclosed; no actual investment, license, contract or operating result is implied.
 - `market-intelligence/` — Market & News Intelligence Hub linking seven user-selected external sources (Bloomberg Technoz, DW Indonesia, IDX, CNBC Indonesia, VOA Indonesia, TradingView and ANTARA); includes the official TradingView IHSG chart widget, source ecosystem flow map, source-use matrix, coverage graphic and editorial verification controls; 13 languages, Day/Night Mode and no document downloads.
 - `white-orchid-culture/amsal-22-29/` — eight-chapter public online reading edition on Proverbs 22:29, work competence, integrity under pressure, Team Eramarindo values, response matrix and leadership responsibility.
 - `integrated-holding/index.html` — Public overview of the Eramarindo Integrated Holding Framework and its nine-volume architecture.
