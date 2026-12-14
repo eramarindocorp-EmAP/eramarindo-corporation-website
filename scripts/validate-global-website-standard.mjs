@@ -21,6 +21,7 @@ const requiredAssets = [
   "assets/emap-permanent-brand.css",
   "assets/emap-official-logo.jpg",
   "assets/emap-site-tools.js",
+  "assets/emap-professional-header.css",
   "assets/site-search-pages.json"
 ];
 
@@ -51,6 +52,16 @@ if (!languageScript.includes("emap-global-theme.css") || !languageScript.include
 }
 if (!themeScript.includes('getElementById("emap-theme-toggle")') || !themeScript.includes("stopImmediatePropagation")) {
   failures.push("Global theme manager must mount a single accessible toggle and suppress legacy double-toggle handlers.");
+}
+
+
+if (!languageScript.includes("function ensureGlobalMetadata()") ||
+    !languageScript.includes("function ensureResponsiveNavigation()") ||
+    !languageScript.includes("function ensureImagePerformance()")) {
+  failures.push("Global language loader must mount metadata, responsive navigation and image-performance safeguards.");
+}
+if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise2")) {
+  failures.push("Global language loader must use the current corporate experience stylesheet version.");
 }
 
 if (!languageScript.includes("emap-site-tools.js")) {
