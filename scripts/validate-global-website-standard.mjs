@@ -82,24 +82,43 @@ if (siteToolsScript) {
   ]) {
     if (!siteToolsScript.includes(zone)) failures.push("World clock missing time zone: " + zone);
   }
+  if (!siteToolsScript.includes("assets/site-search-pages.json?v=20261214-index2")) failures.push("Global site search must use the current cache-busted page manifest.");
   if (!siteToolsScript.includes("function runSearch()") || !siteToolsScript.includes("function updateClocks()")) {
     failures.push("Global site tools must provide both internal search and live world clock functions.");
   }
 }
 
+let searchPageCount = 0;
 if (fs.existsSync(searchManifestPath)) {
   try {
     const manifest = JSON.parse(fs.readFileSync(searchManifestPath, "utf8"));
-    if (!Array.isArray(manifest.pages) || manifest.pages.length < 80) {
-      failures.push("Internal search manifest must include at least 80 public HTML pages.");
+    const expectedSearchPages = htmlFiles
+      .map((file) => path.relative(root, file).split(path.sep).join("/"))
+      .filter((page) => page !== "preview.html" && !page.toLowerCase().endsWith("/404.html") && page.toLowerCase() !== "404.html")
+      .sort();
+    const pages = Array.isArray(manifest.pages) ? manifest.pages : [];
+    searchPageCount = pages.length;
+    if (manifest.version !== 2) failures.push("Internal search manifest must use version 2.");
+    if (pages.length !== expectedSearchPages.length) {
+      failures.push("Internal search manifest must index every public HTML page; expected " + expectedSearchPages.length + ", found " + pages.length + ".");
     }
-    const duplicatePages = [...new Set((manifest.pages || []).filter((page, index, pages) => pages.indexOf(page) !== index))];
+    const invalidPages = pages.filter((page) =>
+      typeof page !== "string" || page.startsWith("/") || page.includes("..") ||
+      !fs.existsSync(path.join(root, page))
+    );
+    if (invalidPages.length) failures.push("Internal search manifest contains invalid or missing relative paths: " + invalidPages.join(", "));
+    const duplicatePages = [...new Set(pages.filter((page, index) => pages.indexOf(page) !== index))];
     if (duplicatePages.length) failures.push("Internal search manifest contains duplicate pages: " + duplicatePages.join(", "));
+    const expectedSet = new Set(expectedSearchPages);
+    const actualSet = new Set(pages);
+    const missingPages = expectedSearchPages.filter((page) => !actualSet.has(page));
+    const stalePages = pages.filter((page) => !expectedSet.has(page));
+    if (missingPages.length) failures.push("Internal search manifest is missing public pages: " + missingPages.join(", "));
+    if (stalePages.length) failures.push("Internal search manifest includes pages outside the public HTML index: " + stalePages.join(", "));
   } catch (error) {
     failures.push("Internal search manifest is not valid JSON: " + error.message);
   }
 }
-
 for (const file of htmlFiles) {
   const relative = path.relative(root, file).split(path.sep).join("/");
   const source = fs.readFileSync(file, "utf8");
@@ -173,6 +192,7 @@ console.log("Eramarindo global website standard");
 console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
 console.log("Global assets checked: " + requiredAssets.length);
+console.log("Public search pages indexed: " + searchPageCount);
 if (failures.length) {
   console.error("\nValidation failures:");
   for (const failure of failures) console.error(" - " + failure);
