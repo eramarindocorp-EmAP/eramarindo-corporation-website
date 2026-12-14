@@ -18,6 +18,9 @@ on:
       - "assets/emap-professional-header.css"
       - "assets/emap-official-logo.jpg"
       - "scripts/validate-global-website-standard.mjs"
+      - "scripts/validate-github-only-deployment.mjs"
+      - "GITHUB-ONLY-WEBSITE-POLICY.md"
+      - "README.md"
       - "scripts/validate-ocean-protein-experience.mjs"
       - ".github/workflows/website-experience-standard.yml"
   pull_request:
@@ -36,6 +39,9 @@ on:
       - "assets/emap-professional-header.css"
       - "assets/emap-official-logo.jpg"
       - "scripts/validate-global-website-standard.mjs"
+      - "scripts/validate-github-only-deployment.mjs"
+      - "GITHUB-ONLY-WEBSITE-POLICY.md"
+      - "README.md"
       - "scripts/validate-ocean-protein-experience.mjs"
       - ".github/workflows/website-experience-standard.yml"
   workflow_dispatch:
@@ -56,6 +62,8 @@ jobs:
           node-version: "20"
       - name: Validate all website pages
         run: node scripts/validate-global-website-standard.mjs
+      - name: Enforce GitHub-only website platform
+        run: node scripts/validate-github-only-deployment.mjs
       - name: Validate Ocean Protein and OceanSight experience
         run: node scripts/validate-ocean-protein-experience.mjs
       - name: Validate EFV-120 online reader
