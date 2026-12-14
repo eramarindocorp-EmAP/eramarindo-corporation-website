@@ -75,6 +75,7 @@ const requiredHeaderRules = [
   ".topin>nav",
   "flex-wrap:nowrap",
   "grid-template-areas:\"brand nav actions\"",
+  "@media(max-width:1279px)",
   "nav:not(.nav-links)>a",
   "white-space:nowrap",
   "overflow-wrap:normal",
@@ -246,7 +247,7 @@ console.log("Eramarindo global website standard");
 console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
 console.log("Global assets checked: " + requiredAssets.length);
-console.log("Global header navigation rules checked: " + 8);
+console.log("Global header navigation rules checked: " + 9);
 console.log("Public search pages indexed: " + searchPageCount);
 console.log("Sitemap URLs checked: " + searchPageCount);
 if (failures.length) {
