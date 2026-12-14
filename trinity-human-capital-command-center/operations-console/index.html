@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Trinity Human Capital Operations Console — demonstrasi antarmuka, workforce planning, talent acquisition, learning, KPI dan governance Eramarindo Corporation.">
+<meta name="robots" content="index,follow">
+<title>Trinity Human Capital Operations Console | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<style>
+:root{--navy:#071426;--navy2:#102640;--gold:#c9a96a;--gold2:#ead7ae;--emerald:#087b62;--ink:#17283e;--line:rgba(201,169,106,.28);--muted:#9eafc1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#071426;color:#f5f4ef;font:14px/1.65 Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1320px,94%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:#061426f2;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.head{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.brand img{width:43px;height:43px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--gold)}.brand b{display:block;font-size:11px;letter-spacing:.15em}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.12em}.head-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.theme-btn,.back-btn{border:1px solid var(--gold);border-radius:4px;padding:8px 12px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+.hero{padding:34px 0 22px;background:radial-gradient(circle at 85% 0,#0e5545 0,transparent 34%),linear-gradient(125deg,#071426,#102640)}.eyebrow{color:var(--gold2);font-size:10px;letter-spacing:.2em;font-weight:800}.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}.hero h1{font:500 clamp(30px,4.5vw,52px)/1.1 Georgia,serif;margin:10px 0}.hero p{max-width:820px;color:#c3d0dc;margin:0}.demo-status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #c9a96a77;background:#c9a96a13;color:#f0dfbb;border-radius:4px;font-size:10px;font-weight:900;letter-spacing:.1em}.demo-status i{width:7px;height:7px;border-radius:50%;background:#e3b75e;display:inline-block}
+.notice{margin:18px auto 0;padding:13px 16px;border-left:3px solid var(--gold);background:#ffffff0b;color:#d4deea;font-size:12px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}.toolbar label{display:flex;align-items:center;gap:8px;color:#b9c8d6;font-size:11px}.toolbar select,.toolbar input{background:#10243a;color:#f2f5f8;border:1px solid #c9a96a66;border-radius:4px;padding:9px 11px;min-height:38px;font:inherit}.toolbar input{min-width:min(270px,70vw)}.toolbar select:focus,.toolbar input:focus{outline:2px solid #d9b76d;outline-offset:2px}
+.role-note{margin:0 0 18px;padding:12px 15px;background:#0c2136;border:1px solid #25415b;border-radius:5px;color:#c4d0dc;font-size:12px}.role-note b{color:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{padding:17px 18px;background:linear-gradient(145deg,#122943,#0b1b2d);border:1px solid var(--line);border-radius:6px;min-height:120px}.kpi-top{display:flex;justify-content:space-between;gap:8px;color:#aebdca;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.kpi strong{display:block;font:500 32px/1.2 Georgia,serif;color:var(--gold2);margin:11px 0 4px}.kpi small{color:#aebdca;font-size:10px}.trend{color:#63c7a2!important}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:14px;margin:16px 0}.panel{background:#0d2034;border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2{font:500 22px Georgia,serif;color:#f1e5cf;margin:0}.panel p.sub{margin:4px 0 0;color:#9eafc1;font-size:11px}.tag{padding:4px 8px;border:1px solid #c9a96a66;color:var(--gold2);border-radius:3px;font-size:9px;font-weight:800;letter-spacing:.08em}
+.bars{display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:125px 1fr 34px;align-items:center;gap:10px;font-size:11px;color:#d1dbe5}.track{height:11px;border-radius:10px;background:#ffffff12;overflow:hidden}.track i{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#087b62,#c9a96a)}.bar-row b{color:#ead7ae;text-align:right}
+.ring-wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.ring{width:148px;height:148px;border-radius:50%;background:conic-gradient(#c9a96a 0 28%,#087b62 28% 55%,#5d8fb6 55% 78%,#8b9bb0 78% 100%);display:grid;place-items:center;position:relative}.ring:before{content:"";position:absolute;inset:17px;background:#0d2034;border-radius:50%}.ring strong{position:relative;color:#ead7ae;font:26px Georgia,serif}.legend{display:grid;gap:9px;min-width:155px}.legend span{display:flex;align-items:center;gap:8px;color:#c5d0dc;font-size:11px}.legend i{width:9px;height:9px;border-radius:2px;background:var(--swatch)}
+.table-wrap{overflow:auto;border:1px solid #c9a96a3d;border-radius:5px}table{width:100%;border-collapse:collapse;min-width:720px;background:#0d2034}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #ffffff14;vertical-align:top;font-size:11px}th{background:#172f49;color:#ead7ae;text-transform:uppercase;letter-spacing:.08em;font-size:9px}td{color:#d0dae4}tbody tr:last-child td{border:0}.id{font-family:ui-monospace,monospace;color:#ead7ae}.status{display:inline-block;padding:3px 7px;border-radius:3px;font-size:9px;font-weight:800;background:#1b493f;color:#8de0c2}.status.review{background:#4c3d20;color:#f1d18a}.status.hold{background:#4a2d35;color:#f0b4bd}
+.activity{display:grid;gap:13px}.activity-item{display:grid;grid-template-columns:10px 1fr;gap:10px}.activity-item i{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:6px;box-shadow:0 0 0 4px #c9a96a18}.activity-item b{display:block;font-size:11px;color:#e8dfce}.activity-item small{color:#9eafc1;font-size:10px}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 30px}.module{padding:17px;background:#10243a;border:1px solid #c9a96a44;border-radius:5px}.module b{display:block;color:#ead7ae;font-size:12px}.module p{color:#afbfce;font-size:11px;margin:5px 0 0}
+.footer{padding:25px 0;color:#9baabb;border-top:1px solid var(--line);font-size:10px}.footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+html[data-theme=light] body{background:#f1f4f7;color:#17283e}html[data-theme=light] header{background:#fff}html[data-theme=light] .brand b{color:#17283e}html[data-theme=light] .hero{background:linear-gradient(120deg,#e7edf3,#dbe8e4)}html[data-theme=light] .hero p,html[data-theme=light] .role-note,html[data-theme=light] .toolbar label{color:#40546a}html[data-theme=light] .demo-status{color:#765b2a;background:#fff8e9}html[data-theme=light] .notice{background:#fff;color:#40546a}html[data-theme=light] .role-note{background:#fff;border-color:#d5dfe8}html[data-theme=light] .kpi,html[data-theme=light] .panel,html[data-theme=light] .module{background:#fff;border-color:#d5dfe8;box-shadow:0 6px 22px #10243b0b}html[data-theme=light] .kpi-top,html[data-theme=light] .kpi small,html[data-theme=light] .panel p.sub,html[data-theme=light] .module p{color:#596c80}html[data-theme=light] .panel h2,html[data-theme=light] .module b{color:#6d5428}html[data-theme=light] .bar-row,html[data-theme=light] .legend span,html[data-theme=light] .activity-item b{color:#344b62}html[data-theme=light] .ring:before{background:#fff}html[data-theme=light] table{background:#fff}html[data-theme=light] th{background:#e8edf2;color:#6d5428}html[data-theme=light] td{color:#344b62;border-color:#e3e8ee}html[data-theme=light] .footer{color:#5a6c7f}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.head{padding:10px 0}.head-tools{width:100%;justify-content:space-between}.toolbar{align-items:stretch}.toolbar label{justify-content:space-between;width:100%}.toolbar input{width:58vw;min-width:0}.kpis,.modules{grid-template-columns:1fr 1fr}.kpi{min-height:110px;padding:13px}.kpi strong{font-size:27px}.panel{padding:14px}.bar-row{grid-template-columns:95px 1fr 26px;gap:7px}.hero{padding:28px 0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261214-trinity-ops" defer></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>TRINITY HUMAN CAPITAL COMMAND CENTER</small></span></a>
+<div class="head-tools"><a class="back-btn" href="/eramarindo-corporation-website/trinity-human-capital-command-center/">BLUEPRINT</a><button class="theme-btn" id="themeToggle" type="button">DAY / NIGHT</button><div id="emap-language-control"></div></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-row"><div><div class="eyebrow">PEOPLE GOVERNANCE · OPERATIONS CONSOLE · UI PROTOTYPE</div><h1>Trinity Human Capital<br>Operations Console</h1><p>Rancangan antarmuka untuk memantau workforce planning, talent acquisition, learning, performance, welfare, dan people governance dalam satu sistem kendali.</p></div><div class="demo-status"><i></i> DEMO · SIMULATED DATA ONLY</div></div></section>
+<div class="wrap">
+<div class="notice"><b>STATUS DAN BATAS PENGGUNAAN:</b> Ini adalah prototipe visual dengan data simulasi. Tidak terhubung ke HRIS, ATS, payroll, LMS, database, identitas Google Workspace, API, atau sistem produksi. Pemilih peran hanya untuk memperagakan tata letak, bukan autentikasi atau otorisasi. Jangan memasukkan data pribadi, CV, data payroll, atau informasi rahasia.</div>
+<div class="toolbar">
+<label>Role view (simulasi)
+<select id="roleView"><option value="board">Direksi / Board</option><option value="coord1">Koordinator 1 — Operasional & Komersial</option><option value="coord2">Koordinator 2 — Corporate & People Governance</option><option value="hr">Human Capital / HRHC</option><option value="dept">Department Head</option><option value="audit">Auditor — Read only</option></select></label>
+<label>Periode
+<select id="period"><option>30 hari</option><option>90 hari</option><option>12 bulan</option></select></label>
+<label>Cari requisition
+<input id="search" type="search" placeholder="Cari ID, unit, posisi…" autocomplete="off"></label>
+</div>
+<div class="role-note" id="roleNote" aria-live="polite"><b>Direksi / Board:</b> ringkasan lintas fungsi, keputusan strategis, risiko material, dan status kontrol. Tampilan demo; bukan akses aktual.</div>
+<section class="kpis" aria-label="Key performance indicators">
+<article class="kpi"><div class="kpi-top"><span>Open requisitions</span><span>01</span></div><strong id="kpiReq">18</strong><small>Permintaan tenaga kerja · simulasi</small></article>
+<article class="kpi"><div class="kpi-top"><span>Talent pipeline</span><span>02</span></div><strong id="kpiTalent">126</strong><small>Record ID anonim · simulasi</small></article>
+<article class="kpi"><div class="kpi-top"><span>Learning completion</span><span>03</span></div><strong id="kpiLearning">78%</strong><small>Modul wajib · simulasi</small></article>
+<article class="kpi"><div class="kpi-top"><span>Critical actions</span><span>04</span></div><strong id="kpiActions">7</strong><small>Butuh tindak lanjut · simulasi</small></article>
+</section>
+<div class="layout">
+<section class="panel"><div class="panel-head"><div><h2>Workforce & recruitment flow</h2><p class="sub">Volume ilustratif per tahap · bukan angka aktual</p></div><span class="tag">PIPELINE</span></div>
+<div class="bars">
+<div class="bar-row"><span>Approved demand</span><div class="track"><i style="width:100%"></i></div><b>48</b></div>
+<div class="bar-row"><span>Search active</span><div class="track"><i style="width:75%"></i></div><b>36</b></div>
+<div class="bar-row"><span>Shortlist ready</span><div class="track"><i style="width:48%"></i></div><b>23</b></div>
+<div class="bar-row"><span>Interview</span><div class="track"><i style="width:31%"></i></div><b>15</b></div>
+<div class="bar-row"><span>Offer stage</span><div class="track"><i style="width:17%"></i></div><b>8</b></div>
+<div class="bar-row"><span>Placement</span><div class="track"><i style="width:10%"></i></div><b>5</b></div>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>People scorecard</h2><p class="sub">Dimensi pengukuran konseptual</p></div><span class="tag">BALANCED KPI</span></div>
+<div class="ring-wrap"><div class="ring" role="img" aria-label="Diagram empat dimensi KPI"><strong>4</strong></div><div class="legend"><span><i style="--swatch:#c9a96a"></i>Competency</span><span><i style="--swatch:#087b62"></i>Performance</span><span><i style="--swatch:#5d8fb6"></i>Wellbeing</span><span><i style="--swatch:#8b9bb0"></i>Governance</span></div></div>
+</section>
+</div>
+<section class="panel"><div class="panel-head"><div><h2>Recruitment requisition register</h2><p class="sub">Record sintetis tanpa identitas kandidat atau informasi kompensasi</p></div><span class="tag">DEMO REGISTER</span></div>
+<div class="table-wrap"><table><thead><tr><th>Requisition ID</th><th>Unit</th><th>Position</th><th>Stage</th><th>Owner role</th><th>Control status</th></tr></thead><tbody id="reqRows">
+<tr data-search="req-demo-001 marine operations marine superintendent shortlist"><td class="id">REQ-DEMO-001</td><td>Marine Operations</td><td>Marine Superintendent</td><td>Shortlist</td><td>Hiring Department</td><td><span class="status">Control ready</span></td></tr>
+<tr data-search="req-demo-002 corporate finance financial controller interview"><td class="id">REQ-DEMO-002</td><td>Corporate Finance</td><td>Financial Controller</td><td>Interview</td><td>HRHC</td><td><span class="status review">Review</span></td></tr>
+<tr data-search="req-demo-003 information technology security architect search"><td class="id">REQ-DEMO-003</td><td>Information Technology</td><td>Security Architect</td><td>Search</td><td>HRHC</td><td><span class="status">Control ready</span></td></tr>
+<tr data-search="req-demo-004 logistics warehouse manager hold"><td class="id">REQ-DEMO-004</td><td>Logistics</td><td>Warehouse Manager</td><td>Demand review</td><td>Coordinator 1</td><td><span class="status hold">Authority gate</span></td></tr>
+<tr data-search="req-demo-005 human capital learning lead shortlist"><td class="id">REQ-DEMO-005</td><td>Human Capital</td><td>Learning & Development Lead</td><td>Shortlist</td><td>Coordinator 2</td><td><span class="status review">Review</span></td></tr>
+</tbody></table></div><p id="emptyState" hidden style="color:#c9a96a;font-size:12px">Tidak ada record simulasi yang cocok dengan pencarian.</p>
+</section>
+<div class="layout">
+<section class="panel"><div class="panel-head"><div><h2>People governance actions</h2><p class="sub">Contoh kontrol yang harus memiliki bukti dan pemilik</p></div><span class="tag">CONTROL LOG</span></div>
+<div class="activity">
+<div class="activity-item"><i></i><div><b>Approval gate — requisition and job scorecard</b><small>Evidence: approved request, role profile, budget authority</small></div></div>
+<div class="activity-item"><i></i><div><b>Access review — least privilege and segregation of duties</b><small>Evidence: access recertification and exception log</small></div></div>
+<div class="activity-item"><i></i><div><b>Candidate fairness — structured assessment</b><small>Evidence: scorecard, consent record, reviewer notes</small></div></div>
+<div class="activity-item"><i></i><div><b>Learning validation — credential and completion</b><small>Evidence: LMS record, assessment result, certificate check</small></div></div>
+<div class="activity-item"><i></i><div><b>Audit closure — corrective and preventive action</b><small>Evidence: owner, due date, closure proof, independent review</small></div></div>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Operational modules</h2><p class="sub">Domain sistem yang direncanakan</p></div><span class="tag">MODULE MAP</span></div>
+<div class="activity">
+<div class="activity-item"><i></i><div><b>Workforce planning</b><small>Demand, capacity, position control</small></div></div>
+<div class="activity-item"><i></i><div><b>Talent acquisition</b><small>Requisition, sourcing, assessment, offer</small></div></div>
+<div class="activity-item"><i></i><div><b>Learning Grid</b><small>SCORM, competency, credential</small></div></div>
+<div class="activity-item"><i></i><div><b>Performance & succession</b><small>KPI, development plan, readiness</small></div></div>
+<div class="activity-item"><i></i><div><b>People welfare & case management</b><small>Restricted workflows, confidentiality</small></div></div>
+</div></section>
+</div>
+<section class="modules" aria-label="System capabilities">
+<article class="module"><b>01 · Identity & access</b><p>Google Workspace OIDC / SSO, MFA, RBAC/ABAC, least privilege, access recertification.</p></article>
+<article class="module"><b>02 · Workforce registry</b><p>Organization, job family, position, manpower plan, approved requisition.</p></article>
+<article class="module"><b>03 · Talent acquisition</b><p>Candidate consent, structured assessment, reviewer separation, offer gate.</p></article>
+<article class="module"><b>04 · Learning Grid</b><p>SCORM 1.2/2004, learning records, certification and competency mapping.</p></article>
+<article class="module"><b>05 · Performance & welfare</b><p>Balanced KPI, development, payroll controls and restricted welfare records.</p></article>
+<article class="module"><b>06 · Audit & assurance</b><p>Immutable event trail, evidence, exception handling, independent review.</p></article>
+</section>
+<div class="notice"><b>PRODUCTION READINESS GATE:</b> sebelum data nyata diproses, wajib tersedia repository privat untuk source internal, identity provider dan autentikasi server-side, database dengan row-level authorization, secret management, audit logging, backup/restore, DPIA, threat model, SOP, pemilik data, dan UAT. GitHub Pages hanya menyajikan halaman publik; halaman ini tidak mengamankan data internal.</div>
+</div>
+</main>
+<footer class="footer"><div class="wrap"><span>ERAMARINDO CORPORATION · TRINITY HUMAN CAPITAL</span><span>DEMO DATA ONLY · NO LIVE SYSTEM CONNECTION</span><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span></div></footer>
+<script>
+(function(){
+"use strict";
+var role=document.getElementById("roleView"),period=document.getElementById("period"),search=document.getElementById("search"),note=document.getElementById("roleNote"),rows=Array.from(document.querySelectorAll("#reqRows tr")),empty=document.getElementById("emptyState");
+var scopes={
+board:{label:"Direksi / Board",text:"Ringkasan lintas fungsi, keputusan strategis, risiko material, dan status kontrol. Tampilan demo; bukan akses aktual.",req:"18",talent:"126",learning:"78%",actions:"7"},
+coord1:{label:"Koordinator 1",text:"Portofolio operasional dan komersial: demand, operasi, SCM, fleet, logistics, shipping dan unit terkait sesuai mandat. Tampilan demo; bukan akses aktual.",req:"11",talent:"74",learning:"73%",actions:"4"},
+coord2:{label:"Koordinator 2",text:"Portofolio corporate dan people governance: Human Capital, legal, compliance, risk, policy dan assurance. Tampilan demo; bukan akses aktual.",req:"7",talent:"52",learning:"84%",actions:"3"},
+hr:{label:"Human Capital / HRHC",text:"Workflow HR: requisition, sourcing, assessment, learning, performance, welfare dan people data sesuai otorisasi. Tampilan demo; bukan akses aktual.",req:"18",talent:"126",learning:"78%",actions:"7"},
+dept:{label:"Department Head",text:"Hanya kebutuhan tenaga kerja, KPI dan tindak lanjut unit yang ditugaskan. Tampilan demo; bukan akses aktual.",req:"3",talent:"19",learning:"81%",actions:"2"},
+audit:{label:"Auditor — Read only",text:"Akses baca bukti dan log sesuai penugasan audit; tanpa hak mengubah transaksi atau menyetujui proses. Tampilan demo; bukan akses aktual.",req:"18",talent:"126",learning:"78%",actions:"7"}
+};
+function applyRole(){var s=scopes[role.value];note.innerHTML="<b>"+s.label+":</b> "+s.text;document.getElementById("kpiReq").textContent=s.req;document.getElementById("kpiTalent").textContent=s.talent;document.getElementById("kpiLearning").textContent=s.learning;document.getElementById("kpiActions").textContent=s.actions;filterRows();}
+function filterRows(){var q=search.value.trim().toLowerCase(),shown=0;rows.forEach(function(row){var match=!q||(row.getAttribute("data-search")||"").includes(q);row.hidden=!match;if(match)shown++;});empty.hidden=shown>0;}
+role.addEventListener("change",applyRole);period.addEventListener("change",function(){note.innerHTML="<b>Periode "+period.value+":</b> filter periode hanya mengubah konteks demonstrasi. Tidak ada data historis aktual yang ditarik.";});search.addEventListener("input",filterRows);
+var theme=document.getElementById("themeToggle");theme.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";var next=light?"dark":"light";document.documentElement.setAttribute("data-theme",next);document.body.setAttribute("data-theme",next);try{localStorage.setItem("emap-theme",next)}catch(e){}});
+applyRole();
+})();
+</script>
+</body></html>
