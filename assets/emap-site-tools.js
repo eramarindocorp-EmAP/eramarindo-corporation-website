@@ -4,7 +4,7 @@
   if (window.__emapSiteToolsMounted) return;
   window.__emapSiteToolsMounted = true;
   var ROOT = "/eramarindo-corporation-website/";
-  var MANIFEST_URL = ROOT + "assets/site-search-pages.json?v=20261214-index3";
+  var MANIFEST_URL = ROOT + "assets/site-search-pages.json?v=20261214-index4";
   var indexPromise = null, searchIndex = null, clockTimer = null;
 
   var ZONES = [
