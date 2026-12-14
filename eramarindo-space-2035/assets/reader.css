@@ -2,3 +2,58 @@
 @media(max-width:900px){.chapter-grid{grid-template-columns:repeat(2,1fr)}.decision-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.reader-hero{grid-template-columns:1fr;padding:56px 22px;gap:25px}.reader-hero-art{max-width:240px}.reader-hero h1{font-size:60px}.reader-intro{padding:52px 22px}.chapter-grid,.decision-grid{grid-template-columns:1fr}.chapter-body{padding-left:22px}.chapter-detail summary strong{font-size:12px}.chapter-search input{min-width:100%;max-width:none}.chapter-search label{width:100%}}
 @media(prefers-reduced-motion:reduce){.chapter-card{transition:none}}
+
+
+/* 2026-12-14 Master Plan reader typography and accessibility upgrade */
+.reader-hero{padding-top:88px;padding-bottom:88px;gap:7%}
+.reader-hero-art{max-width:390px}
+.reader-hero h1{font-size:clamp(62px,7.5vw,100px);line-height:.94}
+.reader-hero-copy>p{font-size:17px;line-height:1.8}
+.reader-status{font-size:11px;line-height:1.6;padding:11px 14px}
+.reader-intro{padding-top:78px;padding-bottom:78px}
+.reader-intro h2,.decision-section h2{font-size:clamp(36px,4.6vw,56px)}
+.reader-intro>p{font-size:16px;line-height:1.85}
+.status-callout{padding:20px 22px}
+.status-callout b{font-size:11px}.status-callout span{font-size:14px;line-height:1.65}
+.contents-section .section-head h2,.chapter-reader h2{font-size:clamp(38px,4.7vw,58px)}
+.chapter-search{gap:16px}
+.chapter-search label{font-size:13px}
+.chapter-search input{font-size:15px;min-height:48px}
+.chapter-search span{font-size:13px}
+.chapter-grid{gap:14px}
+.chapter-card{min-height:170px;padding:22px}
+.chapter-card span{font-size:11px}
+.chapter-card strong{font-size:16px;line-height:1.5}
+.chapter-card small{font-size:12px}
+.chapter-detail summary{padding:20px 22px}
+.chapter-detail summary>span{font-size:12px;min-width:42px}
+.chapter-detail summary strong{font-size:16px;line-height:1.5}
+.chapter-body{font-size:15px;line-height:1.85;padding:0 26px 24px 80px}
+.chapter-principle{padding:9px 0 9px 17px}
+.chapter-principle b{font-size:11px}
+.chapter-principle p{font-size:14px;line-height:1.7}
+.decision-grid{gap:15px}
+.decision-grid article{padding:25px}
+.decision-grid b{font-size:14px}
+.decision-grid p{font-size:14px;line-height:1.75}
+.decision-banner{padding:25px 28px}
+.decision-banner>b{font-size:11px}
+.decision-banner p{font-size:19px;line-height:1.5}
+@media(max-width:900px){
+ .reader-hero{padding:65px 24px;grid-template-columns:.55fr 1fr}
+ .reader-hero h1{font-size:clamp(55px,8vw,78px)}
+ .chapter-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .reader-hero{grid-template-columns:1fr;gap:24px}
+ .reader-hero-art{max-width:230px}
+ .reader-hero h1{font-size:58px}
+ .reader-hero-copy>p{font-size:16px}
+ .reader-intro{padding:55px 22px}
+ .chapter-grid,.decision-grid{grid-template-columns:1fr}
+ .chapter-card{min-height:0}
+ .chapter-body{padding-left:22px}
+ .chapter-detail summary strong{font-size:15px}
+ .chapter-principle p{font-size:14px}
+ .decision-banner p{font-size:16px}
+}
