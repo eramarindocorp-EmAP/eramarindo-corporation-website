@@ -60,7 +60,7 @@ if (!languageScript.includes("function ensureGlobalMetadata()") ||
     !languageScript.includes("function ensureImagePerformance()")) {
   failures.push("Global language loader must mount metadata, responsive navigation and image-performance safeguards.");
 }
-if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise2")) {
+if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise3")) {
   failures.push("Global language loader must use the current corporate experience stylesheet version.");
 }
 
