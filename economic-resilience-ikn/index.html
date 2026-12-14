@@ -25,12 +25,29 @@ nav{max-width:1440px;margin:auto;padding:0 4vw 10px;display:flex;gap:15px;flex-w
 .callout{border-left:3px solid var(--gold);padding:17px 20px;background:#10243b;color:#bac7d5;font-size:12px;margin-top:22px}.subnav{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.subnav a{border:1px solid var(--line);padding:7px 11px;border-radius:30px;color:#e5d3a9;font-size:10px}
 .foot{padding:30px 5vw;background:#040c17;border-top:1px solid var(--line);color:#9caabc;font-size:11px}
 body[data-theme=light]{background:#f3f6f9;color:#17283e}body[data-theme=light] header{background:#ffffffed}body[data-theme=light] nav a{color:#263b53}body[data-theme=light] .wrap .lead,body[data-theme=light] .panel p,body[data-theme=light] .panel li,body[data-theme=light] .pillar p,body[data-theme=light] .phase p,body[data-theme=light] .region p,body[data-theme=light] td{color:#40546b}body[data-theme=light] .card,body[data-theme=light] .panel,body[data-theme=light] .pillar,body[data-theme=light] .phase,body[data-theme=light] .region,body[data-theme=light] .callout{background:#fff;color:#17283e}body[data-theme=light] table{background:#fff}body[data-theme=light] th{background:#e8edf3;color:#233b55}body[data-theme=light] .gallery figure{background:#fff}
+/* Accessibility, multilingual direction and resilient mobile reading */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:9999;background:#ead7ad;color:#071426;padding:10px 15px;border-radius:6px;font-weight:800}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid #ead7ad;outline-offset:3px}
+[dir=rtl] body{text-align:right}
+[dir=rtl] .hero-inner,[dir=rtl] .wrap,[dir=rtl] .foot{direction:rtl}
+[dir=rtl] .hero{background-position:center}
+[dir=rtl] .callout{border-left:0;border-right:3px solid var(--gold)}
+[dir=rtl] .panel ul{padding-left:0;padding-right:19px}
+[dir=rtl] .barrow{direction:rtl}
+[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] .brand{direction:rtl}
+[dir=rtl] nav{direction:rtl}
+.gallery figure{min-width:0}
+.gallery img{background:linear-gradient(135deg,#10243b,#087b62);color:#e6d2a6}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){header{position:relative}.head{padding:12px 5vw}.hero{min-height:510px;padding:58px 6vw}.cards,.grid3,.gallery,.timeline{grid-template-columns:1fr}.barrow{grid-template-columns:115px 1fr 35px}.wrap{padding:55px 5vw}nav{gap:10px}.brand b{font-size:10px}.brand small{font-size:8px}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama / Skip to main content</a>
 <header><div class="head"><a class="brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>ECONOMIC RESILIENCE & STRATEGIC DEVELOPMENT</small></span></a><div class="actions"><div id="emap-language-control"><span class="emap-language-label">BAHASA / LANGUAGE</span><div id="emap-language-switcher" class="gtranslate_wrapper"></div></div><button id="emap-theme-toggle" type="button">DAY / NIGHT</button></div></div><nav aria-label="Navigasi program"><a href="../">Beranda</a><a href="#overview">Ikhtisar</a><a href="#pillars">Pilar</a><a href="#roadmap">Roadmap</a><a href="#governance">Organisasi</a><a href="#financial">Keuangan</a><a href="#people">Human Capital</a><a href="#regional">Regional</a><a href="#operation">Operasi</a><a href="#esg">ESG</a></nav></header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="hero"><div class="hero-inner"><div class="eyebrow">ERAMARINDO ECONOMIC RESILIENCE PROGRAM • IKN • 2026—2045</div><h1>Membangun Ketahanan Ekonomi, Infrastruktur, dan Kapasitas Bangsa</h1><p>Program pembangunan terpadu jangka panjang untuk mendukung percepatan perencanaan, pengembangan infrastruktur, layanan perkotaan, penguatan industri, dan peningkatan kualitas sumber daya manusia di Ibu Kota Nusantara serta wilayah ekonomi terkait.</p><div class="stamp">ONE GATE — ONE STANDARD — ONE COMMAND</div><div class="subnav"><a href="#overview">Baca ikhtisar</a><a href="#roadmap">Lihat tahapan</a><a href="#matrix">Buka seluruh matrix</a></div></div></section>
 <section class="wrap" id="overview"><div class="tag">01 / Executive overview</div><h2>Kerangka terpadu untuk pembangunan yang terukur</h2><p class="lead">Program ini mengintegrasikan perencanaan strategis, tata kelola investasi, rekayasa dan konstruksi, pengembangan kawasan, layanan dasar, transformasi digital, penguatan SDM, serta pengelolaan dampak sosial dan lingkungan. Setiap inisiatif dilaksanakan melalui studi kelayakan, validasi kebutuhan, kesiapan lahan dan perizinan, persetujuan pendanaan, serta pengendalian manfaat.</p>
 <div class="cards"><div class="card"><strong>12 Pilar</strong><span>Portofolio pembangunan terintegrasi</span></div><div class="card"><strong>10–20 Tahun</strong><span>Horizon perencanaan multi-years dan keberlanjutan</span></div><div class="card"><strong>38 Provinsi</strong><span>Kerangka pengembangan kapasitas regional</span></div><div class="card"><strong>1 Juta SDM</strong><span>Target jangka panjang talent development dan penempatan kerja</span></div></div>
