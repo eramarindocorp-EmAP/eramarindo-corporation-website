@@ -46,7 +46,7 @@
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
-      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise2";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise3";
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
@@ -469,7 +469,7 @@
     var header = document.querySelector("header");
     if (!header) return;
     header.classList.add("emap-global-header-shell");
-    var headerInner = header.querySelector(".header-inner,.toprow,.header-top,.header-content") || header.firstElementChild;
+    var headerInner = header.querySelector(".header-inner,.toprow,.header-top,.header-content,.bar,.masthead-shell,.wrap") || header.firstElementChild;
     if (headerInner) headerInner.classList.add("emap-global-header-inner");
     var brandCopy = header.querySelector(".brand-copy,.emap-global-brand-copy,.brand > span");
     if (brandCopy && !brandCopy.querySelector(".emap-header-tagline")) {
@@ -480,12 +480,17 @@
     }
     var actions = header.querySelector(".header-actions");
     if (!actions) {
-      actions = document.createElement("div");
-      actions.className = "header-actions";
-      var row = header.querySelector(".header-inner,.toprow,.header-top,.header-content") || header;
+      actions = header.querySelector(".header-tools,.tools,.utility-actions,.controls");
+      if (actions) {
+        actions.classList.add("header-actions");
+      } else {
+        actions = document.createElement("div");
+        actions.className = "header-actions";
+        var row = header.querySelector(".header-inner,.toprow,.header-top,.header-content,.bar,.masthead-shell,.wrap") || header;
+        row.appendChild(actions);
+      }
       var themeControl = header.querySelector("#themeToggle,.theme-toggle,#emap-theme-toggle");
-      if (themeControl) actions.appendChild(themeControl);
-      row.appendChild(actions);
+      if (themeControl && !actions.contains(themeControl)) actions.appendChild(themeControl);
     }
     if (actions && !actions.querySelector(".emap-header-services")) {
       var services = document.createElement("div");
