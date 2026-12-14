@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Space 2035 cover artwork</title><desc id="desc">Premium navy and gold space illustration with Earth, satellite, orbital paths and industrial infrastructure.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#153f5a"/><stop offset=".6" stop-color="#0a243a"/><stop offset="1" stop-color="#051525"/></radialGradient><radialGradient id="earth" cx=".32" cy=".24"><stop stop-color="#8bc6d6"/><stop offset=".45" stop-color="#347c97"/><stop offset="1" stop-color="#09283f"/></radialGradient><linearGradient id="gold"><stop stop-color="#aa8040"/><stop offset=".5" stop-color="#f0d99a"/><stop offset="1" stop-color="#b38b4c"/></linearGradient><pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#b9d1dd" stroke-opacity=".09"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+<circle cx="1130" cy="490" r="320" fill="#3a9bc0" opacity=".16" filter="url(#glow)"/>
+<circle cx="1130" cy="490" r="255" fill="url(#earth)"/>
+<path d="M1015 248c66 12 93 70 53 112l-43 26-12 71-70-38-48-82 48-58 72-31Zm221 265 69 44 33 69-60 89-64-20-28-89 50-93ZM1022 551l-24 87-70 65-57-67 38-85 113 0Z" fill="#6da68e" opacity=".72"/>
+<ellipse cx="1130" cy="490" rx="410" ry="150" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".7" transform="rotate(-24 1130 490)"/>
+<ellipse cx="1130" cy="490" rx="480" ry="225" fill="none" stroke="#8cb8c9" stroke-width="1.5" opacity=".28" transform="rotate(22 1130 490)"/>
+<g transform="translate(825 172) rotate(-23)"><rect x="50" y="37" width="83" height="55" rx="4" fill="url(#gold)"/><rect x="79" y="48" width="27" height="31" fill="#173f59" stroke="#b8d1d8" stroke-width="3"/><path d="M0 42h47v45H0zM137 42h47v45h-47z" fill="#16446a" stroke="#9db9c4" stroke-width="2"/><path d="M16 42v45m16-45v45m16-45v45m105-45v45m16-45v45m16-45v45" stroke="#b0c9d0" stroke-opacity=".7"/><path d="M90 37V4m0 0 18-20m-18 20-18-20" stroke="url(#gold)" stroke-width="4" fill="none"/></g>
+<g fill="#d2b36f"><circle cx="690" cy="253" r="4"/><circle cx="1390" cy="260" r="3"/><circle cx="1450" cy="650" r="4"/><circle cx="940" cy="800" r="2"/></g>
+<g fill="#fff" opacity=".65"><circle cx="710" cy="100" r="2"/><circle cx="1480" cy="140" r="2"/><circle cx="660" cy="620" r="2"/><circle cx="1260" cy="110" r="2"/></g>
+<path d="M120 130H620" stroke="#c9a45c" stroke-width="2"/><text x="120" y="190" font-family="Arial,sans-serif" font-size="28" letter-spacing="8" fill="#d8bd7b">ERAMARINDO CORPORATION</text>
+<text x="112" y="390" font-family="Arial,sans-serif" font-weight="700" font-size="110" letter-spacing="-5" fill="#fff">ERAMARINDO</text><text x="112" y="505" font-family="Arial,sans-serif" font-weight="700" font-size="116" letter-spacing="-4" fill="#e3c987">SPACE 2035</text>
+<text x="120" y="575" font-family="Arial,sans-serif" font-size="30" fill="#e4edf0">MASTER PLAN INVESTASI DAN STRATEGI SISTEM SATELIT</text>
+<text x="120" y="625" font-family="Arial,sans-serif" font-size="22" fill="#b7cbd4">Membangun Ekosistem Space-Enabled Industrial Platform</text><text x="120" y="660" font-family="Arial,sans-serif" font-size="22" fill="#b7cbd4">untuk Indonesia dan Pasar Regional</text>
+<path d="M120 725H620" stroke="#c9a45c" stroke-width="1"/><text x="120" y="770" font-family="Arial,sans-serif" font-size="19" letter-spacing="4" fill="#d9c28b">2026 — 2035  |  STRATEGIC MASTER PLAN</text>
+<text x="120" y="838" font-family="Arial,sans-serif" font-size="18" letter-spacing="3" fill="#a9bbc7">FROM EARTH TO ORBIT · FROM CONNECTIVITY TO INTELLIGENCE</text>
+</svg>
