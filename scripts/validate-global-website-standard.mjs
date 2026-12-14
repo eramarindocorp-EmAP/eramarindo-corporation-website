@@ -229,6 +229,29 @@ if (!fs.existsSync(programPath)) {
   }
 }
 
+const heritageVideoPath = path.join(root, "corporate-video-heritage-center/index.html");
+const homepagePath = path.join(root, "index.html");
+const spiritualAffairsPath = path.join(root, "spiritual-cultural-affairs/index.html");
+if (!fs.existsSync(heritageVideoPath)) {
+  failures.push("Missing Corporate Video & Heritage Center page for approved audiovisual assets.");
+} else {
+  const heritageVideoHtml = fs.readFileSync(heritageVideoPath, "utf8");
+  const approvedVideoEmbed = "https://www.youtube-nocookie.com/embed/yeIT_zLctvg?rel=0&amp;playsinline=1";
+  const embedCount = heritageVideoHtml.split(approvedVideoEmbed).length - 1;
+  if (!heritageVideoHtml.includes('id="kasih-setia-mu-akan-mengikutiku"')) failures.push("Corporate Video & Heritage Center is missing the Kasih Setia-Mu feature anchor.");
+  if (embedCount !== 1) failures.push("Kasih Setia-Mu video must be embedded exactly once in the heritage center; found " + embedCount + ".");
+  if (!heritageVideoHtml.includes("Mazmur 23:6")) failures.push("Kasih Setia-Mu video entry must include its source-backed scripture reference.");
+  if (!heritageVideoHtml.includes("youtube-nocookie.com")) failures.push("Featured video must use the privacy-enhanced YouTube embed host.");
+}
+if (fs.existsSync(homepagePath)) {
+  const homepageHtml = fs.readFileSync(homepagePath, "utf8");
+  if (!homepageHtml.includes("corporate-video-heritage-center/#kasih-setia-mu-akan-mengikutiku")) failures.push("Homepage is missing the direct Kasih Setia-Mu video feature link.");
+}
+if (fs.existsSync(spiritualAffairsPath)) {
+  const spiritualHtml = fs.readFileSync(spiritualAffairsPath, "utf8");
+  if (!spiritualHtml.includes("corporate-video-heritage-center/#kasih-setia-mu-akan-mengikutiku")) failures.push("Spiritual & Cultural Affairs page is missing the direct worship video link.");
+}
+
 const papuaPagePath = path.join(root, "papua-strategic-initiative/index.html");
 if (fs.existsSync(papuaPagePath)) {
   const papuaHtml = fs.readFileSync(papuaPagePath, "utf8");
@@ -248,6 +271,7 @@ console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
 console.log("Global assets checked: " + requiredAssets.length);
 console.log("Global header navigation rules checked: " + 9);
+console.log("Featured Eramarindo video integration checked: " + 1);
 console.log("Public search pages indexed: " + searchPageCount);
 console.log("Sitemap URLs checked: " + searchPageCount);
 if (failures.length) {
