@@ -29,6 +29,33 @@ table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:
 .chart{display:grid;gap:13px}.chart-row{display:grid;grid-template-columns:170px 1fr 120px;gap:12px;align-items:center;font-size:12px;color:var(--muted)}.track{height:13px;background:var(--soft);border-radius:99px;overflow:hidden}.track i{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--gold))}.chart-caption{font-size:11px;color:var(--muted);margin-top:12px}
 .timeline{border-left:2px solid var(--gold);margin:8px 0 8px 10px;padding-left:22px;display:grid;gap:18px}.timeline article{position:relative}.timeline article:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--emerald);left:-28px;top:7px;border:2px solid var(--gold)}.timeline h3{margin:0;color:var(--ink);font-size:16px}.timeline p{margin:5px 0;color:var(--muted);font-size:13px}
 .footer{background:#071426;color:#c5d2df;padding:38px 24px}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer small{color:#9aabba}.footer a{color:#e7d2a6}
+
+/* Accessibility pass: prioritize readable diagrams and operating steps */
+.grid,.grid>*{min-width:0}
+.grid.g2>.figure{grid-column:1/-1;width:100%;max-width:100%;padding:20px}
+.figure img{width:100%;max-width:100%;height:auto;object-fit:contain}
+.figure figcaption{font-size:15px;line-height:1.65;padding:14px 8px 4px}
+.steps{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.step{padding:19px}
+.step b{font-size:13px;letter-spacing:.09em}
+.step strong{font-size:17px;line-height:1.35}
+.step small{font-size:14px;line-height:1.65}
+.card p,.card li{font-size:15px;line-height:1.75}
+.section-intro,.lead{font-size:18px;line-height:1.8}
+table{font-size:15px}
+th,td{padding:15px}
+.tag,.eyebrow{font-size:12px}
+.note{font-size:15px;line-height:1.75}
+@media(max-width:620px){
+ .grid.g2>.figure{padding:12px}
+ .figure figcaption{font-size:14px}
+ .step{padding:16px}
+ .step strong{font-size:16px}
+ .step small{font-size:14px}
+ table{font-size:14px}
+ th,td{padding:12px}
+}
+
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,1fr)}.zone-grid{grid-template-columns:repeat(2,1fr)}.photo-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr 1fr}.stat-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.header-inner{align-items:flex-start}.brand img{width:42px;height:42px}.brand b{font-size:11px}.brand small{font-size:8px}.header-actions{gap:5px}.pill{font-size:9px;padding:7px 9px}.hero-inner{padding:52px 20px}.wrap{padding:42px 18px}.g2,.g3,.g4{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr}.photo-grid img{height:210px}.chart-row{grid-template-columns:1fr;gap:5px}.steps{grid-template-columns:1fr}.zone-grid{grid-template-columns:1fr 1fr}.trust-grid{padding:16px 18px}.stat-grid{grid-template-columns:1fr 1fr}}
 </style>
