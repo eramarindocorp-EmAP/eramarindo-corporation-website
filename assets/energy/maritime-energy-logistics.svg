@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="t d">
+<title id="t">Maritime energy logistics</title><desc id="d">An illustrated fuel tanker at a modern industrial port with loading arms, pipeline corridor and coastal logistics connections.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1c31"/><stop offset="1" stop-color="#124454"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#16716f"/><stop offset="1" stop-color="#0b3046"/></linearGradient><linearGradient id="ship" x2="0" y2="1"><stop stop-color="#edf0e8"/><stop offset="1" stop-color="#829ca2"/></linearGradient></defs>
+<rect width="1000" height="620" rx="18" fill="url(#bg)"/><path d="M0 325q160-60 300 0t300 0t400-5v170H0Z" fill="#143b4c"/><path d="M0 450h1000v170H0Z" fill="url(#water)"/>
+<!-- shore facility -->
+<g fill="#294858"><path d="M0 300h110v-85h32v85h80v-55h45v55h72v-95h40v95h70v-70h45v70h75v-52h44v52h82v-83h43v83h80v-49h42v49h80v150H0Z"/></g>
+<!-- tank farm silhouettes -->
+<g fill="#93a8aa" stroke="#ddc28a" stroke-width="3"><ellipse cx="180" cy="295" rx="65" ry="18"/><path d="M115 295v88q65 34 130 0v-88"/><ellipse cx="180" cy="383" rx="65" ry="18"/><ellipse cx="330" cy="315" rx="48" ry="14"/><path d="M282 315v70q48 25 96 0v-70"/><ellipse cx="330" cy="385" rx="48" ry="14"/></g>
+<!-- jetty -->
+<path d="M340 385h510v28H340Z" fill="#b48f59"/><path d="M390 411v70m70-70v70m70-70v70m70-70v70m70-70v70m70-70v70m70-70v70" stroke="#d8c18f" stroke-width="8"/>
+<!-- vessel hull -->
+<path d="M380 425h540l-70 97q-36 32-103 32H515q-88-10-135-129Z" fill="#142e43" stroke="#d5b87c" stroke-width="5"/>
+<path d="M460 420h365v-45h-75v-60h-76v60h-62v-35h-76v80Z" fill="url(#ship)" stroke="#80999c" stroke-width="4"/>
+<g fill="#d8b978"><rect x="500" y="350" width="24" height="28"/><rect x="535" y="350" width="24" height="28"/><rect x="570" y="350" width="24" height="28"/><rect x="650" y="315" width="30" height="60"/><rect x="690" y="315" width="30" height="60"/></g>
+<path d="M380 425h540" stroke="#e4d4b1" stroke-width="4"/>
+<!-- loading arms -->
+<g stroke="#c8aa6f" stroke-width="8" fill="none"><path d="M820 310v-145h95v145M842 165V120h54v45M868 120V87m-26 78h-44v117"/></g>
+<g stroke="#9ec8c3" stroke-width="3" opacity=".6"><path d="M35 485q65-18 130 0t130 0t130 0t130 0t130 0t130 0t130 0"/><path d="M80 540q60-14 120 0t120 0t120 0t120 0t120 0t120 0"/></g>
+<!-- cranes -->
+<g stroke="#d4ba83" stroke-width="7" fill="none"><path d="M75 320V135h120M130 135l-55 55m55-55 72 38M75 135h-38"/></g>
+<g font-family="Arial,sans-serif" fill="#f0e5c9"><text x="55" y="58" font-size="18" letter-spacing="5">MARITIME INTERFACE</text><text x="55" y="95" font-size="31" font-weight="700">PORT · VESSEL · PIPELINE · TERMINAL</text></g>
+</svg>
