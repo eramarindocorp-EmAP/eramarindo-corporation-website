@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Trinity SAF Context Engineering — master context architecture, 12 context layers, 24 implementation deliverables, governance, engineering, finance, evidence, risk and execution control for the Eramarindo SAF Indonesia program.">
+<meta property="og:type" content="website"><meta property="og:title" content="Trinity SAF Context Engineering | Eramarindo Corporation"><meta property="og:description" content="One Context — One Truth — One Standard — One Command. Integrated SAF program intelligence and execution governance.">
+<title>Trinity SAF Context Engineering | Eramarindo Corporation</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-professional-header.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261215-tsce1" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261215-tsce1" defer></script>
+<style>
+:root{--n:#071426;--n2:#10263d;--g:#c9a96a;--g2:#ead7aa;--e:#087b62;--line:rgba(201,169,106,.28);--muted:#bdcbd7;--ink:#172940}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--n);color:#f4f6f8;font:15px/1.72 Inter,"Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}img,svg{max-width:100%;height:auto}button,input{font:inherit}
+header{position:sticky;top:0;z-index:100;background:rgba(5,17,30,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.head{max-width:1440px;margin:auto;padding:11px clamp(15px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;font-size:11px;font-weight:900;letter-spacing:.13em}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;border:1px solid var(--g)}.brand small{display:block;color:var(--g2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions a,.actions button{border:1px solid var(--g);border-radius:999px;padding:8px 13px;background:transparent;color:var(--g2);font-size:10px;font-weight:800;letter-spacing:.07em;cursor:pointer}
+nav{max-width:1440px;margin:auto;padding:0 clamp(15px,4vw,54px) 10px;display:flex;gap:6px;flex-wrap:wrap}nav a{padding:7px 10px;border:1px solid transparent;border-radius:99px;color:#cbd6df;font-size:9px;letter-spacing:.06em;text-transform:uppercase}nav a:hover{border-color:#c9a96a88;color:var(--g2)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(95deg,rgba(3,13,25,.98),rgba(3,13,25,.82) 53%,rgba(3,13,25,.28)),url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2200&q=85") center 45%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 28%,rgba(201,169,106,.22),transparent 34%)}
+.hero-inner{max-width:1380px;margin:auto;padding:clamp(75px,9vw,122px) clamp(18px,5vw,72px) 95px}
+.kicker{font-size:9px;font-weight:900;letter-spacing:.23em;text-transform:uppercase;color:#8ed1b8}
+h1{font:500 clamp(42px,7vw,86px)/1.02 Georgia,serif;letter-spacing:-.045em;max-width:1000px;margin:18px 0;color:#fff}h1 em{font-style:normal;color:var(--g2)}
+.hero p{max-width:900px;color:#d8e1e8;font-size:15px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;padding:12px 17px;border:1px solid var(--g);background:var(--g);color:#122238;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.btn.alt{background:transparent;color:#f1e2c2}
+.wrap{max-width:1320px;margin:auto;padding:0 clamp(15px,4vw,48px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:-28px;position:relative;z-index:2}
+.stat{padding:17px;border:1px solid #c9a96a55;border-radius:11px;background:linear-gradient(135deg,#15344a,#0b1d30);box-shadow:0 12px 30px #0003}.stat b{display:block;font:700 27px Georgia,serif;color:#efdcae}.stat span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#c9d5dc}
+.section{padding:clamp(48px,7vw,84px) 0;border-bottom:1px solid var(--line)}.eyebrow{font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#8ed1b8}
+h2{font:500 clamp(28px,4vw,46px)/1.13 Georgia,serif;color:#f2e8d4;margin:9px 0 14px}.lead{max-width:1000px;color:#c6d2dc;font-size:13px;line-height:1.9}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card,.panel{padding:clamp(17px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#112b42,#0a1b2d);min-width:0}
+.card h3,.panel h3{font:500 20px Georgia,serif;color:var(--g2);margin:7px 0}.card p,.card li,.panel p,.panel li{font-size:11px;color:#c5d1da;line-height:1.8}.card ul,.panel ul{padding-left:19px}
+.num{font-size:9px;font-weight:900;letter-spacing:.16em;color:#8ed1b8}
+.note{border-left:3px solid var(--g);background:#142b40;padding:13px 16px;color:#d1dce2;font-size:11px;margin:16px 0}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}.step{padding:14px 10px;text-align:center;border:1px solid #78bca25c;border-radius:9px;background:#123b43}.step b{display:block;color:#f0dcae;font-size:10px}.step small{display:block;color:#cbdad9;font-size:9px;margin-top:5px}
+.diagram{width:100%;display:block;border:1px solid #c9a96a44;border-radius:12px;background:#0b1d30;padding:12px}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid #c9a96a44;border-radius:10px;margin:15px 0;background:#0b1b2d;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:720px;border-collapse:collapse}th{background:#17394b;color:#f0d9a8;text-align:left;font-size:10px;letter-spacing:.05em}td{font-size:11px;color:#d1dce2}td,th{padding:10px 12px;border:1px solid #ffffff16;vertical-align:top}tbody tr:hover td{background:#ffffff08}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.photo{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#10243b}.photo img{display:block;width:100%;height:190px;object-fit:cover}.photo figcaption{padding:12px 14px;color:#bdcbd7;font-size:10px}.photo b{display:block;color:var(--g2);font-size:12px;margin-bottom:4px}
+.barlist{display:grid;gap:12px;margin:16px 0}.barrow{display:grid;grid-template-columns:180px 1fr 45px;gap:10px;align-items:center;font-size:10px;color:#cbd6df}.track{height:10px;border-radius:99px;background:#243b50;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:99px}
+.chapters-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{flex:1 1 260px;min-height:43px;padding:10px 13px;border:1px solid #c9a96a77;border-radius:8px;background:#081827;color:#fff}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chapter{border:1px solid #c9a96a44;border-radius:11px;background:linear-gradient(145deg,#112940,#0a1b2d);overflow:hidden}.chapter[hidden]{display:none}.chapter summary{cursor:pointer;padding:14px 16px;list-style:none}.chapter summary::-webkit-details-marker{display:none}.chapter summary:after{content:"＋";float:right;color:var(--g2)}.chapter details[open] summary:after{content:"−"}.chapter small{display:block;color:#8ed1b8;font-size:8px;letter-spacing:.14em;font-weight:900}.chapter strong{display:block;color:#f0dfba;font-size:13px;margin:5px 0}.chapter-body{padding:0 16px 16px;border-top:1px solid #ffffff18}.chapter-body p,.chapter-body li{font-size:11px;color:#cfdae0;line-height:1.8}.chapter-body ul{padding-left:18px}
+footer{padding:30px 18px;text-align:center;background:#040d18;border-top:1px solid var(--line);color:#9eafbd;font-size:10px}footer strong{display:block;color:var(--g2);letter-spacing:.13em;margin-bottom:5px}
+body[data-theme=light]{background:#f3f6fa;color:#172940}
+body[data-theme=light] header{background:rgba(255,255,255,.97)}body[data-theme=light] .brand{color:#172940}body[data-theme=light] nav a{color:#354a60}
+body[data-theme=light] h2{color:#172940}body[data-theme=light] .lead{color:#53657a}
+body[data-theme=light] .card,body[data-theme=light] .panel,body[data-theme=light] .chapter{background:#fff;color:#172940;border-color:#d8e0e9;box-shadow:0 8px 24px rgba(23,41,64,.05)}
+body[data-theme=light] .card h3,body[data-theme=light] .panel h3,body[data-theme=light] .chapter strong{color:#6d5120}
+body[data-theme=light] .card p,body[data-theme=light] .card li,body[data-theme=light] .panel p,body[data-theme=light] .panel li,body[data-theme=light] .chapter-body p,body[data-theme=light] .chapter-body li{color:#53657a}
+body[data-theme=light] .table-wrap{background:#fff;border-color:#d5dee8}body[data-theme=light] th{background:#e9eff5;color:#243b56}body[data-theme=light] td{color:#354a60;border-color:#d8e0e9}
+body[data-theme=light] .note{background:#fff8e9;color:#45566b}body[data-theme=light] footer{background:#e8eef4;color:#53657a}
+html[dir=rtl] .wrap,html[dir=rtl] .section,html[dir=rtl] .chapter-body{direction:rtl;text-align:start}html[dir=rtl] .table-wrap table{direction:rtl}html[dir=rtl] .hero-inner,html[dir=rtl] .head,html[dir=rtl] nav{direction:rtl}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.barrow{grid-template-columns:130px 1fr 35px}}
+@media(max-width:640px){.head{align-items:flex-start}.actions{width:100%}nav{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3,.gallery,.chapter-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.hero-inner{padding:58px 17px 72px}.hero h1{font-size:clamp(38px,10vw,55px)}.wrap{padding-inline:14px}.section{padding:48px 0}.photo img{height:210px}.barrow{grid-template-columns:105px 1fr 30px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+  <div class="actions"><a href="/eramarindo-corporation-website/">CORPORATE HOME</a><button id="emap-theme-toggle" type="button" aria-label="Switch day or night mode">☀ DAY MODE</button><div id="emap-language-control" class="emap-language-control" aria-label="Pilih satu dari 13 bahasa"></div></div>
+ </div>
+ <nav aria-label="Navigasi materi"><a href="#overview">Overview</a><a href="#northstar">Strategic North Star</a><a href="#architecture">Architecture</a><a href="#layers">12 Context Layers</a><a href="#governance">Governance</a><a href="#deliverables">24 Deliverables</a><a href="#roadmap">45-Day Roadmap</a><a href="#acceptance">Acceptance</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="kicker">INDONESIA SUSTAINABLE AVIATION FUEL · INTEGRATED PROGRAM INTELLIGENCE</div>
+  <h1>TRINITY SAF <em>CONTEXT ENGINEERING</em></h1>
+  <p>Master architecture untuk menyatukan strategi, site, feedstock, teknologi, engineering, AMDAL, komersial, keuangan, procurement, logistics, EPCIC, risiko, bukti, keputusan, dan eksekusi Program SAF Indonesia ke dalam satu konteks kerja yang terkontrol.</p>
+  <div class="hero-actions"><a class="btn" href="#architecture">Explore the architecture</a><a class="btn alt" href="#deliverables">Read 24 deliverables</a></div>
+ </div>
+</section>
+<div class="wrap"><div class="stats">
+ <div class="stat"><b>12</b><span>Context layers</span></div><div class="stat"><b>24</b><span>Master deliverables</span></div><div class="stat"><b>45</b><span>Implementation days</span></div><div class="stat"><b>10</b><span>Illustrative site codes</span></div><div class="stat"><b>13</b><span>Website languages</span></div>
+</div></div>
+<div class="wrap">
+<section class="section" id="overview">
+ <div class="eyebrow">01 · Executive charter</div><h2>One Context. One Truth. One Standard. One Command.</h2>
+ <p class="lead">Trinity SAF Context Engineering (TSCE) dirancang sebagai sistem konteks kerja AI dan kontrol program. Sistem harus memahami identitas program, lokasi, tahapan, baseline, dokumen, revisi, bukti, risiko, dependency, keputusan dan kewenangan sebelum menghasilkan analisis atau menyiapkan tindakan. TSCE bukan pengganti project management, engineering authority, professional review, legal advice, atau keputusan manusia yang berwenang.</p>
+ <div class="grid3">
+  <article class="card"><span class="num">01 · CONTEXT</span><h3>Relevant before extensive</h3><p>Ambil konteks minimum yang cukup, relevan, mutakhir, tervalidasi dan sesuai hak akses. Hindari menumpahkan seluruh database ke setiap permintaan.</p></article>
+  <article class="card"><span class="num">02 · CONTROL</span><h3>Evidence before status</h3><p>Status tidak dapat dinyatakan selesai tanpa deliverable, revisi, review, approval dan evidence yang dapat diperiksa.</p></article>
+  <article class="card"><span class="num">03 · AUTHORITY</span><h3>Human approval remains</h3><p>AI membantu menganalisis, menyusun, memeriksa dan menyiapkan workflow. Persetujuan strategis, legal, finansial dan controlled execution tetap pada pejabat berwenang.</p></article>
+ </div>
+ <div class="note"><strong>Prinsip pengendalian:</strong> NO SILENT CHANGE. Perubahan kapasitas, lokasi, teknologi, feedstock, CAPEX, jadwal, izin, kontrak, atau asumsi material harus menghasilkan change record, analisis dampak, approval, versi baru dan audit trail.</div>
+</section>
+
+<section class="section" id="northstar">
+ <div class="eyebrow">02 · Strategic north star</div><h2>Build an integrated, competitive SAF ecosystem for Indonesia.</h2>
+ <p class="lead">Arah strategis adalah membangun ekosistem produksi, pemrosesan, blending, penyimpanan, distribusi dan integrasi pasar SAF yang berdaya saing, berkelanjutan, patuh regulasi, serta terhubung dengan kebutuhan penerbangan domestik dan pasar global. Realisasi tetap bergantung pada feasibility, pasokan bahan baku, teknologi, offtake, izin, pendanaan, infrastruktur dan keputusan investasi.</p>
+ <div class="grid3">
+  <article class="card"><h3>Feedstock security</h3><p>Volume tersedia yang dapat diverifikasi, sustainable fraction, traceability, kualitas, biaya pengumpulan dan kontrak pemasok.</p></article>
+  <article class="card"><h3>Technology & process</h3><p>Technology screening, process route, yield, mass balance, energy balance, utilities, product specification dan technology licensor assurance.</p></article>
+  <article class="card"><h3>Infrastructure & market</h3><p>Storage, blending, terminal, port, pipeline, airport interfaces, logistics, product certification dan commercial offtake.</p></article>
+  <article class="card"><h3>Investment discipline</h3><p>CAPEX/OPEX, financing structure, cash flow, DSCR, NPV, IRR, sensitivities, risk allocation dan stage-gated investment.</p></article>
+  <article class="card"><h3>ESG & regulatory integrity</h3><p>AMDAL, environmental and social safeguards, community engagement, sustainability certification, HSE dan compliance.</p></article>
+  <article class="card"><h3>Human capital & digital control</h3><p>Kompetensi, training, organizational readiness, data governance, cybersecurity, AI governance dan Trinity Command Center.</p></article>
+ </div>
+</section>
+
+<section class="section" id="architecture">
+ <div class="eyebrow">03 · System architecture</div><h2>From project records to trusted decisions and controlled execution.</h2>
+ <p class="lead">Target architecture menggabungkan master registry, document management, structured database, knowledge graph, retrieval index, evidence store, context assembly, validation, AI copilot routing, decision engine dan executive control tower. Diagram ini merupakan rancangan target; bukan klaim bahwa API atau integrasi sudah live.</p>
+ <div class="panel">
+  <svg class="diagram" viewBox="0 0 1100 520" role="img" aria-label="Trinity SAF Context Engineering target architecture diagram">
+   <defs><linearGradient id="tsceg" x1="0" x2="1"><stop offset="0" stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+   <rect x="12" y="12" width="1076" height="496" rx="18" fill="#091a2c" stroke="#c9a96a" stroke-opacity=".45"/>
+   <text x="550" y="44" fill="#ead7aa" text-anchor="middle" font-size="17" font-family="Arial" font-weight="700">TRINITY SAF CONTEXT ENGINEERING · TARGET SYSTEM</text>
+   <g font-family="Arial" text-anchor="middle">
+    <g fill="#123c43" stroke="#78bca2"><rect x="45" y="75" width="235" height="70" rx="10"/><rect x="300" y="75" width="235" height="70" rx="10"/><rect x="555" y="75" width="235" height="70" rx="10"/><rect x="810" y="75" width="245" height="70" rx="10"/></g>
+    <g fill="#f0d9a8" font-size="14" font-weight="700"><text x="162" y="103">MASTER REGISTRY</text><text x="417" y="103">DOCUMENT CONTROL</text><text x="672" y="103">STRUCTURED DATA</text><text x="932" y="103">EVIDENCE STORE</text></g>
+    <g fill="#d3e0e3" font-size="10"><text x="162" y="125">Project · Site · Workstream</text><text x="417" y="125">Revision · Approval · Metadata</text><text x="672" y="125">Finance · Engineering · Risk</text><text x="932" y="125">Provenance · Verification · Audit</text></g>
+    <path d="M162 145V180H550M417 145V180M672 145V180M932 145V180H550" stroke="url(#tsceg)" stroke-width="2.5" fill="none"/>
+    <rect x="250" y="180" width="600" height="72" rx="12" fill="#15394b" stroke="#c9a96a"/>
+    <text x="550" y="208" fill="#f0d9a8" font-size="16" font-weight="700">CONTEXT ASSEMBLY & VALIDATION ENGINE</text><text x="550" y="230" fill="#d3e0e3" font-size="11">Identity · Authority · Baseline · Evidence · Conflict · Dependency · Freshness</text>
+    <path d="M550 252V285" stroke="#c9a96a" stroke-width="3"/>
+    <rect x="250" y="285" width="600" height="62" rx="12" fill="#173c3c" stroke="#78bca2"/>
+    <text x="550" y="310" fill="#f0d9a8" font-size="15" font-weight="700">AI COPILOT & DECISION ORCHESTRATION</text><text x="550" y="330" fill="#d3e0e3" font-size="11">Ferguson · Charles Edward · Charles Marthing · Jarvis</text>
+    <path d="M550 347V375M550 375H285V400M550 375V400M550 375H815V400" stroke="#c9a96a" stroke-width="2.5" fill="none"/>
+    <g fill="#123c43" stroke="#78bca2"><rect x="90" y="400" width="390" height="64" rx="10"/><rect x="505" y="400" width="250" height="64" rx="10"/><rect x="780" y="400" width="235" height="64" rx="10"/></g>
+    <text x="285" y="426" fill="#f0d9a8" font-size="13" font-weight="700">HUMAN APPROVAL & DECISION GATES</text><text x="285" y="446" fill="#d3e0e3" font-size="10">Executive · Technical · Finance · Legal · HSE</text>
+    <text x="630" y="426" fill="#f0d9a8" font-size="13" font-weight="700">EXECUTION CONTROL</text><text x="630" y="446" fill="#d3e0e3" font-size="10">Tasks · Milestones · Alerts</text>
+    <text x="897" y="426" fill="#f0d9a8" font-size="13" font-weight="700">CONTROL TOWER</text><text x="897" y="446" fill="#d3e0e3" font-size="10">KPI · CQS · Audit</text>
+   </g>
+  </svg>
+  <p class="lead">Alur kendali: sumber resmi → registry dan dokumen → context assembly → validation → AI analysis → human decision → controlled execution → evidence dan audit → refresh konteks.</p>
+ </div>
+ <div class="flow"><div class="step"><b>01 · IDENTIFY</b><small>Program, site, object</small></div><div class="step"><b>02 · RETRIEVE</b><small>Relevant source records</small></div><div class="step"><b>03 · VALIDATE</b><small>Authority & evidence</small></div><div class="step"><b>04 · REASON</b><small>Copilot & decision</small></div><div class="step"><b>05 · CONTROL</b><small>Approval & proof</small></div></div>
+</section>
+
+<section class="section" id="layers">
+ <div class="eyebrow">04 · Twelve context layers</div><h2>The complete SAF program context model.</h2>
+ <p class="lead">Setiap lapisan memiliki objek, sumber, pemilik, validasi, relasi dan kontrol versi. Semua lapisan berbagi Master Context yang sama; tidak ada basis data persona yang berdiri sendiri.</p>
+ <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Domain</th><th>Context coverage</th><th>Minimum control</th></tr></thead><tbody>
+ <tr><td>C0</td><td>Identity</td><td>Program identity, legal entity, roles, geography, purpose, system boundary.</td><td>Identity validation; authorized access.</td></tr>
+ <tr><td>C1</td><td>Strategic</td><td>North Star, strategic pillars, objectives, outcomes, market positioning.</td><td>Approved strategy baseline and measurable outcomes.</td></tr>
+ <tr><td>C2</td><td>Governance</td><td>Board, Program Director, Steering Committee, PMO, workstream leads, delegated authority.</td><td>Decision rights, approval matrix, segregation of duties.</td></tr>
+ <tr><td>C3</td><td>Project & Site</td><td>Program ID, site registry, province, land, utilities, capacity, permits, interfaces.</td><td>Verified master register; site status and baseline control.</td></tr>
+ <tr><td>C4</td><td>Technical</td><td>Feedstock-to-SAF process, technology, process design, engineering, equipment, utilities.</td><td>Design basis, calculations, discipline review, revision and approval.</td></tr>
+ <tr><td>C5</td><td>Regulatory & EIA</td><td>Permitting, AMDAL, KA-ANDAL, ANDAL, RKL-RPL, consultation, monitoring.</td><td>Applicable law, evidence, responsible expert, authority approval.</td></tr>
+ <tr><td>C6</td><td>Commercial & Feedstock</td><td>Feedstock origins, availability, sustainability, suppliers, contracts, offtake, market.</td><td>Traceability, verified volume, quality, contract and price basis.</td></tr>
+ <tr><td>C7</td><td>Financial</td><td>CAPEX, OPEX, revenue, debt, equity, tax, CFADS, DSCR, NPV, IRR, sensitivities.</td><td>Assumption class, model version, independent checks, approval.</td></tr>
+ <tr><td>C8</td><td>Execution</td><td>Engineering, procurement, fabrication, construction, installation, commissioning, operations.</td><td>Work package, owner, schedule, budget, deliverable, evidence.</td></tr>
+ <tr><td>C9</td><td>Risk & ESG</td><td>Risk register, HSE, ESG, social safeguards, controls, mitigation, residual risk.</td><td>Risk owner, treatment, due date, verification, escalation.</td></tr>
+ <tr><td>C10</td><td>Evidence</td><td>Documents, photos, inspection, test, approvals, provenance, audit, chain of custody.</td><td>Source, timestamp, revision, verifier, authority, integrity.</td></tr>
+ <tr><td>C11</td><td>Temporal</td><td>Baseline dates, current status, event sequence, deadlines, validity, change history.</td><td>Freshness, effective date, superseded records, audit chronology.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="governance">
+ <div class="eyebrow">05 · Governance & decision rights</div><h2>One command structure, explicit authority boundaries.</h2>
+ <div class="grid2">
+  <div class="panel"><h3>Governance hierarchy</h3><p>Board / Principal → Program Director → Steering Committee → Functional Authorities (Technical, Finance, Commercial, Legal, ESG/HSE, Execution) → PMO → Workstream Leads → PIC.</p><p>Keputusan yang melampaui delegasi, memengaruhi baseline, menimbulkan komitmen modal, mengubah risiko material, atau menyangkut legal/regulatory approval wajib dieskalasikan.</p></div>
+  <div class="panel"><h3>Decision object — mandatory fields</h3><p>decision_id, decision_type, requestor, owner, authority_level, recommendation, technical_basis, financial_basis, risk_basis, supporting_documents, evidence_refs, approval_state, decision_date, effective_date, supersedes.</p></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Class</th><th>AI contribution</th><th>Human authority</th><th>Control rule</th></tr></thead><tbody>
+ <tr><td>A · Informational</td><td>Retrieve and explain authorized information.</td><td>Normal user access.</td><td>Source and freshness shown.</td></tr>
+ <tr><td>B · Analytical</td><td>Compare, model, identify gaps and recommend.</td><td>Relevant professional / manager reviews.</td><td>Assumptions and uncertainty disclosed.</td></tr>
+ <tr><td>C · Operational</td><td>Prepare tasks, notices and workflow packages.</td><td>Authorized owner approves release.</td><td>No external commitment without authorization.</td></tr>
+ <tr><td>D · Controlled decision</td><td>Prepare decision dossier and impact analysis.</td><td>Formal human approval mandatory.</td><td>Approval record and audit required.</td></tr>
+ <tr><td>E · Strategic / financial / legal</td><td>Support analysis only.</td><td>Executive or designated authority.</td><td>AI cannot approve, sign, fund or bind the company.</td></tr>
+ </tbody></table></div>
+ <div class="note"><strong>Authority boundary:</strong> AI confidence is not context confidence. A persuasive answer cannot compensate for missing evidence, conflicting baselines, expired approvals or insufficient authority.</div>
+</section>
+
+<section class="section" id="engineering">
+ <div class="eyebrow">06 · Technical & engineering context</div><h2>One traceable technical chain from feedstock to aircraft.</h2>
+ <div class="gallery">
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=82" alt="Renewable energy and industrial infrastructure"><figcaption><b>Energy & utilities</b>Power, steam, water, hydrogen and site utility interfaces.</figcaption></figure>
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=82" alt="Industrial processing facility"><figcaption><b>Process & production</b>Process technology, conversion, upgrading, separation and product finishing.</figcaption></figure>
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=82" alt="Commercial aircraft at airport"><figcaption><b>Airport & aviation interface</b>Product quality, blending, storage, distribution and aviation fuel delivery.</figcaption></figure>
+ </div>
+ <div class="flow"><div class="step"><b>FEEDSTOCK</b><small>Origin · quality · volume</small></div><div class="step"><b>PRETREATMENT</b><small>Preparation · cleaning</small></div><div class="step"><b>CONVERSION</b><small>Process route · yield</small></div><div class="step"><b>UPGRADING</b><small>Separation · finishing</small></div><div class="step"><b>SAF PRODUCT</b><small>QC · certification</small></div></div>
+ <div class="flow"><div class="step"><b>BLENDING</b><small>Approved blend ratio</small></div><div class="step"><b>STORAGE</b><small>Tank & terminal</small></div><div class="step"><b>DISTRIBUTION</b><small>Port · pipeline · road</small></div><div class="step"><b>AIRPORT</b><small>Fuel system interface</small></div><div class="step"><b>AVIATION</b><small>End-use compliance</small></div></div>
+ <div class="grid3">
+  <article class="card"><h3>Engineering disciplines</h3><p>Process, Mechanical, Piping, Civil, Structural, Electrical, Instrumentation, Control, Telecom, Fire & Gas, HSE, Environmental, Utilities, Storage, Terminal, Jet Fuel/Blending, Marine, Logistics, Automation and Digital.</p></article>
+  <article class="card"><h3>Engineering package</h3><p>package_id, discipline, system, subsystem, input, calculation, design_basis, output, drawing, specification, datasheet, model, review, approval, revision and status.</p></article>
+  <article class="card"><h3>Engineering dependency</h3><p>Feedstock → yield → technology → mass balance → energy balance → utilities → equipment → CAPEX/OPEX → product cost → commercial viability.</p></article>
+ </div>
+ <div class="note">Kapasitas program yang pernah disebutkan sebesar lebih dari 500.000 MT per hari per area diperlakukan sebagai <strong>user-stated planning assumption</strong>, bukan kapasitas terverifikasi atau desain final. Satuan per hari versus per tahun, basis produk, jumlah area, yield, dan konsistensi neraca massa wajib diklarifikasi serta divalidasi sebelum dipakai dalam FEED, sizing fasilitas atau model finansial.</div>
+</section>
+
+<section class="section" id="feedstock">
+ <div class="eyebrow">07 · Feedstock, commercial & sustainability</div><h2>Feedstock security is a measured supply chain—not a headline volume.</h2>
+ <div class="grid2">
+  <div class="card"><h3>Eligible source screening</h3><ul><li>Agricultural residues and selected biomass streams.</li><li>Forestry residues subject to legality and sustainability checks.</li><li>Used cooking oil with chain-of-custody controls.</li><li>Municipal and industrial waste streams where eligible.</li><li>Other feedstock only after pathway, quality and regulatory eligibility review.</li></ul></div>
+  <div class="card"><h3>Feedstock data object</h3><p>feedstock_id, type, origin, annual_available, sustainable_fraction, collection_radius, moisture, contamination, logistics_cost, preprocessing_cost, yield, sustainability_score, certification, supplier, contract, price_basis and reliability.</p></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Commercial control</th><th>Required evidence</th><th>Decision use</th></tr></thead><tbody>
+ <tr><td>Supply volume</td><td>Survey, supplier records, historical throughput, seasonality and independent validation.</td><td>Capacity and supply security.</td></tr>
+ <tr><td>Quality & yield</td><td>Representative sampling, lab analysis, contamination and process test data.</td><td>Technology selection and product yield.</td></tr>
+ <tr><td>Sustainability</td><td>Origin traceability, land-use safeguards, certification and lifecycle data.</td><td>Eligibility and carbon-intensity assessment.</td></tr>
+ <tr><td>Logistics & pricing</td><td>Collection radius, transport route, handling, storage, price index and contract terms.</td><td>Delivered feedstock cost and margin.</td></tr>
+ <tr><td>Offtake</td><td>Customer qualification, specification, volume, pricing formula, term and credit review.</td><td>Revenue visibility and financing bankability.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="finance">
+ <div class="eyebrow">08 · Financial & investment context</div><h2>Every financial output must carry an evidence class.</h2>
+ <div class="flow"><div class="step"><b>CAPEX</b><small>Scope & estimate basis</small></div><div class="step"><b>FUNDING</b><small>Debt · equity · grants</small></div><div class="step"><b>OPEX</b><small>Feedstock · utilities · labor</small></div><div class="step"><b>REVENUE</b><small>Volume · price · offtake</small></div><div class="step"><b>CFADS</b><small>Cash available for debt</small></div></div>
+ <div class="grid2">
+  <div class="panel"><h3>Core financial outputs</h3><p>Debt schedule, interest, IDC, tax, depreciation, CFADS, debt service, DSCR, NPV, IRR, payback, working capital, cash waterfall and sensitivity analysis.</p></div>
+  <div class="panel"><h3>Mandatory assumption labels</h3><p><strong>ASSUMPTION · ESTIMATE · PRE-FEED · FEED · BANKABLE · ACTUAL.</strong> Each figure must include source, date, currency, unit, scope, scenario and model version. An estimate must never be presented as an actual result.</p></div>
+ </div>
+ <div class="barlist" aria-label="Illustrative Context Quality Score weighting"><div class="barrow"><span>Evidence</span><div class="track"><i style="width:100%"></i></div><b>20%</b></div><div class="barrow"><span>Baseline</span><div class="track"><i style="width:75%"></i></div><b>15%</b></div><div class="barrow"><span>Identity / Project</span><div class="track"><i style="width:50%"></i></div><b>10%</b></div><div class="barrow"><span>Revision / Completeness</span><div class="track"><i style="width:50%"></i></div><b>10%</b></div><div class="barrow"><span>Consistency / Authority</span><div class="track"><i style="width:50%"></i></div><b>10%</b></div><div class="barrow"><span>Freshness</span><div class="track"><i style="width:25%"></i></div><b>5%</b></div></div>
+ <p class="lead">Bobot CQS merupakan rancangan awal: Identity 10%, Project 10%, Baseline 15%, Evidence 20%, Revision 10%, Completeness 10%, Consistency 10%, Authority 10%, Freshness 5%. Ambang: 90–100 READY; 75–89 CONDITIONAL; 60–74 REVIEW; di bawah 60 BLOCKED. Skor tidak menggantikan review profesional atau approval.</p>
+</section>
+
+<section class="section" id="execution">
+ <div class="eyebrow">09 · Procurement, logistics & EPCIC</div><h2>Connect the full delivery chain to the same evidence model.</h2>
+ <div class="grid3">
+  <article class="card"><h3>Procurement lifecycle</h3><p>Engineering requirement → MR → RFQ → bid → technical evaluation → commercial evaluation → TBE → CBE → recommendation → approval → PO/contract → manufacturing → inspection → FAT → shipment → site delivery.</p></article>
+  <article class="card"><h3>Logistics & warehouse</h3><p>Supplier → origin → transport → port → sea/land/air → site → warehouse → installation. Track ordered, shipped, received, inspected, accepted, stored, issued, installed and balance quantities.</p></article>
+  <article class="card"><h3>EPCIC execution</h3><p>Engineering, Procurement, Fabrication, Construction, Installation and Commissioning with package owner, contractor, dates, budget, progress, milestones, dependencies, risks, evidence and approvals.</p></article>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Work package record</th><th>Mandatory attributes</th><th>Control evidence</th></tr></thead><tbody>
+ <tr><td>Engineering package</td><td>Discipline, system, scope, design basis, revision, reviewer, approval.</td><td>Calculations, drawings, datasheets, technical review.</td></tr>
+ <tr><td>Procurement package</td><td>MR, RFQ, vendor, TBE/CBE, PO, delivery schedule, warranty.</td><td>Bid evaluation, approval, contract, inspection and FAT.</td></tr>
+ <tr><td>Construction package</td><td>WBS, contractor, method statement, HSE, schedule, quantity, cost.</td><td>Inspection, test packs, progress measurement and handover.</td></tr>
+ <tr><td>Commissioning package</td><td>System boundary, readiness, punch list, procedures, operator training.</td><td>Pre-commissioning, SAT, performance test and signed acceptance.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="risk">
+ <div class="eyebrow">10 · Risk, ESG, AMDAL & safeguards</div><h2>Risk is connected to decisions, controls and proof.</h2>
+ <div class="grid2">
+  <div class="card"><h3>Risk object</h3><p>risk_id, category, description, cause, event, consequence, probability, impact, inherent_score, mitigation, owner, due_date, evidence, residual_probability, residual_impact, residual_score and status.</p></div>
+  <div class="card"><h3>AMDAL and environmental sequence</h3><p>Screening → environmental baseline → scoping → KA-ANDAL → ANDAL → RKL-RPL → public consultation → environmental approval → monitoring → reporting. The applicable process and authority must be confirmed against current law and project classification.</p></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Safeguard area</th><th>Minimum control evidence</th></tr></thead><tbody><tr><td>Environmental</td><td>Baseline studies, impact assessment, mitigation, monitoring parameters, thresholds and responsible experts.</td></tr><tr><td>Social & community</td><td>Stakeholder mapping, accessible consultation, grievance mechanism, documented responses and follow-up.</td></tr><tr><td>HSE & process safety</td><td>Hazard studies, operating procedures, emergency response, training, incident reporting and assurance.</td></tr><tr><td>Climate & sustainability</td><td>Lifecycle methodology, feedstock traceability, emissions data, certification and independent verification.</td></tr></tbody></table></div>
+</section>
+
+<section class="section" id="personas">
+ <div class="eyebrow">11 · Multi-agent operating model</div><h2>Four specialist personas. One shared master context.</h2>
+ <div class="gallery">
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=82" alt="Operations team collaboration"><figcaption><b>Ferguson · Execution intelligence</b>Coordination, action tracking, milestone control and escalation.</figcaption></figure>
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=82" alt="Engineer reviewing industrial technical data"><figcaption><b>Charles Edward · Engineering intelligence</b>Technical assurance, process, FEED, DED and EPCIC review.</figcaption></figure>
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=82" alt="Strategic business team meeting"><figcaption><b>Charles Marthing · Strategic intelligence</b>Investment, commercial strategy, partnerships and market positioning.</figcaption></figure>
+ </div>
+ <div class="grid2">
+  <article class="card"><h3>Jarvis · Digital & data intelligence</h3><p>Registry, API, data quality, automation, cybersecurity, observability, system integration and AI governance.</p></article>
+  <article class="card"><h3>Shared context, separated responsibilities</h3><p>Semua persona membaca Master Context yang sama melalui authorized context packets. Jarvis memeriksa kualitas data dan integrasi; Decision Engine menegakkan policy; manusia memberi approval.</p></article>
+ </div>
+</section>
+
+<section class="section" id="deliverables">
+ <div class="eyebrow">12 · Master deliverables register</div><h2>TSCE-001 through TSCE-024.</h2>
+ <p class="lead">Daftar deliverable berikut adalah spesifikasi target. Status implementasi dan verifikasi harus diperbarui hanya berdasarkan artefak serta bukti yang benar-benar tersedia.</p>
+ <div class="chapters-tools"><input class="search" id="tsceSearch" type="search" placeholder="Cari kode, modul, owner atau acceptance criteria…" aria-label="Cari deliverable TSCE"><span class="actions"><a href="#roadmap">45-day roadmap</a></span></div>
+ <div class="table-wrap"><table id="deliverableTable"><thead><tr><th>ID</th><th>Deliverable</th><th>Scope / output</th><th>Lead persona</th><th>Acceptance evidence</th></tr></thead><tbody>
+ <tr><td>TSCE-001</td><td>Master Context Architecture</td><td>Target architecture, boundaries, components and interfaces.</td><td>Jarvis</td><td>Architecture baseline and design review.</td></tr>
+ <tr><td>TSCE-002</td><td>Project / Site Context Specification</td><td>Program identity, project/site schema, registry rules.</td><td>Ferguson</td><td>Approved master registry and data validation.</td></tr>
+ <tr><td>TSCE-003</td><td>Knowledge & Document Context</td><td>Taxonomy, metadata, revision, access and document lifecycle.</td><td>Jarvis</td><td>Document control tests and revision audit.</td></tr>
+ <tr><td>TSCE-004</td><td>Engineering Context</td><td>Process, discipline, package, calculation and technical dependency.</td><td>Charles Edward</td><td>Technical review and traceable design package.</td></tr>
+ <tr><td>TSCE-005</td><td>EIA / AMDAL Context</td><td>Regulatory screening, impact, consultation and monitoring model.</td><td>Charles Edward</td><td>Applicable-law review and approved environmental evidence.</td></tr>
+ <tr><td>TSCE-006</td><td>Commercial & Feedstock Context</td><td>Supply, sustainability, supplier, contract, pricing and offtake.</td><td>Charles Marthing</td><td>Verified feedstock and commercial source records.</td></tr>
+ <tr><td>TSCE-007</td><td>Financial Context</td><td>CAPEX, OPEX, funding, cash flow, DSCR, NPV, IRR and scenarios.</td><td>Charles Marthing</td><td>Model validation, assumption register and approval.</td></tr>
+ <tr><td>TSCE-008</td><td>Procurement & SCM Context</td><td>MR, RFQ, evaluation, contracting, vendor and inspection.</td><td>Ferguson</td><td>Procurement workflow and audit trail.</td></tr>
+ <tr><td>TSCE-009</td><td>Logistics & Warehouse Context</td><td>Transport, port, inventory, receipt, issue and installation.</td><td>Ferguson</td><td>Shipment and inventory reconciliation.</td></tr>
+ <tr><td>TSCE-010</td><td>EPCIC Execution Context</td><td>Engineering, procurement, fabrication, construction, installation and commissioning.</td><td>Ferguson</td><td>WBS, progress, test packs and handover records.</td></tr>
+ <tr><td>TSCE-011</td><td>Risk & ESG Context</td><td>Risk register, HSE, ESG, social safeguards and treatment.</td><td>Charles Edward</td><td>Risk owner, mitigation evidence and residual review.</td></tr>
+ <tr><td>TSCE-012</td><td>Evidence & Verification Engine</td><td>Provenance, status gates, verification, audit and chain of custody.</td><td>Jarvis</td><td>Evidence integrity and status-transition tests.</td></tr>
+ <tr><td>TSCE-013</td><td>Change & Version Control</td><td>Change request, impact assessment, approval and supersession.</td><td>Jarvis</td><td>Change log and controlled baseline update.</td></tr>
+ <tr><td>TSCE-014</td><td>AI Persona & Agent Architecture</td><td>Roles, tools, access scope, shared context and escalation.</td><td>Jarvis</td><td>Persona permissions and safety test evidence.</td></tr>
+ <tr><td>TSCE-015</td><td>Context Assembly Engine</td><td>Intent, project, site, workstream and context packet assembly.</td><td>Jarvis</td><td>Relevance, completeness and access test.</td></tr>
+ <tr><td>TSCE-016</td><td>Context Validation Engine</td><td>Identity, baseline, revision, evidence, conflict and authority checks.</td><td>Jarvis</td><td>READY / BLOCKED test cases.</td></tr>
+ <tr><td>TSCE-017</td><td>Decision Engine</td><td>Decision class, recommendation, human approval and escalation.</td><td>Charles Marthing</td><td>Decision rights and approval workflow tests.</td></tr>
+ <tr><td>TSCE-018</td><td>Trinity API Specification</td><td>Versioned REST contracts, schemas, events and error model.</td><td>Jarvis</td><td>OpenAPI contract and integration tests.</td></tr>
+ <tr><td>TSCE-019</td><td>Trinity SAF Command Center UI</td><td>Executive dashboard, workstream views, context and alerts.</td><td>Jarvis</td><td>Role-based UI acceptance and usability tests.</td></tr>
+ <tr><td>TSCE-020</td><td>Testing & Acceptance Protocol</td><td>Functional, security, performance, data and user acceptance.</td><td>Ferguson</td><td>Signed test plan and resolved critical defects.</td></tr>
+ <tr><td>TSCE-021</td><td>Security & Access Control</td><td>RBAC/ABAC, least privilege, secrets, retention and incident control.</td><td>Jarvis</td><td>Access matrix, security review and test evidence.</td></tr>
+ <tr><td>TSCE-022</td><td>Audit & Governance</td><td>Audit events, segregation, decision trace and oversight.</td><td>Charles Marthing</td><td>Audit sampling and governance sign-off.</td></tr>
+ <tr><td>TSCE-023</td><td>Operational SOP</td><td>Daily operating loop, alert handling, change, review and escalation.</td><td>Ferguson</td><td>Approved SOP and operational drill.</td></tr>
+ <tr><td>TSCE-024</td><td>Go-Live & Continuous Improvement</td><td>Readiness gates, release, monitoring, support and improvement.</td><td>Ferguson</td><td>Go-live authorization and post-release review.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="data">
+ <div class="eyebrow">13 · Master data & context packet</div><h2>Structured objects, traceable relationships.</h2>
+ <div class="grid2">
+  <div class="panel"><h3>Core context object</h3><p>object_id, object_type, project_id, site_id, workstream, owner, status, priority, baseline_version, current_version, created_at, updated_at, source, evidence_refs, approval_ref, dependency_refs, risk_refs and change_history.</p><p>Object types include program, project, site, workstream, task, milestone, document, design, equipment, package, contract, supplier, feedstock, technology, permit, risk, issue, decision, change, cost, schedule, KPI, evidence and approval.</p></div>
+  <div class="panel"><h3>Context packet</h3><p>request_id, objective, project, site, current_stage, relevant_workstreams, baseline, current_status, constraints, risks, decisions, evidence, documents, authority_scope and expected_output.</p><p>Context assembly: classify intent → identify project/site → retrieve relevant records → check permissions → baseline and evidence → conflict and dependency → assemble packet → reason → validate output.</p></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Conflict priority</th><th>Source class</th><th>Handling rule</th></tr></thead><tbody><tr><td>P0</td><td>Approved Master Record</td><td>Authoritative unless formally superseded.</td></tr><tr><td>P1</td><td>Approved Project Document</td><td>Apply within its approved scope and effective period.</td></tr><tr><td>P2</td><td>Latest Controlled Revision</td><td>Confirm approval and supersession state.</td></tr><tr><td>P3</td><td>Verified Evidence</td><td>Use with provenance and verifier details.</td></tr><tr><td>P4</td><td>Working Draft</td><td>Label draft; do not treat as approved.</td></tr><tr><td>P5</td><td>Meeting Notes</td><td>Record as discussion, not automatic decision.</td></tr><tr><td>P6</td><td>User Statement</td><td>Preserve attribution; validate if material.</td></tr><tr><td>P7</td><td>AI Inference</td><td>Label inference; never override source evidence.</td></tr></tbody></table></div>
+ <div class="note">Jika terdapat konflik material, AI wajib menandai konflik dan meminta resolusi oleh pemilik kewenangan. Sistem tidak boleh memilih diam-diam hanya karena suatu sumber lebih baru.</div>
+</section>
+
+<section class="section" id="status">
+ <div class="eyebrow">14 · Status, evidence & verification</div><h2>Complete is not the same as verified or approved.</h2>
+ <div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Question answered</th><th>Example state</th></tr></thead><tbody><tr><td>Specification status</td><td>What should exist?</td><td>APPROVED / DRAFT / NOT_DEFINED</td></tr><tr><td>Implementation status</td><td>What has actually been built or performed?</td><td>NOT_STARTED / IN_PROGRESS / SUBMITTED / BLOCKED</td></tr><tr><td>Verification status</td><td>Has it been independently proven?</td><td>NOT_VERIFIED / VERIFIED / FAILED</td></tr><tr><td>Approval status</td><td>Has the competent authority accepted it?</td><td>PENDING / APPROVED / REJECTED</td></tr></tbody></table></div>
+ <div class="grid3"><article class="card"><h3>Task</h3><p>Owner, due date, dependency and execution record.</p></article><article class="card"><h3>Deliverable</h3><p>Defined output, acceptance criteria and version.</p></article><article class="card"><h3>Evidence & approval</h3><p>Source proof, reviewer, authority, date and decision.</p></article></div>
+ <div class="note">Allowed work states: NOT_STARTED, PLANNED, IN_PROGRESS, SUBMITTED, UNDER_REVIEW, APPROVED, COMPLETED, BLOCKED, DEFERRED, CANCELLED. COMPLETED requires evidence; VERIFIED requires a verification event; APPROVED requires the correct authority.</div>
+</section>
+
+<section class="section" id="roadmap">
+ <div class="eyebrow">15 · Implementation roadmap</div><h2>45 days from foundation to controlled go-live.</h2>
+ <div class="table-wrap"><table><thead><tr><th>Stage</th><th>Days</th><th>Work package</th><th>Exit gate</th></tr></thead><tbody>
+ <tr><td>01 · Foundation</td><td>1–5</td><td>Identity, registry, governance, roles, status and document standard.</td><td>Context Foundation Approved</td></tr>
+ <tr><td>02 · Knowledge</td><td>6–10</td><td>Taxonomy, metadata, revisions, evidence, knowledge base and indexing.</td><td>Knowledge Context Ready</td></tr>
+ <tr><td>03 · Engineering</td><td>11–18</td><td>Feedstock, technology, preliminary engineering, pre-FEED, FEED, DED, AMDAL and utilities.</td><td>Technical Context Ready</td></tr>
+ <tr><td>04 · Business & Finance</td><td>19–24</td><td>CAPEX, OPEX, revenue, cash flow, debt, DSCR, NPV, IRR, offtake and supply chain.</td><td>Investment Context Ready</td></tr>
+ <tr><td>05 · Execution</td><td>25–32</td><td>Procurement, SCM, logistics, warehouse, fabrication, construction and commissioning.</td><td>Execution Context Ready</td></tr>
+ <tr><td>06 · Control</td><td>33–38</td><td>Risk, HSE, ESG, change control, evidence, approval and audit.</td><td>Control Context Ready</td></tr>
+ <tr><td>07 · AI Copilot</td><td>39–42</td><td>Persona routing, decision, context validation and alert engines.</td><td>AI Operational Readiness</td></tr>
+ <tr><td>08 · Command Center</td><td>43–45</td><td>Executive dashboard, API, alerts, reports, registry and context health.</td><td>TSCE GO-LIVE authorization</td></tr>
+ </tbody></table></div>
+ <div class="note">Durasi 45 hari merupakan target rencana kerja, bukan komitmen tanggal selesai. Setiap gate bergantung pada ketersediaan data, owner, reviewer, akses sistem, hasil pengujian dan approval.</div>
+</section>
+
+<section class="section" id="acceptance">
+ <div class="eyebrow">16 · Go-live acceptance criteria</div><h2>Definition of done: implemented, verified, approved and operable.</h2>
+ <div class="grid3">
+  <article class="card"><h3>Context integrity</h3><p>Project/site registry, master control register, baseline, versioning, context assembly, conflict detection and CQS function correctly.</p></article>
+  <article class="card"><h3>Program coverage</h3><p>Engineering, FEED/DED, EIA/AMDAL, feedstock, technology, procurement, logistics, EPCIC, finance, risk and ESG are connected.</p></article>
+  <article class="card"><h3>Governance & security</h3><p>RBAC/ABAC, human approval, segregation of duties, audit, evidence integrity, access tests and incident response are verified.</p></article>
+  <article class="card"><h3>Copilot readiness</h3><p>Four personas share one master context, use authorized tools, cite evidence and escalate controlled decisions.</p></article>
+  <article class="card"><h3>Operational readiness</h3><p>API contract, dashboard, alerts, operating SOP, support owner, monitoring, backup and rollback are proven.</p></article>
+  <article class="card"><h3>Formal release</h3><p>All critical defects closed, acceptance evidence stored, competent owners sign off and Go-Live authority recorded.</p></article>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Validation output</th><th>Meaning</th><th>System response</th></tr></thead><tbody><tr><td>CONTEXT READY</td><td>Identity, scope, baseline, authority, evidence and dependencies pass.</td><td>AI may proceed within the authorized task scope.</td></tr><tr><td>CONTEXT CONDITIONAL</td><td>Non-critical gaps remain with bounded impact.</td><td>Proceed only with visible limitations and owner acceptance.</td></tr><tr><td>CONTEXT BLOCKED</td><td>Critical identity, authority, evidence or conflict issue.</td><td>Stop controlled action; request resolution.</td></tr></tbody></table></div>
+ <p class="lead">Target API namespace: <code>/api/v1/trinity/saf/</code>. Proposed endpoint groups: identity and registry; context query/assemble/validate; documents and revisions; engineering; finance; risk; execution; changes and impact assessment. Endpoint names are proposed specifications, not evidence of live API deployment.</p>
+</section>
+
+<section class="section" id="operating">
+ <div class="eyebrow">17 · Daily operating loop</div><h2>Refresh context. Detect change. Escalate early.</h2>
+ <div class="flow"><div class="step"><b>REFRESH</b><small>Registry & source sync</small></div><div class="step"><b>RECONCILE</b><small>Documents & revisions</small></div><div class="step"><b>ASSESS</b><small>Schedule · risk · finance</small></div><div class="step"><b>ALERT</b><small>Critical exceptions</small></div><div class="step"><b>REPORT</b><small>Executive brief & actions</small></div></div>
+ <div class="grid2"><div class="card"><h3>Executive dashboard</h3><p>Health by Engineering, EIA, Finance, Procurement, Logistics, EPCIC, Risk and Commercial; Context Quality Score; evidence freshness; critical risks; decisions required; changes and blockers.</p></div><div class="card"><h3>Alert conditions</h3><p>Baseline changed, source stale, missing evidence, capacity below approved target, schedule variance, budget variance, expired permit, unresolved high risk, inventory shortfall or approval overdue.</p></div></div>
+</section>
+
+<section class="section" id="sites">
+ <div class="eyebrow">18 · Project and site registry</div><h2>Separate program identity from unconfirmed site assumptions.</h2>
+ <p class="lead">Program code IDN-SAF adalah identitas program yang diusulkan dalam rancangan konteks. Kode lokasi berikut hanya contoh skema untuk menunjukkan struktur multi-area; bukan penetapan lokasi proyek, persetujuan lahan atau komitmen kapasitas.</p>
+ <div class="table-wrap"><table><thead><tr><th>Illustrative code</th><th>Illustrative region label</th><th>Registration status</th><th>Required validation</th></tr></thead><tbody>
+ <tr><td>SUM-01</td><td>Sumatra</td><td>SCHEMA EXAMPLE ONLY</td><td>Site selection, coordinates, land and feasibility.</td></tr><tr><td>KAL-01</td><td>Kalimantan</td><td>SCHEMA EXAMPLE ONLY</td><td>Feedstock, utilities, logistics and permits.</td></tr><tr><td>SUL-01</td><td>Sulawesi</td><td>SCHEMA EXAMPLE ONLY</td><td>Site survey, supply chain and community review.</td></tr><tr><td>JAW-01</td><td>Java</td><td>SCHEMA EXAMPLE ONLY</td><td>Market, infrastructure and land validation.</td></tr><tr><td>PAP-01</td><td>Papua</td><td>SCHEMA EXAMPLE ONLY</td><td>Social safeguards, logistics and environmental baseline.</td></tr><tr><td>NTT-01</td><td>East Nusa Tenggara</td><td>SCHEMA EXAMPLE ONLY</td><td>Feedstock, water, power and access study.</td></tr><tr><td>MAL-01</td><td>Maluku</td><td>SCHEMA EXAMPLE ONLY</td><td>Marine logistics, land and infrastructure.</td></tr><tr><td>BAL-01</td><td>Bali</td><td>SCHEMA EXAMPLE ONLY</td><td>Demand, airport and distribution interfaces.</td></tr><tr><td>BAT-01</td><td>Batam / Riau Islands</td><td>SCHEMA EXAMPLE ONLY</td><td>Industrial utilities, port and regulatory checks.</td></tr><tr><td>IKN-01</td><td>Capital region interface</td><td>SCHEMA EXAMPLE ONLY</td><td>Strategic fit and authority confirmation.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="standards">
+ <div class="eyebrow">19 · Context, metadata & knowledge lifecycle</div><h2>Make every important record findable, attributable and controlled.</h2>
+ <div class="flow"><div class="step"><b>INGEST</b><small>Source material</small></div><div class="step"><b>CLASSIFY</b><small>Type & sensitivity</small></div><div class="step"><b>VALIDATE</b><small>Quality & authority</small></div><div class="step"><b>CONTROL</b><small>Version & approval</small></div><div class="step"><b>INDEX</b><small>Context & retrieval</small></div></div>
+ <div class="panel"><h3>Standard context tags</h3><p><code>PROJECT=IDN-SAF</code> · <code>SITE=KAL-01</code> · <code>DISCIPLINE=PROCESS</code> · <code>STAGE=FEED</code> · <code>DOCUMENT=DESIGN_BASIS</code> · <code>REV=02</code> · <code>STATUS=APPROVED</code> · <code>AUTHORITY=TECHNICAL</code> · <code>DATE=2026-09</code>.</p><p>Setiap dokumen juga memerlukan owner, classification, source, effective date, retention, supersedes, approval reference dan access scope.</p></div>
+</section>
+</div>
+</main>
+<footer><strong>ERAMARINDO CORPORATION</strong>TRINITY SAF CONTEXT ENGINEERING · ONE CONTEXT — ONE TRUTH — ONE STANDARD — ONE COMMAND<br>Strategic planning specification · Subject to formal governance, technical validation and authorized approval.</footer>
+<script>
+(function(){
+ var input=document.getElementById("tsceSearch"),table=document.getElementById("deliverableTable");
+ if(input&&table){input.addEventListener("input",function(){var q=input.value.toLowerCase();table.querySelectorAll("tbody tr").forEach(function(row){row.hidden=row.textContent.toLowerCase().indexOf(q)<0;});});}
+ var anchors=document.querySelectorAll("nav a[href^='#']");
+ anchors.forEach(function(a){a.addEventListener("click",function(){var target=document.querySelector(a.getAttribute("href"));if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}});});
+})();
+</script>
+</body></html>
