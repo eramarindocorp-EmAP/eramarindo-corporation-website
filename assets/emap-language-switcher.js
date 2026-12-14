@@ -627,6 +627,7 @@
     ensureResponsiveNavigation();
     ensureImagePerformance();
     ensureCodeOfConductNav();
+    appendHomepageResourceLink("Command Center & Knowledge", ROOT + "trinity-saf-context-engineering/", "Trinity SAF Context Engineering", "Explore the Sustainable Aviation Fuel Context Engineering master framework");
     ensureSpiritualCultureNav();
     ensureSalaryIsADrugNav();
     appendHomepageResourceLink("Command Center & Knowledge", ROOT + "context-engineering/", "Eramarindo Context Engineering", "Read the Eramarindo Context Engineering knowledge center");
