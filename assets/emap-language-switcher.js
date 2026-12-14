@@ -46,7 +46,7 @@
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
-      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise5";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise6";
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
@@ -482,10 +482,17 @@
     headerInner.classList.add("emap-global-header-inner");
     var brandCopy = header.querySelector(".brand-copy,.emap-global-brand-copy,.brand > span");
     if (brandCopy && !brandCopy.querySelector(".emap-header-tagline")) {
-      var tagline = document.createElement("small");
-      tagline.className = "emap-header-tagline";
-      tagline.textContent = "BUILD THE SYSTEM · STRENGTHEN THE NATION";
-      brandCopy.appendChild(tagline);
+      var existingBrandText = (brandCopy.textContent || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      var standardTagline = "build the system strengthen the nation";
+      if (existingBrandText.indexOf(standardTagline) < 0) {
+        var tagline = document.createElement("small");
+        tagline.className = "emap-header-tagline";
+        tagline.textContent = "BUILD THE SYSTEM · STRENGTHEN THE NATION";
+        brandCopy.appendChild(tagline);
+      }
     }
     var actions = header.querySelector(".header-actions");
     if (!actions) {
