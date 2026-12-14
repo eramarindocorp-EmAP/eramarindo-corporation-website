@@ -62,15 +62,19 @@ if (!themeScript.includes('getElementById("emap-theme-toggle")') || !themeScript
 if (!languageScript.includes("function ensureGlobalMetadata()") ||
     !languageScript.includes("function ensureResponsiveNavigation()") ||
     !languageScript.includes("function ensureImagePerformance()") ||
-    !languageScript.includes("emap-global-header-auto-inner")) {
+    !languageScript.includes("emap-global-header-auto-inner") ||
+    !languageScript.includes("existingBrandText.indexOf(standardTagline)")) {
   failures.push("Global language loader must mount metadata, responsive navigation and image-performance safeguards.");
 }
-if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise5")) {
+if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise6")) {
   failures.push("Global language loader must use the current corporate experience stylesheet version.");
 }
 
 const requiredHeaderRules = [
   "emap-global-header-auto-inner",
+  ".topin>nav",
+  "flex-wrap:nowrap",
+  "grid-template-areas:\"brand nav actions\"",
   "nav:not(.nav-links)>a",
   "white-space:nowrap",
   "overflow-wrap:normal",
@@ -242,7 +246,7 @@ console.log("Eramarindo global website standard");
 console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
 console.log("Global assets checked: " + requiredAssets.length);
-console.log("Global header navigation rules checked: " + 5);
+console.log("Global header navigation rules checked: " + 8);
 console.log("Public search pages indexed: " + searchPageCount);
 console.log("Sitemap URLs checked: " + searchPageCount);
 if (failures.length) {
