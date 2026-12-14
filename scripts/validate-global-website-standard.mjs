@@ -119,7 +119,7 @@ if (fs.existsSync(searchManifestPath)) {
     if (stalePages.length) failures.push("Internal search manifest includes pages outside the public HTML index: " + stalePages.join(", "));
     if (fs.existsSync(sitemapPath)) {
       const sitemapSource = fs.readFileSync(sitemapPath, "utf8");
-      const sitemapUrls = [...sitemapSource.matchAll(/<loc>\\s*([^<]+)\\s*<\\/loc>/gi)].map((match) => match[1].trim());
+      const sitemapUrls = sitemapSource.split("<loc>").slice(1).map((entry) => entry.split("</loc>")[0].trim());
       const expectedSitemapUrls = expectedSearchPages.map((page) => {
         if (page === "index.html") return "https://eramarindocorp-emap.github.io/eramarindo-corporation-website/";
         if (page.toLowerCase().endsWith("/index.html")) return "https://eramarindocorp-emap.github.io/eramarindo-corporation-website/" + page.slice(0, -"index.html".length);
