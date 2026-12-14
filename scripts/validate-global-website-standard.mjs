@@ -224,6 +224,20 @@ if (!fs.existsSync(programPath)) {
   }
 }
 
+const papuaPagePath = path.join(root, "papua-strategic-initiative/index.html");
+if (fs.existsSync(papuaPagePath)) {
+  const papuaHtml = fs.readFileSync(papuaPagePath, "utf8");
+  const footerMatch = papuaHtml.match(/<footer\\b[\\s\\S]*?<\\/footer>/i);
+  const footerHtml = footerMatch ? footerMatch[0] : "";
+  const footerBrandMatch = footerHtml.match(/<a\\b[^>]*class=["'][^"']*\\bbrand\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/a>/i);
+  const footerBrand = footerBrandMatch ? footerBrandMatch[0] : "";
+  const footerImages = footerBrand.match(/<img\\b/gi) || [];
+  if (!footerBrand) failures.push("Papua Strategic Initiative footer must contain one identifiable corporate brand lockup.");
+  if (footerImages.length !== 1) failures.push("Papua Strategic Initiative footer brand must contain exactly one logo image; found " + footerImages.length + ".");
+  if (!/src=["'][^"']*emap-official-logo\\.jpg(?:\\?[^"']*)?["']/i.test(footerBrand)) failures.push("Papua Strategic Initiative footer must use the official EMAP logo asset.");
+  if (/class=["'][^"']*\\bbrand-mark\\b/i.test(footerBrand)) failures.push("Papua Strategic Initiative footer must not retain the legacy duplicate brand-mark emblem.");
+}
+
 console.log("Eramarindo global website standard");
 console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
