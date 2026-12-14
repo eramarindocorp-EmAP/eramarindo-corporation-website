@@ -33,11 +33,13 @@ for (const asset of requiredAssets) {
 const languageScriptPath = path.join(root, "assets/emap-language-switcher.js");
 const themeScriptPath = path.join(root, "assets/emap-theme-manager.js");
 const siteToolsScriptPath = path.join(root, "assets/emap-site-tools.js");
+const professionalHeaderPath = path.join(root, "assets/emap-professional-header.css");
 const searchManifestPath = path.join(root, "assets/site-search-pages.json");
 const sitemapPath = path.join(root, "sitemap.xml");
 const languageScript = fs.existsSync(languageScriptPath) ? fs.readFileSync(languageScriptPath, "utf8") : "";
 const themeScript = fs.existsSync(themeScriptPath) ? fs.readFileSync(themeScriptPath, "utf8") : "";
 const siteToolsScript = fs.existsSync(siteToolsScriptPath) ? fs.readFileSync(siteToolsScriptPath, "utf8") : "";
+const professionalHeaderStyle = fs.existsSync(professionalHeaderPath) ? fs.readFileSync(professionalHeaderPath, "utf8") : "";
 
 for (const [label, source] of [["language switcher", languageScript], ["theme manager", themeScript], ["site search and world clock", siteToolsScript]]) {
   if (source) {
@@ -65,6 +67,17 @@ if (!languageScript.includes("function ensureGlobalMetadata()") ||
 }
 if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise5")) {
   failures.push("Global language loader must use the current corporate experience stylesheet version.");
+}
+
+const requiredHeaderRules = [
+  "emap-global-header-auto-inner",
+  "nav:not(.nav-links)>a",
+  "white-space:nowrap",
+  "overflow-wrap:normal",
+  "word-break:normal"
+];
+for (const rule of requiredHeaderRules) {
+  if (!professionalHeaderStyle.includes(rule)) failures.push("Professional header stylesheet is missing the responsive navigation rule: " + rule);
 }
 
 if (!languageScript.includes("emap-site-tools.js")) {
@@ -215,6 +228,7 @@ console.log("Eramarindo global website standard");
 console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
 console.log("Global assets checked: " + requiredAssets.length);
+console.log("Global header navigation rules checked: " + 5);
 console.log("Public search pages indexed: " + searchPageCount);
 console.log("Sitemap URLs checked: " + searchPageCount);
 if (failures.length) {
