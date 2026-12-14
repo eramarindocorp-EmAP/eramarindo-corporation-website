@@ -27,11 +27,13 @@ Public corporate website and static microsites for Eramarindo Corporation.
 - `oil-gas-petrochemical-superholding/` — Eramarindo Oil, Gas & Petrochemical Superholding microsite integrated with the corporate homepage; correlates oil & gas strategy, management department, SPR Sulabesi, Galanti International Shorebase, financial command center, renewable energy, supply chain and Trinity governance. Includes cross-portfolio interface matrix, corporate governance boundaries, national industry charts/tables and a facility reference gallery; corporate 13-language switcher, shared Day/Night Mode and reader-only presentation.
 - `preview.html` — Corporate website preview.
 
-## Publishing
+## Publishing — GitHub Only
 
-The site is published as a static website using **GitHub Pages and GitHub Actions**. The workflow assembles the public site into `_site` and deploys it from the `main` branch.
+The public website uses **GitHub exclusively** for source control, version history, quality checks, build workflow and static publication. GitHub Actions validates repository changes; GitHub Pages publishes the static website from the approved `main` branch.
 
-No Vercel deployment or external browser automation is required for this repository.
+Public website: https://eramarindocorp-emap.github.io/eramarindo-corporation-website/
+
+Alternative website hosts and deployment pipelines are not authorized. The enforceable operating standard is documented in [GITHUB-ONLY-WEBSITE-POLICY.md](GITHUB-ONLY-WEBSITE-POLICY.md) and checked by `scripts/validate-github-only-deployment.mjs`.
 
 ## Integrated Holding access boundary
 
