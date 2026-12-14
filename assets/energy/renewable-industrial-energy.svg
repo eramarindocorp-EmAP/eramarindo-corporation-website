@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="t d">
+<title id="t">Renewable and industrial energy integration</title><desc id="d">A coastal energy landscape with wind turbines, solar arrays, substation and industrial facility, illustrating low-carbon energy integration.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b2034"/><stop offset="1" stop-color="#0e4550"/></linearGradient><linearGradient id="panel" x2="0" y2="1"><stop stop-color="#5ba4ad"/><stop offset="1" stop-color="#183e5b"/></linearGradient></defs>
+<rect width="1000" height="620" rx="18" fill="url(#bg)"/><circle cx="810" cy="150" r="88" fill="#d7b97d" opacity=".15"/>
+<path d="M0 345q210-70 410 2t390-8t200 0v281H0Z" fill="#153b42"/><path d="M0 465q240-55 450 0t550-5v160H0Z" fill="#0b2a3d"/>
+<!-- windmills -->
+<g stroke="#e2e8dd" stroke-width="8" stroke-linecap="round"><path d="M190 190v300M190 190l-95-65m95 65 42-100m-42 100 92 47"/><path d="M420 240v250M420 240l-72-50m72 50 35-82m-35 82 74 40"/><path d="M690 185v305M690 185l-92-63m92 63 40-96m-40 96 89 48"/></g><g fill="#d6b779"><circle cx="190" cy="190" r="11"/><circle cx="420" cy="240" r="10"/><circle cx="690" cy="185" r="11"/></g>
+<!-- solar array -->
+<g stroke="#9bc4c6" stroke-width="3"><path d="M55 470l210-45 165 42-210 50Z" fill="url(#panel)"/><path d="M72 465l195-42m-148 87 195-46m-130-25 22 84m42-98 22 84m43-99 23 85" fill="none"/></g>
+<!-- industrial facility -->
+<g fill="#a7b7b4" stroke="#d2b77d" stroke-width="3"><path d="M770 390h175v105H770Z"/><path d="M790 390v-45h22v45m32 0v-70h23v70m34 0v-55h22v55" fill="#708d95"/><rect x="805" y="425" width="30" height="70" fill="#314f5b"/><rect x="860" y="425" width="30" height="70" fill="#314f5b"/><rect x="915" y="425" width="17" height="70" fill="#314f5b"/></g>
+<!-- substation and grid -->
+<g stroke="#d3b77e" stroke-width="5" fill="none"><path d="M545 430v-90m0 15h95m-95 32h95m-85-48l-24 90m65-90 24 90"/><path d="M545 340l-40-60m40 60 42-60"/><path d="M640 382h115"/></g>
+<g font-family="Arial,sans-serif" fill="#f0e5c9"><text x="55" y="58" font-size="18" letter-spacing="5">ENERGY TRANSITION</text><text x="55" y="95" font-size="31" font-weight="700">RENEWABLE POWER · INDUSTRIAL RESILIENCE</text></g>
+</svg>
