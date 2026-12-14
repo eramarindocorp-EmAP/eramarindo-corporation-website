@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "**/*.html"
+      - "design-engineering-department/**"
       - "ocean-protein-industry/**"
       - "eramarindo-fish-factory-vessel/**"
       - "scripts/validate-efv-vessel.mjs"
