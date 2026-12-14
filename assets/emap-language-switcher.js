@@ -46,7 +46,7 @@
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
-      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise3";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise4";
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
@@ -469,7 +469,7 @@
     var header = document.querySelector("header");
     if (!header) return;
     header.classList.add("emap-global-header-shell");
-    var headerInner = header.querySelector(".header-inner,.toprow,.header-top,.header-content,.bar,.masthead-shell,.wrap") || header.firstElementChild;
+    var headerInner = header.querySelector(".header-inner") || header.querySelector(".toprow") || header.querySelector(".header-top") || header.querySelector(".header-content") || header.querySelector(".bar") || header.querySelector(".masthead-shell") || header.querySelector(".wrap") || header.firstElementChild;
     if (headerInner) headerInner.classList.add("emap-global-header-inner");
     var brandCopy = header.querySelector(".brand-copy,.emap-global-brand-copy,.brand > span");
     if (brandCopy && !brandCopy.querySelector(".emap-header-tagline")) {
@@ -486,7 +486,7 @@
       } else {
         actions = document.createElement("div");
         actions.className = "header-actions";
-        var row = header.querySelector(".header-inner,.toprow,.header-top,.header-content,.bar,.masthead-shell,.wrap") || header;
+        var row = header.querySelector(".header-inner") || header.querySelector(".toprow") || header.querySelector(".header-top") || header.querySelector(".header-content") || header.querySelector(".bar") || header.querySelector(".masthead-shell") || header.querySelector(".wrap") || header;
         row.appendChild(actions);
       }
       var themeControl = header.querySelector("#themeToggle,.theme-toggle,#emap-theme-toggle");
