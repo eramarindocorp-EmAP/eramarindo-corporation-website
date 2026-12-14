@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated_for": "Eramarindo Corporation public website",
-  "public_page_count": 135,
+  "public_page_count": 136,
   "pages": [
     "4p-management-framework/index.html",
     "ad-art-perusahaan/index.html",
@@ -132,6 +132,7 @@
     "trinity-education-command-center/production-architecture/index.html",
     "trinity-human-capital-command-center/household-wealth-governance/index.html",
     "trinity-human-capital-command-center/index.html",
+    "trinity-human-capital-command-center/operations-console/index.html",
     "trust-management/index.html",
     "water-desalination-ntt/index.html",
     "white-orchid-culture/amsal-22-29/index.html",
