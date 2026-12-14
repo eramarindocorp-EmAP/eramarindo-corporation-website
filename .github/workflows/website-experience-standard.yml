@@ -70,6 +70,8 @@ jobs:
         run: node scripts/validate-efv-vessel.mjs
       - name: Validate Human Capital executive reader
         run: node scripts/validate-human-capital-page.mjs
+      - name: Validate Trinity Human Capital operations console
+        run: node scripts/validate-trinity-human-capital-console.mjs
       - name: Check global and OceanSight JavaScript syntax
         run: |
           node --check assets/emap-language-switcher.js
