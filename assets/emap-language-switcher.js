@@ -46,7 +46,7 @@
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
-      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261210-premium1";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise2";
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
@@ -169,6 +169,115 @@
     }
     icon.type = "image/jpeg";
     icon.href = LOGO;
+  }
+
+
+  function ensureGlobalMetadata() {
+    var head = document.head;
+    if (!head) return;
+    if (!document.querySelector('meta[name="viewport"]')) {
+      var viewport = document.createElement("meta");
+      viewport.name = "viewport";
+      viewport.content = "width=device-width, initial-scale=1";
+      head.appendChild(viewport);
+    }
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      var theme = document.createElement("meta");
+      theme.name = "theme-color";
+      theme.content = "#071426";
+      head.appendChild(theme);
+    }
+    var title = (document.title || "Eramarindo Corporation").trim();
+    var description = document.querySelector('meta[name="description"]');
+    if (!description) {
+      var heading = document.querySelector("main h1, .hero h1, h1");
+      var summary = heading ? heading.textContent.replace(/\\s+/g, " ").trim() : title;
+      description = document.createElement("meta");
+      description.name = "description";
+      description.content = (summary + " | Eramarindo Corporation — BUILD THE SYSTEM. STRENGTHEN THE NATION.").slice(0, 160);
+      head.appendChild(description);
+    }
+    function ensureProperty(property, content) {
+      if (document.querySelector('meta[property="' + property + '"]')) return;
+      var meta = document.createElement("meta");
+      meta.setAttribute("property", property);
+      meta.content = content;
+      head.appendChild(meta);
+    }
+    ensureProperty("og:type", "website");
+    ensureProperty("og:title", title);
+    ensureProperty("og:description", description.content);
+    ensureProperty("og:image", LOGO);
+    if (!document.querySelector('meta[name="twitter:card"]')) {
+      var card = document.createElement("meta");
+      card.name = "twitter:card";
+      card.content = "summary_large_image";
+      head.appendChild(card);
+    }
+    if (!document.documentElement.getAttribute("lang")) {
+      document.documentElement.setAttribute("lang", "id");
+    }
+  }
+
+  function ensureResponsiveNavigation() {
+    var header = document.querySelector("header");
+    if (!header) return;
+    var nav = header.querySelector("nav");
+    if (!nav) return;
+    if (!nav.id) nav.id = "emap-global-main-navigation";
+    var toggle = header.querySelector(".menu-toggle,[data-emap-menu-toggle]");
+    if (toggle) return; // Existing page-specific menu controls retain their own behavior.
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "menu-toggle emap-global-menu-toggle";
+    toggle.textContent = "MENU";
+    toggle.setAttribute("aria-controls", nav.id);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open website navigation");
+    toggle.setAttribute("data-emap-menu-toggle", "true");
+    var actions = header.querySelector(".header-actions");
+    (actions || header.querySelector(".header-inner,.toprow,.header-top") || header).appendChild(toggle);
+    if (!toggle.dataset.emapNavBound) {
+      toggle.dataset.emapNavBound = "true";
+      toggle.addEventListener("click", function () {
+        var open = !nav.classList.contains("open");
+        nav.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close website navigation" : "Open website navigation");
+        toggle.textContent = open ? "CLOSE" : "MENU";
+      });
+      nav.addEventListener("click", function (event) {
+        if (event.target && event.target.closest && event.target.closest("a[href^='#']")) {
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Open website navigation");
+          toggle.textContent = "MENU";
+        }
+      });
+    }
+  }
+
+  function ensureImagePerformance() {
+    var images = document.querySelectorAll("img");
+    images.forEach(function (img) {
+      var src = img.getAttribute("src") || "";
+      var isBrand = /emap-(?:official-)?logo|emap-logo|team-eramarindo-official-emblem/i.test(src) ||
+        img.classList.contains("brand-logo") || img.classList.contains("emap-global-header-logo");
+      if (isBrand) {
+        img.loading = "eager";
+        img.decoding = "async";
+        return;
+      }
+      if (!img.hasAttribute("loading")) img.loading = "lazy";
+      if (!img.hasAttribute("decoding")) img.decoding = "async";
+    });
+    document.querySelectorAll('a[target="_blank"]').forEach(function (anchor) {
+      var rel = (anchor.getAttribute("rel") || "").split(/\\s+/).filter(Boolean);
+      ["noopener", "noreferrer"].forEach(function (value) {
+        if (rel.indexOf(value) < 0) rel.push(value);
+      });
+      anchor.setAttribute("rel", rel.join(" "));
+    });
   }
 
   function ensureCodeOfConductNav() {
@@ -483,8 +592,11 @@
   function mount() {
     ensureBrandStyles();
     ensureSiteTools();
+    ensureGlobalMetadata();
     ensurePermanentBranding();
     ensureHeaderSignature();
+    ensureResponsiveNavigation();
+    ensureImagePerformance();
     ensureCodeOfConductNav();
     ensureSpiritualCultureNav();
     ensureSalaryIsADrugNav();
