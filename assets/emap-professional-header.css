@@ -172,3 +172,34 @@ html[dir="rtl"] .emap-global-header-shell .emap-header-services{justify-content:
   html{scroll-behavior:auto!important}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* Header layout adapters for legacy masthead patterns (.toprow, .bar, .tools). */
+.emap-global-header-shell .toprow{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.emap-global-header-shell .toprow>.brand,
+.emap-global-header-shell .toprow>.brand-lockup{order:1;flex:0 0 auto}
+.emap-global-header-shell .toprow>nav{order:2;flex:1 1 420px;justify-content:flex-end}
+.emap-global-header-shell .toprow>.header-actions{order:3;flex:0 1 auto;margin-inline-start:auto}
+.emap-global-header-shell .bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;min-width:0
+}
+.emap-global-header-shell .tools.header-actions,
+.emap-global-header-shell .header-tools.header-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0
+}
+.emap-global-header-shell .emap-global-menu-toggle{flex:0 0 auto}
+@media(max-width:1100px){
+  .emap-global-header-shell .toprow>nav{flex:1 1 100%;justify-content:flex-start}
+  .emap-global-header-shell .toprow>.header-actions{margin-inline-start:0;flex:1 1 100%}
+}
+@media(max-width:850px){
+  .emap-global-header-shell .toprow>.brand,
+  .emap-global-header-shell .toprow>.brand-lockup{order:1}
+  .emap-global-header-shell .toprow>.header-actions{order:2;flex:1 1 auto;margin-inline-start:auto}
+  .emap-global-header-shell .toprow>nav{order:3;flex:1 1 100%;width:100%}
+  .emap-global-header-shell .bar{align-items:center}
+  .emap-global-header-shell .tools.header-actions,
+  .emap-global-header-shell .header-tools.header-actions{width:100%;justify-content:flex-start}
+}
