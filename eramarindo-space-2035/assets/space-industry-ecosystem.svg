@@ -1,1 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 650" role="img" aria-labelledby="title desc"><title id="title">Space-enabled industrial ecosystem</title><desc id="desc">Conceptual model from satellite connectivity to data integration, analytics and six industrial sectors.</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071a2d"/><stop offset="1" stop-color="#103e4a"/></linearGradient><linearGradient id="gold"><stop stop-color="#ae8344"/><stop offset=".5" stop-color="#eed69a"/><stop offset="1" stop-color="#bd9654"/></linearGradient></defs><rect width="1400" height="650" rx="26" fill="url(#bg)"/><g fill="none" stroke="#d9bf81" stroke-width="2" opacity=".68"><path d="M700 142V220M700 220H180V308M700 220H388V308M700 220H596V308M700 220H804V308M700 220H1012V308M700 220H1220V308"/><path d="M700 412V490" stroke-dasharray="7 8"/></g><g transform="translate(590 42)"><circle cx="110" cy="68" r="57" fill="#1d6280" stroke="url(#gold)" stroke-width="3"/><path d="M83 38q36-26 57 9l-7 43-28 27-35-36Z" fill="#6fa68e"/><rect x="99" y="4" width="22" height="14" rx="3" fill="url(#gold)"/><path d="M110 4V-18M70 6H23V33h47M150 6h47v27h-47" fill="none" stroke="#dfc789" stroke-width="3"/><path d="M32 6v27m18-27v27m128-27v27m18-27v27" stroke="#8db8c8" stroke-width="2"/></g><text x="700" y="195" text-anchor="middle" fill="#f4e6c0" font-family="Arial" font-size="21" font-weight="700" letter-spacing="3">SPACE CONNECTIVITY LAYER</text><g font-family="Arial" text-anchor="middle"><g><rect x="80" y="308" width="200" height="104" rx="15" fill="#fff" fill-opacity=".07" stroke="#c9a45c"/><text x="180" y="350" fill="#e7cd8e" font-size="20" font-weight="700">ENERGY</text><text x="180" y="381" fill="#d4e0e6" font-size="14">Remote operations</text></g><g><rect x="288" y="308" width="200" height="104" rx="15" fill="#fff" fill-opacity=".07" stroke="#c9a45c"/><text x="388" y="350" fill="#e7cd8e" font-size="20" font-weight="700">MINING</text><text x="388" y="381" fill="#d4e0e6" font-size="14">Connected sites</text></g><g><rect x="496" y="308" width="200" height="104" rx="15" fill="#fff" fill-opacity=".07" stroke="#c9a45c"/><text x="596" y="350" fill="#e7cd8e" font-size="20" font-weight="700">MARITIME</text><text x="596" y="381" fill="#d4e0e6" font-size="14">Vessel intelligence</text></g><g><rect x="704" y="308" width="200" height="104" rx="15" fill="#fff" fill-opacity=".07" stroke="#c9a45c"/><text x="804" y="350" fill="#e7cd8e" font-size="20" font-weight="700">AGRICULTURE</text><text x="804" y="381" fill="#d4e0e6" font-size="14">Agro intelligence</text></g><g><rect x="912" y="308" width="200" height="104" rx="15" fill="#fff" fill-opacity=".07" stroke="#c9a45c"/><text x="1012" y="350" fill="#e7cd8e" font-size="20" font-weight="700">LOGISTICS</text><text x="1012" y="381" fill="#d4e0e6" font-size="14">Supply chain</text></g><g><rect x="1120" y="308" width="200" height="104" rx="15" fill="#fff" fill-opacity=".07" stroke="#c9a45c"/><text x="1220" y="350" fill="#e7cd8e" font-size="20" font-weight="700">INFRASTRUCTURE</text><text x="1220" y="381" fill="#d4e0e6" font-size="14">Asset monitoring</text></g></g><rect x="380" y="490" width="640" height="94" rx="16" fill="#c9a45c" fill-opacity=".12" stroke="url(#gold)" stroke-width="2"/><text x="700" y="527" text-anchor="middle" fill="#f1dba0" font-family="Arial" font-size="22" font-weight="700" letter-spacing="3">DATA · IoT · ANALYTICS · AI</text><text x="700" y="556" text-anchor="middle" fill="#d3e0e5" font-family="Arial" font-size="14">Integrated customer outcomes · Conceptual architecture</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Space 2035 industrial operating architecture</title>
+<desc id="desc">A satellite connectivity and Earth observation layer supports six industrial operating environments through integrated data, IoT, analytics and AI.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06182a"/><stop offset=".55" stop-color="#0b2c42"/><stop offset="1" stop-color="#104b50"/></linearGradient>
+ <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#b98c4c"/><stop offset=".5" stop-color="#f2dfa8"/><stop offset="1" stop-color="#b98c4c"/></linearGradient>
+ <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".035"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#58a89b" stop-opacity=".38"/><stop offset="1" stop-color="#58a89b" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d9e9ef" stroke-opacity=".055" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="1000" rx="34" fill="url(#bg)"/>
+<rect width="1600" height="1000" rx="34" fill="url(#grid)"/>
+<circle cx="800" cy="120" r="220" fill="url(#glow)"/>
+<g transform="translate(800 112)" stroke-linecap="round" stroke-linejoin="round">
+ <circle r="57" fill="#1d6481" stroke="url(#gold)" stroke-width="4"/>
+ <path d="M-28 -21Q4 -55 32 -12L22 25L-5 48L-37 9Z" fill="#6aab94"/>
+ <path d="M-12 -57V-81H12V-57M0 -81V-103" fill="none" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M-57 -24H-125V25H-57M57 -24H125V25H57" fill="none" stroke="url(#gold)" stroke-width="4"/>
+ <path d="M-112 -24V25M-87 -24V25M87 -24V25M112 -24V25" stroke="#8fc1cd" stroke-width="3"/>
+ <path d="M-145 -48Q0 -155 145 -48" fill="none" stroke="#d7bd7b" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 10"/>
+</g>
+<text x="800" y="225" text-anchor="middle" fill="#f2dfa8" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">SPACE CONNECTIVITY &amp; EARTH OBSERVATION</text>
+<text x="800" y="270" text-anchor="middle" fill="#c7d7df" font-family="Arial,sans-serif" font-size="22" letter-spacing="1.5">A connected intelligence layer for real industrial environments</text>
+<path d="M800 290V330M800 330H265V370M800 330H800V370M800 330H1335V370" fill="none" stroke="#e4cc8e" stroke-width="3" stroke-opacity=".8"/>
+<path d="M265 525V555M800 525V555M1335 525V555" fill="none" stroke="#e4cc8e" stroke-width="3" stroke-opacity=".8"/>
+<g font-family="Arial,sans-serif">
+ <g>
+  <rect x="70" y="370" width="390" height="155" rx="22" fill="url(#card)" stroke="#c9a45c" stroke-width="2"/>
+  <circle cx="112" cy="415" r="19" fill="#c9a45c" fill-opacity=".22" stroke="#e8d39b"/>
+  <path d="M103 415H121M112 406V424" stroke="#f0dca7" stroke-width="3" stroke-linecap="round"/>
+  <text x="148" y="425" fill="#f2dfa8" font-size="28" font-weight="700">ENERGY</text>
+  <text x="105" y="472" fill="#eff5f6" font-size="21">Offshore · pipelines · remote sites</text>
+  <text x="105" y="504" fill="#b8cbd4" font-size="18">Asset visibility &amp; field coordination</text>
+ </g>
+ <g>
+  <rect x="605" y="370" width="390" height="155" rx="22" fill="url(#card)" stroke="#c9a45c" stroke-width="2"/>
+  <circle cx="647" cy="415" r="19" fill="#c9a45c" fill-opacity=".22" stroke="#e8d39b"/>
+  <path d="M637 421L647 405L657 421Z" fill="none" stroke="#f0dca7" stroke-width="3"/>
+  <text x="683" y="425" fill="#f2dfa8" font-size="28" font-weight="700">MINING</text>
+  <text x="640" y="472" fill="#eff5f6" font-size="21">Remote mines · fleets · haul roads</text>
+  <text x="640" y="504" fill="#b8cbd4" font-size="18">Site awareness &amp; safety coordination</text>
+ </g>
+ <g>
+  <rect x="1140" y="370" width="390" height="155" rx="22" fill="url(#card)" stroke="#c9a45c" stroke-width="2"/>
+  <circle cx="1182" cy="415" r="19" fill="#c9a45c" fill-opacity=".22" stroke="#e8d39b"/>
+  <path d="M1170 419L1194 419L1189 407L1176 407Z" fill="none" stroke="#f0dca7" stroke-width="3"/>
+  <text x="1218" y="425" fill="#f2dfa8" font-size="28" font-weight="700">MARITIME</text>
+  <text x="1175" y="472" fill="#eff5f6" font-size="21">Vessels · ports · offshore support</text>
+  <text x="1175" y="504" fill="#b8cbd4" font-size="18">Fleet visibility &amp; voyage coordination</text>
+ </g>
+ <g>
+  <rect x="70" y="555" width="390" height="155" rx="22" fill="url(#card)" stroke="#c9a45c" stroke-width="2"/>
+  <circle cx="112" cy="600" r="19" fill="#c9a45c" fill-opacity=".22" stroke="#e8d39b"/>
+  <path d="M101 608L108 593L116 608M108 600H123" fill="none" stroke="#f0dca7" stroke-width="3"/>
+  <text x="148" y="610" fill="#f2dfa8" font-size="28" font-weight="700">AGRICULTURE</text>
+  <text x="105" y="657" fill="#eff5f6" font-size="21">Plantations · food estates · irrigation</text>
+  <text x="105" y="689" fill="#b8cbd4" font-size="18">Land, crop &amp; resource planning</text>
+ </g>
+ <g>
+  <rect x="605" y="555" width="390" height="155" rx="22" fill="url(#card)" stroke="#c9a45c" stroke-width="2"/>
+  <circle cx="647" cy="600" r="19" fill="#c9a45c" fill-opacity=".22" stroke="#e8d39b"/>
+  <path d="M637 594H657V606H637ZM642 590V610M652 590V610" fill="none" stroke="#f0dca7" stroke-width="2.5"/>
+  <text x="683" y="610" fill="#f2dfa8" font-size="28" font-weight="700">LOGISTICS</text>
+  <text x="640" y="657" fill="#eff5f6" font-size="21">Cargo · transport · remote depots</text>
+  <text x="640" y="689" fill="#b8cbd4" font-size="18">Delivery visibility &amp; exception control</text>
+ </g>
+ <g>
+  <rect x="1140" y="555" width="390" height="155" rx="22" fill="url(#card)" stroke="#c9a45c" stroke-width="2"/>
+  <circle cx="1182" cy="600" r="19" fill="#c9a45c" fill-opacity=".22" stroke="#e8d39b"/>
+  <path d="M1171 608V593H1193V608M1176 593V586H1188V593" fill="none" stroke="#f0dca7" stroke-width="2.5"/>
+  <text x="1218" y="610" fill="#f2dfa8" font-size="25" font-weight="700">INFRASTRUCTURE</text>
+  <text x="1175" y="657" fill="#eff5f6" font-size="21">Ports · roads · utilities · industrial zones</text>
+  <text x="1175" y="689" fill="#b8cbd4" font-size="18">Inspection &amp; asset maintenance planning</text>
+ </g>
+</g>
+<path d="M265 710V760H800M800 710V760M1335 710V760H800V760" fill="none" stroke="#e4cc8e" stroke-opacity=".75" stroke-width="3"/>
+<rect x="260" y="760" width="1080" height="150" rx="24" fill="#c9a45c" fill-opacity=".13" stroke="url(#gold)" stroke-width="2"/>
+<text x="800" y="816" text-anchor="middle" fill="#f2dfa8" font-family="Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="4">DATA · IoT · GEOSPATIAL · ANALYTICS · AI</text>
+<text x="800" y="861" text-anchor="middle" fill="#e3edf0" font-family="Arial,sans-serif" font-size="21">Secure integration · operational workflows · measurable customer outcomes</text>
+<text x="800" y="948" text-anchor="middle" fill="#8eaab8" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">CONCEPTUAL ARCHITECTURE · SUBJECT TO VALIDATION &amp; IMPLEMENTATION</text>
+</svg>
