@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="t d">
+<title id="t">Digital energy command center</title><desc id="d">A modern energy operations control room with wall dashboards, live asset monitoring, network maps, analytics and operator workstations.</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0b1b31"/><stop offset="1" stop-color="#102f44"/></linearGradient><linearGradient id="screen" x2="1" y2="1"><stop stop-color="#102d44"/><stop offset="1" stop-color="#164c58"/></linearGradient></defs>
+<rect width="1000" height="620" rx="18" fill="url(#bg)"/>
+<path d="M0 430h1000v190H0Z" fill="#102638"/>
+<!-- wall screen frame -->
+<rect x="90" y="70" width="820" height="300" rx="14" fill="#07111f" stroke="#c9a96a" stroke-width="5"/>
+<rect x="110" y="90" width="780" height="260" rx="6" fill="url(#screen)"/>
+<!-- screen left chart -->
+<g stroke="#2a6570" stroke-width="1"><path d="M140 130h210m-210 45h210m-210 45h210m-210 45h210m-210 45h210M140 120v180m52-180v180m52-180v180m52-180v180"/></g>
+<path d="M140 268l40-25 38 10 42-70 36 24 42-54" fill="none" stroke="#d5b577" stroke-width="5"/>
+<g fill="#8fc5b6"><rect x="150" y="280" width="16" height="17"/><rect x="182" y="250" width="16" height="47"/><rect x="214" y="236" width="16" height="61"/><rect x="246" y="214" width="16" height="83"/><rect x="278" y="190" width="16" height="107"/><rect x="310" y="162" width="16" height="135"/></g>
+<!-- central map / network -->
+<rect x="380" y="120" width="270" height="205" rx="8" fill="#0d263b" stroke="#4f8586" stroke-width="2"/>
+<path d="M405 250l60-55 55 20 70-58 38 36" fill="none" stroke="#d7bd84" stroke-width="4"/>
+<g fill="#65b6a0" stroke="#d4e2d9" stroke-width="2"><circle cx="405" cy="250" r="8"/><circle cx="465" cy="195" r="8"/><circle cx="520" cy="215" r="8"/><circle cx="590" cy="157" r="8"/><circle cx="628" cy="193" r="8"/></g>
+<g stroke="#437c83" stroke-width="2" fill="none"><path d="M405 250L465 195L520 215L590 157L628 193"/><path d="M405 250L520 285L628 193"/></g>
+<text x="402" y="145" fill="#e8d8b4" font-family="Arial" font-size="13" letter-spacing="2">ASSET NETWORK</text>
+<!-- KPI panels -->
+<g><rect x="680" y="120" width="185" height="80" rx="7" fill="#0a2034" stroke="#4f8586"/><rect x="680" y="215" width="185" height="80" rx="7" fill="#0a2034" stroke="#4f8586"/><text x="700" y="149" fill="#b4cbc6" font-size="12" font-family="Arial">ASSET AVAILABILITY</text><text x="700" y="183" fill="#e9d2a1" font-size="27" font-family="Arial">LIVE KPI</text><text x="700" y="244" fill="#b4cbc6" font-size="12" font-family="Arial">HSE &amp; OPERATIONS</text><text x="700" y="278" fill="#84c9b2" font-size="25" font-family="Arial">MONITORED</text></g>
+<!-- desks -->
+<path d="M140 415h720l-30 30H170Z" fill="#314c5d" stroke="#c9a96a" stroke-width="3"/>
+<g fill="#0b1729" stroke="#93b5b4" stroke-width="3"><path d="M220 385h170v88H220Z"/><path d="M415 385h170v88H415Z"/><path d="M610 385h170v88H610Z"/></g>
+<g fill="#1a5b63"><rect x="232" y="397" width="146" height="58"/><rect x="427" y="397" width="146" height="58"/><rect x="622" y="397" width="146" height="58"/></g>
+<g fill="#d4b77b"><path d="M300 475h12v54h-12zM495 475h12v54h-12zM690 475h12v54h-12z"/></g>
+<!-- operator silhouettes -->
+<g fill="#152d40" stroke="#c9a96a" stroke-width="3"><circle cx="305" cy="510" r="20"/><path d="M272 584q4-55 33-55t33 55Z"/><circle cx="500" cy="510" r="20"/><path d="M467 584q4-55 33-55t33 55Z"/><circle cx="695" cy="510" r="20"/><path d="M662 584q4-55 33-55t33 55Z"/></g>
+<g font-family="Arial,sans-serif" fill="#f0e5c9"><text x="55" y="45" font-size="17" letter-spacing="5">DIGITAL GOVERNANCE</text><text x="730" y="45" font-size="13" fill="#94c5b5" letter-spacing="2">SECURE · AUDITABLE · ROLE-BASED</text></g>
+</svg>
