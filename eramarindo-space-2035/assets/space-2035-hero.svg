@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Space 2035 — satellite and Earth visual</title><desc id="desc">An original premium space illustration with Earth, a communications satellite, orbit rings, and signal pathways connecting industry.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071a2d"/><stop offset=".6" stop-color="#0d3047"/><stop offset="1" stop-color="#071728"/></linearGradient>
+ <radialGradient id="earth" cx=".34" cy=".22"><stop stop-color="#9bd0dc"/><stop offset=".3" stop-color="#377e99"/><stop offset=".74" stop-color="#174b69"/><stop offset="1" stop-color="#09243d"/></radialGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#a77a39"/><stop offset=".48" stop-color="#f1dba0"/><stop offset="1" stop-color="#b68b4a"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#1d5778"/><stop offset="1" stop-color="#0c2b48"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="28"/></filter>
+ <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#d9e8ed" stroke-opacity=".06"/></pattern>
+ <clipPath id="earthClip"><circle cx="1190" cy="580" r="320"/></clipPath>
+</defs>
+<rect width="1600" height="920" fill="url(#bg)"/><rect width="1600" height="920" fill="url(#grid)"/>
+<circle cx="1200" cy="580" r="385" fill="#5bb4d0" opacity=".11" filter="url(#glow)"/>
+<ellipse cx="1190" cy="580" rx="470" ry="170" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".74" transform="rotate(-25 1190 580)"/>
+<ellipse cx="1190" cy="580" rx="545" ry="260" fill="none" stroke="#91c6d5" stroke-width="1.4" opacity=".26" transform="rotate(24 1190 580)"/>
+<circle cx="1190" cy="580" r="320" fill="url(#earth)"/>
+<g clip-path="url(#earthClip)" opacity=".9">
+ <path d="M1000 284c71-43 118 6 112 62l-35 46 7 46-46 38-67-27-20-64 18-73Zm194 74 86-21 78 61-24 59-70 21-57-48Zm-106 162 68-38 69 29 9 71-55 66-77-22-39-61Zm190 97 75-11 77 69-48 68-92-15-38-68Z" fill="#6ea78e"/>
+ <path d="M865 500q145-92 270-22t305 8M850 630q180-60 340 14t300 5M980 740q120-60 220-2t260 15" fill="none" stroke="#d5edf0" stroke-opacity=".2" stroke-width="12"/>
+ <path d="M900 360q180 40 330-10t310 35M860 800q160-80 310-20t360 12" fill="none" stroke="#dce9e8" stroke-opacity=".16" stroke-width="2"/>
+</g>
+<path d="M865 760q300-145 620-20" fill="none" stroke="#b5d9e0" stroke-width="1" opacity=".3"/>
+<g transform="translate(745 180) rotate(-19)">
+ <rect x="72" y="56" width="100" height="66" rx="6" fill="url(#gold)" stroke="#f0dca8" stroke-width="2"/>
+ <rect x="108" y="70" width="30" height="38" rx="3" fill="#143d58" stroke="#c1d7da" stroke-width="3"/>
+ <rect x="0" y="62" width="62" height="54" fill="url(#panel)" stroke="#9ec5d0" stroke-width="2"/>
+ <rect x="183" y="62" width="62" height="54" fill="url(#panel)" stroke="#9ec5d0" stroke-width="2"/>
+ <g stroke="#9fc1cb" stroke-opacity=".7"><path d="M16 62v54M32 62v54M48 62v54M199 62v54M215 62v54M231 62v54"/></g>
+ <path d="M123 56V15m0 0-19-20m19 20 20-20M95 122l-26 33m102-33 27 33" fill="none" stroke="url(#gold)" stroke-width="4"/>
+ <circle cx="123" cy="15" r="5" fill="#e8d195"/>
+</g>
+<g fill="none" stroke="#d7bd81" stroke-width="1.5" opacity=".8">
+ <path d="M870 350Q1030 190 1230 255T1510 420"/>
+ <path d="M860 450Q1000 375 1130 435T1470 585" stroke-dasharray="6 9"/>
+</g>
+<g fill="#e8cd8a"><circle cx="873" cy="352" r="5"/><circle cx="1497" cy="420" r="4"/><circle cx="1402" cy="303" r="3"/></g>
+<g fill="#fff" opacity=".72"><circle cx="850" cy="110" r="2"/><circle cx="1450" cy="120" r="2"/><circle cx="690" cy="280" r="2"/><circle cx="1540" cy="760" r="2"/><circle cx="770" cy="760" r="2"/></g>
+<g font-family="Arial,sans-serif" fill="#c6d7df" font-size="16" letter-spacing="3" opacity=".8">
+ <text x="1040" y="160">ORBITAL CONNECTIVITY</text><text x="1320" y="820">INDUSTRIAL INTELLIGENCE</text><text x="760" y="710">DATA · IoT · AI</text>
+</g>
+<g fill="none" stroke="#c9a45c" stroke-width="1.4" opacity=".65"><path d="M1070 230h-120v45"/><path d="M1420 775h-100v-40"/></g>
+</svg>
