@@ -9,7 +9,7 @@ const required = [
   "emap-official-logo.jpg",
   "emap-language-switcher.js",
   "DEMO · SIMULATED DATA ONLY",
-  "tidak terhubung ke HRIS",
+  "Tidak terhubung ke HRIS",
   'id="roleView"',
   'id="period"',
   'id="search"',
