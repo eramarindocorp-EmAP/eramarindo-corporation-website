@@ -5,6 +5,10 @@ const root = process.cwd();
 const pagePath = path.join(root, "design-engineering-department", "index.html");
 const page = fs.readFileSync(pagePath, "utf8");
 const requiredAssets = [
+  "design-engineering-department/Platform Minyak Lepas Pantai Saat Senja-3.png",
+  "design-engineering-department/Panorama Tambang Terbuka dan Truk Raksasa-5.png",
+  "design-engineering-department/Perkebunan Hijau Saat Matahari Terbit-6.png",
+  "design-engineering-department/Kompleks Industri dan Pelabuhan Saat Senja-7.png",
   "assets/images/design-engineering/engineering-sector-atlas.webp",
 ];
 for (const asset of requiredAssets) {
@@ -18,8 +22,16 @@ if (cards !== 3) throw new Error(`Expected 3 lifecycle cards, found ${cards}`);
 for (const label of ["Upstream Management", "Midstream Management", "Downstream Management"]) {
   if (!lifecycle[1].includes(label)) throw new Error(`Missing lifecycle division: ${label}`);
 }
-if (!page.includes("background-size:200% 100%!important") && !page.includes("background-size:200% 100%")) throw new Error("Photo atlas sizing rule missing.");
-if (!page.includes("../assets/images/design-engineering/engineering-sector-atlas.webp")) throw new Error("Repository-relative image URL missing.");
+for (const filename of [
+  "Platform Minyak Lepas Pantai Saat Senja-3.png",
+  "Panorama Tambang Terbuka dan Truk Raksasa-5.png",
+  "Perkebunan Hijau Saat Matahari Terbit-6.png",
+  "Kompleks Industri dan Pelabuhan Saat Senja-7.png",
+]) {
+  if (!page.includes(filename)) throw new Error(`Sector card does not reference verified local photograph: ${filename}`);
+}
+if (!page.includes("background-size:cover")) throw new Error("Sector photo cover sizing rule missing.");
+if (!page.includes("../assets/images/design-engineering/engineering-sector-atlas.webp")) throw new Error("Repository-relative lifecycle image URL missing.");
 if (!page.includes("@media(max-width:720px)")) throw new Error("Responsive mobile visual rule missing.");
 if (!page.includes("emap-language-switcher.js") || !page.includes("emap-global-theme.css")) {
   throw new Error("Global language/theme integration missing.");
