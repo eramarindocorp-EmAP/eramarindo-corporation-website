@@ -20,6 +20,7 @@ on:
       - "assets/emap-professional-header.css"
       - "assets/emap-official-logo.jpg"
       - "scripts/validate-global-website-standard.mjs"
+      - "scripts/validate-design-engineering-visuals.mjs"
       - "scripts/validate-github-only-deployment.mjs"
       - "GITHUB-ONLY-WEBSITE-POLICY.md"
       - "README.md"
@@ -66,6 +67,8 @@ jobs:
           node-version: "20"
       - name: Validate all website pages
         run: node scripts/validate-global-website-standard.mjs
+      - name: Validate Design Engineering local visual assets
+        run: node scripts/validate-design-engineering-visuals.mjs
       - name: Enforce GitHub-only website platform
         run: node scripts/validate-github-only-deployment.mjs
       - name: Validate Ocean Protein and OceanSight experience
