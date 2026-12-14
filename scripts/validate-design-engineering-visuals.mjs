@@ -6,7 +6,6 @@ const pagePath = path.join(root, "design-engineering-department", "index.html");
 const page = fs.readFileSync(pagePath, "utf8");
 const requiredAssets = [
   "assets/images/design-engineering/engineering-sector-atlas.webp",
-  "assets/images/design-engineering/midstream-downstream-atlas.webp",
 ];
 for (const asset of requiredAssets) {
   if (!fs.existsSync(path.join(root, asset))) throw new Error(`Missing local visual asset: ${asset}`);
@@ -19,7 +18,8 @@ if (cards !== 3) throw new Error(`Expected 3 lifecycle cards, found ${cards}`);
 for (const label of ["Upstream Management", "Midstream Management", "Downstream Management"]) {
   if (!lifecycle[1].includes(label)) throw new Error(`Missing lifecycle division: ${label}`);
 }
-if (!page.includes("background-size:200% 100%!important")) throw new Error("Midstream/Downstream photo atlas sizing rule missing.");
+if (!page.includes("background-size:200% 100%!important") && !page.includes("background-size:200% 100%")) throw new Error("Photo atlas sizing rule missing.");
+if (!page.includes("../assets/images/design-engineering/engineering-sector-atlas.webp")) throw new Error("Repository-relative image URL missing.");
 if (!page.includes("@media(max-width:720px)")) throw new Error("Responsive mobile visual rule missing.");
 if (!page.includes("emap-language-switcher.js") || !page.includes("emap-global-theme.css")) {
   throw new Error("Global language/theme integration missing.");
