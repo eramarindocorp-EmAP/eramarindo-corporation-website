@@ -359,7 +359,10 @@
   function ensureHeaderSignature() {
     var header = document.querySelector("header");
     if (!header) return;
-    var brandCopy = header.querySelector(".brand-copy,.emap-global-brand-copy");
+    header.classList.add("emap-global-header-shell");
+    var headerInner = header.querySelector(".header-inner,.toprow,.header-top,.header-content") || header.firstElementChild;
+    if (headerInner) headerInner.classList.add("emap-global-header-inner");
+    var brandCopy = header.querySelector(".brand-copy,.emap-global-brand-copy,.brand > span");
     if (brandCopy && !brandCopy.querySelector(".emap-header-tagline")) {
       var tagline = document.createElement("small");
       tagline.className = "emap-header-tagline";
@@ -367,6 +370,14 @@
       brandCopy.appendChild(tagline);
     }
     var actions = header.querySelector(".header-actions");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "header-actions";
+      var row = header.querySelector(".header-inner,.toprow,.header-top,.header-content") || header;
+      var themeControl = header.querySelector("#themeToggle,.theme-toggle,#emap-theme-toggle");
+      if (themeControl) actions.appendChild(themeControl);
+      row.appendChild(actions);
+    }
     if (actions && !actions.querySelector(".emap-header-services")) {
       var services = document.createElement("div");
       services.className = "emap-header-services";
@@ -513,6 +524,7 @@
       control.appendChild(wrapper);
     }
 
+    ensureHeaderSignature();
     ensureLanguageDirection();
 
     if (!document.querySelector('script[data-emap-gtranslate="true"]')) {
