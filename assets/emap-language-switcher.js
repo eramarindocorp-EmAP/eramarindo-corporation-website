@@ -471,7 +471,7 @@
     header.classList.add("emap-global-header-shell");
     var headerInner = header.querySelector(".header-inner") || header.querySelector(".toprow") || header.querySelector(".header-top") || header.querySelector(".header-content") || header.querySelector(".bar") || header.querySelector(".masthead-shell") || header.querySelector(".gkp-head-inner") || header.querySelector(".wrap");
     if (!headerInner) {
-      headerInner = header.querySelector(":scope > div:not(.header-actions):not(.header-tools):not(.tools)");
+      headerInner = header.querySelector(":scope > .emap-global-header-inner");
     }
     if (!headerInner) {
       headerInner = document.createElement("div");
