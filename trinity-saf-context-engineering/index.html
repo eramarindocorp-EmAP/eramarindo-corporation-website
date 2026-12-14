@@ -58,13 +58,62 @@ html[dir=rtl] .wrap,html[dir=rtl] .section,html[dir=rtl] .chapter-body{direction
 @media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.barrow{grid-template-columns:130px 1fr 35px}}
 @media(max-width:640px){.head{align-items:flex-start}.actions{width:100%}nav{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3,.gallery,.chapter-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.hero-inner{padding:58px 17px 72px}.hero h1{font-size:clamp(38px,10vw,55px)}.wrap{padding-inline:14px}.section{padding:48px 0}.photo img{height:210px}.barrow{grid-template-columns:105px 1fr 30px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* TRINITY SAF HEADER — explicit row layout; all global tools share one action cluster. */
+header.emap-global-header-shell .emap-global-header-auto-inner{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  gap:7px;width:100%;max-width:1600px;margin-inline:auto;
+}
+header.emap-global-header-shell .emap-global-header-auto-inner>.head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:12px 20px;width:100%;max-width:1440px;margin:0 auto;
+}
+header.emap-global-header-shell .head>.brand{
+  flex:0 1 auto;min-width:0;max-width:100%;
+}
+header.emap-global-header-shell .head>.actions.header-actions{
+  display:flex;align-items:center;justify-content:flex-end;flex:1 1 700px;
+  flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;width:auto;
+}
+header.emap-global-header-shell .head>.actions.header-actions .emap-header-services{
+  display:flex;align-items:center;justify-content:flex-end;flex:0 1 auto;
+  flex-wrap:wrap;gap:7px;min-width:0;
+}
+header.emap-global-header-shell .head>.actions.header-actions .emap-service-chip{white-space:normal}
+header.emap-global-header-shell .head>.actions.header-actions #emap-language-control{
+  display:flex;align-items:center;flex:0 1 auto;min-width:0;
+}
+header.emap-global-header-shell nav{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  width:100%;max-width:1440px;margin:0 auto;padding:2px clamp(15px,4vw,54px) 11px;
+  gap:6px 10px;
+}
+@media(max-width:1100px){
+  header.emap-global-header-shell .head>.actions.header-actions{
+    flex:1 1 100%;width:100%;justify-content:flex-start;
+  }
+  header.emap-global-header-shell .head>.actions.header-actions .emap-header-services{
+    flex:1 1 100%;justify-content:flex-start;
+  }
+  header.emap-global-header-shell nav{justify-content:flex-start}
+}
+@media(max-width:850px){
+  header.emap-global-header-shell .head{padding-top:10px;padding-bottom:8px}
+  header.emap-global-header-shell .head>.actions.header-actions{gap:7px}
+  header.emap-global-header-shell .head>.actions.header-actions .emap-header-services{width:100%}
+}
+@media(max-width:560px){
+  header.emap-global-header-shell .head>.brand{flex:1 1 100%}
+  header.emap-global-header-shell .head>.actions.header-actions{flex:1 1 100%}
+  header.emap-global-header-shell .head>.actions.header-actions .emap-service-chip{flex:1 1 135px}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="head">
   <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span>ERAMARINDO CORPORATION<small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
-  <div class="actions"><a href="/eramarindo-corporation-website/">CORPORATE HOME</a><button id="emap-theme-toggle" type="button" aria-label="Switch day or night mode">☀ DAY MODE</button><div id="emap-language-switcher" class="emap-language-control" aria-label="Pilih satu dari 13 bahasa"></div></div>
+  <div class="actions header-actions"><a href="/eramarindo-corporation-website/">CORPORATE HOME</a><button id="emap-theme-toggle" type="button" aria-label="Switch day or night mode">☀ DAY MODE</button><div id="emap-language-switcher" class="emap-language-control" aria-label="Pilih satu dari 13 bahasa"></div></div>
  </div>
  <nav aria-label="Navigasi materi"><a href="#overview">Overview</a><a href="#northstar">Strategic North Star</a><a href="#architecture">Architecture</a><a href="#layers">12 Context Layers</a><a href="#governance">Governance</a><a href="#deliverables">24 Deliverables</a><a href="#roadmap">45-Day Roadmap</a><a href="#acceptance">Acceptance</a></nav>
 </header>
