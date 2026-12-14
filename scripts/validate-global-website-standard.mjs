@@ -22,7 +22,8 @@ const requiredAssets = [
   "assets/emap-official-logo.jpg",
   "assets/emap-site-tools.js",
   "assets/emap-professional-header.css",
-  "assets/site-search-pages.json"
+  "assets/site-search-pages.json",
+  "sitemap.xml"
 ];
 
 for (const asset of requiredAssets) {
@@ -33,6 +34,7 @@ const languageScriptPath = path.join(root, "assets/emap-language-switcher.js");
 const themeScriptPath = path.join(root, "assets/emap-theme-manager.js");
 const siteToolsScriptPath = path.join(root, "assets/emap-site-tools.js");
 const searchManifestPath = path.join(root, "assets/site-search-pages.json");
+const sitemapPath = path.join(root, "sitemap.xml");
 const languageScript = fs.existsSync(languageScriptPath) ? fs.readFileSync(languageScriptPath, "utf8") : "";
 const themeScript = fs.existsSync(themeScriptPath) ? fs.readFileSync(themeScriptPath, "utf8") : "";
 const siteToolsScript = fs.existsSync(siteToolsScriptPath) ? fs.readFileSync(siteToolsScriptPath, "utf8") : "";
@@ -115,6 +117,26 @@ if (fs.existsSync(searchManifestPath)) {
     const stalePages = pages.filter((page) => !expectedSet.has(page));
     if (missingPages.length) failures.push("Internal search manifest is missing public pages: " + missingPages.join(", "));
     if (stalePages.length) failures.push("Internal search manifest includes pages outside the public HTML index: " + stalePages.join(", "));
+    if (fs.existsSync(sitemapPath)) {
+      const sitemapSource = fs.readFileSync(sitemapPath, "utf8");
+      const sitemapUrls = [...sitemapSource.matchAll(/<loc>\\s*([^<]+)\\s*<\\/loc>/gi)].map((match) => match[1].trim());
+      const expectedSitemapUrls = expectedSearchPages.map((page) => {
+        if (page === "index.html") return "https://eramarindocorp-emap.github.io/eramarindo-corporation-website/";
+        if (page.toLowerCase().endsWith("/index.html")) return "https://eramarindocorp-emap.github.io/eramarindo-corporation-website/" + page.slice(0, -"index.html".length);
+        return "https://eramarindocorp-emap.github.io/eramarindo-corporation-website/" + page;
+      });
+      const sitemapSet = new Set(sitemapUrls);
+      const expectedSitemapSet = new Set(expectedSitemapUrls);
+      const missingSitemapUrls = expectedSitemapUrls.filter((url) => !sitemapSet.has(url));
+      const staleSitemapUrls = sitemapUrls.filter((url) => !expectedSitemapSet.has(url));
+      if (!sitemapSource.includes("<urlset") || !sitemapSource.includes("</urlset>")) failures.push("Sitemap XML is missing a valid urlset wrapper.");
+      if (sitemapUrls.length !== expectedSitemapUrls.length) failures.push("Sitemap URL count does not match public page count; expected " + expectedSitemapUrls.length + ", found " + sitemapUrls.length + ".");
+      if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push("Sitemap XML contains duplicate URLs.");
+      if (missingSitemapUrls.length) failures.push("Sitemap XML is missing public pages: " + missingSitemapUrls.join(", "));
+      if (staleSitemapUrls.length) failures.push("Sitemap XML contains URLs outside the public page index: " + staleSitemapUrls.join(", "));
+    } else {
+      failures.push("Missing sitemap.xml.");
+    }
   } catch (error) {
     failures.push("Internal search manifest is not valid JSON: " + error.message);
   }
@@ -193,6 +215,7 @@ console.log("HTML pages checked: " + htmlFiles.length);
 console.log("Language options: " + languageCount);
 console.log("Global assets checked: " + requiredAssets.length);
 console.log("Public search pages indexed: " + searchPageCount);
+console.log("Sitemap URLs checked: " + searchPageCount);
 if (failures.length) {
   console.error("\nValidation failures:");
   for (const failure of failures) console.error(" - " + failure);
