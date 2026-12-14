@@ -59,10 +59,11 @@ if (!themeScript.includes('getElementById("emap-theme-toggle")') || !themeScript
 
 if (!languageScript.includes("function ensureGlobalMetadata()") ||
     !languageScript.includes("function ensureResponsiveNavigation()") ||
-    !languageScript.includes("function ensureImagePerformance()")) {
+    !languageScript.includes("function ensureImagePerformance()") ||
+    !languageScript.includes("emap-global-header-auto-inner")) {
   failures.push("Global language loader must mount metadata, responsive navigation and image-performance safeguards.");
 }
-if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise4")) {
+if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise5")) {
   failures.push("Global language loader must use the current corporate experience stylesheet version.");
 }
 
