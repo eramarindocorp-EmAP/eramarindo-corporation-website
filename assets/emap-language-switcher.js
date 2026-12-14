@@ -144,6 +144,14 @@
         if (footerLogo) {
           setOfficialLogoImage(footerLogo, "emap-global-footer-logo");
         } else {
+          // Replace a plain text footer identity with the global logo lockup.
+          // This prevents the old page-level company label from appearing twice.
+          Array.prototype.slice.call(footer.querySelectorAll("strong,b"))
+            .filter(function (node) {
+              return (node.textContent || "").replace(/\s+/g, " ").trim().toUpperCase() === "ERAMARINDO CORPORATION";
+            })
+            .forEach(function (node) { node.remove(); });
+
           var footerBrand = document.createElement("a");
           footerBrand.className = "emap-global-footer-brand";
           footerBrand.href = ROOT;
