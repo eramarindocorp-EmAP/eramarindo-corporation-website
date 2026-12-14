@@ -497,7 +497,7 @@ html[dir="rtl"] .emap-global-header-shell .emap-header-services{justify-content:
 .emap-global-header-shell .topin>.header-actions .emap-global-menu-toggle{
   display:none!important;
 }
-@media(max-width:1180px){
+@media(max-width:1279px){
   .emap-global-header-shell .topin{
     grid-template-columns:minmax(225px,285px) minmax(0,1fr)!important;
     grid-template-areas:"brand actions" "nav nav"!important;
