@@ -191,7 +191,7 @@
     var description = document.querySelector('meta[name="description"]');
     if (!description) {
       var heading = document.querySelector("main h1, .hero h1, h1");
-      var summary = heading ? heading.textContent.replace(/\\s+/g, " ").trim() : title;
+      var summary = heading ? heading.textContent.replace(/\s+/g, " ").trim() : title;
       description = document.createElement("meta");
       description.name = "description";
       description.content = (summary + " | Eramarindo Corporation — BUILD THE SYSTEM. STRENGTHEN THE NATION.").slice(0, 160);
@@ -272,7 +272,7 @@
       if (!img.hasAttribute("decoding")) img.decoding = "async";
     });
     document.querySelectorAll('a[target="_blank"]').forEach(function (anchor) {
-      var rel = (anchor.getAttribute("rel") || "").split(/\\s+/).filter(Boolean);
+      var rel = (anchor.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
       ["noopener", "noreferrer"].forEach(function (value) {
         if (rel.indexOf(value) < 0) rel.push(value);
       });
