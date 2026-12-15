@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trinity Artificial AI | Eramarindo Corporation</title>
+    <meta name="description" content="Trinity Artificial AI — prototipe konsep kecerdasan pengetahuan perusahaan Eramarindo Corporation.">
+    
+    <!-- Google Fonts: Sora (Headings) & Plus Jakarta Sans (Body & UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#050B14',
+                            900: '#091322',
+                            850: '#0B192C',
+                            800: '#112238',
+                            700: '#1E3E62',
+                        },
+                        cyan: {
+                            glow: '#00D2FF',
+                            brand: '#008DDA',
+                        },
+                        emerald: {
+                            verified: '#34D399',
+                        },
+                        highlight: {
+                            neon: '#FDE047',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Sora', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['monospace'],
+                    },
+                    boxShadow: {
+                        'cyan-glow': '0 0 25px -5px rgba(0, 210, 255, 0.25)',
+                        'cyan-glow-lg': '0 0 50px -10px rgba(0, 210, 255, 0.35)',
+                        'glass-card': '0 8px 32px 0 rgba(0, 0, 0, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050B14;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Sora', sans-serif;
+        }
+
+        /* Ambient Glow & Radial Backdrops */
+        .ambient-glow-top {
+            background: radial-gradient(circle at 50% -20%, rgba(0, 210, 255, 0.15), rgba(5, 11, 20, 0) 70%);
+        }
+
+        /* Glassmorphism Surface Rules */
+        .glass-panel {
+            background: rgba(17, 34, 56, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(0, 210, 255, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Highlight Marker Effect */
+        .pdf-highlight {
+            background-color: rgba(253, 224, 71, 0.35);
+            border-bottom: 2px solid #FDE047;
+            color: #FFFFFF;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        /* Custom Scrollbar for Modal and Interactive Cards */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #091322;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3E62;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #008DDA;
+        }
+
+        
+        /* Accessible theme and direction foundations */
+        html[data-theme="light"] body { background:#f4f7fb !important; color:#17253a !important; }
+        html[data-theme="light"] .bg-navy-950,
+        html[data-theme="light"] .bg-navy-900,
+        html[data-theme="light"] .bg-navy-850,
+        html[data-theme="light"] .bg-navy-800 { background-color:#ffffff !important; }
+        html[data-theme="light"] .glass-panel { background:rgba(255,255,255,.88) !important; border-color:#dbe4ef !important; box-shadow:0 8px 28px rgba(15,35,60,.08) !important; }
+        html[data-theme="light"] .text-white { color:#142238 !important; }
+        html[data-theme="light"] .text-slate-200,
+        html[data-theme="light"] .text-slate-300 { color:#34465e !important; }
+        html[data-theme="light"] .text-slate-400 { color:#52647b !important; }
+        html[data-theme="light"] .border-white\/10,
+        html[data-theme="light"] .border-white\/5 { border-color:#dbe4ef !important; }
+        html[data-theme="light"] .bg-navy-900\/90,
+        html[data-theme="light"] .bg-navy-900\/50 { background-color:#f8fafc !important; }
+        html[data-theme="light"] .bg-navy-950\/80 { background-color:#e9f0f8 !important; }
+        html[data-theme="light"] .bg-slate-800 { background-color:#e7edf5 !important; }
+        html[data-theme="light"] .text-slate-500 { color:#5b6b80 !important; }
+        html[data-theme="light"] .border-slate-700 { border-color:#cbd5e1 !important; }
+        html[dir="rtl"] body { direction:rtl; }
+        html[dir="rtl"] .text-left { text-align:right !important; }
+                .display-controls { display:flex; align-items:center; gap:.5rem; }
+        .display-controls select,.display-controls button { min-height:38px; border:1px solid rgba(148,163,184,.45); border-radius:.65rem; padding:.45rem .65rem; background:#0b192c; color:#e2e8f0; font-size:11px; font-weight:700; }
+        html[data-theme="light"] .display-controls select, html[data-theme="light"] .display-controls button { background:#fff; color:#17253a; border-color:#cbd5e1; }
+        .locale-preview-note { margin:.5rem auto 0; max-width:80rem; padding:0 1rem; color:#fcd34d; font-size:12px; text-align:center; }
+        [hidden] { display:none !important; }
+
+        /* Pulsing Dot Animation */
+        .pulse-dot {
+            animation: pulse-animation 2s infinite;
+        }
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0px rgba(0, 210, 255, 0.6); }
+            100% { box-shadow: 0 0 0 10px rgba(0, 210, 255, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    
+        /* WCAG AA contrast remediation, measured by axe in both themes */
+        html[data-theme="dark"] .text-slate-500 { color:#94a3b8 !important; }
+        html[data-theme="light"] .glass-panel,
+        html[data-theme="light"] [class*="bg-navy-"],
+        html[data-theme="light"] [class*="bg-slate-800"],
+        html[data-theme="light"] [class*="bg-slate-900"] {
+            background-color:#ffffff !important;
+            background-image:none !important;
+        }
+        html[data-theme="light"] .glass-panel {
+            border-color:#dbe4ef !important;
+            box-shadow:0 8px 28px rgba(15,35,60,.08) !important;
+        }
+        html[data-theme="light"] .text-cyan-glow { color:#006b8f !important; }
+        html[data-theme="light"] .text-emerald-verified { color:#047857 !important; }
+        html[data-theme="light"] .text-highlight-neon { color:#854d0e !important; }
+        html[data-theme="light"] .text-slate-200 { color:#26364a !important; }
+        html[data-theme="light"] .text-slate-300 { color:#334155 !important; }
+        html[data-theme="light"] .text-slate-400,
+        html[data-theme="light"] .text-slate-500 { color:#475569 !important; }
+        html[data-theme="light"] #prototypeNoticeText {
+            color:#78350f !important;
+            background:#fffbeb !important;
+            border-color:#d97706 !important;
+        }
+        html[data-theme="light"] #canvasBadge {
+            color:#075985 !important;
+            background:#e0f2fe !important;
+            border-color:#7dd3fc !important;
+        }
+        html[data-theme="light"] .bg-cyan-glow\/20,
+        html[data-theme="light"] .bg-cyan-brand\/20 { background-color:#e0f2fe !important; }
+        html[data-theme="light"] .locale-preview-note { color:#854d0e !important; }
+
+    
+        /* Normalize translucent and gradient card surfaces in light mode */
+        html[data-theme="light"] .glass-panel-hover,
+        html[data-theme="light"] [class*="bg-gradient-to"] {
+            background-color:#ffffff !important;
+            background-image:none !important;
+            border-color:#dbe4ef !important;
+        }
+        html[data-theme="light"] [class*="bg-emerald-"] { background-color:#ecfdf5 !important; }
+        html[data-theme="light"] [class*="bg-green-"] { background-color:#ecfdf5 !important; }
+        html[data-theme="light"] [class*="bg-amber-"] { background-color:#fffbeb !important; }
+        html[data-theme="light"] [class*="bg-cyan-"] { background-color:#e0f2fe !important; }
+        html[data-theme="light"] nav,
+        html[data-theme="light"] nav a,
+        html[data-theme="light"] header a { color:#334155 !important; }
+        html[data-theme="light"] #themeToggle,
+        html[data-theme="light"] #mobileThemeToggle { color:#26364a !important; background:#ffffff !important; }
+
+    
+        /* WCAG AA light-theme v2: remove translucent/gradient compositing that
+           caused browser-measured contrast failures in the first remediation. */
+        html[data-theme="light"],
+        html[data-theme="light"] body {
+            background:#f4f7fb !important;
+            color:#17253a !important;
+        }
+        html[data-theme="light"] *,
+        html[data-theme="light"] *::before,
+        html[data-theme="light"] *::after {
+            background-image:none !important;
+            backdrop-filter:none !important;
+            -webkit-backdrop-filter:none !important;
+        }
+        html[data-theme="light"] .glass-panel,
+        html[data-theme="light"] .glass-panel-hover,
+        html[data-theme="light"] [class*="bg-navy-"],
+        html[data-theme="light"] [class*="bg-slate-"],
+        html[data-theme="light"] [class*="bg-gradient-to"] {
+            background-color:#ffffff !important;
+            border-color:#dbe4ef !important;
+        }
+        html[data-theme="light"] [class*="bg-emerald-"],
+        html[data-theme="light"] [class*="bg-green-"] { background-color:#ecfdf5 !important; }
+        html[data-theme="light"] [class*="bg-cyan-"] { background-color:#e0f2fe !important; }
+        html[data-theme="light"] [class*="bg-amber-"] { background-color:#fffbeb !important; }
+        html[data-theme="light"] .text-white,
+        html[data-theme="light"] .text-slate-200,
+        html[data-theme="light"] .text-slate-300 { color:#142238 !important; }
+        html[data-theme="light"] .text-slate-400,
+        html[data-theme="light"] .text-slate-500 { color:#475569 !important; }
+        html[data-theme="light"] .text-cyan-glow { color:#00536f !important; }
+        html[data-theme="light"] .text-emerald-verified { color:#065f46 !important; }
+        html[data-theme="light"] .text-highlight-neon { color:#854d0e !important; }
+        html[data-theme="light"] a,
+        html[data-theme="light"] nav a,
+        html[data-theme="light"] header a { color:#334155; }
+        html[data-theme="light"] a.bg-gradient-to-r,
+        html[data-theme="light"] a[class*="from-cyan-"] {
+            background-color:#dbeafe !important;
+            color:#142238 !important;
+        }
+        html[data-theme="light"] .ambient-glow-top,
+        html[data-theme="light"] .ambient-glow-bottom { background:none !important; }
+
+    
+        /* V3: transparent-by-default light surfaces prevent dark translucent
+           ancestors from contaminating the computed contrast background. */
+        html[data-theme="light"] * {
+            background-color:transparent !important;
+            background-image:none !important;
+            box-shadow:none !important;
+        }
+        html[data-theme="light"] body { background-color:#f4f7fb !important; color:#142238 !important; }
+        html[data-theme="light"] header,
+        html[data-theme="light"] .glass-panel,
+        html[data-theme="light"] .glass-panel-hover,
+        html[data-theme="light"] #mobileDrawer,
+        html[data-theme="light"] [class*="bg-navy-"],
+        html[data-theme="light"] [class*="bg-slate-"],
+        html[data-theme="light"] [class*="bg-gradient-to"] {
+            background-color:#ffffff !important;
+        }
+        html[data-theme="light"] [class*="bg-emerald-"],
+        html[data-theme="light"] [class*="bg-green-"] { background-color:#ecfdf5 !important; }
+        html[data-theme="light"] [class*="bg-cyan-"] { background-color:#e0f2fe !important; }
+        html[data-theme="light"] [class*="bg-amber-"] { background-color:#fffbeb !important; }
+        html[data-theme="light"] #themeToggle,
+        html[data-theme="light"] #mobileThemeToggle,
+        html[data-theme="light"] .display-controls select,
+        html[data-theme="light"] .display-controls button,
+        html[data-theme="light"] select,
+        html[data-theme="light"] input,
+        html[data-theme="light"] textarea {
+            background-color:#ffffff !important;
+            color:#142238 !important;
+            border-color:#64748b !important;
+        }
+        html[data-theme="light"] .text-cyan-glow { color:#003b50 !important; }
+        html[data-theme="light"] [data-i18n="replayCitation"] { color:#003b50 !important; }
+        html[data-theme="light"] .text-white,
+        html[data-theme="light"] .text-slate-200,
+        html[data-theme="light"] .text-slate-300,
+        html[data-theme="light"] .text-slate-400,
+        html[data-theme="light"] .text-slate-500 { color:#142238 !important; }
+        html[data-theme="light"] a,
+        html[data-theme="light"] nav a,
+        html[data-theme="light"] header a { color:#142238 !important; }
+        html[data-theme="light"] a.bg-gradient-to-r,
+        html[data-theme="light"] a[class*="from-cyan-"] {
+            background-color:#dbeafe !important;
+            color:#142238 !important;
+        }
+
+    
+        /* V4: explicit light-mode section/card surfaces. The prior global
+           transparent reset exposed the dark page backdrop behind text. */
+        html[data-theme="light"] body { background:#f4f7fb !important; }
+        html[data-theme="light"] header,
+        html[data-theme="light"] #mobileDrawer,
+        html[data-theme="light"] section,
+        html[data-theme="light"] .glass-panel,
+        html[data-theme="light"] .glass-panel-hover,
+        html[data-theme="light"] #bentoCard1,
+        html[data-theme="light"] #bentoCard2,
+        html[data-theme="light"] #bentoCard3,
+        html[data-theme="light"] #bentoCard4 {
+            background:#ffffff !important;
+            background-image:none !important;
+            border-color:#dbe4ef !important;
+            backdrop-filter:none !important;
+            -webkit-backdrop-filter:none !important;
+        }
+        html[data-theme="light"] section#compliance,
+        html[data-theme="light"] section#security-specs,
+        html[data-theme="light"] section#lead-capture {
+            background:#ffffff !important;
+        }
+        html[data-theme="light"] section#hero,
+        html[data-theme="light"] section#bento-simulation,
+        html[data-theme="light"] section#workflow {
+            background:#f8fafc !important;
+        }
+        html[data-theme="light"] .ambient-glow-top,
+        html[data-theme="light"] .ambient-glow-bottom,
+        html[data-theme="light"] .absolute.inset-0 {
+            background:none !important;
+            background-image:none !important;
+        }
+        html[data-theme="light"] .text-cyan-glow { color:#003b50 !important; }
+        html[data-theme="light"] .text-white,
+        html[data-theme="light"] .text-slate-200,
+        html[data-theme="light"] .text-slate-300,
+        html[data-theme="light"] .text-slate-400,
+        html[data-theme="light"] .text-slate-500 { color:#142238 !important; }
+        html[data-theme="light"] .text-emerald-verified { color:#065f46 !important; }
+        html[data-theme="light"] .text-highlight-neon { color:#854d0e !important; }
+        html[data-theme="light"] nav a,
+        html[data-theme="light"] header a { color:#142238 !important; }
+        html[data-theme="light"] a.bg-gradient-to-r,
+        html[data-theme="light"] a[class*="from-cyan-"] {
+            background:#dbeafe !important;
+            color:#142238 !important;
+        }
+        html[data-theme="light"] .display-controls select,
+        html[data-theme="light"] .display-controls button,
+        html[data-theme="light"] #themeToggle,
+        html[data-theme="light"] #mobileThemeToggle {
+            background:#ffffff !important;
+            color:#142238 !important;
+            border-color:#64748b !important;
+        }
+
+
+        /* V5: restore opaque utility surfaces AFTER the V3 transparent reset.
+           Tailwind bg-navy/bg-slate classes were still transparent on nested
+           cards, leaving dark parent surfaces in axe's composited backdrop. */
+        html[data-theme="light"] [class*="bg-navy-"],
+        html[data-theme="light"] [class*="bg-slate-"] {
+            background-color:#ffffff !important;
+            background-image:none !important;
+        }
+        html[data-theme="light"] [class*="bg-emerald-"],
+        html[data-theme="light"] [class*="bg-green-"] { background-color:#ecfdf5 !important; }
+        html[data-theme="light"] [class*="bg-cyan-"] { background-color:#e0f2fe !important; }
+        html[data-theme="light"] [class*="bg-amber-"] { background-color:#fffbeb !important; }
+        html[data-theme="light"] a,
+        html[data-theme="light"] nav a,
+        html[data-theme="light"] header a,
+        html[data-theme="light"] [data-i18n][href] {
+            color:#142238 !important;
+        }
+        html[data-theme="light"] a.bg-gradient-to-r,
+        html[data-theme="light"] a[class*="from-cyan-"] {
+            background:#dbeafe !important;
+            color:#142238 !important;
+        }
+
+        /* Final light-theme contrast pass: explicit page, header and navigation surfaces. */
+        html[data-theme="light"] body.bg-navy-950 {
+            background-color:#f4f7fb !important;
+            background-image:none !important;
+            color:#142238 !important;
+        }
+        html[data-theme="light"] #mainHeader,
+        html[data-theme="light"] #mainHeader.glass-panel {
+            background-color:#ffffff !important;
+            background-image:none !important;
+            opacity:1 !important;
+            backdrop-filter:none !important;
+            -webkit-backdrop-filter:none !important;
+            border-color:#cbd5e1 !important;
+        }
+        html[data-theme="light"] #mainHeader nav,
+        html[data-theme="light"] #mainHeader nav a,
+        html[data-theme="light"] #mainHeader a,
+        html[data-theme="light"] #mainHeader button {
+            color:#142238 !important;
+            opacity:1 !important;
+            text-shadow:none !important;
+        }
+        html[data-theme="light"] #mainHeader nav a:hover,
+        html[data-theme="light"] #mainHeader a:hover {
+            color:#003b50 !important;
+        }
+        html[data-theme="light"] body,
+        html[data-theme="light"] body p,
+        html[data-theme="light"] body span,
+        html[data-theme="light"] body label,
+        html[data-theme="light"] body li,
+        html[data-theme="light"] body small,
+        html[data-theme="light"] body h1,
+        html[data-theme="light"] body h2,
+        html[data-theme="light"] body h3,
+        html[data-theme="light"] body h4,
+        html[data-theme="light"] body h5,
+        html[data-theme="light"] body h6 {
+            color:#142238;
+        }
+        html[data-theme="light"] body .text-cyan-glow { color:#003b50 !important; }
+        html[data-theme="light"] body .text-emerald-verified { color:#065f46 !important; }
+        html[data-theme="light"] body .text-highlight-neon { color:#854d0e !important; }
+        html[data-theme="light"] body .text-slate-200,
+        html[data-theme="light"] body .text-slate-300,
+        html[data-theme="light"] body .text-slate-400,
+        html[data-theme="light"] body .text-slate-500,
+        html[data-theme="light"] body .text-slate-600 {
+            color:#142238 !important;
+        }
+        html[data-theme="light"] body section,
+        html[data-theme="light"] body .glass-panel,
+        html[data-theme="light"] body .glass-panel-hover,
+        html[data-theme="light"] body #mobileDrawer {
+            background-color:#ffffff !important;
+            background-image:none !important;
+            opacity:1 !important;
+            backdrop-filter:none !important;
+            -webkit-backdrop-filter:none !important;
+        }
+        html[data-theme="light"] body section:nth-of-type(even) {
+            background-color:#f4f7fb !important;
+        }
+        html[data-theme="light"] body a.bg-gradient-to-r,
+        html[data-theme="light"] body a[class*="from-cyan-"] {
+            background-color:#dbeafe !important;
+            background-image:none !important;
+            color:#142238 !important;
+        }
+
+        :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 3px;
+            border-radius: .25rem;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-200 antialiased selection:bg-cyan-brand selection:text-white">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/10 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="../" class="flex items-center gap-3 group emap-permanent-brand" aria-label="Kembali ke Eramarindo Corporation">
+                <img src="../assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation" class="w-11 h-11 rounded-full object-contain border border-amber-300 bg-white">
+                <div class="flex flex-col">
+                    <span class="text-[9px] tracking-widest text-amber-300 font-bold uppercase">ERAMARINDO CORPORATION</span>
+                    <span class="text-xl font-extrabold tracking-tight text-white font-heading">TRINITY<span class="text-cyan-glow">.AI</span></span>
+                    <span class="text-[10px] tracking-widest text-slate-400 font-semibold uppercase -mt-1">Enterprise Intelligence</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="../" class="hover:text-cyan-glow transition-colors">Eramarindo Home</a>
+                <a href="#hero" data-i18n="overview" class="hover:text-cyan-glow transition-colors">Overview</a>
+                <a href="#compliance" data-i18n="compliance" class="hover:text-cyan-glow transition-colors">Compliance</a>
+                <a href="#bento-simulation" data-i18n="interactiveDemo" class="hover:text-cyan-glow transition-colors">Interactive Demo</a>
+                <a href="#security-specs" data-i18n="securityArchitecture" class="hover:text-cyan-glow transition-colors">Security Architecture</a>
+                <a href="#workflow" data-i18n="workflow" class="hover:text-cyan-glow transition-colors">Workflow</a>
+            </nav>
+
+            <!-- Display controls -->
+            <div class="hidden sm:flex items-center gap-2">
+                <label for="languageSelect" class="sr-only">Interface language</label>
+                <select id="languageSelect" aria-label="Interface language" class="min-h-[38px] rounded-lg border border-slate-700 bg-navy-900 px-2 text-xs text-slate-200">
+                    <option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option><option value="hi">हिन्दी</option>
+                </select>
+                <button id="themeToggle" type="button" aria-label="Toggle color theme" aria-pressed="false" class="min-h-[38px] rounded-lg border border-slate-700 px-3 text-xs text-slate-200">☀ Light</button>
+            </div>
+            <!-- Action CTAs -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#security-specs" data-i18n="securitySpec" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white border border-slate-700 hover:border-cyan-brand/50 rounded-lg transition-all">
+                    Security Spec
+                </a>
+                <a href="#lead-capture" data-i18n="demoPreview" class="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-cyan-glow to-cyan-brand hover:brightness-110 rounded-lg shadow-cyan-glow transition-all transform hover:-translate-y-0.5">
+                    Demo Preview
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <nav id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true" class="hidden md:hidden glass-panel border-b border-white/10 px-6 py-6 space-y-4">
+            <div class="display-controls pb-3 border-b border-slate-700">
+                <label for="mobileLanguageSelect" class="sr-only">Interface language</label>
+                <select id="mobileLanguageSelect" aria-label="Interface language" class="flex-1">
+                    <option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option><option value="hi">हिन्दी</option>
+                </select>
+                <button id="mobileThemeToggle" type="button" aria-label="Toggle color theme" aria-pressed="false" class="flex-1">☀ Light</button>
+            </div>
+            <a href="../" class="block text-slate-300 hover:text-cyan-glow py-2">← Eramarindo Corporation</a>
+            <a href="#hero" class="block text-slate-300 hover:text-cyan-glow py-2">Overview</a>
+            <a href="#compliance" class="block text-slate-300 hover:text-cyan-glow py-2">Compliance</a>
+            <a href="#bento-simulation" class="block text-slate-300 hover:text-cyan-glow py-2">Interactive Demo</a>
+            <a href="#security-specs" class="block text-slate-300 hover:text-cyan-glow py-2">Security Architecture</a>
+            <a href="#workflow" class="block text-slate-300 hover:text-cyan-glow py-2">Workflow</a>
+            <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
+                <a href="#security-specs" class="w-full py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-slate-300 border border-slate-700 rounded-lg" data-i18n="securitySpec">Security Spec</a>
+                <a href="#lead-capture" class="w-full py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-cyan-glow to-cyan-brand rounded-lg shadow-cyan-glow" data-i18n="demoPreview">Demo Preview</a>
+            </div>
+        </nav>
+        </div>
+    </header>
+
+    <main id="mainContent" class="pt-20">
+        <div role="status" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+            <p id="prototypeNoticeText" data-i18n="prototypeNotice" class="rounded-xl border border-amber-400/40 bg-amber-950/40 px-4 py-3 text-sm leading-relaxed text-amber-100">
+                <strong>Prototype notice:</strong> This page is a concept demonstration, not a live enterprise service. Certifications, security controls, integrations, metrics, and data-retention behavior are not represented as verified or operational. Sample values are illustrative only.
+            </p>
+            <p id="localePreviewNote" class="locale-preview-note" hidden>Primary page copy is translated; technical labels, sample documents, and some table content remain in English.</p>
+        </div>
+
+        <!-- SECTION 1: HERO SECTION (SPLIT-SCREEN INTERACTIVE LAYOUT) -->
+        <section id="hero" class="relative pt-12 pb-20 lg:py-24 overflow-hidden ambient-glow-top">
+            <!-- Background Radial Lines & Subtle Grid -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#11223815_1px,transparent_1px),linear-gradient(to_bottom,#11223815_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Column: Copy & Lead Drivers (6 Cols) -->
+                    <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
+                        
+                        <!-- Security Badge -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-cyan-brand/40 text-cyan-glow text-xs font-bold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-cyan-glow pulse-dot"></span>
+                            <span>ENTERPRISE KNOWLEDGE WORKSPACE — CONCEPT</span>
+                        </div>
+
+                        <!-- Headline (Sora Font Dual-Tone) -->
+                        <h1 data-i18n="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] font-heading">
+                            Enterprise Knowledge Intelligence, <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-glow via-cyan-brand to-blue-400">Grounded.</span>
+                        </h1>
+
+                        <!-- Sub-headline -->
+                        <p data-i18n="heroDescription" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                            Explore a concept for searching multi-format corporate archives with source-linked answers. Performance, integrations, and citation accuracy require validation in a working deployment.
+                        </p>
+
+                        <!-- Primary & Secondary Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#lead-capture" class="w-full sm:w-auto px-8 py-4 text-sm font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-cyan-glow to-cyan-brand hover:brightness-110 rounded-xl shadow-cyan-glow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
+                                <span data-i18n="viewDemoForm">View Demo Form</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                            <button onclick="triggerCitationDemo()" class="w-full sm:w-auto px-6 py-4 text-sm font-semibold text-cyan-glow border border-cyan-brand/40 hover:bg-cyan-brand/10 bg-navy-900/60 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-rotate-right"></i>
+                                <span data-i18n="replayCitation">Replay Citation Demo</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Bar Metrics -->
+                        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-300">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-verified"></i>
+                                <span>Security controls documented</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-verified"></i>
+                                <span>Deployment options require validation</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-verified"></i>
+                                <span>Source traceability is a design objective</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Seamless UI Demo & Document Viewer (6 Cols) -->
+                    <div class="lg:col-span-6">
+                        <div class="relative">
+                            <!-- Background Glow Backdrop -->
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyan-glow/20 to-blue-600/20 rounded-3xl blur-2xl opacity-70"></div>
+
+                            <!-- Seamless Glassmorphism Container (No Browser Window Chrome) -->
+                            <div class="relative glass-panel rounded-2xl p-5 sm:p-7 shadow-2xl border border-white/10 space-y-5">
+                                
+                                <!-- Tab Switcher Bar -->
+                                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                                    <div class="flex gap-2" role="tablist" aria-label="Demonstration views">
+                                        <button id="heroTabChatBtn" type="button" role="tab" aria-selected="true" aria-controls="heroTabChat" tabindex="0" onclick="switchHeroTab('chat')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-brand text-slate-950 flex items-center gap-2">
+                                            <i class="fa-solid fa-comments"></i>
+                                            <span>Tab 1 — Chat View</span>
+                                        </button>
+                                        <button id="heroTabDocBtn" type="button" role="tab" aria-selected="false" aria-controls="heroTabPdf" tabindex="-1" onclick="switchHeroTab('pdf')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-navy-800 text-slate-400 border border-slate-700 hover:text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-file-pdf"></i>
+                                            <span>Tab 2 — PDF Citation View</span>
+                                        </button>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-emerald-verified bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-500/30 flex items-center gap-1.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-verified animate-ping"></span>
+                                        <span>ILLUSTRATIVE DEMO</span>
+                                    </span>
+                                </div>
+
+                                <!-- TAB 1: CHAT VIEW CONTENT -->
+                                <div id="heroTabChat" role="tabpanel" aria-labelledby="heroTabChatBtn" tabindex="0" class="space-y-4 animate-fadeIn">
+                                    
+                                    <!-- Executive Prompt -->
+                                    <div class="flex items-start gap-3 justify-end">
+                                        <div class="bg-cyan-brand/20 border border-cyan-brand/40 text-slate-100 p-4 rounded-2xl rounded-tr-none text-xs sm:text-sm max-w-[90%] space-y-1 shadow-sm">
+                                            <div class="flex items-center justify-between text-[10px] text-cyan-glow font-bold tracking-wider mb-1">
+                                                <span>EXECUTIVE USER PROMPT</span>
+                                                <i class="fa-solid fa-lock text-[10px]"></i>
+                                            </div>
+                                            <p class="font-medium text-white">
+                                                "What are the liability caps and customer data purging timelines in our master agreement?"
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Grounded AI Synthesis Card -->
+                                    <div class="bg-navy-900/90 border border-white/10 rounded-2xl p-5 space-y-4">
+                                        
+                                        <div class="flex items-center justify-between pb-2 border-b border-white/5">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-6 h-6 rounded bg-gradient-to-r from-cyan-glow to-cyan-brand flex items-center justify-center text-navy-950 font-bold text-xs">
+                                                    T
+                                                </div>
+                                                <span class="text-xs font-bold text-white tracking-wide font-heading">TRINITY GROUNDED SYNTHESIS</span>
+                                            </div>
+                                            <!-- Grounded Rating Badge -->
+                                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-verified border border-emerald-500/40 font-mono text-[11px] font-bold">
+                                                SAMPLE SCORE — NOT MEASURED
+                                            </span>
+                                        </div>
+
+                                        <!-- Synthesized Content -->
+                                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                            Per Section 4.2 of the master agreement, standard liability claims are capped at <strong>2x the total annual contract value</strong>. Customer data purging must be executed within <strong>30 days of contract termination</strong> across all primary vector indices and backup vaults.
+                                        </p>
+
+                                        <!-- Interactive Verbatim Citation Chip -->
+                                        <div class="pt-3 border-t border-white/5 space-y-2">
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Click Verbatim Citation Source:</span>
+                                            <button onclick="switchHeroTab('pdf')" class="w-full sm:w-auto flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-navy-800 border border-cyan-brand/50 hover:border-cyan-glow text-cyan-glow text-xs font-mono transition-all group shadow-sm">
+                                                <div class="flex items-center gap-2">
+                                                    <i class="fa-solid fa-file-pdf text-rose-400 text-sm"></i>
+                                                    <span class="font-semibold">[Doc: Q3_Compliance_Audit.pdf - Page 14]</span>
+                                                </div>
+                                                <span class="text-[10px] text-slate-400 group-hover:text-cyan-glow flex items-center gap-1">
+                                                    <span>Open Highlighted PDF</span>
+                                                    <i class="fa-solid fa-arrow-right"></i>
+                                                </span>
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- TAB 2: HIGH-FIDELITY PDF DOCUMENT VIEW -->
+                                <div id="heroTabPdf" role="tabpanel" aria-labelledby="heroTabDocBtn" tabindex="0" hidden class="hidden space-y-4 animate-fadeIn">
+                                    
+                                    <!-- High-Fidelity Formatted Corporate Document Viewer -->
+                                    <div class="bg-navy-950 rounded-xl p-5 border border-slate-700/80 space-y-4 font-sans text-xs">
+                                        
+                                        <!-- Document Header -->
+                                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 text-slate-400 text-[11px]">
+                                            <div class="flex items-center gap-2">
+                                                <i class="fa-solid fa-file-pdf text-rose-400 text-base"></i>
+                                                <span class="font-mono text-slate-200 font-bold">Q3_Compliance_Audit.pdf</span>
+                                            </div>
+                                            <span class="font-mono">DOCUMENT ID: REF-99042 • PAGE 14 OF 48</span>
+                                        </div>
+
+                                        <!-- Document Body Content -->
+                                        <div class="space-y-3 leading-relaxed text-slate-300">
+                                            <h4 class="font-bold text-slate-100 text-xs font-mono tracking-wider"><span data-i18n-content="liabilityHeading">SECTION 4.2 — LIMITATION OF LIABILITY & DATA PURGING OBLIGATIONS</span></h4>
+                                            
+                                            <p class="pl-3 border-l-2 border-slate-700">
+                                                Except with respect to intentional breach of security covenants, neither party’s aggregate liability arising out of or related to this Master Agreement shall exceed two times (2x) the total amounts paid by customer in the twelve (12) months preceding the incident.
+                                            </p>
+
+                                            <!-- Neon Yellow Highlighted Paragraph (#FDE047 Marker Effect) -->
+                                            <div class="p-3 bg-navy-900 border border-slate-800 rounded-lg space-y-1">
+                                                <div class="text-[10px] text-slate-400 font-mono font-bold uppercase tracking-wider mb-1">CITED CLAUSE MATCH:</div>
+                                                <p class="leading-relaxed text-slate-200 font-medium">
+                                                    <span class="pdf-highlight">
+                                                        "Customer data deletion, retention periods, and evidence of deletion must be defined in the executed agreement and verified against the deployed system."
+                                                    </span>
+                                                </p>
+                                            </div>
+
+                                            <p class="pl-3 border-l-2 border-slate-700 text-slate-400">
+                                                Section 4.3: Audits shall be conducted no more than once per calendar year by an accredited independent third-party auditor.
+                                            </p>
+                                        </div>
+
+                                        <!-- Verification Footer -->
+                                        <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                                            <span>ILLUSTRATIVE DOCUMENT VIEW</span>
+                                            <span class="text-emerald-verified">SAMPLE TEXT — NOT VERIFIED</span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ENTERPRISE COMPLIANCE & TRUST WALL -->
+        <section id="compliance" class="py-16 bg-navy-900/60 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-cyan-glow" data-i18n-content="securityHeading">Security &amp; Governance Considerations</h2>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-white font-heading" data-i18n-content="securityIntro">Designed for Enterprise Security Review</p>
+                    <p class="text-sm text-slate-400" data-i18n-content="securityBody">Security controls, data retention, deployment boundaries, and compliance obligations require validation for each implementation.</p>
+                </div>
+
+                <!-- 4-Card Compliance Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Item 1: SOC 2 Type II — Evidence Required -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow text-2xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white font-heading" data-i18n-content="soc2Heading">SOC 2 Type II — Evidence Required</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed" data-i18n-content="soc2Body">
+                            No SOC 2 certification is claimed here. Publish an attestation only after an independent audit is completed and disclosure is authorized.
+                        </p>
+                        <div class="text-[11px] font-mono text-cyan-glow font-semibold">AICPA Trust Principles</div>
+                    </div>
+
+                    <!-- Item 2: ISO/IEC 27001 — Assessment Required -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow text-2xl">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white font-heading" data-i18n-content="isoHeading">ISO/IEC 27001 — Assessment Required</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed" data-i18n-content="isoBody">
+                            An information security management system and its controls must be assessed before any alignment or certification claim is made.
+                        </p>
+                        <div class="text-[11px] font-mono text-cyan-glow font-semibold">Global ISMS Standard</div>
+                    </div>
+
+                    <!-- Item 3: HIPAA — Scope Review Required -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow text-2xl">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white font-heading" data-i18n-content="hipaaHeading">HIPAA — Scope Review Required</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed" data-i18n-content="hipaaBody">
+                            Healthcare use requires a documented applicability assessment, appropriate agreements, safeguards, and verified operating controls.
+                        </p>
+                        <div class="text-[11px] font-mono text-cyan-glow font-semibold">PHI Technical Safeguards</div>
+                    </div>
+
+                    <!-- Item 4: GDPR & CCPA -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow text-2xl">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white font-heading" data-i18n-content="privacyHeading">Privacy Law — Review Required</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed" data-i18n-content="privacyBody">
+                            Privacy obligations depend on the parties, data, processing purposes, locations, contracts, and implemented controls. Obtain legal review.
+                        </p>
+                        <div class="text-[11px] font-mono text-cyan-glow font-semibold">Data Sovereignty Enforced</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BUILT FOR BUSINESS — INTERACTIVE BENTO GRID & LIVE SIMULATION CANVAS -->
+        <section id="bento-simulation" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-glow">Interactive Platform Engine</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-heading" data-i18n-content="platformHeading">Built for Business: Dynamic Security & Search</h2>
+                    <p class="text-base text-slate-300" data-i18n-content="platformIntro">
+                        Select a capability to view illustrative interface states; no live backend is connected.
+                    </p>
+                </div>
+
+                <!-- 2-Column Bento Selection Grid & Live Simulation Canvas -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Left Side — 4-Card Bento Selection Grid (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-4 flex flex-col justify-between">
+                        
+                        <!-- Bento Card 1 -->
+                        <button onclick="switchBentoView(1)" id="bentoCard1" class="w-full text-left p-5 rounded-2xl border transition-all glass-panel border-cyan-glow bg-navy-800/90 shadow-cyan-glow">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-glow/20 border border-cyan-glow/40 flex items-center justify-center text-cyan-glow shrink-0">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white font-heading"><span data-i18n-content="feature1">1. Verified Accuracy & Grounding</span></h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Live vector match sequence and line-by-line citation checks.</p>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Bento Card 2 -->
+                        <button onclick="switchBentoView(2)" id="bentoCard2" class="w-full text-left p-5 rounded-2xl border transition-all glass-panel border-white/10 hover:border-slate-600 bg-navy-900/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 shrink-0">
+                                    <i class="fa-solid fa-diagram-project"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white font-heading"><span data-i18n-content="feature2">2. Multi-Source Pipeline Sync</span></h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Illustrates potential source connectors; availability depends on implementation and authorized integrations.</p>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Bento Card 3 -->
+                        <button onclick="switchBentoView(3)" id="bentoCard3" class="w-full text-left p-5 rounded-2xl border transition-all glass-panel border-white/10 hover:border-slate-600 bg-navy-900/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 shrink-0">
+                                    <i class="fa-solid fa-user-lock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white font-heading"><span data-i18n-content="feature3">3. Granular RBAC & Document Redaction</span></h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Dynamic permission toggling (Analyst vs CISO view).</p>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Bento Card 4 -->
+                        <button onclick="switchBentoView(4)" id="bentoCard4" class="w-full text-left p-5 rounded-2xl border transition-all glass-panel border-white/10 hover:border-slate-600 bg-navy-900/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 shrink-0">
+                                    <i class="fa-solid fa-vault"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white font-heading"><span data-i18n-content="feature4">4. Data Retention &amp; Isolated Deployment Options</span></h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Isolated memory vault & instant session RAM purging.</p>
+                                </div>
+                            </div>
+                        </button>
+
+                    </div>
+
+                    <!-- Right Side — Live Simulation Canvas (7 Cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 h-full flex flex-col justify-between space-y-6">
+                            
+                            <!-- Header Bar -->
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-glow animate-pulse"></span>
+                                    <span class="text-xs font-bold text-white uppercase tracking-wider font-heading" id="canvasTitle">SIMULATION: ILLUSTRATIVE ACCURACY VIEW</span>
+                                </div>
+                                <span class="text-[10px] font-mono text-cyan-glow bg-cyan-brand/20 px-2.5 py-1 rounded border border-cyan-brand/40" id="canvasBadge">
+                                    SAMPLE — NOT LIVE
+                                </span>
+                            </div>
+
+                            <!-- CANVAS VIEW 1: Verified Accuracy & Grounding -->
+                            <div id="canvasView1" class="space-y-6 animate-fadeIn my-auto">
+                                <div class="bg-navy-950 p-6 rounded-xl border border-cyan-brand/30 space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-mono text-slate-400">ILLUSTRATIVE VECTOR SIMILARITY</span>
+                                        <span class="text-2xl font-extrabold font-mono text-cyan-glow">SAMPLE SCORE: 99.8%</span>
+                                    </div>
+                                    <!-- Progress Bar -->
+                                    <div class="w-full bg-navy-900 rounded-full h-3 border border-slate-800 overflow-hidden">
+                                        <div class="bg-gradient-to-r from-cyan-brand to-cyan-glow h-full rounded-full w-[99.8%]"></div>
+                                    </div>
+                                    <div class="space-y-2 text-xs font-mono pt-2">
+                                        <div class="flex items-center justify-between text-slate-300">
+                                            <span>[1] Vector Chunk Match (Audit_Policy_2026.pdf):</span>
+                                            <span class="text-emerald-verified">SAMPLE (0.998)</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-slate-300">
+                                            <span>[2] Page Citation Grounding Check:</span>
+                                            <span class="text-emerald-verified">ILLUSTRATIVE CHECK — NOT VALIDATED</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-slate-300">
+                                            <span>[3] Synthetic Output Cross-Validation:</span>
+                                            <span class="text-emerald-verified">SAMPLE OUTPUT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CANVAS VIEW 2: Multi-Source Pipeline Sync -->
+                            <div id="canvasView2" class="hidden space-y-6 animate-fadeIn my-auto">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <div class="bg-navy-950 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+                                        <i class="fa-solid fa-folder-open text-amber-400 text-xl"></i>
+                                        <div class="text-xs font-bold text-white">SharePoint</div>
+                                        <div class="text-[9px] text-emerald-verified font-mono">● SYNC ACTIVE</div>
+                                    </div>
+                                    <div class="bg-navy-950 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+                                        <i class="fa-brands fa-google-drive text-blue-400 text-xl"></i>
+                                        <div class="text-xs font-bold text-white">Google Drive</div>
+                                        <div class="text-[9px] text-emerald-verified font-mono">● SYNC ACTIVE</div>
+                                    </div>
+                                    <div class="bg-navy-950 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+                                        <i class="fa-brands fa-aws text-orange-400 text-xl"></i>
+                                        <div class="text-xs font-bold text-white">AWS S3</div>
+                                        <div class="text-[9px] text-emerald-verified font-mono">● SYNC ACTIVE</div>
+                                    </div>
+                                    <div class="bg-navy-950 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+                                        <i class="fa-solid fa-cloud text-sky-400 text-xl"></i>
+                                        <div class="text-xs font-bold text-white">Salesforce</div>
+                                        <div class="text-[9px] text-emerald-verified font-mono">● SYNC ACTIVE</div>
+                                    </div>
+                                </div>
+                                <div class="bg-navy-950 p-4 rounded-xl border border-cyan-brand/30 text-center space-y-2">
+                                    <div class="text-xs font-mono text-slate-300">UNIFIED SINGLE ENCRYPTED VECTOR STREAM</div>
+                                    <div class="text-[11px] text-cyan-glow font-mono font-bold">Sample: 142,500 documents • illustrative only</div>
+                                </div>
+                            </div>
+
+                            <!-- CANVAS VIEW 3: Granular RBAC & Document Redaction -->
+                            <div id="canvasView3" class="hidden space-y-6 animate-fadeIn my-auto">
+                                <div class="flex items-center justify-between bg-navy-950 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xs font-semibold text-slate-300">Toggle Simulated Viewing Role:</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="toggleRbacRole('analyst')" id="roleBtnAnalyst" class="px-3 py-1 rounded text-xs font-bold bg-cyan-brand text-slate-950">
+                                            Junior Analyst View
+                                        </button>
+                                        <button onclick="toggleRbacRole('ciso')" id="roleBtnCiso" class="px-3 py-1 rounded text-xs font-bold bg-navy-800 text-slate-400 border border-slate-700">
+                                            CISO / Executive View
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-navy-950 p-5 rounded-xl border border-slate-800 space-y-3 font-mono text-xs">
+                                    <div class="text-slate-400 text-[10px]">DOCUMENT EXCERPT: Executive_Compensation_Q3.pdf</div>
+                                    <p class="text-slate-200 leading-relaxed">
+                                        "Senior VP Operations base compensation is set to <span id="rbacSalary" class="bg-slate-800 text-slate-500 px-2 py-0.5 rounded font-bold">[REDACTED — RBAC PRIVILEGE REQUIRED]</span> under clause 9.B."
+                                    </p>
+                                    <div class="text-[10px] text-slate-400 pt-2 border-t border-slate-800 flex justify-between">
+                                        <span>DEMO PERMISSION STATE — NOT CONNECTED TO IDENTITY PROVIDER</span>
+                                        <span id="rbacStatus" class="text-amber-400 font-bold">REDACTION ACTIVE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CANVAS VIEW 4: Illustrative Data Retention Concept -->
+                            <div id="canvasView4" class="hidden space-y-6 animate-fadeIn my-auto">
+                                <div class="bg-navy-950 p-5 rounded-xl border border-cyan-brand/40 space-y-3 font-mono text-xs">
+                                    <div class="flex items-center justify-between pb-2 border-b border-slate-800 text-slate-400">
+                                        <span>MEMORY VAULT AUDIT LOG</span>
+                                        <span class="text-emerald-verified">ILLUSTRATIVE STATE</span>
+                                    </div>
+                                    <div class="space-y-1.5 text-slate-300 text-[11px]">
+                                        <p>[15:42:01] Prompt vectorized in transient enclave RAM.</p>
+                                        <p>[15:42:02] Citation output generated for client payload.</p>
+                                        <p class="text-rose-400 font-bold">[15:42:02] Deletion workflow shown for illustration only; no live purge is performed.</p>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                                        <span class="text-slate-400">PERSISTENT STORAGE:</span>
+                                        <span class="text-cyan-glow font-bold">RETENTION POLICY: NOT CONFIGURED</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Canvas Footer Note -->
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                                <span>DEMO STATUS: ILLUSTRATIVE ONLY — NOT A LIVE SYSTEM</span>
+                                <span class="text-cyan-glow">DEPLOYMENT MODEL: TO BE VALIDATED</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: DEEP-DIVE SECURITY ARCHITECTURE -->
+        <section id="security-specs" class="py-24 bg-navy-900/80 border-t border-white/5 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Security Pillars Copy (5 cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-glow">Zero-Trust Architecture</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-heading" data-i18n-content="dataHeading">Data Protection &amp; Deployment Considerations</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed" data-i18n-content="dataIntro">
+                            The final data flow, isolation boundaries, retention periods, and deletion behavior depend on the selected architecture and must be verified before production use.
+                        </p>
+
+                        <!-- Pillars List -->
+                        <div class="space-y-5 pt-2">
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow shrink-0">
+                                    <i class="fa-solid fa-key text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-white font-heading" data-i18n-content="byokHeading">Bring Your Own Key (BYOK)</h4>
+                                    <p class="text-xs text-slate-400" data-i18n-content="byokBody">Potential integration pattern; availability depends on configured key-management services and a validated architecture.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow shrink-0">
+                                    <i class="fa-solid fa-ban text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-white font-heading" data-i18n-content="modelHeading">Model Data-Use Controls</h4>
+                                    <p class="text-xs text-slate-400" data-i18n-content="modelBody">Confirm provider terms, account settings, and data-processing agreements before making any no-training commitment.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 border border-cyan-glow/30 flex items-center justify-center text-cyan-glow shrink-0">
+                                    <i class="fa-solid fa-server text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-white font-heading" data-i18n-content="isolatedHeading">Isolated Deployment Options</h4>
+                                    <p class="text-xs text-slate-400" data-i18n-content="isolatedBody">Feasibility depends on the selected model, infrastructure, network dependencies, and validated deployment design.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Technical Spec Formatted Code Table (7 cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-6">
+                            
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 font-heading">
+                                    <i class="fa-solid fa-code text-cyan-glow"></i>
+                                    <span data-i18n-content="cryptoHeading">Technical Cryptographic Specifications</span>
+                                </h3>
+                                <span class="text-[11px] font-mono text-cyan-glow">ILLUSTRATIVE PROFILE — NOT VALIDATED</span>
+                            </div>
+
+                            <!-- Formatted Code Breakdown -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left font-mono text-xs">
+                                    <thead>
+                                        <tr class="border-b border-slate-800 text-slate-400">
+                                            <th class="pb-3 uppercase tracking-wider" data-i18n-content="tableDomain">Security Domain</th>
+                                            <th class="pb-3 uppercase tracking-wider" data-i18n-content="tableProtocol">Protocol Implementation</th>
+                                            <th class="pb-3 uppercase tracking-wider" data-i18n-content="tableStatus">Verification Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                                        <tr>
+                                            <td class="py-3 text-cyan-glow font-bold" data-i18n-content="dataAtRest">Data at Rest</td>
+                                            <td class="py-3">Encryption at rest — algorithm to be confirmed</td>
+                                            <td class="py-3 text-emerald-verified font-bold">Validation required</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 text-cyan-glow font-bold" data-i18n-content="dataInTransit">Data in Transit</td>
+                                            <td class="py-3">Transport encryption — protocol to be confirmed</td>
+                                            <td class="py-3 text-emerald-verified font-bold">Configuration review required</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 text-cyan-glow font-bold" data-i18n-content="authentication">Authentication</td>
+                                            <td class="py-3">SSO / identity integration — scope to be confirmed</td>
+                                            <td class="py-3 text-emerald-verified font-bold">Integration testing required</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 text-cyan-glow font-bold" data-i18n-content="keyManagement">Key Management</td>
+                                            <td class="py-3">Key management integration — scope to be confirmed</td>
+                                            <td class="py-3 text-emerald-verified font-bold">Architecture review required</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 text-cyan-glow font-bold" data-i18n-content="sessionMemory">Session Memory</td>
+                                            <td class="py-3">Session retention and deletion — behavior to be verified</td>
+                                            <td class="py-3 text-emerald-verified font-bold">Not yet verified</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-navy-950 border border-slate-800 text-xs text-slate-400 font-mono">
+                                <span class="text-cyan-glow font-bold">SIEM Audit Integration:</span> Potential SIEM integration scope; supported connectors and event delivery guarantees require implementation and testing.
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: RAPID 3-STEP DEPLOYMENT WORKFLOW -->
+        <section id="workflow" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-glow">Frictionless Implementation</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-heading" data-i18n-content="workflowHeading">Rapid 3-Step Deployment Workflow</h2>
+                    <p class="text-sm text-slate-400" data-i18n-content="workflowIntro">Evaluation and deployment timelines depend on scope, integrations, security review, and technical readiness.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    
+                    <!-- Step 1 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-white/10 relative space-y-4 glass-panel-hover transition-all">
+                        <div class="w-12 h-12 rounded-full bg-cyan-glow/20 text-cyan-glow font-bold text-xl flex items-center justify-center font-mono border border-cyan-glow/40">
+                            01
+                        </div>
+                        <h3 class="text-xl font-bold text-white font-heading" data-i18n-content="workflowConnect">Connect Repositories</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Attach cloud storage (SharePoint, Google Drive, AWS S3) or internal physical servers via pre-built enterprise connectors.
+                        </p>
+                        <div class="text-xs text-cyan-glow font-semibold flex items-center gap-1.5 pt-2">
+                            <i class="fa-solid fa-plug"></i>
+                            <span>Pre-Built API Connectors</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-white/10 relative space-y-4 glass-panel-hover transition-all">
+                        <div class="w-12 h-12 rounded-full bg-cyan-glow/20 text-cyan-glow font-bold text-xl flex items-center justify-center font-mono border border-cyan-glow/40">
+                            02
+                        </div>
+                        <h3 class="text-xl font-bold text-white font-heading" data-i18n-content="workflowIndex">Automated Vector Indexing</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Proposed indexing workflow for PDF, DOCX, and XLSX files. Permission mapping must be implemented and tested against the source systems.
+                        </p>
+                        <div class="text-xs text-cyan-glow font-semibold flex items-center gap-1.5 pt-2">
+                            <i class="fa-solid fa-shield"></i>
+                            <span>Client-Managed KMS Keys</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="glass-panel p-8 rounded-2xl border border-white/10 relative space-y-4 glass-panel-hover transition-all">
+                        <div class="w-12 h-12 rounded-full bg-cyan-glow/20 text-cyan-glow font-bold text-xl flex items-center justify-center font-mono border border-cyan-glow/40">
+                            03
+                        </div>
+                        <h3 class="text-xl font-bold text-white font-heading" data-i18n-content="workflowQuery">Query with Citations</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            The proposed experience lets employees ask questions in natural language and review source references. Response time and citation fidelity must be tested against approved data.
+                        </p>
+                        <div class="text-xs text-cyan-glow font-semibold flex items-center gap-1.5 pt-2">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Data retention policy — to be agreed and verified</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 6: HIGH-CONVERTING ENTERPRISE LEAD CAPTURE FORM -->
+        <section id="lead-capture" class="py-24 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 border-t border-white/5 relative">
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div class="glass-panel p-8 sm:p-12 rounded-3xl border border-cyan-glow/30 shadow-2xl space-y-8">
+                    
+                    <div class="text-center space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-glow">Schedule Product Evaluation</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-heading" data-i18n-content="demoHeading">Schedule Your Enterprise Demo</h2>
+                        <p class="text-sm text-slate-300 max-w-xl mx-auto" data-i18n-content="demoIntro">
+                            This page is a prototype. Demo scheduling is not connected to a backend; do not enter real personal, company, or confidential information.
+                        </p>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="prdLeadForm" onsubmit="handlePrdFormSubmit(event)" class="space-y-6">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            
+                            <!-- Full Name -->
+                            <div class="space-y-2">
+                                <label for="fullName" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Full Name <span class="text-cyan-glow">*</span></label>
+                                <input type="text" id="fullName" disabled placeholder="Dr. Elena Vance" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow text-sm transition-all">
+                            </div>
+
+                            <!-- Work Email -->
+                            <div class="space-y-2">
+                                <label for="workEmail" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Work Email (Enterprise) <span class="text-cyan-glow">*</span></label>
+                                <input type="email" id="workEmail" disabled placeholder="elena.vance@enterprise.com" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow text-sm transition-all">
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            
+                            <!-- Company Name -->
+                            <div class="space-y-2">
+                                <label for="companyName" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Company Name <span class="text-cyan-glow">*</span></label>
+                                <input type="text" id="companyName" disabled placeholder="Global Enterprise Corp" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow text-sm transition-all">
+                            </div>
+
+                            <!-- Deployment Preference Dropdown -->
+                            <div class="space-y-2">
+                                <label for="deploymentPreference" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Deployment Preference <span class="text-cyan-glow">*</span></label>
+                                <select id="deploymentPreference" disabled class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow text-sm transition-all">
+                                    <option value="" disabled selected>Select Deployment Architecture</option>
+                                    <option value="private_vpc">Private Cloud VPC (AWS / Azure)</option>
+                                    <option value="air_gapped">Isolated on-premise deployment (subject to feasibility)</option>
+                                    <option value="single_tenant">Single-Tenant SaaS</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- Use Case Details Textarea -->
+                        <div class="space-y-2">
+                            <label for="useCaseDetails" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Use Case & Document Details</label>
+                            <textarea id="useCaseDetails" rows="3" disabled placeholder="Briefly describe target repositories (e.g., SharePoint contract archives, technical engineering manuals)..." class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow text-sm transition-all"></textarea>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <button type="submit" id="prdSubmitBtn" class="w-full py-4 px-8 text-sm font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-cyan-glow via-cyan-brand to-blue-500 hover:brightness-110 rounded-xl shadow-cyan-glow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>View Demo Form</span>
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </button>
+
+                        <p class="text-center text-[11px] text-slate-400">
+                            🔒 Non-Disclosure Agreement (NDA) supported prior to technical architecture evaluation.
+                        </p>
+
+                    </form>
+
+                    <!-- Form Success Confirmation Banner -->
+                    <div id="prdFormSuccessMessage" class="hidden p-6 bg-emerald-950/80 border border-emerald-500/50 rounded-2xl text-center space-y-3 animate-fadeIn">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-verified text-2xl flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white font-heading" data-i18n-content="prototypeNoticeHeading">Prototype Notice</h3>
+                        <p class="text-xs text-slate-300 max-w-md mx-auto" data-i18n-content="prototypeNoticeBody">
+                            No request has been sent. This form is a visual prototype and does not transmit or store the information entered.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SECTION 7: FOOTER -->
+    <footer class="bg-navy-950 border-t border-white/10 py-12 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-brand to-blue-700 flex items-center justify-center text-white font-bold">
+                        T
+                    </div>
+                    <span class="text-lg font-extrabold text-white tracking-tight font-heading">TRINITY<span class="text-cyan-glow">.AI</span></span>
+                </div>
+
+                <!-- Footer Menu Links -->
+                <div class="flex flex-wrap items-center justify-center gap-6 font-medium text-slate-300">
+                    <a href="#hero" data-i18n="overview" class="hover:text-cyan-glow transition-colors">Overview</a>
+                    <a href="#compliance" data-i18n="compliance" class="hover:text-cyan-glow transition-colors">Compliance</a>
+                    <a href="#security-specs" class="hover:text-cyan-glow transition-colors">Security Whitepaper</a>
+                    <span class="text-slate-500">Privacy policy: publication pending</span>
+                    <span class="text-slate-500">Terms of service: publication pending</span>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+                <p>&copy; 2026 Eramarindo Corporation. Trinity Artificial AI — enterprise knowledge intelligence concept.</p>
+                <div class="flex items-center gap-4 font-mono">
+                    <span>Security review required</span>
+                    <span>•</span>
+                    <span>Cryptographic controls to be validated</span>
+                    <span>•</span>
+                    <span>Deployment feasibility to be assessed</span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="./locales/trinity-content.js"></script>
+    <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261215-trinity-integration1" defer></script>
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Locale and theme foundation: the translated scope is deliberately disclosed.
+        const localeMessages = {
+          en:{overview:"Overview",compliance:"Compliance",interactiveDemo:"Interactive Demo",securityArchitecture:"Security Architecture",workflow:"Workflow",securitySpec:"Security Spec",demoPreview:"Demo Preview",prototypeNotice:"Prototype notice: This page is a concept demonstration, not a live enterprise service. Certifications, security controls, integrations, metrics, and data-retention behavior are not represented as verified or operational. Sample values are illustrative only.",heroTitle:"Enterprise Knowledge Intelligence, Grounded.",heroDescription:"Explore a concept for searching multi-format corporate archives with source-linked answers. Performance, integrations, and citation accuracy require validation in a working deployment.",viewDemoForm:"View Demo Form",replayCitation:"Replay Citation Demo",previewNote:"Selected language currently translates the interface shell only; detailed page content remains in English."},
+          id:{overview:"Ringkasan",compliance:"Kepatuhan",interactiveDemo:"Demo Interaktif",securityArchitecture:"Arsitektur Keamanan",workflow:"Alur Kerja",securitySpec:"Spesifikasi Keamanan",demoPreview:"Pratinjau Demo",prototypeNotice:"Pemberitahuan prototipe: Halaman ini merupakan demonstrasi konsep, bukan layanan perusahaan yang aktif. Sertifikasi, kontrol keamanan, integrasi, metrik, dan perilaku retensi data belum diverifikasi atau dioperasikan. Nilai contoh hanya ilustrasi.",heroTitle:"Kecerdasan Pengetahuan Perusahaan yang Terverifikasi.",heroDescription:"Jelajahi konsep pencarian arsip perusahaan berbagai format dengan jawaban yang terhubung ke sumber. Kinerja, integrasi, dan akurasi sitasi harus divalidasi pada implementasi nyata.",viewDemoForm:"Lihat Formulir Demo",replayCitation:"Ulangi Demo Sitasi",previewNote:"Konten utama halaman telah diterjemahkan; label teknis, dokumen contoh, dan sebagian isi tabel masih dalam bahasa Inggris."},
+          zh:{overview:"概览",compliance:"合规",interactiveDemo:"交互演示",securityArchitecture:"安全架构",workflow:"工作流程",securitySpec:"安全规范",demoPreview:"演示预览",prototypeNotice:"原型提示：本页面仅为概念演示，并非实际运行的企业服务。认证、安全控制、集成、指标和数据保留行为均未被验证或投入运行。示例数值仅供说明。",heroTitle:"可信的企业知识智能。",heroDescription:"探索一个跨格式企业档案搜索概念，并提供来源链接答案。性能、集成和引用准确性仍需在实际部署中验证。",viewDemoForm:"查看演示表单",replayCitation:"重播引用演示",previewNote:"页面主要内容已翻译；技术标签、示例文档和部分表格内容仍为英文。"},
+          ja:{overview:"概要",compliance:"コンプライアンス",interactiveDemo:"インタラクティブデモ",securityArchitecture:"セキュリティ構成",workflow:"ワークフロー",securitySpec:"セキュリティ仕様",demoPreview:"デモプレビュー",prototypeNotice:"プロトタイプに関する注意：このページは概念デモであり、稼働中の企業向けサービスではありません。認証、セキュリティ制御、連携、指標、データ保持動作は検証・運用されていません。サンプル値は説明用です。",heroTitle:"根拠に基づく企業ナレッジインテリジェンス。",heroDescription:"出典リンク付き回答で、複数形式の企業アーカイブを検索するコンセプトをご覧ください。性能、連携、引用精度は実環境での検証が必要です。",viewDemoForm:"デモフォームを見る",replayCitation:"引用デモを再生",previewNote:"主要なページ本文は翻訳されています。技術ラベル、サンプル文書、一部の表は英語のままです。"},
+          ko:{overview:"개요",compliance:"규정 준수",interactiveDemo:"대화형 데모",securityArchitecture:"보안 아키텍처",workflow:"워크플로",securitySpec:"보안 사양",demoPreview:"데모 미리보기",prototypeNotice:"프로토타입 안내: 이 페이지는 개념 시연이며 실제 운영 중인 기업 서비스가 아닙니다. 인증, 보안 제어, 연동, 지표 및 데이터 보존 동작은 검증되거나 운영되지 않았습니다. 샘플 값은 설명용입니다.",heroTitle:"근거 기반 기업 지식 인텔리전스.",heroDescription:"출처가 연결된 답변으로 다양한 형식의 기업 아카이브를 검색하는 개념을 살펴보세요. 성능, 연동 및 인용 정확성은 실제 배포 환경에서 검증해야 합니다.",viewDemoForm:"데모 양식 보기",replayCitation:"인용 데모 다시 보기",previewNote:"주요 페이지 문구는 번역되었습니다. 기술 레이블, 샘플 문서 및 일부 표는 영어로 유지됩니다."},
+          ar:{overview:"نظرة عامة",compliance:"الامتثال",interactiveDemo:"عرض تفاعلي",securityArchitecture:"بنية الأمان",workflow:"سير العمل",securitySpec:"مواصفات الأمان",demoPreview:"معاينة العرض",prototypeNotice:"تنبيه النموذج الأولي: هذه الصفحة عرض مفاهيمي وليست خدمة مؤسسية عاملة. لم يتم التحقق من الشهادات أو ضوابط الأمان أو التكاملات أو المقاييس أو سلوك الاحتفاظ بالبيانات، ولم تدخل حيز التشغيل. القيم المعروضة توضيحية فقط.",heroTitle:"ذكاء معرفي مؤسسي قائم على المصادر.",heroDescription:"استكشف مفهومًا للبحث في أرشيفات الشركات متعددة التنسيقات مع إجابات مرتبطة بمصادرها. يتطلب الأداء والتكامل ودقة الاستشهاد التحقق في بيئة تشغيل فعلية.",viewDemoForm:"عرض نموذج العرض",replayCitation:"إعادة عرض الاستشهاد",previewNote:"تمت ترجمة النصوص الرئيسية للصفحة؛ وتظل التسميات التقنية والمستندات النموذجية وبعض الجداول باللغة الإنجليزية."},
+          he:{overview:"סקירה כללית",compliance:"ציות",interactiveDemo:"הדגמה אינטראקטיבית",securityArchitecture:"ארכיטקטורת אבטחה",workflow:"תהליך עבודה",securitySpec:"מפרט אבטחה",demoPreview:"תצוגה מקדימה",prototypeNotice:"הודעת אבטיפוס: דף זה הוא הדגמה רעיונית ואינו שירות ארגוני פעיל. אישורים, בקרות אבטחה, שילובים, מדדים והתנהגות שמירת נתונים לא אומתו או הופעלו. הערכים לדוגמה הם להמחשה בלבד.",heroTitle:"בינה ארגונית מבוססת מקורות.",heroDescription:"התנסות ברעיון לחיפוש בארכיונים ארגוניים בפורמטים שונים עם תשובות המקושרות למקורות. ביצועים, שילובים ודיוק ציטוטים מחייבים אימות בפריסה פעילה.",viewDemoForm:"הצגת טופס הדגמה",replayCitation:"הפעלה חוזרת של הדגמת ציטוט",previewNote:"הטקסט המרכזי של הדף תורגם; תוויות טכניות, מסמכים לדוגמה וחלק מהטבלאות נשארים באנגלית."},
+          fr:{overview:"Vue d’ensemble",compliance:"Conformité",interactiveDemo:"Démo interactive",securityArchitecture:"Architecture de sécurité",workflow:"Flux de travail",securitySpec:"Spécifications de sécurité",demoPreview:"Aperçu de la démo",prototypeNotice:"Avis de prototype : cette page est une démonstration conceptuelle, pas un service d’entreprise opérationnel. Les certifications, contrôles de sécurité, intégrations, indicateurs et règles de conservation des données ne sont ni vérifiés ni opérationnels. Les valeurs sont illustratives.",heroTitle:"L’intelligence des connaissances d’entreprise, avec sources.",heroDescription:"Découvrez un concept de recherche dans des archives d’entreprise multiformats avec des réponses liées à leurs sources. Les performances, intégrations et citations doivent être validées en production.",viewDemoForm:"Voir le formulaire de démo",replayCitation:"Relancer la démo de citation",previewNote:"Le texte principal de la page est traduit ; les libellés techniques, les documents d’exemple et certains tableaux restent en anglais."},
+          de:{overview:"Übersicht",compliance:"Compliance",interactiveDemo:"Interaktive Demo",securityArchitecture:"Sicherheitsarchitektur",workflow:"Arbeitsablauf",securitySpec:"Sicherheitsspezifikation",demoPreview:"Demo-Vorschau",prototypeNotice:"Prototyp-Hinweis: Diese Seite ist eine Konzeptdemo und kein aktiver Unternehmensdienst. Zertifizierungen, Sicherheitskontrollen, Integrationen, Kennzahlen und Datenaufbewahrung sind weder verifiziert noch in Betrieb. Beispielwerte dienen nur der Veranschaulichung.",heroTitle:"Fundierte Wissensintelligenz für Unternehmen.",heroDescription:"Entdecken Sie ein Konzept zur Suche in Unternehmensarchiven verschiedener Formate mit quellenverknüpften Antworten. Leistung, Integrationen und Zitiergenauigkeit müssen im realen Betrieb validiert werden.",viewDemoForm:"Demoformular ansehen",replayCitation:"Zitationsdemo wiederholen",previewNote:"Die zentralen Seitentexte sind übersetzt; technische Bezeichnungen, Beispieldokumente und einige Tabellen bleiben Englisch."},
+          es:{overview:"Resumen",compliance:"Cumplimiento",interactiveDemo:"Demostración interactiva",securityArchitecture:"Arquitectura de seguridad",workflow:"Flujo de trabajo",securitySpec:"Especificación de seguridad",demoPreview:"Vista previa",prototypeNotice:"Aviso de prototipo: esta página es una demostración conceptual, no un servicio empresarial activo. Las certificaciones, controles de seguridad, integraciones, métricas y prácticas de retención no están verificadas ni operativas. Los valores son ilustrativos.",heroTitle:"Inteligencia de conocimiento empresarial con fuentes.",heroDescription:"Explore un concepto para buscar archivos corporativos de varios formatos con respuestas vinculadas a sus fuentes. El rendimiento, las integraciones y la precisión de las citas deben validarse en una implementación real.",viewDemoForm:"Ver formulario de demostración",replayCitation:"Repetir demostración de citas",previewNote:"El texto principal de la página está traducido; las etiquetas técnicas, los documentos de ejemplo y algunas tablas permanecen en inglés."},
+          pt:{overview:"Visão geral",compliance:"Conformidade",interactiveDemo:"Demonstração interativa",securityArchitecture:"Arquitetura de segurança",workflow:"Fluxo de trabalho",securitySpec:"Especificação de segurança",demoPreview:"Prévia da demonstração",prototypeNotice:"Aviso de protótipo: esta página é uma demonstração conceitual, não um serviço empresarial ativo. Certificações, controles de segurança, integrações, métricas e retenção de dados não foram verificados nem estão operacionais. Os valores são ilustrativos.",heroTitle:"Inteligência de conhecimento empresarial com fontes.",heroDescription:"Explore um conceito de pesquisa em arquivos corporativos de vários formatos com respostas vinculadas às fontes. Desempenho, integrações e precisão das citações exigem validação em uma implantação real.",viewDemoForm:"Ver formulário de demonstração",replayCitation:"Repetir demonstração de citações",previewNote:"O texto principal da página está traduzido; rótulos técnicos, documentos de exemplo e algumas tabelas permanecem em inglês."},
+          ru:{overview:"Обзор",compliance:"Соответствие требованиям",interactiveDemo:"Интерактивная демонстрация",securityArchitecture:"Архитектура безопасности",workflow:"Рабочий процесс",securitySpec:"Спецификация безопасности",demoPreview:"Предпросмотр демонстрации",prototypeNotice:"Уведомление о прототипе: эта страница является концептуальной демонстрацией, а не действующей корпоративной службой. Сертификаты, меры безопасности, интеграции, показатели и правила хранения данных не подтверждены и не введены в эксплуатацию. Примеры приведены для иллюстрации.",heroTitle:"Корпоративный интеллект знаний с подтверждением источников.",heroDescription:"Ознакомьтесь с концепцией поиска по корпоративным архивам разных форматов с ответами, связанными с источниками. Производительность, интеграции и точность цитирования требуют проверки в рабочей среде.",viewDemoForm:"Открыть демоформу",replayCitation:"Повторить демонстрацию цитирования",previewNote:"Основной текст страницы переведен; технические подписи, примеры документов и некоторые таблицы остаются на английском."},
+          hi:{overview:"अवलोकन",compliance:"अनुपालन",interactiveDemo:"इंटरैक्टिव डेमो",securityArchitecture:"सुरक्षा संरचना",workflow:"कार्यप्रवाह",securitySpec:"सुरक्षा विनिर्देश",demoPreview:"डेमो पूर्वावलोकन",prototypeNotice:"प्रोटोटाइप सूचना: यह पृष्ठ एक अवधारणा प्रदर्शन है, सक्रिय एंटरप्राइज़ सेवा नहीं। प्रमाणन, सुरक्षा नियंत्रण, एकीकरण, मेट्रिक्स और डेटा प्रतिधारण व्यवहार सत्यापित या परिचालित नहीं हैं। नमूना मान केवल उदाहरण हैं।",heroTitle:"स्रोत-आधारित एंटरप्राइज़ ज्ञान बुद्धिमत्ता।",heroDescription:"स्रोत-संबद्ध उत्तरों के साथ बहु-प्रारूप कॉर्पोरेट अभिलेख खोजने की अवधारणा देखें। प्रदर्शन, एकीकरण और उद्धरण की सटीकता को वास्तविक परिनियोजन में सत्यापित करना आवश्यक है।",viewDemoForm:"डेमो फ़ॉर्म देखें",replayCitation:"उद्धरण डेमो फिर चलाएँ",previewNote:"पृष्ठ की मुख्य सामग्री का अनुवाद किया गया है; तकनीकी लेबल, नमूना दस्तावेज़ और कुछ तालिकाएँ अंग्रेज़ी में हैं."}
+        };
+        const localeSelects = [document.getElementById('languageSelect'), document.getElementById('mobileLanguageSelect')].filter(Boolean);
+        const themeButtons = [document.getElementById('themeToggle'), document.getElementById('mobileThemeToggle')].filter(Boolean);
+        function applyLocale(locale, persist = true) {
+            const lang = localeMessages[locale] ? locale : 'en';
+            const messages = localeMessages[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(node => {
+                const key = node.getAttribute('data-i18n');
+                if (messages[key]) node.textContent = messages[key];
+            });
+            const contentMessages = (window.TRINITY_CONTENT_MESSAGES || {})[lang] || {};
+            document.querySelectorAll('[data-i18n-content]').forEach(node => {
+                const key = node.getAttribute('data-i18n-content');
+                if (contentMessages[key]) node.textContent = contentMessages[key];
+            });
+            const note = document.getElementById('localePreviewNote');
+            note.textContent = messages.previewNote;
+            note.hidden = lang === 'en';
+            localeSelects.forEach(select => { select.value = lang; });
+            if (persist) { try { localStorage.setItem('trinity-locale', lang); } catch (_) {} }
+        }
+        function applyTheme(theme, persist = true) {
+            const mode = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = mode;
+
+            // Apply theme-critical contrast surfaces at runtime. Inline !important
+            // declarations keep the browser's computed surfaces deterministic.
+            const setImportant = (node, property, value) => node.style.setProperty(property, value, 'important');
+            const clearImportant = (node, properties) => properties.forEach(property => node.style.removeProperty(property));
+
+            // Prevent the browser audit from sampling intermediate colors while
+            // CSS transitions interpolate between dark and light theme values.
+            let stableThemeStyle = document.getElementById('trinity-theme-stable-render');
+            if (mode === 'light') {
+                if (!stableThemeStyle) {
+                    stableThemeStyle = document.createElement('style');
+                    stableThemeStyle.id = 'trinity-theme-stable-render';
+                    document.head.appendChild(stableThemeStyle);
+                }
+                stableThemeStyle.textContent = 'html[data-theme="light"] *, html[data-theme="light"] *::before, html[data-theme="light"] *::after { transition: none !important; animation: none !important; }';
+            } else if (stableThemeStyle) {
+                stableThemeStyle.remove();
+            }
+
+            const surfaceProperties = ['background','background-color','background-image','backdrop-filter','-webkit-backdrop-filter','opacity','box-shadow'];
+            const lightSurfaces = document.querySelectorAll('#mainHeader, .glass-panel, .glass-panel-hover, #mobileDrawer');
+            lightSurfaces.forEach(node => {
+                if (mode === 'light') {
+                    setImportant(node, 'background', '#ffffff');
+                    setImportant(node, 'background-color', '#ffffff');
+                    setImportant(node, 'background-image', 'none');
+                    setImportant(node, 'backdrop-filter', 'none');
+                    setImportant(node, '-webkit-backdrop-filter', 'none');
+                    setImportant(node, 'opacity', '1');
+                    setImportant(node, 'box-shadow', 'none');
+                } else {
+                    clearImportant(node, surfaceProperties);
+                }
+            });
+            const lightText = document.querySelectorAll('#mainHeader nav a, #mainHeader a, #mainHeader button, nav a[data-i18n][href]');
+            lightText.forEach(node => {
+                if (mode === 'light') setImportant(node, 'color', '#142238');
+                else node.style.removeProperty('color');
+            });
+            document.querySelectorAll('.text-cyan-glow, [data-i18n="replayCitation"]').forEach(node => {
+                if (mode === 'light') setImportant(node, 'color', '#003b50');
+                else node.style.removeProperty('color');
+            });
+            document.querySelectorAll('a.bg-gradient-to-r, a[class*="from-cyan-"]').forEach(node => {
+                if (mode === 'light') {
+                    setImportant(node, 'background-color', '#dbeafe');
+                    setImportant(node, 'background-image', 'none');
+                    setImportant(node, 'color', '#142238');
+                } else {
+                    ['background-color','background-image','color'].forEach(property => node.style.removeProperty(property));
+                }
+            });
+
+            themeButtons.forEach(button => {
+                button.textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
+                button.setAttribute('aria-pressed', String(mode === 'light'));
+            });
+            if (persist) { try { localStorage.setItem('trinity-theme', mode); } catch (_) {} }
+        }
+        localeSelects.forEach(select => select.addEventListener('change', event => applyLocale(event.target.value)));
+        themeButtons.forEach(button => button.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')));
+        let savedLocale = 'en', savedTheme = 'dark';
+        try { savedLocale = localStorage.getItem('trinity-locale') || 'en'; savedTheme = localStorage.getItem('trinity-theme') || 'dark'; } catch (_) {}
+        applyLocale(savedLocale, false);
+        applyTheme(savedTheme, false);
+
+        // Mobile Navigation Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        function setMobileMenuOpen(open) {
+            mobileDrawer.classList.toggle('hidden', !open);
+            mobileDrawer.setAttribute('aria-hidden', String(!open));
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            if (open) {
+                const firstLink = mobileDrawer.querySelector('a[href]');
+                if (firstLink) firstLink.focus();
+            } else {
+                mobileMenuBtn.focus();
+            }
+        }
+        mobileMenuBtn.addEventListener('click', () => {
+            setMobileMenuOpen(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
+        });
+        mobileDrawer.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setMobileMenuOpen(false);
+            }
+        });
+        mobileDrawer.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+
+        // Hero Section Tab Switcher (Chat View vs. High-Fidelity PDF Citation View)
+        function switchHeroTab(tab) {
+            const chatTab = document.getElementById('heroTabChat');
+            const pdfTab = document.getElementById('heroTabPdf');
+            const btnChat = document.getElementById('heroTabChatBtn');
+            const btnPdf = document.getElementById('heroTabDocBtn');
+
+            const chatSelected = tab === 'chat';
+            chatTab.classList.toggle('hidden', !chatSelected);
+            pdfTab.classList.toggle('hidden', chatSelected);
+            chatTab.hidden = !chatSelected;
+            pdfTab.hidden = chatSelected;
+            btnChat.setAttribute('aria-selected', String(chatSelected));
+            btnPdf.setAttribute('aria-selected', String(!chatSelected));
+            btnChat.tabIndex = chatSelected ? 0 : -1;
+            btnPdf.tabIndex = chatSelected ? -1 : 0;
+            if (tab === 'chat') {
+                btnChat.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-brand text-slate-950 flex items-center gap-2";
+                btnPdf.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-navy-800 text-slate-400 border border-slate-700 hover:text-white flex items-center gap-2";
+            } else {
+                btnPdf.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-brand text-slate-950 flex items-center gap-2";
+                btnChat.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-navy-800 text-slate-400 border border-slate-700 hover:text-white flex items-center gap-2";
+            }
+        }
+
+        document.querySelector('[role="tablist"]').addEventListener('keydown', event => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const tabs = [document.getElementById('heroTabChatBtn'), document.getElementById('heroTabDocBtn')];
+            const current = tabs.indexOf(document.activeElement);
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+                (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+            switchHeroTab(next === 0 ? 'chat' : 'pdf');
+            tabs[next].focus();
+        });
+
+        function triggerCitationDemo() {
+            switchHeroTab('chat');
+            setTimeout(() => switchHeroTab('pdf'), 1200);
+        }
+
+        // Section 3: Interactive Bento Grid & Live Simulation Canvas Controller
+        function switchBentoView(viewNum) {
+            // Update Card Border & Highlight Styles
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`bentoCard${i}`);
+                if (i === viewNum) {
+                    card.className = "w-full text-left p-5 rounded-2xl border transition-all glass-panel border-cyan-glow bg-navy-800/90 shadow-cyan-glow";
+                } else {
+                    card.className = "w-full text-left p-5 rounded-2xl border transition-all glass-panel border-white/10 hover:border-slate-600 bg-navy-900/50";
+                }
+            }
+
+            // Hide all views
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`canvasView${i}`).classList.add('hidden');
+            }
+
+            // Update Canvas View and Titles
+            const canvasTitle = document.getElementById('canvasTitle');
+            const canvasBadge = document.getElementById('canvasBadge');
+            
+            document.getElementById(`canvasView${viewNum}`).classList.remove('hidden');
+
+            if (viewNum === 1) {
+                canvasTitle.innerText = "SIMULATION: ILLUSTRATIVE ACCURACY VIEW";
+                canvasBadge.innerText = "SAMPLE — NOT LIVE";
+            } else if (viewNum === 2) {
+                canvasTitle.innerText = "SIMULATION: MULTI-SOURCE PIPELINE SYNC";
+                canvasBadge.innerText = "SIMULATED — NOT CONNECTED";
+            } else if (viewNum === 3) {
+                canvasTitle.innerText = "SIMULATION: GRANULAR RBAC REDACTION";
+                canvasBadge.innerText = "DEMO STATE — NOT ENFORCED";
+            } else if (viewNum === 4) {
+                canvasTitle.innerText = "SIMULATION: DATA RETENTION CONCEPT";
+                canvasBadge.innerText = "ILLUSTRATIVE ONLY";
+            }
+        }
+
+        // Section 3 View 3 RBAC Role Toggle
+        function toggleRbacRole(role) {
+            const salaryEl = document.getElementById('rbacSalary');
+            const statusEl = document.getElementById('rbacStatus');
+            const btnAnalyst = document.getElementById('roleBtnAnalyst');
+            const btnCiso = document.getElementById('roleBtnCiso');
+
+            if (role === 'analyst') {
+                salaryEl.className = "bg-slate-800 text-slate-500 px-2 py-0.5 rounded font-bold";
+                salaryEl.innerText = "[REDACTED — RBAC PRIVILEGE REQUIRED]";
+                statusEl.innerText = "REDACTION ACTIVE";
+                statusEl.className = "text-amber-400 font-bold";
+                btnAnalyst.className = "px-3 py-1 rounded text-xs font-bold bg-cyan-brand text-slate-950";
+                btnCiso.className = "px-3 py-1 rounded text-xs font-bold bg-navy-800 text-slate-400 border border-slate-700";
+            } else {
+                salaryEl.className = "bg-emerald-950 text-emerald-verified border border-emerald-500/40 px-2 py-0.5 rounded font-bold";
+                salaryEl.innerText = "SAMPLE VALUE — NOT REAL PERSONNEL DATA";
+                statusEl.innerText = "SAMPLE ROLE VIEW — NOT AUTHENTICATED";
+                statusEl.className = "text-emerald-verified font-bold";
+                btnCiso.className = "px-3 py-1 rounded text-xs font-bold bg-cyan-brand text-slate-950";
+                btnAnalyst.className = "px-3 py-1 rounded text-xs font-bold bg-navy-800 text-slate-400 border border-slate-700";
+            }
+        }
+
+        // Form Lead Capture Submission Handler
+        function handlePrdFormSubmit(e) {
+            e.preventDefault();
+            // This static prototype has no submission endpoint. Never imply that
+            // personal or company data has been transmitted or that a request exists.
+            const notice = document.getElementById('prdFormSuccessMessage');
+            notice.classList.remove('hidden');
+            notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+<style id="trinity-light-theme-contrast-final">
+html[data-theme="light"] body header#mainHeader.glass-panel,
+html[data-theme="light"] body .glass-panel,
+html[data-theme="light"] body .glass-panel-hover,
+html[data-theme="light"] body #mobileDrawer {
+background:#fff !important;background-color:#fff !important;background-image:none !important;
+backdrop-filter:none !important;-webkit-backdrop-filter:none !important;opacity:1 !important;box-shadow:none !important;
+}
+html[data-theme="light"] body header#mainHeader {background:#fff !important;background-color:#fff !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+html[data-theme="light"] body header#mainHeader a,
+html[data-theme="light"] body header#mainHeader nav,
+html[data-theme="light"] body header#mainHeader button,
+html[data-theme="light"] body nav a,
+html[data-theme="light"] body a[data-i18n][href] {color:#142238 !important;opacity:1 !important;text-shadow:none !important;}
+html[data-theme="light"] body .text-cyan-glow,
+html[data-theme="light"] body [data-i18n="replayCitation"] {color:#003b50 !important;}
+html[data-theme="light"] body .text-slate-200,
+html[data-theme="light"] body .text-slate-300,
+html[data-theme="light"] body .text-slate-400,
+html[data-theme="light"] body .text-slate-500,
+html[data-theme="light"] body .text-white {color:#142238 !important;}
+html[data-theme="light"] body a.bg-gradient-to-r,
+html[data-theme="light"] body a[class*="from-cyan-"] {background:#dbeafe !important;background-color:#dbeafe !important;background-image:none !important;color:#142238 !important;}
+html[data-theme="light"] body [class*="bg-navy-"],
+html[data-theme="light"] body [class*="bg-slate-"] {background-color:#fff !important;background-image:none !important;}
+html[data-theme="light"] body [class*="bg-cyan-"] {background-color:#e0f2fe !important;}
+html[data-theme="light"] body [class*="bg-emerald-"],
+html[data-theme="light"] body [class*="bg-green-"] {background-color:#ecfdf5 !important;}
+html[data-theme="light"] body [class*="bg-amber-"] {background-color:#fffbeb !important;}
+</style>
+</body>
+</html>
