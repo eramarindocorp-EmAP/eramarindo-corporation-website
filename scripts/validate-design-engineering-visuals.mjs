@@ -13,7 +13,14 @@ const requiredAssets = [
 ];
 for (const asset of requiredAssets) {
   if (!fs.existsSync(path.join(root, asset))) throw new Error(`Missing local visual asset: ${asset}`);
-  if (!page.includes(asset)) throw new Error(`Page does not reference local visual asset: ${asset}`);
+  // Photographs beside this page are correctly referenced by filename in
+  // page-relative CSS URLs; shared assets use an explicit ../assets path.
+  const pageReference = asset.startsWith("assets/")
+    ? "../" + asset
+    : path.basename(asset);
+  if (!page.includes(pageReference)) {
+    throw new Error(`Page does not reference local visual asset: ${pageReference}`);
+  }
 }
 const lifecycle = page.match(/<div class="value-chain-grid">([\s\S]*?)<\/div>\s*<h3>Engineering Interface/);
 if (!lifecycle) throw new Error("Lifecycle visual grid not found.");
