@@ -103,7 +103,7 @@ if (siteToolsScript) {
   ]) {
     if (!siteToolsScript.includes(zone)) failures.push("World clock missing time zone: " + zone);
   }
-  if (!siteToolsScript.includes("assets/site-search-pages.json?v=20261214-index4")) failures.push("Global site search must use the current cache-busted page manifest.");
+  if (!siteToolsScript.includes("assets/site-search-pages.json?v=20261215-pakaian-adat-index5")) failures.push("Global site search must use the current cache-busted page manifest.");
   if (!siteToolsScript.includes("function runSearch()") || !siteToolsScript.includes("function updateClocks()")) {
     failures.push("Global site tools must provide both internal search and live world clock functions.");
   }
