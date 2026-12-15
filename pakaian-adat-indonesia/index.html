@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Galeri Eramarindo Pakaian Adat Indonesia: katalog interaktif pakaian tradisional dari 38 provinsi, lengkap dengan pencarian, filter wilayah, dan catatan budaya.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galeri Eramarindo — Pakaian Adat Indonesia">
+<meta property="og:description" content="Mengenal ragam busana tradisional dari 38 provinsi Indonesia.">
+<link rel="icon" type="image/jpeg" href="../assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="../assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="../assets/emap-permanent-brand.css">
+<link rel="stylesheet" href="../assets/emap-global-theme.css">
+<script src="../assets/emap-language-switcher.js" defer data-emap-language-loader="global"></script>
+<script src="../assets/emap-theme-manager.js" defer></script>
+<title>Galeri Pakaian Adat Indonesia | Eramarindo Corporation</title>
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--gold:#c9a96a;--gold2:#ead7ad;--emerald:#087b62;--ink:#17283e;--muted:#aeb9c7;--line:rgba(201,169,106,.26);--panel:#0e2037;--paper:#f3f6fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--navy);color:#f7f5ef;font:15px/1.65 Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1280px,calc(100% - 40px));margin:auto}
+.skip{position:fixed;z-index:999;top:10px;left:10px;transform:translateY(-150%);padding:10px 14px;background:var(--gold2);color:#071426;border-radius:4px;font-weight:800}
+.skip:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(4,13,25,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-row{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--gold);flex:0 0 auto}
+.brand strong{display:block;font-size:11px;letter-spacing:.15em;color:#f5f0e5}
+.brand small{display:block;font-size:9px;color:var(--gold2);letter-spacing:.11em}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.home-link,.theme-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid rgba(201,169,106,.7);border-radius:99px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.09em}
+.theme-btn{cursor:pointer}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:78px 0 92px;background:radial-gradient(ellipse at 78% 25%,#174d7d 0%,#0b2949 30%,#071426 72%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(circle at 15% 25%,#e7d2a6 0 1px,transparent 1.5px),radial-gradient(circle at 70% 75%,#3eafff 0 1px,transparent 1.5px);background-size:43px 43px,67px 67px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow,.kicker{font-size:10px;letter-spacing:.27em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+.hero h1{font:500 clamp(42px,6.5vw,78px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:18px 0 20px;color:#fbf8ef;max-width:800px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-copy{max-width:690px;color:#c3cfdd;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(120deg,#e9d39f,#b58d48);color:#111d2d;border:1px solid #e2c68c}
+.btn-ghost{border:1px solid rgba(231,210,166,.58);color:#f6ebd5;background:#091a2c99}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:36px;max-width:590px}
+.stat{padding:13px 15px;border-left:2px solid var(--gold);background:#ffffff08}
+.stat b{display:block;color:var(--gold2);font:500 24px Georgia,serif}
+.stat span{font-size:9px;color:#aebaca;letter-spacing:.1em;text-transform:uppercase}
+.hero-art{position:relative;min-height:340px;border:1px solid rgba(231,210,166,.38);border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#0e3155,#071426 78%);box-shadow:0 25px 70px #0006}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(231,210,166,.28);border-radius:50%;inset:26px 50px;transform:rotate(-18deg)}
+.hero-art:after{inset:53px 75px;transform:rotate(24deg)}
+.art-caption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
+.art-caption .globe{width:104px;height:104px;border:1px solid #66baff;border-radius:50%;display:grid;place-items:center;color:#d7eaff;font:500 35px Georgia,serif;box-shadow:0 0 35px #168fff66,inset 0 0 25px #168fff44;background:radial-gradient(circle at 35% 25%,#2c7ed8,#082550 70%)}
+.art-caption strong{margin-top:18px;font:500 23px Georgia,serif;color:var(--gold2);letter-spacing:.08em}
+.art-caption small{margin-top:7px;color:#a9bfd8;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+.art-orbit{position:absolute;width:9px;height:9px;border-radius:50%;background:#f1d49b;box-shadow:0 0 15px #f1d49b}
+.art-orbit.one{top:52px;left:75px}.art-orbit.two{right:66px;top:108px}.art-orbit.three{bottom:55px;left:98px}
+.section{padding:65px 0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.section-heading h2{font:500 clamp(30px,4vw,46px)/1.1 Georgia,serif;color:#f3ead7;margin:10px 0 0}
+.section-heading p{max-width:610px;color:#aebaca;font-size:12px;margin:0}
+.controls{padding:20px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#10243d,#0a192b);box-shadow:0 15px 40px #0002}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.search-wrap{position:relative}
+.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gold2);font-size:17px}
+.search-wrap input{width:100%;height:48px;padding:0 16px 0 44px;border:1px solid #344960;border-radius:4px;background:#081729;color:#f7f5ef;font-size:13px}
+.search-wrap input::placeholder{color:#8c9bad}
+.reset-btn{height:48px;padding:0 16px;border:1px solid rgba(201,169,106,.7);border-radius:4px;background:transparent;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.1em}
+.filter-label{display:block;margin:18px 0 9px;color:#94a6ba;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{border:1px solid #3a4b60;border-radius:30px;background:#0b1b30;color:#c5cfda;padding:8px 12px;font-size:10px;transition:.2s}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);background:#c9a96a18;color:var(--gold2)}
+.results-line{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:18px 2px 0;color:#9eacbd;font-size:10px}
+.results-line strong{color:var(--gold2)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.province-card{min-width:0;overflow:hidden;border:1px solid rgba(201,169,106,.22);border-radius:8px;background:linear-gradient(145deg,#11243a,#0a192a);transition:transform .22s,border-color .22s,box-shadow .22s}
+.province-card:hover{transform:translateY(-4px);border-color:rgba(231,210,166,.75);box-shadow:0 16px 34px #0004}
+.card-art{height:126px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#102947}
+.card-art:before{content:"";position:absolute;inset:-20%;opacity:.8}
+.card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,14,26,.72))}
+.card-art.sumatera:before{background:repeating-linear-gradient(45deg,transparent 0 15px,#e3c38133 16px 18px,transparent 19px 34px),repeating-linear-gradient(-45deg,#11628a55 0 2px,transparent 3px 22px)}
+.card-art.jawa:before{background:repeating-linear-gradient(135deg,transparent 0 12px,#d9b46a55 13px 15px,transparent 16px 28px),repeating-linear-gradient(45deg,#813e2c66 0 2px,transparent 3px 24px)}
+.card-art.kalimantan:before{background:repeating-linear-gradient(60deg,transparent 0 11px,#c5a46b55 12px 14px,transparent 15px 26px),repeating-linear-gradient(-60deg,#11735f66 0 3px,transparent 4px 25px)}
+.card-art.sulawesi:before{background:repeating-linear-gradient(90deg,transparent 0 17px,#e5bd7055 18px 20px,transparent 21px 36px),repeating-linear-gradient(0deg,#a84a3a55 0 2px,transparent 3px 20px)}
+.card-art.bali:before{background:repeating-linear-gradient(45deg,transparent 0 10px,#e5c78355 11px 13px,transparent 14px 25px),repeating-linear-gradient(-45deg,#7e4f9766 0 3px,transparent 4px 24px)}
+.card-art.maluku:before{background:repeating-linear-gradient(25deg,transparent 0 10px,#e4c68755 11px 13px,transparent 14px 28px),radial-gradient(circle,#1671a255 0 4px,transparent 5px)}
+.card-art.papua:before{background:repeating-linear-gradient(70deg,transparent 0 14px,#e5c78355 15px 17px,transparent 18px 31px),repeating-linear-gradient(-70deg,#b65a3a66 0 3px,transparent 4px 26px)}
+.art-label{position:relative;z-index:1;text-align:center;color:#f6e8c9;font:500 18px Georgia,serif;letter-spacing:.2em;text-shadow:0 2px 12px #000}
+.art-sub{position:absolute;z-index:2;bottom:9px;left:11px;color:#fff;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.card-body{padding:15px 15px 16px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-number{color:var(--gold);font:500 11px Georgia,serif;letter-spacing:.14em}
+.region-tag{color:#9db0c4;font-size:8px;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.card-body h3{font:500 19px/1.18 Georgia,serif;color:#f7f0e3;margin:10px 0 8px}
+.dress-name{min-height:42px;color:#d9c89f;font-size:11px;line-height:1.55}
+.card-note{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-note span{color:#8294a8;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.detail-btn{padding:7px 10px;border:1px solid rgba(201,169,106,.58);border-radius:3px;background:transparent;color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.08em}
+.empty-state{display:none;padding:45px 18px;text-align:center;border:1px dashed #55677b;border-radius:8px;color:#9baabc;margin-top:20px}
+.empty-state strong{display:block;color:var(--gold2);font:500 23px Georgia,serif;margin-bottom:6px}
+.culture-note{padding:24px;border-left:3px solid var(--emerald);background:#087b6216;border-radius:0 8px 8px 0;color:#bbc9d4;font-size:12px;line-height:1.8}
+.culture-note strong{color:#dce7e7}
+.sources{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.sources a{color:var(--gold2);font-size:10px;text-decoration:underline;text-underline-offset:4px}
+.footer{padding:28px 0;background:#040c17;border-top:1px solid var(--line);color:#91a0b1;font-size:10px}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.footer strong{color:var(--gold2);letter-spacing:.12em}
+.dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,780px);padding:0;border:1px solid rgba(231,210,166,.6);border-radius:10px;background:#0c1d32;color:#f7f3e9;box-shadow:0 30px 100px #0009}
+.dialog::backdrop{background:rgba(2,8,16,.76);backdrop-filter:blur(5px)}
+.dialog-head{display:flex;justify-content:space-between;gap:15px;align-items:start;padding:22px 24px 16px;border-bottom:1px solid #ffffff18}
+.dialog-head small{color:var(--gold2);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.dialog-head h2{font:500 28px/1.15 Georgia,serif;margin:7px 0 0;color:#f4ead7}
+.close-btn{width:34px;height:34px;border:1px solid #7c6a49;border-radius:50%;background:transparent;color:#f4ead7;font-size:20px;line-height:1}
+.dialog-content{padding:20px 24px 24px;overflow:auto}
+.dialog-content h3{font:500 17px Georgia,serif;color:var(--gold2);margin:0 0 8px}
+.dialog-content p{color:#bdc9d7;font-size:13px;line-height:1.85;margin:0 0 18px}
+.dialog-attire{display:inline-flex;padding:9px 12px;border:1px solid #786744;border-radius:4px;color:#e9d9b8;background:#ffffff08;margin:0 7px 8px 0;font-size:11px}
+.dialog-note{padding:14px;background:#ffffff08;border-left:2px solid var(--emerald);color:#bccbd7;font-size:11px;line-height:1.7}
+body[data-theme="light"]{background:#f3f6fa;color:#17283e}
+body[data-theme="light"] .site-header{background:rgba(249,251,253,.96);border-color:#d8e0e9}
+body[data-theme="light"] .brand strong{color:#17283e}
+body[data-theme="light"] .hero{background:radial-gradient(ellipse at 78% 25%,#c6dfed 0%,#e5eff5 42%,#f3f6fa 80%)}
+body[data-theme="light"] .hero h1,body[data-theme="light"] .section-heading h2{color:#17314e}
+body[data-theme="light"] .hero-copy,body[data-theme="light"] .section-heading p{color:#526980}
+body[data-theme="light"] .stat{background:#ffffffaa}
+body[data-theme="light"] .stat span{color:#526980}
+body[data-theme="light"] .controls{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .search-wrap input{background:#f8fafc;color:#17283e;border-color:#ccd6e2}
+body[data-theme="light"] .search-wrap input::placeholder{color:#8090a2}
+body[data-theme="light"] .filter-btn{background:#f4f7fa;color:#52647a;border-color:#d5dee8}
+body[data-theme="light"] .filter-btn.active{background:#f6efdf;color:#6b542a;border-color:#b9a16d}
+body[data-theme="light"] .province-card{background:#fff;border-color:#d5dee8;box-shadow:0 8px 22px #1c355012}
+body[data-theme="light"] .card-body h3{color:#1b314d}
+body[data-theme="light"] .dress-name{color:#70592d}
+body[data-theme="light"] .region-tag,body[data-theme="light"] .card-note span{color:#66788d}
+body[data-theme="light"] .empty-state{color:#53677c;border-color:#9bacbd}
+body[data-theme="light"] .culture-note{background:#e9f4f1;color:#455d5b}
+body[data-theme="light"] .culture-note strong{color:#173f37}
+body[data-theme="light"] .footer{background:#e7edf3;color:#53647a}
+body[data-theme="light"] .footer strong{color:#6d552b}
+body[data-theme="light"] .dialog{background:#fff;color:#17283e}
+body[data-theme="light"] .dialog-head h2,body[data-theme="light"] .dialog-content h3{color:#1a2f49}
+body[data-theme="light"] .dialog-content p,body[data-theme="light"] .dialog-note{color:#53677c}
+body[data-theme="light"] .dialog-note{background:#edf4f2}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr .75fr;gap:25px}.hero-art{min-height:300px}}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.header-row{padding:10px 0;align-items:flex-start;flex-direction:column}.header-actions{width:100%}.hero{padding:56px 0 65px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:245px;max-width:100%}.hero-stats{max-width:none}.section{padding:48px 0}.section-heading{display:block}.section-heading p{margin-top:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.search-row{grid-template-columns:1fr}.reset-btn{justify-self:start}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.card-art{height:145px}.hero h1{font-size:43px}.hero-stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.dialog-head,.dialog-content{padding-left:17px;padding-right:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.province-card,.btn{transition:none}}
+@media print{.site-header,.hero-actions,.controls,.card-note,.footer,.detail-btn{display:none!important}body{background:#fff!important;color:#111!important}.hero{background:#fff!important;padding:20px 0}.hero h1,.section-heading h2{color:#111!important}.cards{grid-template-columns:repeat(3,1fr)}.province-card{break-inside:avoid;background:#fff!important;border:1px solid #777}.card-body h3,.dress-name{color:#111!important}.card-art{height:90px}}
+</style>
+</head>
+<body data-theme="dark">
+<a class="skip" href="#main-content">Lewati ke galeri</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../index.html" aria-label="Eramarindo Corporation — halaman utama">
+      <img src="../assets/emap-official-logo.jpg" alt="Logo resmi EmAP">
+      <span><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="home-link" href="../index.html">← CORPORATE HOME</a>
+      <button id="emap-theme-toggle" class="theme-btn" type="button">☀ DAY MODE</button>
+    </div>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">ERAMARINDO CULTURAL HERITAGE COLLECTION</div>
+      <h1>PAKAIAN ADAT<br><em>INDONESIA</em></h1>
+      <p class="hero-copy">Mengenal kekayaan busana tradisional Nusantara melalui katalog interaktif 38 provinsi. Setiap koleksi memperkenalkan nama pakaian adat, wilayah budaya, dan catatan singkat untuk membantu kita menghargai keragaman Indonesia.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#galeri">JELAJAHI 38 PROVINSI ↓</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">CETAK KATALOG</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>38</b><span>Provinsi</span></div>
+        <div class="stat"><b>7</b><span>Wilayah budaya</span></div>
+        <div class="stat"><b>1</b><span>Indonesia</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Ilustrasi simbolik koleksi budaya Indonesia">
+      <i class="art-orbit one"></i><i class="art-orbit two"></i><i class="art-orbit three"></i>
+      <div class="art-caption"><div class="globe">EmAP</div><strong>BHINNEKA TUNGGAL IKA</strong><small>Ragam budaya · Satu kesatuan</small></div>
+    </div>
+  </div>
+</section>
+<main id="main-content">
+  <section class="section wrap" id="galeri">
+    <div class="section-heading">
+      <div><div class="kicker">THE ARCHIPELAGO COLLECTION</div><h2>Jelajahi Galeri</h2></div>
+      <p>Pilih wilayah atau cari nama provinsi dan pakaian adat. Buka setiap kartu untuk membaca konteks budaya dan catatan representasi.</p>
+    </div>
+    <div class="controls" aria-label="Pencarian dan filter galeri">
+      <div class="search-row">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Cari provinsi atau pakaian adat..." autocomplete="off" aria-label="Cari provinsi atau pakaian adat"></label>
+        <button class="reset-btn" id="reset-filters" type="button">RESET FILTER</button>
+      </div>
+      <span class="filter-label">Filter wilayah</span>
+      <div class="filters" id="region-filters" aria-label="Filter berdasarkan wilayah"></div>
+      <div class="results-line"><span id="results-count" aria-live="polite">Menampilkan 38 dari 38 provinsi</span><span><strong>38</strong> koleksi terdaftar</span></div>
+    </div>
+    <div class="cards" id="province-grid"></div>
+    <div class="empty-state" id="empty-state"><strong>Tidak ada hasil yang cocok</strong>Ubah kata kunci atau pilih wilayah lain.</div>
+  </section>
+  <section class="section wrap" style="padding-top:0">
+    <div class="culture-note"><strong>Catatan kuratorial:</strong> Nama busana yang ditampilkan adalah contoh representatif yang umum digunakan dalam daftar edukasi. Satu provinsi dapat memiliki banyak suku, komunitas, dan tradisi berpakaian; karena itu, daftar ini tidak dimaksudkan sebagai satu-satunya pakaian adat yang mewakili seluruh masyarakat provinsi tersebut. Beberapa istilah juga merujuk pada kain, gaya busana, atau tradisi komunitas tertentu. Ilustrasi motif pada kartu adalah elemen visual dekoratif, bukan foto dokumentasi pakaian adat.</div>
+    <div class="sources"><a href="https://www.cnnindonesia.com/edukasi/20250729103045-569-1256112/38-macam-baju-adat-daerah-lengkap-tiap-provinsi-di-indonesia" target="_blank" rel="noopener noreferrer">Referensi nama pakaian adat · CNN Indonesia ↗</a><a href="https://www.detik.com/edu/detikpedia/d-6877978/38-pakaian-adat-di-indonesia-lengkap-provinsi-aceh-hingga-papua" target="_blank" rel="noopener noreferrer">Referensi edukasi 38 provinsi · detikEdu ↗</a><a href="https://www.cnbcindonesia.com/research/20250915152544-128-667090/daftar-lengkap-38-pakaian-adat-di-indonesia-aceh-hingga-papua" target="_blank" rel="noopener noreferrer">Referensi tambahan · CNBC Indonesia ↗</a></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><strong>ERAMARINDO CORPORATION · EmAP</strong><span>BUILD THE SYSTEM. STRENGTHEN THE NATION.</span><span>© Eramarindo Corporation</span></div></footer>
+<dialog class="dialog" id="province-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><div><small id="dialog-region">WILAYAH BUDAYA</small><h2 id="dialog-title">Nama Provinsi</h2></div><button class="close-btn" id="dialog-close" type="button" aria-label="Tutup detail">×</button></div>
+  <div class="dialog-content" id="dialog-content"></div>
+</dialog>
+<script>
+(function(){
+"use strict";
+var provinces=[
+{id:1,name:"Aceh",region:"Sumatera",type:"sumatera",attire:"Ulee Balang",detail:"Ulee Balang dikenal sebagai busana kebesaran tradisional Aceh. Ragam busana ini kerap menampilkan kain berhias, sulaman keemasan, serta penutup kepala yang mencerminkan kedudukan dan tata adat.",note:"Ragam busana Aceh berbeda menurut daerah, konteks upacara, dan komunitas."},
+{id:2,name:"Sumatera Utara",region:"Sumatera",type:"sumatera",attire:"Ulos dan busana adat Batak",detail:"Ulos adalah kain tenun penting dalam kehidupan adat berbagai masyarakat Batak. Kain ini dikenakan sebagai bagian dari busana dan memiliki makna sosial serta kekerabatan dalam upacara adat.",note:"Ulos adalah kain adat, bukan satu model pakaian tunggal; ragamnya berbeda pada tiap kelompok Batak."},
+{id:3,name:"Sumatera Barat",region:"Sumatera",type:"sumatera",attire:"Bundo Kanduang",detail:"Busana Bundo Kanduang diasosiasikan dengan perempuan Minangkabau. Ciri yang sering dikenal antara lain penutup kepala berbentuk gonjong atau tanduk, baju kurung, dan kain songket.",note:"Model dan nama aksesori dapat berbeda menurut nagari serta tradisi Minangkabau."},
+{id:4,name:"Riau",region:"Sumatera",type:"sumatera",attire:"Teluk Belanga dan Kebaya Laboh",detail:"Busana Melayu Riau dikenal melalui siluet yang anggun dan sopan, kain sarung atau songket, serta aksesori kepala pada busana pria. Teluk Belanga dan Kebaya Laboh sering ditampilkan dalam acara adat.",note:"Busana Melayu memiliki variasi menurut wilayah pesisir, lingkungan istana, dan komunitas."},
+{id:5,name:"Kepulauan Riau",region:"Sumatera",type:"sumatera",attire:"Teluk Belanga dan Kebaya Laboh",detail:"Tradisi busana Melayu Kepulauan Riau berkembang dalam masyarakat kepulauan dan pesisir. Teluk Belanga dan Kebaya Laboh merupakan contoh gaya busana yang sering dikenakan dalam acara adat dan perayaan.",note:"Ragam busana dan perhiasan dapat berbeda antarpulau serta komunitas."},
+{id:6,name:"Jambi",region:"Sumatera",type:"sumatera",attire:"Baju Kurung Tanggung",detail:"Baju Kurung Tanggung merupakan salah satu busana tradisional Melayu Jambi. Busana ini kerap dipadukan dengan kain songket dan hiasan berwarna keemasan pada kesempatan adat.",note:"Kelengkapan busana dapat berubah sesuai upacara, wilayah, dan jenis kelamin pemakai."},
+{id:7,name:"Bengkulu",region:"Sumatera",type:"sumatera",attire:"Rejang Lebong",detail:"Rejang Lebong kerap disebut dalam pengenalan busana adat Bengkulu. Tradisi berpakaian di provinsi ini juga dipengaruhi keberagaman komunitas Rejang, Serawai, Melayu Bengkulu, dan kelompok lainnya.",note:"Nama Rejang Lebong juga merujuk pada wilayah budaya; dokumentasi busana sebaiknya menyebut komunitas asal secara spesifik."},
+{id:8,name:"Sumatera Selatan",region:"Sumatera",type:"sumatera",attire:"Aesan Gede",detail:"Aesan Gede merupakan busana kebesaran pengantin Palembang yang dikenal dengan kain songket, mahkota dan aksesori keemasan. Busana ini memperlihatkan pengaruh sejarah kerajaan dan tradisi Melayu setempat.",note:"Aesan Gede adalah salah satu gaya busana pengantin Palembang, bukan satu-satunya busana adat Sumatera Selatan."},
+{id:9,name:"Kepulauan Bangka Belitung",region:"Sumatera",type:"sumatera",attire:"Paksian",detail:"Paksian merupakan busana adat yang dikenal di Bangka Belitung. Busana ini memperlihatkan pertemuan unsur Melayu dan pengaruh budaya lintas kawasan, dengan penutup kepala dan kain berhias.",note:"Detail pakaian dan aksesori dapat berlainan menurut tradisi Bangka maupun Belitung."},
+{id:10,name:"Lampung",region:"Sumatera",type:"sumatera",attire:"Tulang Bawang",detail:"Busana adat Tulang Bawang dikenal melalui kain tapis, sulaman benang emas, dan siger pada busana perempuan. Ragam hiasnya menjadi bagian penting identitas budaya Lampung.",note:"Lampung memiliki tradisi Pepadun dan Saibatin dengan variasi busana serta atribut adat."},
+{id:11,name:"Banten",region:"Jawa",type:"jawa",attire:"Baju Pangsi",detail:"Pangsi merupakan pakaian tradisional yang dikenal dalam budaya Sunda-Banten dan kerap diasosiasikan dengan kehidupan masyarakat serta jawara. Bentuknya sederhana, longgar, dan praktis.",note:"Banten juga memiliki tradisi busana lain, termasuk busana pengantin dan tradisi masyarakat Baduy."},
+{id:12,name:"DKI Jakarta",region:"Jawa",type:"jawa",attire:"Kebaya Encim dan Sadariah",detail:"Budaya Betawi mengenal Kebaya Encim untuk perempuan serta baju Sadariah untuk laki-laki. Keduanya kerap dilengkapi kain, selendang, peci, atau aksesori khas Betawi.",note:"Busana Betawi memperlihatkan pertemuan unsur lokal, Melayu, Arab, Tionghoa, dan Eropa."},
+{id:13,name:"Jawa Barat",region:"Jawa",type:"jawa",attire:"Bedahan dan Kebaya Sunda",detail:"Bedahan merupakan salah satu gaya busana pria Sunda, sedangkan kebaya Sunda dikenakan perempuan. Kain batik, ikat kepala, dan aksesori melengkapi beberapa ragam busana tradisional.",note:"Jawa Barat memiliki keragaman busana Sunda, Cirebon, Priangan, dan komunitas adat lainnya."},
+{id:14,name:"Jawa Tengah",region:"Jawa",type:"jawa",attire:"Kebaya Jawa dan Jawi Jangkep",detail:"Busana tradisional Jawa Tengah mencakup kebaya untuk perempuan dan Jawi Jangkep atau beskap untuk laki-laki. Batik, kain jarik, blangkon, dan keris dapat menjadi bagian dari kelengkapannya.",note:"Busana keraton, pesisiran, dan masyarakat sehari-hari memiliki bentuk serta aturan pemakaian berbeda."},
+{id:15,name:"DI Yogyakarta",region:"Jawa",type:"jawa",attire:"Kebaya Ksatrian, Paes Ageng dan Surjan",detail:"Yogyakarta dikenal dengan busana keraton seperti Paes Ageng untuk upacara pengantin, serta surjan bagi laki-laki. Kebaya dan kain batik juga menjadi bagian dari tradisi busana setempat.",note:"Paes Ageng adalah busana upacara pengantin; busana keseharian dan busana resmi memiliki ragam tersendiri."},
+{id:16,name:"Jawa Timur",region:"Jawa",type:"jawa",attire:"Pesa'an",detail:"Pesa'an dikenal sebagai busana tradisional Madura, dengan baju luar longgar berwarna gelap, kaus atau dalaman bergaris, dan celana longgar. Ikat kepala menjadi salah satu aksesori yang mudah dikenali.",note:"Jawa Timur memiliki beragam tradisi busana, termasuk Madura, Arek, Mataraman, Osing, dan Tengger."},
+{id:17,name:"Bali",region:"Bali & Nusa Tenggara",type:"bali",attire:"Payas Agung",detail:"Payas Agung merupakan busana upacara Bali yang mewah, menggunakan kain dan ornamen prada, perhiasan, serta hiasan kepala yang khas. Busana ini sering dikenakan dalam upacara pernikahan atau seremoni tertentu.",note:"Bali memiliki beberapa tingkatan busana adat, disesuaikan dengan kegiatan, desa adat, dan tradisi setempat."},
+{id:18,name:"Nusa Tenggara Barat",region:"Bali & Nusa Tenggara",type:"bali",attire:"Baju Lambung",detail:"Baju Lambung dikenal sebagai busana perempuan Sasak di Lombok. Busana ini sering dipadukan dengan kain tenun atau songket, sementara busana pria dapat dilengkapi dodot dan ikat kepala.",note:"NTB memiliki tradisi Sasak, Samawa, Mbojo, dan komunitas lain dengan busana yang tidak seragam."},
+{id:19,name:"Nusa Tenggara Timur",region:"Bali & Nusa Tenggara",type:"bali",attire:"Pakaian adat Suku Sabu",detail:"Busana adat Sabu dikenal melalui kain tenun ikat dengan motif dan warna khas. Tenun menjadi elemen penting dalam busana, identitas keluarga, dan berbagai upacara masyarakat Sabu.",note:"NTT memiliki banyak tradisi tenun dan busana dari pulau serta kelompok etnis yang berbeda."},
+{id:20,name:"Kalimantan Barat",region:"Kalimantan",type:"kalimantan",attire:"King Baba dan King Bibinge",detail:"King Baba dan King Bibinge dikenal sebagai busana tradisional masyarakat Dayak, masing-masing untuk laki-laki dan perempuan. Ragam hias, manik-manik, serta aksesori memperlihatkan kekayaan seni tekstil dan kerajinan.",note:"Nama dan bentuk busana berbeda di antara kelompok Dayak; beberapa daftar juga menggunakan istilah King Tompang."},
+{id:21,name:"Kalimantan Tengah",region:"Kalimantan",type:"kalimantan",attire:"Sangkarut",detail:"Sangkarut dikenal sebagai busana tradisional masyarakat Dayak Ngaju. Bentuk dan hiasannya berkaitan dengan tradisi lokal, bahan alam, serta ragam motif yang diwariskan.",note:"Kalimantan Tengah memiliki banyak kelompok Dayak dengan pakaian dan ornamen yang beragam."},
+{id:22,name:"Kalimantan Selatan",region:"Kalimantan",type:"kalimantan",attire:"Babaju Kun Galung Pacinan",detail:"Babaju Kun Galung Pacinan merupakan salah satu busana pengantin Banjar. Busana ini memperlihatkan pertemuan unsur budaya Banjar dan pengaruh Tionghoa melalui bentuk, warna, serta hiasan.",note:"Tradisi Banjar juga mengenal beberapa gaya busana pengantin dan busana adat lainnya."},
+{id:23,name:"Kalimantan Timur",region:"Kalimantan",type:"kalimantan",attire:"Kustin",detail:"Kustin merupakan busana tradisional yang dikenal dari lingkungan budaya Kutai. Busana resmi ini umumnya menampilkan kain berhias, aksesori kepala, dan ornamen yang menegaskan kesan kebesaran.",note:"Kalimantan Timur juga dihuni komunitas Dayak dan masyarakat pesisir dengan tradisi busana berbeda."},
+{id:24,name:"Kalimantan Utara",region:"Kalimantan",type:"kalimantan",attire:"Ta'a dan Sapei Sapaq",detail:"Ta'a adalah busana perempuan dan Sapei Sapaq busana laki-laki yang dikenal dari masyarakat Dayak Kenyah. Keduanya sering menampilkan manik-manik dan motif dekoratif khas.",note:"Kalimantan Utara memiliki komunitas Dayak yang beragam; istilah ini terutama merujuk pada tradisi Kenyah."},
+{id:25,name:"Sulawesi Utara",region:"Sulawesi",type:"sulawesi",attire:"Laku Tepu",detail:"Laku Tepu merupakan busana tradisional yang dikenal dalam tradisi masyarakat Sangihe. Bentuknya berupa busana panjang dengan tampilan yang rapi dan menjadi bagian dari identitas budaya setempat.",note:"Sulawesi Utara memiliki tradisi Minahasa, Sangihe, Talaud, Bolaang Mongondow, dan komunitas lainnya."},
+{id:26,name:"Gorontalo",region:"Sulawesi",type:"sulawesi",attire:"Biliu dan Makuta",detail:"Biliu adalah busana adat perempuan dan Makuta untuk laki-laki yang dikenal dalam tradisi Gorontalo. Keduanya lazim terlihat pada upacara pernikahan dan memiliki aksesori kepala serta ornamen khas.",note:"Warna dan kelengkapan busana dapat disesuaikan dengan adat serta konteks upacara."},
+{id:27,name:"Sulawesi Tengah",region:"Sulawesi",type:"sulawesi",attire:"Baju Nggembe",detail:"Baju Nggembe dikenal sebagai busana perempuan dari tradisi masyarakat Kaili di Sulawesi Tengah. Modelnya longgar dan dapat dihiasi sulaman atau ornamen yang dipadukan dengan kain tradisional.",note:"Sulawesi Tengah memiliki banyak kelompok etnis dengan tradisi busana dan tenun yang berlainan."},
+{id:28,name:"Sulawesi Barat",region:"Sulawesi",type:"sulawesi",attire:"Pattuqduq Towaine",detail:"Pattuqduq Towaine merupakan busana perempuan Mandar. Busana ini sering dipadukan dengan sarung sutra Mandar dan aksesori tradisional, termasuk hiasan kepala pada acara adat.",note:"Ragam busana Mandar dapat dibedakan menurut jenis upacara dan tradisi keluarga."},
+{id:29,name:"Sulawesi Selatan",region:"Sulawesi",type:"sulawesi",attire:"Baju Bodo dan Baju Pokko",detail:"Baju Bodo merupakan busana tradisional perempuan Bugis-Makassar yang dikenal melalui bentuknya yang sederhana dan warna khas. Baju Pokko dikenal dalam tradisi Toraja.",note:"Sulawesi Selatan memiliki tradisi Bugis, Makassar, Toraja, Luwu, dan komunitas lainnya."},
+{id:30,name:"Sulawesi Tenggara",region:"Sulawesi",type:"sulawesi",attire:"Kinawo dan Babu Nggawi",detail:"Kinawo dikenal sebagai kain dari kulit kayu dalam tradisi sejumlah masyarakat di Sulawesi Tenggara. Babu Nggawi merupakan salah satu busana adat perempuan Tolaki yang dikenakan pada acara resmi dan upacara.",note:"Sulawesi Tenggara memiliki tradisi Tolaki, Buton, Muna, dan komunitas lainnya."},
+{id:31,name:"Maluku",region:"Maluku",type:"maluku",attire:"Baju Cele",detail:"Baju Cele merupakan busana tradisional Maluku yang dikenal melalui atasan dan kain dengan motif geometris, sering menggunakan warna kontras. Busana ini dapat dikenakan pada perayaan serta acara adat.",note:"Maluku memiliki tradisi busana yang beragam di pulau dan komunitas adat yang berbeda."},
+{id:32,name:"Maluku Utara",region:"Maluku",type:"maluku",attire:"Manteren Lamo",detail:"Manteren Lamo dikenal sebagai busana kebesaran laki-laki dari tradisi Kesultanan Ternate. Busana resmi ini memiliki detail dan aksesori yang berkaitan dengan simbol kewibawaan kesultanan.",note:"Wilayah Maluku Utara memiliki tradisi Ternate, Tidore, Bacan, Jailolo, dan komunitas lainnya."},
+{id:33,name:"Papua",region:"Papua",type:"papua",attire:"Koteka atau Holim",detail:"Koteka atau Holim merupakan penutup tubuh tradisional yang dikenal pada sebagian komunitas masyarakat pegunungan Papua. Aksesori dan bahan pelengkap dapat mencerminkan identitas kelompok serta konteks upacara.",note:"Papua memiliki keragaman budaya yang sangat besar; Koteka tidak mewakili semua masyarakat Papua."},
+{id:34,name:"Papua Barat",region:"Papua",type:"papua",attire:"Ewer",detail:"Ewer kerap disebut dalam pengenalan busana tradisional Papua Barat. Busana dari serat alam, kain, manik-manik, dan aksesori lokal menunjukkan kekayaan tradisi komunitas setempat.",note:"Pakaian adat berbeda menurut kelompok dan wilayah, antara lain masyarakat pesisir dan pegunungan."},
+{id:35,name:"Papua Selatan",region:"Papua",type:"papua",attire:"Pummi",detail:"Pummi disebut dalam sejumlah daftar pengenalan pakaian adat Papua Selatan. Wilayah ini memiliki tradisi busana dan hiasan tubuh yang beragam, termasuk tradisi masyarakat Asmat.",note:"Nama lokal, ejaan, dan bentuk busana perlu dikonfirmasi bersama komunitas adat asal."},
+{id:36,name:"Papua Tengah",region:"Papua",type:"papua",attire:"Koteka atau Holim",detail:"Koteka atau Holim dikenal pada sebagian komunitas dataran tinggi di kawasan Papua Tengah. Tradisi busana masyarakat lain di wilayah ini memiliki bentuk, bahan, dan makna yang berbeda.",note:"Jangan menggeneralisasi busana satu komunitas untuk seluruh masyarakat Papua Tengah."},
+{id:37,name:"Papua Pegunungan",region:"Papua",type:"papua",attire:"Koteka atau Holim",detail:"Koteka atau Holim sering ditampilkan sebagai salah satu contoh busana tradisional masyarakat pegunungan Papua. Pakaian perempuan, aksesori, dan ragam hias memiliki bentuk serta nama yang berbeda menurut kelompok.",note:"Koleksi lanjutan sebaiknya dikurasi bersama komunitas Dani, Lani, Yali, Nduga, dan kelompok setempat lainnya."},
+{id:38,name:"Papua Barat Daya",region:"Papua",type:"papua",attire:"Boe, Kuli Bia, Topi Kasuari dan Kalung Manik-Manik",detail:"Sejumlah daftar edukasi menyebut Boe, Kuli Bia, topi kasuari, dan kalung manik-manik sebagai elemen pakaian atau aksesori tradisional Papua Barat Daya.",note:"Elemen ini perlu dipetakan menurut komunitas asal; tidak semua aksesori digunakan oleh semua kelompok di provinsi ini."}
+];
+var regions=["Semua Wilayah","Sumatera","Jawa","Bali & Nusa Tenggara","Kalimantan","Sulawesi","Maluku","Papua"];
+var regionClass={"Sumatera":"sumatera","Jawa":"jawa","Bali & Nusa Tenggara":"bali","Kalimantan":"kalimantan","Sulawesi":"sulawesi","Maluku":"maluku","Papua":"papua"};
+var activeRegion="Semua Wilayah";
+var searchTerm="";
+var grid=document.getElementById("province-grid");
+var filters=document.getElementById("region-filters");
+var search=document.getElementById("search-input");
+var count=document.getElementById("results-count");
+var empty=document.getElementById("empty-state");
+var dialog=document.getElementById("province-dialog");
+var dialogTitle=document.getElementById("dialog-title");
+var dialogRegion=document.getElementById("dialog-region");
+var dialogContent=document.getElementById("dialog-content");
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,function(ch){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]);});}
+function renderFilters(){
+filters.innerHTML=regions.map(function(region){var active=activeRegion===region;return '<button type="button" class="filter-btn'+(active?' active':'')+'" data-region="'+escapeHTML(region)+'" aria-pressed="'+String(active)+'">'+escapeHTML(region)+'</button>';}).join("");
+}
+function visibleItems(){
+var q=searchTerm.trim().toLocaleLowerCase("id");
+return provinces.filter(function(item){
+var regionMatch=activeRegion==="Semua Wilayah"||item.region===activeRegion;
+var haystack=(item.name+" "+item.attire+" "+item.region+" "+item.detail).toLocaleLowerCase("id");
+return regionMatch&&(!q||haystack.indexOf(q)>=0);
+});
+}
+function renderCards(){
+var items=visibleItems();
+count.textContent="Menampilkan "+items.length+" dari 38 provinsi";
+empty.style.display=items.length?"none":"block";
+grid.innerHTML=items.map(function(item){
+var className=regionClass[item.region]||"sumatera";
+return '<article class="province-card"><div class="card-art '+className+'"><div class="art-label">'+escapeHTML(item.name.toUpperCase())+'</div><span class="art-sub">MOTIF ILUSTRATIF · '+escapeHTML(item.region)+'</span></div><div class="card-body"><div class="card-top"><span class="card-number">NO. '+String(item.id).padStart(2,"0")+'</span><span class="region-tag">'+escapeHTML(item.region)+'</span></div><h3>'+escapeHTML(item.name)+'</h3><div class="dress-name">'+escapeHTML(item.attire)+'</div><div class="card-note"><span>Warisan budaya</span><button class="detail-btn" type="button" data-detail="'+item.id+'">LIHAT DETAIL ↗</button></div></div></article>';
+}).join("");
+}
+function openDetail(id){
+var item=provinces.find(function(p){return p.id===Number(id);});
+if(!item)return;
+dialogRegion.textContent=item.region.toUpperCase()+" · PROVINSI "+String(item.id).padStart(2,"0");
+dialogTitle.textContent=item.name;
+dialogContent.innerHTML='<h3>Contoh pakaian adat</h3><div>'+item.attire.split(" dan ").map(function(v){return '<span class="dialog-attire">'+escapeHTML(v)+'</span>';}).join("")+'</div><h3 style="margin-top:14px">Konteks budaya</h3><p>'+escapeHTML(item.detail)+'</p><div class="dialog-note"><strong>Catatan:</strong> '+escapeHTML(item.note)+'</div>';
+if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+}
+filters.addEventListener("click",function(event){
+var button=event.target.closest("button[data-region]");
+if(!button)return;
+activeRegion=button.getAttribute("data-region");
+renderFilters();renderCards();
+});
+grid.addEventListener("click",function(event){
+var button=event.target.closest("button[data-detail]");
+if(button)openDetail(button.getAttribute("data-detail"));
+});
+search.addEventListener("input",function(){searchTerm=search.value;renderCards();});
+document.getElementById("reset-filters").addEventListener("click",function(){activeRegion="Semua Wilayah";searchTerm="";search.value="";renderFilters();renderCards();search.focus();});
+document.getElementById("dialog-close").addEventListener("click",function(){dialog.close();});
+dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close();});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"&&dialog.open)dialog.close();});
+renderFilters();renderCards();
+})();
+</script>
+</body>
+</html>
