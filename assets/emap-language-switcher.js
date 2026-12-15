@@ -473,15 +473,6 @@
     );
   }
 
-  function ensurePakaianAdatGalleryNav() {
-    appendHomepageResourceLink(
-      "Governance & Culture",
-      ROOT + "pakaian-adat-indonesia/",
-      "Galeri Pakaian Adat Indonesia",
-      "Explore a representative cultural dress catalogue from all 38 Indonesian provinces"
-    );
-  }
-
   function ensureHeaderSignature() {
     var header = document.querySelector("header");
     if (!header) return;
@@ -652,7 +643,6 @@
     ensureTaliDoaNav();
     ensure4PManagementNav();
     ensureSharpenTheAxeNav();
-    ensurePakaianAdatGalleryNav();
     ensureSiagaPenuhOperasiNav();
     appendHomepageResourceLink("Operations & Departments", ROOT + "water-desalination-ntt/", "NTT Water Security & Desalination", "Read the Kupang seawater desalination pre-feasibility study and water security roadmap");
 
