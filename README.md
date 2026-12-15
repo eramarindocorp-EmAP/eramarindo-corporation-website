@@ -28,6 +28,9 @@ Public corporate website and static microsites for Eramarindo Corporation.
 - `oil-gas-petrochemical-superholding/` — Eramarindo Oil, Gas & Petrochemical Superholding microsite integrated with the corporate homepage; correlates oil & gas strategy, management department, SPR Sulabesi, Galanti International Shorebase, financial command center, renewable energy, supply chain and Trinity governance. Includes cross-portfolio interface matrix, corporate governance boundaries, national industry charts/tables and a facility reference gallery; corporate 13-language switcher, shared Day/Night Mode and reader-only presentation.
 - `preview.html` — Corporate website preview.
 
+
+- `leadership-measure/` — “The True Measure of Leaders” corporate reflection microsite featuring the user-provided YouTube Short, leadership principles, 4T1B culture correlation, permanent Eramarindo identity, responsive video embed, 13-language site switcher and Day/Night Mode. Editorial interpretation only; not presented as a transcript or endorsement by the video creator.
+
 ## Publishing — GitHub Only
 
 The public website uses **GitHub exclusively** for source control, version history, quality checks, build workflow and static publication. GitHub Actions validates repository changes; GitHub Pages publishes the static website from the approved `main` branch.
