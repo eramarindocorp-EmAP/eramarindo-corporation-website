@@ -107,6 +107,25 @@ button{cursor:pointer}
 .culture-note{padding:24px;border-left:3px solid var(--emerald);background:#087b6216;border-radius:0 8px 8px 0;color:#bbc9d4;font-size:12px;line-height:1.8}
 .culture-note strong{color:#dce7e7}
 .sources{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.region-overview{margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#10243d,#0a192b)}
+.region-overview-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.region-overview h3{margin:0;color:#f3ead7;font:500 25px/1.15 Georgia,serif}
+.region-overview-head p{margin:7px 0 0;color:#aebaca;font-size:11px;max-width:620px}
+.region-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.region-overview-card{width:100%;text-align:left;padding:13px;border:1px solid #344960;border-radius:6px;background:#081729;color:#f7f5ef;transition:border-color .2s,transform .2s}
+.region-overview-card:hover,.region-overview-card:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.region-overview-card strong{display:block;color:var(--gold2);font:500 22px Georgia,serif}
+.region-overview-card span{display:block;margin-top:3px;color:#d2dce6;font-size:10px}
+.region-overview-track{height:4px;margin-top:11px;background:#ffffff18;border-radius:9px;overflow:hidden}
+.region-overview-track i{display:block;height:100%;background:linear-gradient(90deg,#087b62,#c9a96a);border-radius:9px}
+body[data-theme="light"] .region-overview{background:#fff;border-color:#d8e0e9}
+body[data-theme="light"] .region-overview h3{color:#17314e}
+body[data-theme="light"] .region-overview-head p{color:#526980}
+body[data-theme="light"] .region-overview-card{background:#f8fafc;color:#17283e;border-color:#d5dee8}
+body[data-theme="light"] .region-overview-card span{color:#52647a}
+@media(max-width:760px){.region-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.region-overview-head{display:block}}
+@media(max-width:420px){.region-overview-grid{grid-template-columns:1fr}}
+
 .sources a{color:var(--gold2);font-size:10px;text-decoration:underline;text-underline-offset:4px}
 .footer{padding:28px 0;background:#040c17;border-top:1px solid var(--line);color:#91a0b1;font-size:10px}
 .footer-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -208,6 +227,12 @@ body[data-theme="light"] .dialog-note{background:#edf4f2}
     </div>
     <div class="cards" id="province-grid"></div>
     <div class="empty-state" id="empty-state"><strong>Tidak ada hasil yang cocok</strong>Ubah kata kunci atau pilih wilayah lain.</div>
+    <section class="region-overview" aria-labelledby="region-overview-title">
+      <div class="region-overview-head">
+        <div><div class="kicker">COLLECTION OVERVIEW</div><h3 id="region-overview-title">Sebaran Koleksi per Wilayah</h3><p>Pilih salah satu wilayah untuk menyaring koleksi. Jumlah dihitung langsung dari 38 entri provinsi pada katalog.</p></div>
+      </div>
+      <div class="region-overview-grid" id="region-overview-grid"></div>
+    </section>
   </section>
   <section class="section wrap" style="padding-top:0">
     <div class="culture-note"><strong>Catatan kuratorial:</strong> Nama busana yang ditampilkan adalah contoh representatif yang umum digunakan dalam daftar edukasi. Satu provinsi dapat memiliki banyak suku, komunitas, dan tradisi berpakaian; karena itu, daftar ini tidak dimaksudkan sebagai satu-satunya pakaian adat yang mewakili seluruh masyarakat provinsi tersebut. Beberapa istilah juga merujuk pada kain, gaya busana, atau tradisi komunitas tertentu. Ilustrasi motif pada kartu adalah elemen visual dekoratif, bukan foto dokumentasi pakaian adat.</div>
@@ -287,6 +312,17 @@ var haystack=(item.name+" "+item.attire+" "+item.region+" "+item.detail).toLocal
 return regionMatch&&(!q||haystack.indexOf(q)>=0);
 });
 }
+function renderRegionOverview(){
+var overview=document.getElementById("region-overview-grid");
+if(!overview)return;
+var names=regions.filter(function(region){return region!=="Semua Wilayah";});
+var totals=names.map(function(region){return {name:region,total:provinces.filter(function(item){return item.region===region;}).length};});
+var max= Math.max.apply(null,totals.map(function(item){return item.total;}))||1;
+overview.innerHTML=totals.map(function(item){
+var percent=Math.round(item.total/max*100);
+return '<button class="region-overview-card" type="button" data-overview-region="'+escapeHTML(item.name)+'" aria-label="Tampilkan '+escapeHTML(item.total)+' provinsi wilayah '+escapeHTML(item.name)+'"><strong>'+String(item.total).padStart(2,"0")+' Provinsi</strong><span>'+escapeHTML(item.name)+'</span><div class="region-overview-track" aria-hidden="true"><i style="width:'+percent+'%"></i></div></button>';
+}).join("");
+}
 function renderCards(){
 var items=visibleItems();
 count.textContent="Menampilkan "+items.length+" dari 38 provinsi";
@@ -304,6 +340,13 @@ dialogTitle.textContent=item.name;
 dialogContent.innerHTML='<h3>Contoh pakaian adat</h3><div>'+item.attire.split(" dan ").map(function(v){return '<span class="dialog-attire">'+escapeHTML(v)+'</span>';}).join("")+'</div><h3 style="margin-top:14px">Konteks budaya</h3><p>'+escapeHTML(item.detail)+'</p><div class="dialog-note"><strong>Catatan:</strong> '+escapeHTML(item.note)+'</div>';
 if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
 }
+document.getElementById("region-overview-grid").addEventListener("click",function(event){
+var button=event.target.closest("button[data-overview-region]");
+if(!button)return;
+activeRegion=button.getAttribute("data-overview-region");
+renderFilters();renderRegionOverview();renderCards();
+document.getElementById("galeri").scrollIntoView({behavior:"smooth",block:"start"});
+});
 filters.addEventListener("click",function(event){
 var button=event.target.closest("button[data-region]");
 if(!button)return;
