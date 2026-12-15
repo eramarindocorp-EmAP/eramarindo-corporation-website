@@ -143,6 +143,44 @@ body[data-theme="light"] .video-card.featured-spiritual .scripture strong{
  .video-card.featured-spiritual .video-info{padding:19px}
 }
 
+
+/* Featured vertical YouTube Short — responsive portrait presentation */
+.video-card.featured-short{
+ grid-column:1/-1;
+ display:grid;
+ grid-template-columns:minmax(230px,.48fr) minmax(0,1fr);
+ align-items:center;
+}
+.video-card.featured-short .video-frame{
+ width:min(100%,340px);
+ aspect-ratio:9/16;
+ height:auto;
+ max-height:610px;
+ justify-self:center;
+}
+.video-card.featured-short .video-info{
+ align-self:stretch;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:clamp(20px,3vw,34px);
+}
+.video-card.featured-short .video-info h3{
+ font-size:clamp(24px,3vw,34px);
+}
+body[data-theme="light"] .video-card.featured-short .video-info{
+ background:#e8eef4;
+}
+@media(max-width:700px){
+ .video-card.featured-short{grid-template-columns:minmax(0,1fr)}
+ .video-card.featured-short .video-frame{
+  width:min(100%,340px);
+  max-height:none;
+  aspect-ratio:9/16;
+ }
+ .video-card.featured-short .video-info{padding:19px}
+}
+
 </style>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 </head>
@@ -187,6 +225,18 @@ body[data-theme="light"] .video-card.featured-spiritual .scripture strong{
    <p>Koleksi ini memuat video perjalanan korporasi, pembelajaran paradigma, dan refleksi rohani Eramarindo. Gunakan kontrol pada pemutar untuk memulai, menjeda, atau mengatur tayangan.</p>
   </div>
   <div class="video-grid">
+   <article class="video-card featured-short" id="video-pilihan-shorts">
+    <div class="video-frame">
+     <iframe src="https://www.youtube-nocookie.com/embed/fVGTempu66A?rel=0&amp;playsinline=1" title="Video Pilihan Eramarindo — YouTube Short" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-info">
+     <div class="tag">Selected Short · Corporate Media · YouTube</div>
+     <h3>Video Pilihan Eramarindo</h3>
+     <p>Video pendek ini diintegrasikan ke Corporate Video &amp; Heritage Center sebagai referensi audiovisual pilihan. Pemutaran tetap bersumber dari kanal YouTube asli sehingga konteks, urutan, dan pesan video tidak diubah oleh website.</p>
+     <p class="video-source-note">Catatan editorial: penempatan ini merupakan kurasi media dan bukan pengganti isi sumber atau pernyataan kebijakan korporasi.</p>
+     <div class="video-actions"><a href="https://youtube.com/shorts/fVGTempu66A" target="_blank" rel="noopener noreferrer">TONTON DI YOUTUBE ↗</a><a href="/eramarindo-corporation-website/corporate-media/">CORPORATE MEDIA GOVERNANCE ↗</a></div>
+    </div>
+   </article>
    <article class="video-card featured-spiritual" id="kasih-setia-mu-akan-mengikutiku">
     <div class="video-frame">
      <iframe src="https://www.youtube-nocookie.com/embed/yeIT_zLctvg?rel=0&amp;playsinline=1" title="Kasih Setia Mu Akan Mengikutiku — Eramarindo Corporation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
