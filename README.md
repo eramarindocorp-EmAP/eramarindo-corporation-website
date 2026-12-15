@@ -1,3 +1,4 @@
+- `eramarindo-20-years/` — “Our Journey of Eramarindo” corporate heritage video page, embedding YouTube video `h6KWfz1GfMs` and reflecting the 20-year journey through Benih, Iman, Integritas, and Waktu Tuaian. Integrated with the Corporate Video & Heritage Center and homepage; retains its existing public route, permanent corporate identity, responsive player, language and theme experience.
 # Eramarindo Corporation Website
 
 Public corporate website and static microsites for Eramarindo Corporation.
