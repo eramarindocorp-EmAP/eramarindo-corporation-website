@@ -45,6 +45,7 @@ on:
       - "assets/emap-professional-header.css"
       - "assets/emap-official-logo.jpg"
       - "scripts/validate-global-website-standard.mjs"
+      - "scripts/validate-design-engineering-visuals.mjs"
       - "scripts/validate-github-only-deployment.mjs"
       - "GITHUB-ONLY-WEBSITE-POLICY.md"
       - "README.md"
@@ -52,10 +53,10 @@ on:
       - ".github/workflows/website-experience-standard.yml"
   workflow_dispatch:
 
+# Quality checks only. GitHub Pages is published by the repository's
+# existing GitHub Pages branch deployment workflow after main is updated.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   global-experience:
@@ -89,23 +90,3 @@ jobs:
           node --check ocean-protein-industry/oceansight-dashboard/oceansight-config.js
           node --check ocean-protein-industry/oceansight-dashboard/oceansight-integration.js
 
-  deploy-pages:
-    name: Publish website to GitHub Pages
-    needs: global-experience
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout website repository
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload complete static website
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
