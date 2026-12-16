@@ -203,6 +203,55 @@ main{padding:34px 0 60px!important}
  .kpis{margin-top:-10px!important}
 }
 
+
+/* FINAL HERO RECOMPOSITION — compact balanced two-column layout */
+.hero{min-height:0!important;display:block!important}
+.hero-inner{
+ width:min(1160px,calc(100% - 48px))!important;
+ max-width:1160px!important;min-height:0!important;
+ margin-inline:auto!important;padding:42px 0 46px!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr)!important;
+ grid-template-areas:"eyebrow photo" "title photo" "copy photo" "status photo";
+ column-gap:42px!important;row-gap:0!important;
+ align-content:center!important;align-items:center!important;
+}
+.hero-inner>.eyebrow{grid-area:eyebrow;align-self:end;margin:0 0 7px!important}
+.hero-inner>h1{
+ grid-area:title;width:100%!important;max-width:none!important;
+ margin:5px 0 12px!important;padding:0!important;
+ font-size:clamp(38px,4.1vw,58px)!important;line-height:1.04!important;
+ letter-spacing:-.04em!important;text-wrap:balance;
+}
+.hero-inner>p{
+ grid-area:copy;width:100%!important;max-width:640px!important;
+ margin:0 0 12px!important;padding:0!important;
+ font-size:13px!important;line-height:1.65!important;
+}
+.hero-inner>.status{grid-area:status;justify-self:start;margin:4px 0 0!important}
+.hero-inner>.dashboard-hero-photo{
+ grid-area:photo;position:relative!important;inset:auto!important;
+ transform:none!important;width:100%!important;height:auto!important;
+ aspect-ratio:5/4!important;max-width:450px!important;
+ justify-self:end!important;align-self:center!important;
+ margin:0!important;border-radius:14px!important;overflow:hidden!important;
+}
+.dashboard-hero-photo img{width:100%!important;height:100%!important;aspect-ratio:5/4!important;object-fit:cover!important;display:block!important}
+.dashboard-hero-photo figcaption{position:absolute!important;inset:auto 0 0!important;padding:24px 16px 14px!important;background:linear-gradient(transparent,rgba(3,10,20,.88))!important}
+.kpis{margin-top:-24px!important}
+@media(max-width:900px){
+ .hero-inner{grid-template-columns:minmax(0,1fr) minmax(260px,.82fr)!important;column-gap:24px!important;padding:34px 0 38px!important}
+ .hero-inner>h1{font-size:clamp(34px,4.8vw,48px)!important}
+}
+@media(max-width:680px){
+ .hero-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:calc(100% - 32px)!important;padding:30px 0 34px!important}
+ .hero-inner>h1{font-size:clamp(34px,9vw,46px)!important;line-height:1.06!important;margin:7px 0 12px!important}
+ .hero-inner>p{font-size:13px!important;line-height:1.65!important}
+ .hero-inner>.dashboard-hero-photo{width:100%!important;max-width:none!important;aspect-ratio:16/9!important;margin:22px 0 0!important}
+ .dashboard-hero-photo img{aspect-ratio:16/9!important}
+ .kpis{margin-top:-10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -213,18 +262,19 @@ main{padding:34px 0 60px!important}
  </div>
  <nav aria-label="Dashboard navigation"><a href="index.html">Program</a><a href="#status">Status</a><a href="#wilayah">Wilayah</a><a href="#roadmap">Roadmap</a><a href="#kpi">KPI & Impact</a><a href="implementation-framework.html">Kerangka Implementasi</a></nav>
 </div></header>
-<section class="hero"><div class="wrap hero-inner">
- <div class="eyebrow">EDUCATION & CSR · PUBLIC TRANSPARENCY VIEW</div>
- <h1>Program Dashboard<br><span style="color:var(--g2)">Cahaya dari Rumah Sulawesi</span></h1>
- <p>Ikhtisar publik mengenai kerangka program, cakupan wilayah, tahapan pelaksanaan, indikator, serta prinsip pengukuran dampak sosial. Halaman ini bukan Command Center internal dan tidak terhubung ke data operasional atau keuangan langsung.</p>
- <span class="status">PUBLIC INFORMATION · FRAMEWORK EDITION</span>
-</div>
-<figure class="dashboard-hero-photo">
- <img src="/eramarindo-corporation-website/assets/sulawesi-village-aerial.jpg?v=20261216-dashboard-photo02"
-      alt="Foto lanskap desa di Sulawesi Utara dengan latar perbukitan hijau; visual konteks wilayah, bukan dokumentasi penerima manfaat program."
-      fetchpriority="high" decoding="async">
- <figcaption><strong>SULAWESI · LOCAL CONTEXT</strong><span>Fotografi ilustratif wilayah dan komunitas</span></figcaption>
-</figure>
+<section class="hero">
+ <div class="wrap hero-inner">
+  <div class="eyebrow">EDUCATION & CSR · PUBLIC TRANSPARENCY VIEW</div>
+  <h1>Program Dashboard<br><span style="color:var(--g2)">Cahaya dari Rumah Sulawesi</span></h1>
+  <p>Ikhtisar publik mengenai kerangka program, cakupan wilayah, tahapan pelaksanaan, indikator, serta prinsip pengukuran dampak sosial. Halaman ini bukan Command Center internal dan tidak terhubung ke data operasional atau keuangan langsung.</p>
+  <span class="status">PUBLIC INFORMATION · FRAMEWORK EDITION</span>
+  <figure class="dashboard-hero-photo">
+   <img src="/eramarindo-corporation-website/assets/sulawesi-village-aerial.jpg?v=20261216-dashboard-photo02"
+        alt="Foto lanskap desa di Sulawesi Utara dengan latar perbukitan hijau; visual konteks wilayah, bukan dokumentasi penerima manfaat program."
+        fetchpriority="high" decoding="async">
+   <figcaption><strong>SULAWESI · LOCAL CONTEXT</strong><span>Fotografi ilustratif wilayah dan komunitas</span></figcaption>
+  </figure>
+ </div>
 </section>
 <main><div class="wrap">
  <div class="kpis" aria-label="Program design facts">
