@@ -11,7 +11,7 @@ table("INITIAL MANAGEMENT REGISTER",["Control activity","Required evidence","Acc
 ["Confirm mandate and decision rights","Approved Board resolution and delegation matrix","To be designated","Template only","template"],
 ["Validate regulated activity perimeter","Qualified legal opinion and regulatory map","To be designated","Evidence required","evidence"],
 ["Approve risk and compliance architecture","Risk appetite, policies and control register","To be designated","Evidence required","evidence"],
-["Verify capital source and liquidity controls","Bank evidence, segregation and reconciliation protocol","To be designated","Not connected","offline"]]),""),
+["Verify capital source and liquidity controls","Bank evidence, segregation and reconciliation protocol","To be designated","Not connected","offline"]])},
 regulatory:{title:"Regulatory & Legal",eyebrow:"LEGAL PERIMETER CONTROL",description:"Map proposed financial activities to the applicable legal perimeter before any product, service, solicitation or transaction is launched.",html:T+
 panel("REGULATORY READINESS","Activity-perimeter assessment",'<p class="cc-lead">Issue-spotting framework only. Applicable Indonesian and cross-border requirements must be determined by qualified counsel and relevant authorities. No license or regulatory approval is represented here.</p>'+cards([
 ["REG / 01","Banking, deposit & payment activity","Determine whether proposed activity falls within reserved banking, payment-system, money transmission or deposit-taking activity.","evidence"],
