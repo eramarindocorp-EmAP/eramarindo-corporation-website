@@ -25,7 +25,7 @@ jobs:
           mkdir -p assets
 
           curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
-            "https://images.pexels.com/photos/36891886/pexels-photo-36891886/free-photo-of-modern-waterfront-cityscape-with-skyscrapers.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            "https://images.pexels.com/photos/30915368/pexels-photo-30915368/free-photo-of-skyscrapers-at-sunset-overlooking-waterfront.jpeg?auto=compress&dpr=1&h=750&w=1260" \
             -o assets/eifc-financial-district-hero.jpg
 
           curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
@@ -37,7 +37,7 @@ jobs:
             -o assets/eifc-boardroom.jpg
 
           curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
-            "https://images.pexels.com/photos/37730211/pexels-photo-37730211/free-photo-of-close-up-of-a-blue-server-rack-in-datacenter.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            "https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&dpr=1&h=750&w=1260" \
             -o assets/eifc-data-centre.jpg
 
           file assets/eifc-financial-district-hero.jpg assets/eifc-green-finance.jpg assets/eifc-boardroom.jpg assets/eifc-data-centre.jpg
@@ -49,14 +49,14 @@ jobs:
           cat > assets/eifc-image-credits.txt <<'EOF'
           EIFC WEBSITE — PHOTOGRAPHIC ASSET CREDITS
           All four photographs are distributed under the Pexels Free License.
-          1. Waterfront cityscape — Shutter Speed
-             https://www.pexels.com/photo/modern-waterfront-cityscape-with-skyscrapers-36891886/
+          1. Waterfront cityscape — Garrison Gao
+             https://www.pexels.com/photo/skyscrapers-at-sunset-overlooking-waterfront-30915368/
           2. Green building with rooftop gardens and solar panels — Krystian B
              https://www.pexels.com/photo/modern-green-building-with-solar-panels-and-greenery-37731380/
           3. Business meeting with city skyline — RDNE Stock project
              https://www.pexels.com/photo/men-talking-to-each-other-7580827/
-          4. Blue-lit data-centre server rack — panumas nikhomkhai
-             https://www.pexels.com/photo/close-up-of-a-blue-server-rack-in-datacenter-37730211/
+          4. Modern data-centre corridor — Brett Sayles
+             https://www.pexels.com/photo/server-racks-on-data-center-4508751/
           License information: https://www.pexels.com/license/
           EIFC district and development status remain conceptual; photographs are illustrative references only.
           EOF
