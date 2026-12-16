@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Public Program Dashboard — Cahaya dari Rumah Sulawesi, Eramarindo Corporation Education & CSR. Framework, KPI methodology, roadmap and safeguarding transparency.">
+<meta property="og:title" content="Public Program Dashboard | Cahaya dari Rumah Sulawesi">
+<meta property="og:description" content="Kerangka program dan transparansi pengukuran dampak sosial secara bertanggung jawab.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-cahaya02" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261216-cahaya02" defer></script>
+<title>Public Program Dashboard | Cahaya dari Rumah Sulawesi</title>
+<style>
+:root{--n:#071426;--n2:#10243b;--g:#c9a96a;--g2:#ead7ae;--e:#087b62;--ink:#edf3f7;--muted:#b8c6d4;--line:rgba(201,169,106,.27)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--n);color:var(--ink);font:14px/1.75 Inter,"Segoe UI",Arial,sans-serif}a{color:var(--g2);text-decoration:none}.wrap{width:min(1280px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:#040d19f2;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}.brand{display:flex;align-items:center;gap:11px;color:#fff}.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:white;border:1px solid var(--g)}.brand b{display:block;font-size:11px;letter-spacing:.13em}.brand small{display:block;color:var(--g2);font-size:9px;letter-spacing:.1em}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}#emap-theme-toggle{border:1px solid var(--g);border-radius:99px;padding:8px 12px;background:transparent;color:var(--g2);font-size:10px;font-weight:800}
+nav{display:flex;gap:14px;flex-wrap:wrap;padding:0 0 12px}nav a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#cbd6e2}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#071426;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,20,.96),rgba(3,10,20,.78) 55%,rgba(3,10,20,.25)),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85") center/cover}
+.hero-inner{padding:72px 0 90px}.eyebrow{font-size:10px;color:var(--g2);font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{max-width:900px;margin:17px 0;color:white;font:500 clamp(40px,6vw,72px)/1.05 Georgia,serif;letter-spacing:-.035em}
+.hero p{max-width:760px;color:#e0e7ed;font-size:15px;line-height:1.9}
+.status{display:inline-flex;padding:7px 12px;margin-top:14px;border:1px solid rgba(234,215,174,.55);border-radius:99px;color:#f2e3c2;background:#0714268a;font-size:10px;font-weight:800;letter-spacing:.07em}
+main{padding:46px 0 75px}.section-head{margin-bottom:24px;max-width:900px}.section-head h2{margin:8px 0;color:#f0e4ca;font:500 clamp(28px,4vw,44px)/1.12 Georgia,serif}.section-head p{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-58px;position:relative;z-index:2}
+.kpi{padding:19px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#122a43,#091a2d);box-shadow:0 14px 35px #0004}
+.kpi b{display:block;color:var(--g2);font:500 25px Georgia,serif}.kpi span{display:block;color:#b9c6d3;font-size:10px;margin-top:5px}
+.status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0}
+.status-card{border:1px solid var(--line);border-radius:9px;background:#0e2035;padding:17px}
+.status-card .label{display:block;color:#91a4b8;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.status-card strong{display:block;margin:7px 0;color:var(--g2);font-size:14px}
+.status-card p{margin:0;color:#b8c5d3;font-size:11px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line);border-radius:11px;padding:22px;background:linear-gradient(150deg,#10243b,#0a1a2d);min-width:0}
+.panel h3{margin:0 0 12px;color:var(--g2);font:500 23px Georgia,serif}.panel p,.panel li{color:#bdc9d5;font-size:12px;line-height:1.85}.panel ul{padding-left:19px}
+.visual{margin-top:12px;padding:15px;border:1px solid rgba(201,169,106,.18);border-radius:8px;background:#071526}.visual svg{width:100%;height:auto;display:block}.caption{color:#91a4b8;font-size:10px;margin-top:8px;line-height:1.6}
+.province-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 28px}
+.province{border:1px solid var(--line);border-radius:9px;padding:17px;background:linear-gradient(145deg,#122a43,#0b1b2e)}
+.province b{display:block;color:var(--g2);font:500 18px Georgia,serif}.province small{display:block;color:#91a4b8;margin-top:5px;font-size:9px;letter-spacing:.1em}
+.roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.phase{padding:18px 15px;border:1px solid var(--line);border-radius:9px;background:#10243b;min-height:175px}
+.phase span{color:var(--g);font:500 22px Georgia,serif}.phase b{display:block;color:#f1e4c9;margin:8px 0;font-size:12px}.phase p{margin:0;color:#b5c3d1;font-size:10px;line-height:1.7}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0}
+table{width:100%;min-width:730px;border-collapse:collapse;background:#0c1e32}th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(201,169,106,.16);vertical-align:top;font-size:11px;color:#cad4de}
+th{background:#18314c;color:var(--g2);font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+tr:last-child td{border:0}
+.note{margin-top:15px;padding:14px 16px;border-left:3px solid var(--g);border-radius:0 7px 7px 0;background:rgba(201,169,106,.09);color:#d5dfe8;font-size:11px;line-height:1.8}
+.footer{padding:25px 0;background:#040c17;border-top:1px solid var(--line);color:#9eacbd;font-size:10px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+body[data-theme="light"]{background:#f3f6fa;color:#172940}body[data-theme="light"] header{background:#ffffffed}
+body[data-theme="light"] .brand{color:#172940}body[data-theme="light"] nav a{color:#425870}
+body[data-theme="light"] main{background:#f3f6fa}body[data-theme="light"] .section-head h2{color:#203b57}body[data-theme="light"] .section-head p{color:#53677d}
+body[data-theme="light"] .kpi,body[data-theme="light"] .status-card,body[data-theme="light"] .panel,body[data-theme="light"] .province,body[data-theme="light"] .phase{background:#fff;border-color:#d7e0e8}
+body[data-theme="light"] .kpi b,body[data-theme="light"] .status-card strong,body[data-theme="light"] .panel h3,body[data-theme="light"] .province b,body[data-theme="light"] .phase b{color:#24405c}
+body[data-theme="light"] .kpi span,body[data-theme="light"] .status-card p,body[data-theme="light"] .panel p,body[data-theme="light"] .panel li,body[data-theme="light"] .phase p{color:#52677e}
+body[data-theme="light"] .visual{background:#f8fafc;border-color:#d7e0e8}
+body[data-theme="light"] th{background:#e6edf4;color:#27415c}body[data-theme="light"] td{color:#425870;border-color:#d7e0e8}
+body[data-theme="light"] .note{background:#f8f1e3;color:#4e6174}body[data-theme="light"] .footer{background:#e7edf3;color:#53677d}
+@media(max-width:900px){.kpis,.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}}
+@media(max-width:620px){.head{align-items:flex-start}.controls{width:100%;justify-content:flex-start}.hero-inner{padding:55px 0 85px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.province-grid{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr 1fr}.wrap{width:calc(100% - 28px)}}
+@media(max-width:420px){.roadmap{grid-template-columns:1fr}.province-grid{grid-template-columns:1fr}.kpi{padding:14px}.kpi b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html[dir="rtl"] body,html[dir="rtl"] main,html[dir="rtl"] .panel{direction:rtl;text-align:right}
+html[dir="rtl"] nav,html[dir="rtl"] table{direction:rtl}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="head">
+  <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><span><b>ERAMARINDO CORPORATION</b><small>BUILD THE SYSTEM · STRENGTHEN THE NATION</small></span></a>
+  <div class="controls"><div id="emap-language-control"><div id="emap-language-switcher" class="gtranslate_wrapper"></div></div><button id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+ </div>
+ <nav aria-label="Dashboard navigation"><a href="index.html">Program</a><a href="#status">Status</a><a href="#wilayah">Wilayah</a><a href="#roadmap">Roadmap</a><a href="#kpi">KPI & Impact</a></nav>
+</div></header>
+<section class="hero"><div class="wrap hero-inner">
+ <div class="eyebrow">EDUCATION & CSR · PUBLIC TRANSPARENCY VIEW</div>
+ <h1>Program Dashboard<br><span style="color:var(--g2)">Cahaya dari Rumah Sulawesi</span></h1>
+ <p>Ikhtisar publik mengenai kerangka program, cakupan wilayah, tahapan pelaksanaan, indikator, serta prinsip pengukuran dampak sosial. Halaman ini bukan Command Center internal dan tidak terhubung ke data operasional atau keuangan langsung.</p>
+ <span class="status">PUBLIC INFORMATION · FRAMEWORK EDITION</span>
+</div></section>
+<main><div class="wrap">
+ <div class="kpis" aria-label="Program design facts">
+  <div class="kpi"><b>6 Provinsi</b><span>Cakupan perencanaan Sulawesi</span></div>
+  <div class="kpi"><b>4 Pilar</b><span>Rancangan intervensi Education & CSR</span></div>
+  <div class="kpi"><b>5 Tahun</b><span>Horizon roadmap indikatif</span></div>
+  <div class="kpi"><b>13 Bahasa</b><span>Pengalaman multibahasa website</span></div>
+ </div>
+ <section id="status" style="padding-top:48px">
+  <div class="section-head"><div class="eyebrow">Status Informasi</div><h2>Transparansi dan disiplin data.</h2><p>Setiap klaim hasil harus didukung data yang diperiksa, tanggal pelaporan, definisi indikator, dan persetujuan publikasi. Status di bawah menunjukkan kesiapan informasi, bukan capaian lapangan.</p></div>
+  <div class="status-grid">
+   <article class="status-card"><span class="label">Kerangka Program</span><strong>Dipublikasikan</strong><p>Identitas, pilar, cakupan dan roadmap konseptual tersedia.</p></article>
+   <article class="status-card"><span class="label">Baseline</span><strong>Menunggu Validasi</strong><p>Nilai awal ditetapkan melalui studi dan verifikasi lokasi.</p></article>
+   <article class="status-card"><span class="label">Hasil Terverifikasi</span><strong>Belum Ditampilkan</strong><p>Data outcome dan impact menunggu bukti serta otorisasi.</p></article>
+   <article class="status-card"><span class="label">Data Keuangan</span><strong>Tidak Dipublikasikan</strong><p>Informasi anggaran internal dan transaksi berada di sistem terbatas.</p></article>
+  </div>
+ </section>
+ <section id="wilayah" style="padding:24px 0">
+  <div class="section-head"><div class="eyebrow">Cakupan Wilayah</div><h2>Enam provinsi di Sulawesi.</h2><p>Lokasi prioritas, sekolah dan komunitas sasaran ditetapkan setelah pemetaan kebutuhan, konsultasi, serta due diligence mitra lokal.</p></div>
+  <div class="province-grid">
+   <article class="province"><b>Sulawesi Selatan</b><small>KLASTER 01</small></article>
+   <article class="province"><b>Sulawesi Tengah</b><small>KLASTER 02</small></article>
+   <article class="province"><b>Sulawesi Tenggara</b><small>KLASTER 03</small></article>
+   <article class="province"><b>Sulawesi Utara</b><small>KLASTER 04</small></article>
+   <article class="province"><b>Sulawesi Barat</b><small>KLASTER 05</small></article>
+   <article class="province"><b>Gorontalo</b><small>KLASTER 06</small></article>
+  </div>
+ </section>
+ <section id="roadmap" style="padding:24px 0">
+  <div class="section-head"><div class="eyebrow">Roadmap</div><h2>Lima tahap pengembangan.</h2><p>Diagram ini menunjukkan urutan fase, bukan persentase kemajuan atau bukti bahwa kegiatan telah berjalan.</p></div>
+  <div class="roadmap">
+   <article class="phase"><span>01</span><b>Fondasi & Baseline</b><p>Validasi kebutuhan, pemetaan, konsultasi dan standar perlindungan.</p></article>
+   <article class="phase"><span>02</span><b>Penguatan</b><p>Pelatihan pendidik, kesiapan mitra dan penyempurnaan model.</p></article>
+   <article class="phase"><span>03</span><b>Perluasan Bertahap</b><p>Skala berdasarkan bukti, evaluasi, sumber daya dan kesiapan wilayah.</p></article>
+   <article class="phase"><span>04</span><b>Pelembagaan</b><p>Kepemilikan lokal, mutu, tata kelola dan kemitraan berkelanjutan.</p></article>
+   <article class="phase"><span>05</span><b>Keberlanjutan</b><p>Endline, evaluasi dampak, pembelajaran dan rencana kelanjutan.</p></article>
+  </div>
+  <figure class="visual">
+   <svg viewBox="0 0 1000 210" role="img" aria-label="Diagram tahapan program dari baseline, implementasi, pengukuran, evaluasi hingga keberlanjutan">
+    <defs><linearGradient id="road" x1="0" x2="1"><stop offset="0" stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+    <path d="M70 92 H930" stroke="url(#road)" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#10243b" stroke="#d9bd85" stroke-width="3">
+     <circle cx="90" cy="92" r="25"/><circle cx="295" cy="92" r="25"/><circle cx="500" cy="92" r="25"/><circle cx="705" cy="92" r="25"/><circle cx="910" cy="92" r="25"/>
+    </g>
+    <g fill="#f4e5c5" font-size="17" text-anchor="middle" font-family="Arial" font-weight="700"><text x="90" y="98">1</text><text x="295" y="98">2</text><text x="500" y="98">3</text><text x="705" y="98">4</text><text x="910" y="98">5</text></g>
+    <g fill="#ead7ae" font-size="14" text-anchor="middle" font-family="Arial"><text x="90" y="145">Baseline</text><text x="295" y="145">Delivery</text><text x="500" y="145">Measure</text><text x="705" y="145">Improve</text><text x="910" y="145">Sustain</text></g>
+    <g fill="#8ea0b4" font-size="10" text-anchor="middle" font-family="Arial"><text x="90" y="166">Validate needs</text><text x="295" y="166">Learn &amp; engage</text><text x="500" y="166">Evidence</text><text x="705" y="166">Adapt</text><text x="910" y="166">Local ownership</text></g>
+   </svg>
+   <figcaption class="caption">Visual sequence only. Actual scheduling and stage gates require formal approvals and verified readiness criteria.</figcaption>
+  </figure>
+ </section>
+ <section id="kpi" style="padding:24px 0">
+  <div class="section-head"><div class="eyebrow">KPI & Impact Measurement</div><h2>Kerangka pengukuran yang dapat diaudit.</h2><p>Indikator berikut menjelaskan apa yang akan diukur. Target angka tidak ditetapkan sebelum baseline dan metodologi disahkan.</p></div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Dimensi</th><th>Indikator</th><th>Sumber Bukti</th><th>Frekuensi</th><th>Status Data</th></tr></thead>
+   <tbody>
+    <tr><td>Akses belajar</td><td>Partisipasi, kehadiran, retensi belajar</td><td>Daftar agregat terverifikasi, catatan sekolah</td><td>Triwulan</td><td>Baseline diperlukan</td></tr>
+    <tr><td>Mutu pembelajaran</td><td>Perkembangan literasi, numerasi dan kompetensi</td><td>Asesmen awal/akhir, observasi</td><td>Semester</td><td>Baseline diperlukan</td></tr>
+    <tr><td>Karakter & integritas</td><td>Tanggung jawab, disiplin, kolaborasi, kepemimpinan</td><td>Rubrik perilaku, refleksi, umpan balik</td><td>Semester</td><td>Instrumen perlu validasi</td></tr>
+    <tr><td>Kapasitas pendidik</td><td>Kompetensi dan penerapan praktik pembelajaran</td><td>Pre/post assessment, coaching records</td><td>Semester</td><td>Baseline diperlukan</td></tr>
+    <tr><td>Partisipasi komunitas</td><td>Keterlibatan keluarga, sekolah dan mitra</td><td>Daftar kemitraan, konsultasi dan umpan balik</td><td>Triwulan</td><td>Verifikasi diperlukan</td></tr>
+    <tr><td>Safeguarding</td><td>Kepatuhan perlindungan anak dan penyelesaian keluhan</td><td>Audit kepatuhan, catatan kasus terbatas</td><td>Triwulan</td><td>Pelaporan agregat sesuai izin</td></tr>
+   </tbody>
+  </table></div>
+  <div class="grid-2">
+   <article class="panel"><h3>Impact pathway</h3><p>Hubungan logis untuk menguji apakah intervensi menghasilkan perubahan, bukan klaim hasil yang telah terjadi.</p>
+    <div class="visual"><svg viewBox="0 0 620 220" role="img" aria-label="Inputs, activities, outputs, outcomes and long-term impact flow"><g font-family="Arial" text-anchor="middle"><g fill="#17354d" stroke="#c9a96a"><rect x="8" y="52" width="106" height="72" rx="8"/><rect x="132" y="52" width="106" height="72" rx="8"/><rect x="256" y="52" width="106" height="72" rx="8"/><rect x="380" y="52" width="106" height="72" rx="8"/><rect x="504" y="52" width="106" height="72" rx="8"/></g><g fill="#ead7ae" font-size="13" font-weight="700"><text x="61" y="83">Inputs</text><text x="185" y="83">Activities</text><text x="309" y="83">Outputs</text><text x="433" y="83">Outcomes</text><text x="557" y="83">Impact</text></g><g fill="#aebdcb" font-size="9"><text x="61" y="101">Resources</text><text x="185" y="101">Learning</text><text x="309" y="101">Services</text><text x="433" y="101">Change</text><text x="557" y="101">Long term</text></g><g stroke="#c9a96a" stroke-width="2" fill="none"><path d="M115 88h14m-5 -5 5 5 -5 5"/><path d="M239 88h14m-5 -5 5 5 -5 5"/><path d="M363 88h14m-5 -5 5 5 -5 5"/><path d="M487 88h14m-5 -5 5 5 -5 5"/></g><text x="310" y="173" fill="#9eacbd" font-size="11">Monitor · Evaluate · Learn · Adapt</text><path d="M557 134 V155 H61 V134" stroke="#087b62" stroke-dasharray="5 5" stroke-width="2" fill="none"/></g></svg></div>
+   </article>
+   <article class="panel"><h3>SROI & Impact–Cost Ratio</h3><p>Pengukuran dilakukan setelah tersedia baseline dan bukti manfaat yang dapat dinilai secara andal.</p><ul><li>Tetapkan stakeholder dan perubahan yang relevan.</li><li>Ukur hasil aktual serta durasi manfaat.</li><li>Uji deadweight, attribution, displacement dan drop-off.</li><li>Valuasi manfaat dengan proxy yang dapat dipertanggungjawabkan.</li><li>Lakukan sensitivity analysis dan independent assurance.</li></ul><div class="note">Tidak ada rasio SROI proyeksi yang disajikan di dashboard publik ini.</div></article>
+  </div>
+ </section>
+ <section style="padding:25px 0">
+  <div class="panel">
+   <h3>Prinsip perlindungan dan akuntabilitas</h3>
+   <div class="grid-2"><div><ul><li>Perlindungan anak dan prinsip kepentingan terbaik anak.</li><li>Pengumpulan data minimal, persetujuan yang sesuai dan privasi.</li><li>Konsultasi komunitas yang bermakna dan inklusif.</li></ul></div><div><ul><li>Pemisahan fungsi pelaksana, pemeriksa dan pemberi persetujuan.</li><li>Dokumentasi bukti, jalur pengaduan dan tindak lanjut.</li><li>Publikasi angka hanya setelah verifikasi serta otorisasi.</li></ul></div></div>
+  </div>
+ </section>
+</div></main>
+<footer class="footer"><div class="wrap footer-inner"><span><b>ERAMARINDO CORPORATION</b> · Department Education & Department CSR</span><span>Public information edition · No confidential financial data</span><a href="index.html">Kembali ke Program ↑</a></div></footer>
+<script>
+(function(){const rtl=["ar","iw","he"];function sync(){const lang=(document.documentElement.getAttribute("lang")||"id").toLowerCase().split("-")[0];document.documentElement.setAttribute("dir",rtl.includes(lang)?"rtl":"ltr")}new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});sync()})();
+</script>
+</body></html>
