@@ -473,6 +473,17 @@
     );
   }
 
+  function ensureEIFCNav() {
+    var path = window.location.pathname;
+    if (path !== ROOT && path !== ROOT + "index.html") return;
+    appendHomepageResourceLink(
+      "Command Center & Knowledge",
+      ROOT + "eifc-international-financial-center/",
+      "Eramarindo International Financial Center (EIFC)",
+      "Explore the EIFC institutional readiness, governance and financial ecosystem initiative"
+    );
+  }
+
   function ensureHeaderSignature() {
     var header = document.querySelector("header");
     if (!header) return;
@@ -642,7 +653,7 @@
     ensureDirectorIntegrityNav();
     ensureTaliDoaNav();
     ensure4PManagementNav();
-    ensureSharpenTheAxeNav();
+    ensureSharpenTheAxeNav();\n    ensureEIFCNav();
     ensureSiagaPenuhOperasiNav();
     appendHomepageResourceLink("Operations & Departments", ROOT + "water-desalination-ntt/", "NTT Water Security & Desalination", "Read the Kupang seawater desalination pre-feasibility study and water security roadmap");
 
