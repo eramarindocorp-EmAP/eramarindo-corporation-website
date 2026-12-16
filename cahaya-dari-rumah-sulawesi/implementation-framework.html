@@ -200,6 +200,21 @@ header .wrap>nav a{font-size:10px!important;line-height:1.5!important}
  .hero{min-height:540px}
 }
 
+
+/* ERAMARINDO — responsive header fit and full navigation visibility */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+header,header .wrap,.head-inner,.head,.brand,.head-actions,.controls,.site-nav,header nav{min-width:0;max-width:100%}
+header .wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
+.head-inner,.head{width:100%;flex-wrap:wrap;gap:14px;align-items:center}
+.brand{flex:0 1 320px;min-width:240px;max-width:100%}
+.brand img{flex:0 0 48px}
+.head-actions,.controls{flex:1 1 520px;min-width:0;max-width:100%;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.head-actions>*,.controls>*{max-width:100%}
+.site-nav,header nav{display:flex;width:100%;flex:1 1 100%;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px 11px;padding:10px 8px 13px;margin:0;overflow:visible}
+.site-nav a,header nav a{display:inline-flex;align-items:center;min-height:30px;padding:5px 8px;max-width:100%;white-space:normal;line-height:1.35}
+@media(max-width:1120px){.head-inner,.head{align-items:flex-start}.brand{flex:1 1 100%}.head-actions,.controls{flex:1 1 100%;justify-content:flex-start}}
+@media(max-width:760px){header .wrap{width:calc(100% - 28px)}.site-nav,header nav{gap:5px 7px;padding:8px 0 12px}.site-nav a,header nav a{font-size:9px;padding:6px 7px}}
+
 </style>
 </head>
 <body>
