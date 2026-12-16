@@ -653,7 +653,8 @@
     ensureDirectorIntegrityNav();
     ensureTaliDoaNav();
     ensure4PManagementNav();
-    ensureSharpenTheAxeNav();\n    ensureEIFCNav();
+    ensureSharpenTheAxeNav();
+    ensureEIFCNav();
     ensureSiagaPenuhOperasiNav();
     appendHomepageResourceLink("Operations & Departments", ROOT + "water-desalination-ntt/", "NTT Water Security & Desalination", "Read the Kupang seawater desalination pre-feasibility study and water security roadmap");
 
