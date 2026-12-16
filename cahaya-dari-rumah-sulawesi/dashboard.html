@@ -6,7 +6,7 @@
 <meta name="description" content="Public Program Dashboard — Cahaya dari Rumah Sulawesi, Eramarindo Corporation Education & CSR. Framework, KPI methodology, roadmap and safeguarding transparency.">
 <meta property="og:title" content="Public Program Dashboard | Cahaya dari Rumah Sulawesi">
 <meta property="og:description" content="Kerangka program dan transparansi pengukuran dampak sosial secara bertanggung jawab.">
-<meta property="og:image" content="https://eramarindocorp-emap.github.io/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi">
+<meta property="og:image" content="https://eramarindocorp-emap.github.io/eramarindo-corporation-website/assets/sulawesi-village-aerial.jpg?v=20261216-dashboard-photo02">
 <link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
@@ -83,6 +83,64 @@ header .wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
 @media(max-width:1120px){.head-inner,.head{align-items:flex-start}.brand{flex:1 1 100%}.head-actions,.controls{flex:1 1 100%;justify-content:flex-start}}
 @media(max-width:760px){header .wrap{width:calc(100% - 28px)}.site-nav,header nav{gap:5px 7px;padding:8px 0 12px}.site-nav a,header nav a{font-size:9px;padding:6px 7px}}
 
+
+/* DASHBOARD HERO — use explicit GitHub-hosted Sulawesi photography */
+.hero{
+ position:relative!important;isolation:isolate!important;min-height:500px!important;
+ display:flex!important;align-items:center!important;overflow:hidden!important;
+ background:linear-gradient(120deg,#061120 0%,#0b2038 68%,#0a302e 100%)!important;
+}
+.hero:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+ background:
+  linear-gradient(90deg,rgba(3,10,20,.94) 0%,rgba(3,10,20,.78) 56%,rgba(3,10,20,.48) 100%),
+  radial-gradient(circle at 78% 20%,rgba(8,123,98,.28),transparent 38%)!important;
+}
+.hero-inner{
+ position:relative!important;z-index:2!important;width:min(1280px,calc(100% - 40px))!important;
+ max-width:1280px!important;margin-inline:auto!important;padding:72px 0 90px!important;
+}
+.hero-inner h1{max-width:780px!important;padding-right:min(32%,380px)!important}
+.hero-inner p{max-width:720px!important;padding-right:min(30%,360px)!important}
+.dashboard-hero-photo{
+ position:absolute!important;z-index:1!important;top:50%!important;
+ right:max(28px,calc((100vw - 1280px)/2))!important;transform:translateY(-50%)!important;
+ width:clamp(260px,28vw,390px)!important;height:clamp(270px,25vw,330px)!important;
+ margin:0!important;overflow:hidden!important;border:1px solid rgba(234,215,174,.55)!important;
+ border-radius:15px!important;background:#10243b!important;box-shadow:0 24px 60px rgba(0,0,0,.38)!important;
+}
+.dashboard-hero-photo img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 56%!important;
+}
+.dashboard-hero-photo:after{
+ content:""!important;position:absolute!important;inset:48% 0 0!important;
+ background:linear-gradient(0deg,rgba(3,10,20,.9),transparent)!important;pointer-events:none!important;
+}
+.dashboard-hero-photo figcaption{
+ position:absolute!important;z-index:2!important;left:15px!important;right:15px!important;bottom:13px!important;
+ display:flex!important;flex-direction:column!important;gap:3px!important;color:#fff!important;
+ text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
+}
+.dashboard-hero-photo figcaption strong{font-size:10px!important;letter-spacing:.14em!important;font-weight:900!important}
+.dashboard-hero-photo figcaption span{font-size:10px!important;color:#e2e9ef!important}
+@media(max-width:900px){
+ .hero{min-height:0!important}
+ .hero-inner{padding:58px 0 26px!important}
+ .hero-inner h1,.hero-inner p{padding-right:0!important;max-width:100%!important}
+ .dashboard-hero-photo{
+  position:relative!important;top:auto!important;right:auto!important;transform:none!important;
+  width:min(620px,calc(100% - 40px))!important;height:auto!important;aspect-ratio:16/9!important;
+  margin:0 auto 78px!important;
+ }
+ .dashboard-hero-photo img{aspect-ratio:16/9!important}
+}
+@media(max-width:620px){
+ .hero-inner{padding:48px 0 22px!important}
+ .dashboard-hero-photo{width:calc(100% - 32px)!important;margin-bottom:76px!important}
+ .dashboard-hero-photo figcaption strong,.dashboard-hero-photo figcaption span{font-size:9px!important}
+}
+
 </style>
 </head>
 <body>
@@ -98,7 +156,14 @@ header .wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
  <h1>Program Dashboard<br><span style="color:var(--g2)">Cahaya dari Rumah Sulawesi</span></h1>
  <p>Ikhtisar publik mengenai kerangka program, cakupan wilayah, tahapan pelaksanaan, indikator, serta prinsip pengukuran dampak sosial. Halaman ini bukan Command Center internal dan tidak terhubung ke data operasional atau keuangan langsung.</p>
  <span class="status">PUBLIC INFORMATION · FRAMEWORK EDITION</span>
-</div></section>
+</div>
+<figure class="dashboard-hero-photo">
+ <img src="/eramarindo-corporation-website/assets/sulawesi-village-aerial.jpg?v=20261216-dashboard-photo02"
+      alt="Foto lanskap desa di Sulawesi Utara dengan latar perbukitan hijau; visual konteks wilayah, bukan dokumentasi penerima manfaat program."
+      fetchpriority="high" decoding="async">
+ <figcaption><strong>SULAWESI · LOCAL CONTEXT</strong><span>Fotografi ilustratif wilayah dan komunitas</span></figcaption>
+</figure>
+</section>
 <main><div class="wrap">
  <div class="kpis" aria-label="Program design facts">
   <div class="kpi"><b>6 Provinsi</b><span>Cakupan perencanaan Sulawesi</span></div>
