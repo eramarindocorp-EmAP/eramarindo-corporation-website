@@ -252,6 +252,116 @@ main{padding:34px 0 60px!important}
  .kpis{margin-top:-10px!important}
 }
 
+
+/* CAHAYA DARI RUMAH SULAWESI — footer alignment repair */
+.footer{
+  padding:26px 0!important;
+  min-height:112px!important;
+}
+.footer .footer-inner{
+  width:min(1280px,calc(100% - 48px))!important;
+  margin-inline:auto!important;
+  display:grid!important;
+  grid-template-columns:minmax(260px,1.2fr) minmax(220px,1fr) auto auto!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  gap:14px 24px!important;
+  min-height:60px!important;
+}
+.footer .footer-inner>a.emap-global-footer-brand,
+.footer .footer-inner>.emap-global-footer-brand{
+  grid-column:1!important;
+  grid-row:1!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-self:start!important;
+  gap:12px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+.footer .footer-inner>.emap-global-footer-brand img{
+  display:block!important;
+  width:48px!important;height:48px!important;
+  flex:0 0 48px!important;
+  object-fit:contain!important;
+}
+.footer .footer-inner>.emap-global-footer-brand span,
+.footer .footer-inner>.emap-global-footer-brand strong{
+  font-size:12px!important;
+  line-height:1.5!important;
+  letter-spacing:.12em!important;
+}
+.footer .footer-inner>.emap-global-footer-brand small{
+  display:block!important;
+  margin-top:3px!important;
+  font-size:9px!important;
+  line-height:1.5!important;
+  letter-spacing:.07em!important;
+}
+.footer .footer-inner>span{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#b9c7d5!important;
+  font-size:11px!important;
+  line-height:1.65!important;
+  letter-spacing:.015em!important;
+}
+.footer .footer-inner>span:first-of-type{
+  grid-column:1!important;
+  grid-row:2!important;
+  padding-left:60px!important;
+  color:#aebdcb!important;
+  font-size:10px!important;
+}
+.footer .footer-inner>span:nth-of-type(2){
+  grid-column:2!important;
+  grid-row:1/3!important;
+}
+.footer .footer-inner>a:not(.emap-global-footer-brand){
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:38px!important;
+  padding:9px 13px!important;
+  border:1px solid rgba(201,169,106,.42)!important;
+  border-radius:7px!important;
+  color:#ead7ae!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  white-space:normal!important;
+  text-align:center!important;
+}
+.footer .footer-inner>a:not(.emap-global-footer-brand):hover{
+  background:rgba(201,169,106,.1)!important;
+  border-color:rgba(201,169,106,.8)!important;
+}
+@media(max-width:900px){
+  .footer .footer-inner{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:14px 18px!important;
+  }
+  .footer .footer-inner>.emap-global-footer-brand{grid-column:1!important;grid-row:1!important}
+  .footer .footer-inner>span:first-of-type{grid-column:1!important;grid-row:2!important;padding-left:60px!important}
+  .footer .footer-inner>span:nth-of-type(2){grid-column:2!important;grid-row:1/3!important}
+  .footer .footer-inner>a:not(.emap-global-footer-brand){justify-self:start!important}
+}
+@media(max-width:620px){
+  .footer{padding:22px 0!important}
+  .footer .footer-inner{
+    width:calc(100% - 32px)!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+  }
+  .footer .footer-inner>.emap-global-footer-brand{width:100%!important}
+  .footer .footer-inner>span:first-of-type{padding-left:0!important}
+  .footer .footer-inner>span:nth-of-type(2){width:100%!important}
+  .footer .footer-inner>a:not(.emap-global-footer-brand){width:100%!important;justify-content:flex-start!important}
+}
+
 </style>
 </head>
 <body>
