@@ -1,0 +1,76 @@
+name: Import EIFC photographic assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/eifc-photo-assets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-photography:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download licensed Pexels photographs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/36891886/pexels-photo-36891886/free-photo-of-modern-waterfront-cityscape-with-skyscrapers.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            -o assets/eifc-financial-district-hero.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/37731380/pexels-photo-37731380/free-photo-of-modern-green-building-with-solar-panels-and-greenery.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            -o assets/eifc-green-finance.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/7580827/pexels-photo-7580827.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            -o assets/eifc-boardroom.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/37730211/pexels-photo-37730211/free-photo-of-close-up-of-a-blue-server-rack-in-datacenter.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            -o assets/eifc-data-centre.jpg
+
+          file assets/eifc-financial-district-hero.jpg assets/eifc-green-finance.jpg assets/eifc-boardroom.jpg assets/eifc-data-centre.jpg
+          test "$(stat -c%s assets/eifc-financial-district-hero.jpg)" -gt 20000
+          test "$(stat -c%s assets/eifc-green-finance.jpg)" -gt 20000
+          test "$(stat -c%s assets/eifc-boardroom.jpg)" -gt 20000
+          test "$(stat -c%s assets/eifc-data-centre.jpg)" -gt 20000
+
+          cat > assets/eifc-image-credits.txt <<'EOF'
+          EIFC WEBSITE — PHOTOGRAPHIC ASSET CREDITS
+          All four photographs are distributed under the Pexels Free License.
+          1. Waterfront cityscape — Shutter Speed
+             https://www.pexels.com/photo/modern-waterfront-cityscape-with-skyscrapers-36891886/
+          2. Green building with rooftop gardens and solar panels — Krystian B
+             https://www.pexels.com/photo/modern-green-building-with-solar-panels-and-greenery-37731380/
+          3. Business meeting with city skyline — RDNE Stock project
+             https://www.pexels.com/photo/men-talking-to-each-other-7580827/
+          4. Blue-lit data-centre server rack — panumas nikhomkhai
+             https://www.pexels.com/photo/close-up-of-a-blue-server-rack-in-datacenter-37730211/
+          License information: https://www.pexels.com/license/
+          EIFC district and development status remain conceptual; photographs are illustrative references only.
+          EOF
+
+      - name: Commit photographic assets to the website repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/eifc-financial-district-hero.jpg assets/eifc-green-finance.jpg assets/eifc-boardroom.jpg assets/eifc-data-centre.jpg assets/eifc-image-credits.txt
+          if git diff --cached --quiet; then
+            echo "EIFC photography assets already exist; no commit required."
+            exit 0
+          fi
+          git commit -m "Add premium EIFC photographic assets"
+          git push origin HEAD:main
