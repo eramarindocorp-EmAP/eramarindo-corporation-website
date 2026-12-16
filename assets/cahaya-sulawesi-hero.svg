@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Cahaya dari Rumah Sulawesi — learning and community landscape</title>
+<desc id="d">Premium editorial vector artwork showing a Sulawesi coastal landscape, island contours, sunrise, an educator and students learning together. Navy, emerald and gold corporate palette.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset=".5" stop-color="#123a5a"/><stop offset="1" stop-color="#21677c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f5d89a" stop-opacity=".95"/><stop offset=".35" stop-color="#e9b96e" stop-opacity=".42"/><stop offset="1" stop-color="#e9b96e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#23748b"/><stop offset="1" stop-color="#082d47"/></linearGradient>
+ <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#658c91"/><stop offset=".55" stop-color="#244e5c"/><stop offset="1" stop-color="#0b3442"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c9"/><stop offset=".55" stop-color="#d9ae62"/><stop offset="1" stop-color="#a87937"/></linearGradient>
+ <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f1e6"/><stop offset="1" stop-color="#b6c4c9"/></linearGradient>
+ <linearGradient id="uniform" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#244e6c"/><stop offset="1" stop-color="#071c32"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#b9d0d5" stroke-opacity=".08" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1205" cy="245" r="285" fill="url(#glow)"/>
+<circle cx="1205" cy="245" r="82" fill="#f4d7a0" opacity=".9"/>
+<path d="M0 450 145 320 250 398 410 245 540 380 700 250 830 390 1010 225 1140 355 1290 235 1450 360 1600 270V650H0Z" fill="#4e7281" opacity=".7"/>
+<path d="m0 510 170-180 128 130 150-175 120 150 160-180 140 170 164-175 125 146 150-160 293 245v250H0Z" fill="url(#ridge)"/>
+<path d="m0 565 170-115 125 80 150-120 120 85 160-125 150 110 165-125 128 100 140-130 192 180v220H0Z" fill="#153f50" opacity=".95"/>
+<path d="M0 548q210-42 420 2t430 4 750-8v354H0Z" fill="url(#sea)"/>
+<path d="M0 636q220-44 435 7t422 0 743-3" stroke="#d9c48f" stroke-opacity=".43" stroke-width="3" fill="none"/>
+<path d="M0 690q200-35 430 6t445 0 725-5M40 750q225-20 425 12t440 0 650-5" stroke="#b9d9dc" stroke-opacity=".19" stroke-width="2" fill="none"/>
+<path d="M1030 540q110-75 240-42t330 4v115h-570Z" fill="#1e5a50"/>
+<path d="M1120 550q95-100 185-30 88-68 175 2v60h-360Z" fill="#0f453f"/>
+<g stroke="#d9bd7d" stroke-opacity=".7" fill="none" stroke-width="4"><path d="M1030 680q115-21 230 0t230 0"/><path d="M1120 720q80-16 160 0t160 0"/></g>
+<g transform="translate(805 160)" fill="none" stroke="#b9d6d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".74"><path d="M118 12 91 62 106 98 75 141 87 182 52 222 68 268 40 321 70 366 91 422 126 446 142 411 177 390 187 342 213 307 199 263 221 219 203 184 220 139 187 106 199 66 168 28Z"/><path d="M54 222 108 202 145 225 188 214M85 365l53-31 47 8"/></g>
+<g stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".65"><path d="M1205 92v-46M1110 122l-30-34M1300 122l31-36M1072 235h-44M1340 235h48"/></g>
+<g opacity=".96"><path d="M1010 380 1305 225 1580 384" fill="none" stroke="#d6b878" stroke-width="10" stroke-linejoin="round"/><path d="M1055 378h470v18h-470Z" fill="#071a2a"/><path d="M1092 398v245M1490 398v245M1250 395v255" stroke="#112f3d" stroke-width="20"/><path d="M1050 645h490" stroke="#d6b878" stroke-opacity=".65" stroke-width="5"/></g>
+<g filter="url(#shadow)">
+ <path d="M1290 900q-10-150 22-236 37-76 122-84 94 17 122 104l35 216Z" fill="url(#uniform)"/>
+ <path d="M1370 635q-4-78 61-106 70-15 103 56l-2 78q-36 46-94 37-60-11-68-65Z" fill="#9a644d"/>
+ <path d="M1354 637q-15-117 81-146 95-18 127 74l-5 52q-32-48-79-45-53 30-124 65Z" fill="url(#fabric)"/>
+ <path d="M1340 650q-48 79 14 156l52-67q-38-33-66-89Z" fill="#d9d7ca"/>
+ <path d="M1030 900q-4-97 23-155 28-55 91-58 71 10 97 72l20 141Z" fill="#193d59"/>
+ <path d="M1080 701q-5-59 45-86 56-13 81 45l-1 62q-29 32-70 26-49-8-55-47Z" fill="#a86f53"/>
+ <path d="M1071 697q-7-88 57-103 66-11 87 54l-8 36q-41-37-129 13Z" fill="#182b3d"/>
+ <path d="M1190 900q-2-95 25-151 30-53 94-61 73 15 97 80l20 132Z" fill="#1c4561"/>
+ <path d="M1240 706q-3-65 49-90 61-11 86 51l-2 76q-28 42-79 30-54-12-54-67Z" fill="#9d6d57"/>
+ <path d="M1224 714q-18-96 62-127 89-8 106 84-29-33-64-26-41 29-100 69Z" fill="url(#fabric)"/>
+ <path d="M1226 714q-38 55 5 129l47-55q-34-30-52-74Z" fill="#d7d5ca"/>
+ <path d="M1500 900q-4-88 18-135 24-48 75-55 48 11 62 63v127Z" fill="#254c68"/>
+ <path d="M1523 746q-5-53 35-73 47-7 63 39v53q-22 29-56 25-39-5-42-44Z" fill="#9f674f"/>
+ <path d="M1518 745q-5-69 52-83 44 4 57 52-42-21-109 31Z" fill="#152b3a"/>
+</g>
+<g transform="translate(720 695)"><path d="M0 55Q110 12 220 55V167Q110 128 0 167Z" fill="#f1e4c7" fill-opacity=".92" stroke="#c9a96a" stroke-width="4"/><path d="M220 55Q330 12 440 55V167Q330 128 220 167Z" fill="#e2d3b5" stroke="#c9a96a" stroke-width="4"/><path d="M220 55v115" stroke="#b58c51" stroke-width="4"/><g stroke="#8d9e9f" stroke-opacity=".5" stroke-width="3"><path d="M35 88q65-21 145 0M35 116q65-21 145 0M255 88q65-21 145 0M255 116q65-21 145 0"/></g></g>
+<path d="M780 850q280-190 570-48" stroke="url(#gold)" stroke-width="3" stroke-opacity=".42" fill="none"/>
+<g fill="#f6d99d"><circle cx="1420" cy="165" r="5"/><circle cx="1482" cy="220" r="3"/><circle cx="1003" cy="280" r="4"/><circle cx="890" cy="340" r="3"/><circle cx="1280" cy="810" r="4"/></g>
+<rect width="1600" height="900" fill="url(#grid)" opacity=".22"/>
+<defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#071426"/><stop offset=".42" stop-color="#071426" stop-opacity=".93"/><stop offset=".72" stop-color="#071426" stop-opacity=".18"/><stop offset="1" stop-color="#071426" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#fade)"/>
+</svg>
