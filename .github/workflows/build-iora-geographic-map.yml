@@ -1,0 +1,72 @@
+name: Build accurate Indian Ocean geographic map
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-iora-geographic-map.yml"
+      - "scripts/build_iora_map.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-map:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download Natural Earth 1:50m land data
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson" \
+            -o /tmp/ne_50m_land.geojson
+          python - <<'PY'
+          import json
+          with open("/tmp/ne_50m_land.geojson", encoding="utf-8") as f:
+              data = json.load(f)
+          assert data.get("type") == "FeatureCollection"
+          assert len(data.get("features", [])) > 100
+          print("Natural Earth land features:", len(data["features"]))
+          PY
+
+      - name: Generate Indian Ocean SVG from geographic data
+        run: python scripts/build_iora_map.py /tmp/ne_50m_land.geojson assets/iora-indian-ocean-corridor-map.svg
+
+      - name: Validate generated SVG
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p = Path("assets/iora-indian-ocean-corridor-map.svg")
+          root = ET.parse(p).getroot()
+          assert root.tag.endswith("svg")
+          text = p.read_text(encoding="utf-8")
+          for place in ["INDIA", "OMAN", "UAE", "KENYA", "TANZANIA", "SOUTH AFRICA", "INDONESIA"]:
+              assert place in text, place
+          assert "Natural Earth 1:50m" in text
+          assert "NOT A NAUTICAL CHART" in text
+          print("SVG validated:", p.stat().st_size, "bytes")
+          PY
+
+      - name: Commit the generated geographic map
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/iora-indian-ocean-corridor-map.svg
+          if git diff --cached --quiet; then
+            echo "Map is already up to date."
+            exit 0
+          fi
+          git commit -m "Build accurate Natural Earth Indian Ocean geographic map"
+          git push origin HEAD:main
