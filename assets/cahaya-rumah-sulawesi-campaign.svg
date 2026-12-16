@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+<title id="title">Cahaya dari Rumah Sulawesi — Bergandengan Tangan Membangun Generasi Sulawesi</title>
+<desc id="desc">Ilustrasi editorial menampilkan pria dan wanita profesional Sulawesi berjabat tangan bersama anak-anak yang tersenyum, berlatar pegunungan, pantai, matahari terbit dan burung elang terbang tinggi.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#203858"/><stop offset=".35" stop-color="#728ca0"/><stop offset=".64" stop-color="#efa85d"/><stop offset="1" stop-color="#f8d99a"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fffbdc"/><stop offset=".48" stop-color="#ffe4a1"/><stop offset="1" stop-color="#f5ad60" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6ea7ae"/><stop offset=".45" stop-color="#286d83"/><stop offset="1" stop-color="#123d59"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7dfaa"/><stop offset=".55" stop-color="#c89e58"/><stop offset="1" stop-color="#f2d9a1"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c3654"/><stop offset="1" stop-color="#071629"/></linearGradient>
+ <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#906044"/><stop offset="1" stop-color="#4a352e"/></linearGradient>
+ <linearGradient id="hijab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5dc"/><stop offset="1" stop-color="#d9c9a8"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="batik" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 2 22 11 32 17 22 23 17 32 11 23 2 17 11 11Z" fill="none" stroke="#d9b66f" stroke-width="1.2" opacity=".55"/></pattern>
+</defs>
+<rect width="900" height="1200" fill="url(#sky)"/>
+<circle cx="470" cy="435" r="245" fill="url(#sun)"/>
+<circle cx="470" cy="435" r="82" fill="#ffe9b4" opacity=".92"/>
+<path d="M0 435 125 315 205 385 330 250 432 365 535 280 650 391 765 287 900 420V640H0Z" fill="#536e7d" opacity=".7"/>
+<path d="m0 470 160-174 105 125 125-180 113 172 98-117 99 135 101-96 99 120v185H0Z" fill="#314e65" opacity=".8"/>
+<path d="m0 530 151-133 99 94 147-143 116 122 109-83 103 88 89-72 86 98v150H0Z" fill="#203f57"/>
+<path d="M0 520q190-52 370 6t530 0v280H0Z" fill="url(#sea)"/>
+<path d="M360 506q120 22 235 0M300 535q158 22 330-2M390 562q95 16 206-2M250 587q175 22 390-2" stroke="#ffe3ad" stroke-width="5" opacity=".32" fill="none"/>
+<path d="M0 610q150-65 300 0t300 0 300 0v180H0Z" fill="#1d5a5e" opacity=".8"/>
+<path d="M0 690q160-82 320 0t300 0 280 0v190H0Z" fill="#174b42"/>
+<path d="M0 760q190-86 360-4t540-2v240H0Z" fill="#103c35"/>
+<!-- distant island and tropical shore -->
+<path d="M0 555q72-55 144-22t140-9l-6 92H0ZM680 570q85-54 220 5v60H680Z" fill="#315b4e"/>
+<g fill="#173e37" opacity=".9">
+ <path d="M50 630q-3-73 22-110 20 48 18 110Z"/><path d="M70 540q-41-35-48-75 42 16 61 58 4-46 32-69 8 47-21 84 43-18 66 6-47 27-90 14Z"/>
+ <path d="M820 645q-3-73 22-110 20 48 18 110Z"/><path d="M840 555q-41-35-48-75 42 16 61 58 4-46 32-69 8 47-21 84 43-18 66 6-47 27-90 14Z"/>
+</g>
+<!-- soaring eagle -->
+<g transform="translate(510 130) scale(1.13)" fill="#182b3d" filter="url(#shadow)">
+ <path d="M180 95C114 61 79 22 2 8c30 37 45 72 73 95C31 87 3 89-31 69c21 42 59 65 113 73 28 6 45 17 62 39 17-22 34-33 62-39 54-8 92-31 113-73-34 20-62 18-106 34 28-23 43-58 73-95-77 14-112 53-178 87-13-14-22-20-36-20s-23 6-36 20Z"/>
+ <path d="M145 170q35 10 64-6l-24 39-24-8Z" fill="#d9b66f"/>
+ <path d="M169 153q-8 16-22 21l17 5Z" fill="#e8d7b4"/>
+</g>
+<text x="450" y="76" fill="#fff0d2" font-family="Georgia,serif" font-size="24" letter-spacing="5" text-anchor="middle">CAHAYA DARI RUMAH SULAWESI</text>
+<text x="450" y="111" fill="#fff7e8" font-family="Arial,sans-serif" font-size="14" letter-spacing="2.5" text-anchor="middle">MEMBANGUN GENERASI BERINTEGRITAS</text>
+<!-- soft foreground -->
+<path d="M0 830q170-90 330-5t270-8 300-5v388H0Z" fill="#0b2c29" opacity=".45"/>
+<!-- professional man -->
+<g filter="url(#shadow)">
+ <path d="M120 1200V820q16-105 130-132 101 12 150 93l28 419Z" fill="url(#navy)"/>
+ <path d="m278 704 66 28-20 98-83-4-17-91Z" fill="#f1dec4"/>
+ <path d="M245 776 322 767 356 1200H207Z" fill="#f1f0e7"/>
+ <path d="M165 832q51-58 91-66l40 82-50 104-95-8Z" fill="#203c5b"/>
+ <path d="m320 767 58 44-6 140-70-83Z" fill="#102b47"/>
+ <path d="m270 774 31 2 15 150-46 60-39-61Z" fill="#1c3551"/>
+ <path d="m265 772 28 6 4 115-21 29-22-29Z" fill="#e9dfcf"/>
+ <path d="M212 628q-7-89 66-113 77-10 103 69l-4 87q-43 53-108 31-52-19-57-74Z" fill="#9b6448"/>
+ <path d="M209 620q-12-110 79-126 77-7 105 63l-6 39q-21-31-55-41-48 27-120 5Z" fill="#152235"/>
+ <path d="M210 574q-7-49 27-67l104-6q45 14 53 62-39-14-73-36-47 22-111 47Z" fill="#101a2b"/>
+ <path d="M218 535q55-36 139-20l-4-35q-67-27-138 7Z" fill="#050e1a"/>
+ <path d="M270 685q32 16 62 0" fill="none" stroke="#5d302b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M253 619q14-9 27 0M321 619q14-9 27 0" stroke="#34221f" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="267" cy="635" r="4" fill="#241918"/><circle cx="334" cy="635" r="4" fill="#241918"/>
+ <path d="M290 645q-5 18 8 21" fill="none" stroke="#754733" stroke-width="3" stroke-linecap="round"/>
+ <path d="M274 675q26 18 52-1" fill="none" stroke="#fff0d9" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- professional woman -->
+<g filter="url(#shadow)">
+ <path d="M545 1200 563 835q13-111 116-143 112 15 135 143l-3 365Z" fill="url(#coat)"/>
+ <path d="M625 701q-5-74 54-98 70-10 98 59l-5 78q-33 51-88 40-61-9-59-79Z" fill="#b87956"/>
+ <path d="M606 703q-32-106 50-165 93-39 153 35 27 40 15 106-19-32-51-40-34 15-69-1-40 12-98 65Z" fill="url(#hijab)"/>
+ <path d="M608 685q-10 78 45 134l-42 102q-77-101-45-207 17-68 72-95Z" fill="#f2e7d0"/>
+ <path d="M776 676q35 73-9 156l-14 74q-49-32-61-84 66-35 84-146Z" fill="#d7c6a7"/>
+ <path d="M616 808q68 70 140-2l33 99q-88 78-202 2Z" fill="url(#hijab)"/>
+ <path d="M622 1200 640 842l72 43 38-47 31 362Z" fill="url(#coat)"/>
+ <path d="M665 873q48 26 86-3l-8 26q-35 30-74 7Z" fill="url(#batik)"/>
+ <path d="M642 645q15-12 29-2M716 642q15-12 29-2" stroke="#4b302b" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="659" cy="662" r="4" fill="#2c1e1b"/><circle cx="733" cy="660" r="4" fill="#2c1e1b"/>
+ <path d="M688 674q-4 17 9 19" fill="none" stroke="#8a503c" stroke-width="3" stroke-linecap="round"/>
+ <path d="M666 703q27 20 53-2" fill="none" stroke="#fff0dd" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- handshake arms and joined hands -->
+<g filter="url(#shadow)">
+ <path d="M385 812q42-47 99-35l75 54-34 77-82-22-57-28Z" fill="#1c3551"/>
+ <path d="M548 809q-42-28-83 0l-53 70 43 53 65-42 49-34Z" fill="#80543e"/>
+ <path d="M415 862q24-33 52-29l41 18q15 12 1 27l-21 14q-18 17-37 1l-29-15q-19-7-7-16Z" fill="#bd805d"/>
+ <path d="M467 850q20-20 43-10l34 20q16 12 0 26l-17 12q-17 11-33-1l-32-18q-14-10 5-29Z" fill="#d49a73"/>
+ <path d="M451 853q13-16 26-9l16 10M485 876q19 14 37 0M472 893l20 12" stroke="#925c48" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<!-- children, layered in foreground -->
+<g filter="url(#shadow)">
+ <!-- boy left -->
+ <path d="M22 1047q4-96 82-115 79 15 91 111l-4 157H24Z" fill="#e8edf0"/>
+ <path d="M66 1027q38-29 77 3l-12 170H78Z" fill="#284f70"/>
+ <circle cx="106" cy="920" r="54" fill="#9f664b"/>
+ <path d="M53 918q-4-63 55-72 62-4 71 71-25-28-52-30-28 22-74 31Z" fill="#172436"/>
+ <circle cx="88" cy="925" r="5" fill="#211915"/><circle cx="126" cy="925" r="5" fill="#211915"/>
+ <path d="M91 951q18 21 38 0" stroke="#fff2df" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <!-- girl red hijab -->
+ <path d="M170 1070q7-85 91-97 82 12 91 97v130H169Z" fill="#b84d3e"/>
+ <path d="M217 1048q40 24 84 0l4 152h-94Z" fill="#e8e1d5"/>
+ <circle cx="259" cy="929" r="46" fill="#a96d51"/>
+ <path d="M209 931q-9-61 49-67 58 2 60 61-25-19-46-21-26 18-63 27Z" fill="#9b302f"/>
+ <path d="M210 913q-35 40-6 92 25-2 43-25Z" fill="#a52e32"/>
+ <path d="M305 915q40 42 4 91-26-9-39-27Z" fill="#a52e32"/>
+ <circle cx="243" cy="935" r="4" fill="#231a18"/><circle cx="277" cy="935" r="4" fill="#231a18"/>
+ <path d="M245 957q15 17 31 0" stroke="#fff0dd" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <!-- boy center -->
+ <path d="M330 1080q9-99 81-111 77 11 87 111v120H328Z" fill="#e9e5dc"/>
+ <path d="M363 1074h97v126h-97Z" fill="#356a85"/>
+ <circle cx="410" cy="936" r="48" fill="#a96e51"/>
+ <path d="M362 923q2-51 52-59 54 5 58 59-53-18-110 0Z" fill="#222a36"/>
+ <circle cx="393" cy="941" r="4" fill="#241b18"/><circle cx="427" cy="941" r="4" fill="#241b18"/>
+ <path d="M393 962q17 19 35 0" stroke="#fff2de" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <!-- girl right batik -->
+ <path d="M680 1060q11-96 93-102 83 13 105 102l-5 140H679Z" fill="#b96b39"/>
+ <path d="M695 1100h168v100H695Z" fill="url(#batik)"/>
+ <circle cx="768" cy="936" r="49" fill="#a66b4e"/>
+ <path d="M719 931q-1-61 53-65 56 3 58 66-50-18-111-1Z" fill="#251c19"/>
+ <circle cx="751" cy="940" r="4" fill="#211918"/><circle cx="786" cy="940" r="4" fill="#211918"/>
+ <path d="M752 962q17 19 34 0" stroke="#fff0dd" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <!-- child far right in blue -->
+ <path d="M820 1080q0-86 61-97 19 4 19 35v182h-81Z" fill="#28718a"/>
+ <circle cx="861" cy="943" r="42" fill="#ac7154"/>
+ <path d="M819 937q-2-54 44-59 49 2 46 59-40-20-90 0Z" fill="#25222a"/>
+ <circle cx="848" cy="945" r="4" fill="#201818"/><circle cx="874" cy="945" r="4" fill="#201818"/>
+ <path d="M850 965q14 16 27 0" stroke="#fff0dd" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>
+<!-- foliage framing -->
+<g fill="#0a322a" opacity=".95"><path d="M0 1005q80-100 130-8-43-15-70 16 41-7 72 24-63 8-95 60 0-43-37-92Z"/><path d="M900 990q-75-99-131-3 46-14 73 20-43-8-74 28 64 8 97 55 0-42 35-100Z"/></g>
+<!-- campaign slogan panel -->
+<path d="M0 1074Q450 1038 900 1074V1200H0Z" fill="#071426" opacity=".96"/>
+<path d="M75 1093H825" stroke="url(#gold)" stroke-width="2" opacity=".85"/>
+<text x="450" y="1134" fill="#f2dfb8" font-family="Georgia,serif" font-size="34" font-style="italic" text-anchor="middle">Bergandengan Tangan</text>
+<text x="450" y="1171" fill="#fff4db" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">Membangun Generasi SULAWESI</text>
+<text x="450" y="1193" fill="#e7c985" font-family="Arial,sans-serif" font-size="12" letter-spacing=".9" text-anchor="middle">Maju, Sukses dan Mandiri Menuju Kesejahteraan Bersama</text>
+</svg>
