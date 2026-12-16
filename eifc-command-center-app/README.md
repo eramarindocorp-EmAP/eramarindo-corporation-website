@@ -1,6 +1,6 @@
 # EIFC Executive Command Center
 
-Private institutional readiness workspace scaffold for Eramarindo Corporation.
+Institutional-readiness workspace scaffold for Eramarindo Corporation.
 
 ## Modules
 - Executive overview and stage-gate control
@@ -12,33 +12,52 @@ Private institutional readiness workspace scaffold for Eramarindo Corporation.
 - Institutional workstreams
 - Executive reporting and assurance
 
-## Security model
+## GitHub-only operating standard
+
+GitHub is the only approved platform for this project:
+- Repository and source of truth: this GitHub repository.
+- Version control and change approval: branches and pull requests.
+- Build, type checking and validation: GitHub Actions.
+- Static public presentation, when approved: GitHub Pages.
+- Documentation, issue tracking and release history: GitHub.
+
+No Firebase, Vercel, Supabase, Render, Railway or other external application-hosting service is part of this architecture.
+
+## Important technical boundary
+
+The current application uses Next.js server features and Auth.js. GitHub Pages is static hosting: it serves HTML, CSS, JavaScript and other generated static assets, but does not run the Auth.js server, API routes, server actions or private environment variables.
+
+Therefore:
+- GitHub Actions may validate and build the application source.
+- The current server application must not be represented as a live private portal on GitHub Pages.
+- A browser-only password screen, localStorage flag, hidden URL or client-side role check is not secure access control.
+- Do not place OAuth secrets, private keys, confidential financial data, client/AUM records or restricted operational records in a public Pages artifact.
+- A GitHub Pages edition may only be a public, read-only presentation with non-confidential content and clearly disconnected sample data.
+- The authenticated server workspace remains a development scaffold until an approved GitHub-native hosting capability can execute its server-side components. No external runtime is to be substituted without an explicit change in direction.
+
+## Security model in source
+
+The development scaffold retains:
 - Auth.js with Google OIDC.
-- Exact-email allowlist by default; optional Google Workspace domain allowlist requires Google's verified hosted-domain claim.
+- Exact-email allowlist by default.
+- Optional Google Workspace domain allowlist only with a verified hosted-domain claim.
 - Server-side role assignment from `EIFC_RBAC_JSON`.
-- Server-side protected workspace layout; no browser-only access checks.
-- No registration, no credentials in source control, no client-side secrets.
-- Build scaffold includes no live financial, investor, client, regulatory-feed or project data.
-- All data sources remain disconnected until the relevant owners approve access, classification, retention and evidence rules.
+- Server-side permission checks in the workspace.
+- No registration and no credentials in source control.
+- No live finance, investor, client, regulatory-feed or project data.
 
-## Recommended runtime: Firebase App Hosting
+These controls only become effective when the server application is run in a server-capable environment. They do not make a static GitHub Pages deployment private.
 
-The repository includes `apphosting.yaml` and `FIREBASE-APP-HOSTING-SETUP.md` for a Google Cloud-backed Next.js runtime, with GitHub as the source of truth. The target root directory is `eifc-command-center-app`; the recommended nearby region is `asia-southeast1` (Singapore). Firebase App Hosting requires the Blaze pay-as-you-go plan. Billing, a Firebase backend and OAuth secrets have not been enabled or created. Do not proceed without the budget owner's approval.
+## Local development and GitHub Actions
 
-## Important hosting boundary
-The parent Eramarindo corporate website is GitHub Pages, a static hosting service. It cannot execute the Auth.js server or protect confidential data by itself. This application is therefore a separate Next.js server application in this GitHub repository. It must be deployed to an approved Node.js/serverless runtime before sign-in is enabled. Do not place this application under the public GitHub Pages URL and do not load real data through a static JSON file.
+1. Install dependencies with `npm ci`.
+2. Run `npm run typecheck`.
+3. Run `npm run build`.
+4. Submit changes through a branch and pull request.
+5. Require the EIFC application CI checks to pass before merging.
 
-## Environment setup
-1. Copy `.env.example` to a private environment file in the deployment runtime.
-2. Generate `AUTH_SECRET` using `npx auth secret`.
-3. Register the Google OAuth client and set the exact callback URL:
-   `https://YOUR-PRIVATE-DASHBOARD-HOST/api/auth/callback/google`.
-4. Set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `AUTH_URL`.
-5. Configure `EIFC_ALLOWED_EMAILS` with explicitly approved email identities.
-6. Configure `EIFC_RBAC_JSON` with server-side email-to-role assignments.
-7. Optionally configure `EIFC_ALLOWED_DOMAINS` only after the verified Google Workspace domain is confirmed. Do not add `gmail.com`.
-8. Set `AUTH_TRUST_HOST=true` only behind the selected trusted runtime/reverse proxy.
-9. Run `npm install`, `npm run typecheck`, `npm run build`.
+Keep `.env` files and all credentials outside Git. Do not paste secrets into issues, pull requests, commit messages or Actions logs.
 
 ## Production gate
-No deployment, login, live data integration or production security claim is authorised by this source scaffold. Production requires a hosting/runtime decision, verified Workspace identity policy, secret configuration, security testing, data-controller approval and a formal go-live decision.
+
+The current state is a source-controlled development scaffold. No production portal, authenticated production login, live data integration or production-security claim is authorised by this repository alone. Public GitHub Pages publication is limited to an approved non-confidential static presentation.

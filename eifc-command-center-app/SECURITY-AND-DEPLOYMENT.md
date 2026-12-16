@@ -1,60 +1,68 @@
-# EIFC Command Center — Security and Deployment Gate
+# EIFC Command Center — Security and GitHub-only Deployment Gate
 
-## 1. Why this is separate from GitHub Pages
+## 1. Platform rule
 
-The Vercel account inspection found only a Hobby team. Vercel's current Terms restrict that plan to personal/non-commercial use, so it is not an approved runtime for this corporate application. The selected preparation path is Firebase App Hosting, but it requires a Blaze pay-as-you-go billing project and remains unprovisioned until billing and administrator approvals are complete. See `FIREBASE-APP-HOSTING-SETUP.md`.
+GitHub is the sole approved platform for the EIFC Command Center project:
+- GitHub repository: source of truth.
+- Git branches and pull requests: controlled change process.
+- GitHub Actions: dependency installation, type checks, build validation and CI evidence.
+- GitHub Pages: optional publication of an approved static public edition only.
+- GitHub Issues and repository documentation: work register and technical records.
 
+Firebase, Vercel, Supabase, Render, Railway and any other external application-hosting platform are not authorised in this architecture.
 
-GitHub Pages serves static website assets. A static page can be publicly fetched even when its UI hides content behind a JavaScript login prompt. Therefore, browser-only password prompts, localStorage flags, unverified Google tokens and hidden URLs are not acceptable access controls for EIFC information.
+## 2. GitHub Pages boundary
 
-Auth.js requires a server-capable application runtime and private environment variables. The public Eramarindo website remains on GitHub Pages; the Command Center is a separate server application whose source is version-controlled here.
+GitHub Pages is a static hosting service. It publishes generated assets and does not execute the server-side Auth.js application, Next.js API routes, server actions or protected server components.
 
-## 2. Identity and access
+A static page can be fetched by visitors even when its interface hides content behind a JavaScript login prompt. Consequently:
+- No browser-only login, localStorage access flag, hidden route or client-side role check may protect EIFC information.
+- No OAuth client secret, signing secret, private key or access token may be included in the site bundle.
+- No confidential cash, capital, investor, client/AUM, legal, risk or project data may be included in a public artifact.
+- A static GitHub Pages version, if published, must be explicitly public, read-only and limited to non-confidential material.
+- The current Auth.js/Next.js server application is not a deployable private portal on GitHub Pages.
+
+GitHub Actions can build and validate server application source code, but a successful build is not a running production service.
+
+## 3. Identity and access in the server scaffold
+
+The source scaffold retains:
 - Google OIDC through Auth.js.
-- Sign-in requires Google's `email_verified === true`.
-- Default allowlisting is exact email identities.
-- Optional Workspace domain access requires both an approved email suffix and Google's `hd` hosted-domain claim.
-- `gmail.com` is explicitly excluded from domain-wide access.
-- Every allowed user must have a valid server-side role entry.
-- Unknown users, absent role mappings and malformed configuration fail closed.
-- The application uses an eight-hour JWT session lifetime as a starting policy. Security owner must approve final session duration, revocation and MFA enforcement.
+- Verified email requirement.
+- Exact email allowlist as the default admission rule.
+- Optional Workspace domain access only with a verified Google hosted-domain claim and an approved domain.
+- Server-side role mapping.
+- Fail-closed behaviour for unknown users, missing role assignments and malformed configuration.
+- Eight-hour JWT session lifetime as an initial policy for review.
 
-## 3. Roles
+These protections require a server runtime. They must not be described as active or effective on a static GitHub Pages deployment.
+
+## 4. Roles
+
 `chairman`, `executive`, `finance`, `investment`, `legal`, `compliance`, `risk`, `operations`, `auditor`, `viewer`.
 
-UI navigation is role-filtered, but this is not the security boundary. All future server actions, API routes, database queries, reports and exports must also enforce the same role permission on the server.
+Navigation filtering is not a security boundary. Every future server action, API route, query, report and export must enforce permissions on the server.
 
-## 4. Secrets
-Never commit `.env`, OAuth secrets, database credentials, private keys, tokens, investor/client information or operational cash/portfolio data. Use the approved runtime's encrypted environment-variable store. Keep separate OAuth credentials for non-production and production.
+## 5. Secrets and data
 
-Required values:
-- `AUTH_SECRET`: unique random secret, minimum 32 characters.
-- `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`.
-- `AUTH_URL`, `AUTH_TRUST_HOST` according to trusted runtime.
-- `EIFC_ALLOWED_EMAILS` and/or `EIFC_ALLOWED_DOMAINS`.
-- `EIFC_RBAC_JSON` for server-side role mapping.
+Never commit:
+- `.env` files or OAuth credentials.
+- Signing secrets, private keys, tokens or database credentials.
+- Investor/client data or personal information.
+- Confidential financial, operational, legal or risk registers.
 
-## 5. Data controls before connecting sources
-Before any finance, investor, project, legal or risk source is connected, approve:
-- Data owner and lawful purpose.
-- Classification and authorised role matrix.
-- Source of truth and data reconciliation.
-- Retention, deletion, export and audit-log rules.
-- Encryption at rest and in transit.
-- Backup, disaster recovery and incident response.
-- Maker-checker for approvals and changes.
-- Independent security testing and access recertification.
+Before connecting any source, approve its owner, lawful purpose, classification, authorised roles, reconciliation, retention, audit trail, encryption, backup, recovery, incident response and maker-checker controls.
 
-Client AUM must remain separate from corporate revenue/cash, sponsor funding and project-SPV capital. Do not aggregate these categories.
+Client AUM must remain distinct from corporate revenue/cash, sponsor funding, restricted funds and project-SPV capital.
 
-## 6. Go-live conditions
-1. Approved private runtime with HTTPS and deployment protection.
-2. Verified Google Workspace tenant/domain and Google OAuth consent/configuration.
-3. Environment secrets configured outside Git.
-4. Approved user allowlist and role matrix.
-5. Server-side authorisation test for every page and API.
-6. Security review, dependency scan, penetration test and incident runbook.
-7. Data-source agreements and ownership approval.
-8. Board/management go-live sign-off.
+## 6. Current release status
 
-Until all gates pass, the app is a development scaffold with disconnected data sources. It must not be described as a production-secure portal.
+The application remains a source-controlled development scaffold:
+- GitHub CI can validate the TypeScript and production build.
+- Data sources remain disconnected.
+- No production login is configured or claimed.
+- No private production URL exists.
+- No live business data is loaded.
+- A public static presentation requires a separate explicit content and publication review.
+
+Do not state that the Command Center is production-ready or privately secured until a server-capable, GitHub-authorised deployment model exists and every security and governance test has passed.
