@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">EIFC conceptual waterfront financial district</title><desc id="desc">An illustrative modern Indonesian coastal financial district at sunrise, with glass towers, landscaped gardens, green roofs, public plazas and water.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e8bd94"/><stop offset=".42" stop-color="#829fb0"/><stop offset="1" stop-color="#142d43"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#567e91"/><stop offset="1" stop-color="#0a263c"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#bdd1d5"/><stop offset=".45" stop-color="#315b70"/><stop offset="1" stop-color="#102b44"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#e7d2a6"/><stop offset="1" stop-color="#a97d42"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#4e9d7a"/><stop offset="1" stop-color="#0e574d"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="26"/></filter>
+ <pattern id="windows" width="30" height="34" patternUnits="userSpaceOnUse"><path d="M5 5h16v22H5z" fill="#d7e4df" opacity=".28"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="240" cy="218" r="122" fill="#f4d4a1" opacity=".72" filter="url(#blur)"/><circle cx="240" cy="218" r="68" fill="#f9dfb6" opacity=".9"/>
+<path d="M0 420 Q190 345 360 420 T720 408 T1080 415 T1600 390 V560 H0Z" fill="#647c83" opacity=".54"/>
+<path d="M0 510 Q230 470 440 510 T880 500 T1280 492 T1600 475 V690 H0Z" fill="#24475a"/>
+<rect y="560" width="1600" height="340" fill="url(#water)"/>
+<g opacity=".2" stroke="#e8d2a6" stroke-width="3"><path d="M0 642 Q400 610 800 644T1600 630"/><path d="M0 710 Q420 680 820 715T1600 700"/><path d="M100 790 Q480 760 870 790T1500 780"/></g>
+<!-- skyline towers -->
+<g stroke="#b8cbd0" stroke-opacity=".5" stroke-width="3">
+ <path d="M560 480V240l62-55 62 55v240Z" fill="url(#glass)"/><path d="M590 240v240M620 220v260M650 240v240" stroke="#e4d3ae" opacity=".4"/>
+ <path d="M690 480V120l83-65 80 65v360Z" fill="url(#glass)"/><path d="M725 125v355M770 95v385M814 125v355" stroke="#d4e4e5" opacity=".46"/>
+ <path d="M880 480V210l72-75 70 75v270Z" fill="url(#glass)"/><path d="M918 205v275M955 170v310" stroke="#e5d7b5" opacity=".42"/>
+ <path d="M1050 480V92l67-60 69 60v388Z" fill="url(#glass)"/><path d="M1080 94v386M1117 68v412M1150 94v386" stroke="#e4d3ae" opacity=".4"/>
+ <path d="M1190 480V250l66-48 66 48v230Z" fill="url(#glass)"/><path d="M1220 247v233M1256 220v260" stroke="#d7e4e5" opacity=".4"/>
+ <path d="M1360 480V185l56-42 56 42v295Z" fill="url(#glass)"/><path d="M1390 181v299M1420 158v322" stroke="#dfd3ba" opacity=".42"/>
+</g>
+<g fill="url(#windows)" opacity=".9"><path d="M560 480V240l62-55 62 55v240Z"/><path d="M690 480V120l83-65 80 65v360Z"/><path d="M880 480V210l72-75 70 75v270Z"/><path d="M1050 480V92l67-60 69 60v388Z"/><path d="M1190 480V250l66-48 66 48v230Z"/></g>
+<!-- landmark needle -->
+<path d="M1470 500V285l26-78 28 78v215Z" fill="#d4c4a2"/><path d="M1496 210v-48" stroke="#d4c4a2" stroke-width="7"/><path d="M1480 280h32" stroke="#f8e2b9" stroke-width="5"/>
+<!-- forecourt and green infrastructure -->
+<path d="M0 590 Q350 530 680 580T1300 565T1600 550V900H0Z" fill="#183d45"/>
+<path d="M150 670 Q430 560 760 636T1400 610V900H150Z" fill="#315d58"/>
+<path d="M250 900 Q420 730 700 730 Q980 730 1200 900Z" fill="#a6a69a" opacity=".8"/>
+<path d="M455 900 Q620 765 810 765 Q1000 765 1115 900" fill="none" stroke="#e9d7b4" stroke-width="18" opacity=".65"/>
+<path d="M660 650 Q800 600 930 650 Q800 730 660 650Z" fill="#76a7a4"/><path d="M700 650 Q800 617 890 650" stroke="#f4e8d0" stroke-width="5" fill="none"/>
+<g fill="url(#green)"><path d="M0 640h300l-70 50H0Z"/><path d="M1280 600h320v100h-380Z"/><path d="M280 720h180l-80 70H220Z"/></g>
+<!-- trees -->
+<g fill="#0c5148"><circle cx="105" cy="630" r="44"/><circle cx="172" cy="615" r="52"/><circle cx="290" cy="645" r="43"/><circle cx="1320" cy="640" r="54"/><circle cx="1410" cy="624" r="52"/><circle cx="1515" cy="640" r="47"/></g>
+<g stroke="#c5a675" stroke-width="8"><path d="M105 650v85M172 635v100M290 660v70M1320 660v80M1410 650v90M1515 665v75"/></g>
+<g fill="#f0d6aa" opacity=".8"><circle cx="800" cy="672" r="5"/><circle cx="780" cy="681" r="4"/><circle cx="820" cy="683" r="4"/></g>
+<rect width="1600" height="900" fill="#061426" opacity=".12"/>
+</svg>

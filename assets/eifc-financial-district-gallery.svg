@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Modern sustainable financial district</title><desc id="desc">An illustrative green financial district with glass offices, parks, transit and an urban plaza.</desc>
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#a8c7d6"/><stop offset="1" stop-color="#294b62"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#dce8e4"/><stop offset=".5" stop-color="#568298"/><stop offset="1" stop-color="#183952"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="#5caf82"/><stop offset="1" stop-color="#155744"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#s)"/><circle cx="170" cy="126" r="78" fill="#f0d2a1" opacity=".8"/>
+<path d="M0 355 Q300 315 600 360 T1200 330V675H0Z" fill="#1b4355"/>
+<g stroke="#c5d5d8" stroke-width="2">
+<path d="M90 430V180l110-80 105 80v250Z" fill="url(#b)"/><path d="M130 180v250M200 130v300M260 180v250" stroke="#e8d9b8" opacity=".45"/>
+<path d="M355 430V115l120-90 120 90v315Z" fill="url(#b)"/><path d="M405 115v315M475 65v365M545 115v315" stroke="#e8d9b8" opacity=".4"/>
+<path d="M650 430V220l90-62 90 62v210Z" fill="url(#b)"/><path d="M695 220v210M740 180v250M785 220v210" stroke="#e8d9b8" opacity=".4"/>
+<path d="M865 430V140l100-76 100 76v290Z" fill="url(#b)"/><path d="M905 140v290M965 90v340M1025 140v290" stroke="#e8d9b8" opacity=".4"/>
+</g>
+<path d="M0 460H1200V675H0Z" fill="#244b43"/><path d="M170 675Q320 470 600 500Q900 510 1050 675Z" fill="#6d8c81"/>
+<path d="M460 675Q520 550 680 548Q835 548 900 675Z" fill="#d8c9a6"/><ellipse cx="680" cy="550" rx="100" ry="26" fill="#84b9b5"/><path d="M630 545l24-44 20 44 22-62 26 62" stroke="#e7e0c8" stroke-width="5" fill="none"/>
+<g fill="url(#l)"><circle cx="110" cy="480" r="44"/><circle cx="200" cy="490" r="40"/><circle cx="300" cy="472" r="48"/><circle cx="980" cy="475" r="48"/><circle cx="1085" cy="485" r="44"/></g>
+<g stroke="#b8a47c" stroke-width="8"><path d="M110 500v80M200 510v65M300 490v90M980 495v75M1085 505v80"/></g>
+<path d="M0 622Q240 572 480 615T960 613T1200 600" stroke="#b9d6d0" stroke-width="6" fill="none" opacity=".5"/>
+</svg>
