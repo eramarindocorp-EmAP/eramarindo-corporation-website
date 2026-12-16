@@ -455,6 +455,79 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
  .nav-resource-menu{width:100%}
  .nav-resource-menu>summary{width:100%;min-height:42px;justify-content:space-between}
 }
+
+/* IORA featured resource card — legibility and alignment correction */
+.nav-resource-panel>.resource-featured>.eipaum-feature-card{
+  display:grid!important;
+  grid-template-columns:minmax(220px,.9fr) minmax(300px,1.65fr) minmax(150px,.62fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  gap:9px 24px!important;
+  min-height:150px!important;
+  padding:23px 26px!important;
+  border-radius:12px!important;
+}
+.nav-resource-panel>.resource-featured>.eipaum-feature-card>.card-index{
+  grid-column:1!important;grid-row:1!important;
+  font-size:11px!important;line-height:1.5!important;letter-spacing:.13em!important;
+}
+.nav-resource-panel>.resource-featured>.eipaum-feature-card>h3{
+  grid-column:1!important;grid-row:2!important;
+  margin:2px 0 0!important;
+  font-size:clamp(21px,2vw,27px)!important;line-height:1.22!important;
+}
+.nav-resource-panel>.resource-featured>.eipaum-feature-card>p{
+  grid-column:2!important;grid-row:1/3!important;
+  margin:0!important;padding:0!important;
+  font-size:14px!important;line-height:1.7!important;
+}
+.nav-resource-panel>.resource-featured>.eipaum-feature-card>.eipaum-card-cta{
+  grid-column:3!important;grid-row:1/3!important;
+  justify-self:stretch!important;align-self:center!important;
+  min-height:48px!important;padding:12px 15px!important;
+  font-size:11px!important;line-height:1.5!important;letter-spacing:.08em!important;
+  text-align:center!important;
+}
+.nav-resource-panel>.resource-group>h3{
+  font-size:17px!important;line-height:1.35!important;
+  min-height:48px!important;padding-bottom:11px!important;
+}
+.nav-resource-panel>.resource-group>a{
+  font-size:13px!important;line-height:1.55!important;
+  min-height:39px!important;padding:9px 10px!important;
+}
+@media(max-width:1100px){
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card{
+    display:grid!important;
+    grid-template-columns:minmax(205px,.95fr) minmax(260px,1.5fr) minmax(135px,.65fr)!important;
+    grid-template-rows:auto auto!important;
+    gap:8px 17px!important;min-height:142px!important;padding:20px 22px!important;
+  }
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>.card-index{grid-column:1!important;grid-row:1!important;font-size:10px!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>h3{grid-column:1!important;grid-row:2!important;font-size:22px!important;line-height:1.2!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>p{grid-column:2!important;grid-row:1/3!important;font-size:13px!important;line-height:1.65!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>.eipaum-card-cta{grid-column:3!important;grid-row:1/3!important;align-self:center!important;font-size:10px!important}
+  .nav-resource-panel>.resource-group>h3{font-size:16px!important;min-height:43px!important}
+  .nav-resource-panel>.resource-group>a{font-size:12.5px!important;min-height:38px!important}
+}
+@media(max-width:760px){
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:10px!important;min-height:0!important;padding:19px!important;
+  }
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>.card-index{font-size:10px!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>h3{font-size:23px!important;line-height:1.2!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>p{font-size:14px!important;line-height:1.7!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>.eipaum-card-cta{align-self:flex-start!important;max-width:100%!important;font-size:11px!important}
+  .nav-resource-panel>.resource-group>h3{font-size:17px!important;min-height:0!important}
+  .nav-resource-panel>.resource-group>a{font-size:13px!important;min-height:40px!important}
+}
+@media(max-width:480px){
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card{padding:16px!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>h3{font-size:21px!important}
+  .nav-resource-panel>.resource-featured>.eipaum-feature-card>p{font-size:13.5px!important}
+}
+
 </style>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-eifc01" defer></script>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
