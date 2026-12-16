@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../assets/emap-global-theme.css">
 <link rel="stylesheet" href="../assets/emap-permanent-brand.css">
 <script src="../assets/emap-theme-manager.js?v=20261216-cs01" defer></script>
-<script src="../assets/emap-language-switcher.js?v=20261216-cs02" defer></script>
+<script src="../assets/emap-language-switcher.js?v=20261216-cs03" defer></script>
 <title>Corporate Strategy &amp; Investment Development | Eramarindo Corporation</title>
 <style>
 :root{--navy:#071426;--navy2:#0b2037;--panel:#10243b;--panel2:#142d49;--gold:#c9a96a;--gold2:#ead7ae;--emerald:#087b62;--ink:#f5f3ed;--copy:#bdc9d6;--muted:#8fa0b3;--line:rgba(201,169,106,.25)}
@@ -123,6 +123,66 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
 .cs-gallery figure{border-color:rgba(201,169,106,.38)!important}
 .cs-gallery img{filter:saturate(1.08) contrast(1.04)!important}
 @media(max-width:760px){.cs-language-panel{justify-content:flex-start!important;padding:10px 14px!important}.cs-language-title{flex:1 0 100%!important}.cs-language-chip{font-size:10px!important;padding:7px 10px!important}.cs-language-status{flex:1 0 100%!important;margin:3px 0 0!important}}
+
+/* CORPORATE STRATEGY — one global 13-language dropdown, no duplicated language-chip row */
+.cs-header{position:sticky!important;top:0!important;z-index:1100!important}
+.cs-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:10px 18px!important;
+ width:100%!important;max-width:1560px!important;margin:0 auto!important;
+ padding:9px clamp(16px,3vw,40px)!important;
+}
+.cs-brand{display:flex!important;align-items:center!important;flex:0 1 310px!important;min-width:230px!important;gap:10px!important}
+.cs-brand img{width:50px!important;height:50px!important;flex:0 0 50px!important}
+.cs-brand strong{font-size:11px!important;line-height:1.35!important;letter-spacing:.1em!important}
+.cs-brand small{font-size:8.5px!important;line-height:1.4!important;letter-spacing:.07em!important}
+.cs-tools.header-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:1 1 720px!important;flex-wrap:wrap!important;gap:7px!important;
+ min-width:0!important;max-width:100%!important;margin:0!important;
+}
+.cs-tools.header-actions>a{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:35px!important;padding:7px 10px!important;
+ border:1px solid rgba(201,169,106,.42)!important;border-radius:999px!important;
+ font-size:9px!important;line-height:1.35!important;letter-spacing:.04em!important;
+ white-space:nowrap!important;
+}
+.cs-tools.header-actions #emap-language-control{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 1 auto!important;min-width:0!important;margin:0!important;
+}
+.cs-tools.header-actions #emap-language-switcher{display:inline-flex!important;min-width:0!important}
+.cs-tools.header-actions #emap-language-switcher select{
+ min-width:142px!important;width:156px!important;max-width:180px!important;
+ min-height:36px!important;padding:7px 26px 7px 10px!important;
+ border:1px solid rgba(201,169,106,.55)!important;border-radius:999px!important;
+ font-size:10px!important;line-height:1.3!important;
+}
+.cs-tools.header-actions .emap-header-services{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:0 1 auto!important;flex-wrap:wrap!important;gap:5px!important;min-width:0!important;
+}
+.cs-tools.header-actions .emap-service-chip{min-width:0!important;padding:6px 8px!important;white-space:nowrap!important}
+.cs-tools.header-actions #emap-theme-toggle,
+.cs-tools.header-actions .theme-toggle,
+.cs-tools.header-actions .emap-site-tools-launcher{
+ min-height:35px!important;padding:7px 10px!important;font-size:9px!important;white-space:nowrap!important;
+}
+@media(max-width:1120px){
+ .cs-head{align-items:flex-start!important}
+ .cs-brand{flex:1 1 100%!important}
+ .cs-tools.header-actions{flex:1 1 100%!important;justify-content:flex-start!important}
+ .cs-tools.header-actions .emap-header-services{justify-content:flex-start!important}
+}
+@media(max-width:600px){
+ .cs-head{padding:9px 14px!important}
+ .cs-brand{min-width:0!important}
+ .cs-tools.header-actions{gap:6px!important}
+ .cs-tools.header-actions #emap-language-control{width:100%!important;justify-content:flex-start!important}
+ .cs-tools.header-actions #emap-language-switcher select{width:auto!important;max-width:72vw!important}
+}
+
 </style>
 </head>
 <body>
@@ -131,7 +191,7 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
 <a class="cs-brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Official Eramarindo Corporation logo"><span><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM. STRENGTHEN THE NATION.</small></span></a>
 <div class="cs-tools"><a href="../">CORPORATE HOME ↗</a><a href="../phase-iii-iv-readiness/">PHASE III–IV ↗</a><a href="../phase-v-investment-command-center/">INVESTMENT DEVELOPMENT ↗</a><div id="emap-language-control" aria-label="13 language and display controls"></div></div>
 </div></header>
-<nav class="cs-language-panel" aria-label="Choose website language"><span class="cs-language-title">LANGUAGE / BAHASA</span><button type="button" class="cs-language-chip active" data-emap-lang="id" lang="id" aria-pressed="true">Bahasa Indonesia</button><button type="button" class="cs-language-chip" data-emap-lang="en" lang="en" aria-pressed="false">English</button><button type="button" class="cs-language-chip" data-emap-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button><button type="button" class="cs-language-chip" data-emap-lang="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" class="cs-language-chip" data-emap-lang="fr" lang="fr" aria-pressed="false">Français</button><button type="button" class="cs-language-chip" data-emap-lang="zh-CN" lang="zh-CN" aria-pressed="false">中文</button><button type="button" class="cs-language-chip" data-emap-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" class="cs-language-chip" data-emap-lang="it" lang="it" aria-pressed="false">Italiano</button><button type="button" class="cs-language-chip" data-emap-lang="iw" lang="he" dir="rtl" aria-pressed="false">עברית</button><button type="button" class="cs-language-chip" data-emap-lang="es" lang="es" aria-pressed="false">Español</button><button type="button" class="cs-language-chip" data-emap-lang="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" class="cs-language-chip" data-emap-lang="th" lang="th" aria-pressed="false">ไทย</button><button type="button" class="cs-language-chip" data-emap-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button><span class="cs-language-status" id="cs-language-status" role="status" aria-live="polite">13 languages</span></nav>
+
 <main id="cs-main">
 <section class="cs-hero"><div class="cs-hero-inner">
 <div class="cs-eyebrow">ERAMARINDO CORPORATION · ENTERPRISE STRATEGY &amp; GOVERNANCE</div>
