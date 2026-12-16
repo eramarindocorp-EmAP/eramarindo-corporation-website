@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import type { EifcRole } from "@/lib/access-control";
 import { canViewSection } from "@/lib/access-control";
-import { signOutUser } from "@/../../app/workspace/actions";
+import { signOutUser } from "@/../app/workspace/actions";
 
 const options = [
   { code: "id", name: "Bahasa Indonesia", dir: "ltr" },
