@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cahaya dari Rumah Sulawesi | Eramarindo Corporation">
 <meta property="og:description" content="Bergandengan tangan membangun generasi Sulawesi yang maju, sukses, mandiri dan berintegritas.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:image" content="https://eramarindocorp-emap.github.io/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi">\n<link rel="preload" as="image" href="/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi" fetchpriority="high">
 <link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
@@ -38,7 +38,7 @@ button{font:inherit}
 .site-nav a{font-size:10px;text-decoration:none;color:#cbd6e2;letter-spacing:.08em;text-transform:uppercase}
 .site-nav a:hover{color:var(--gold2)}
 .hero{position:relative;isolation:isolate;min-height:580px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:#071426}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,20,.95),rgba(3,10,20,.76) 48%,rgba(3,10,20,.19)),linear-gradient(0deg,rgba(3,10,20,.75),transparent 58%),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85") center 48%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,20,.96),rgba(3,10,20,.78) 46%,rgba(3,10,20,.18)),linear-gradient(0deg,rgba(3,10,20,.72),transparent 58%),url("/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi") center 48%/cover no-repeat}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 25%,rgba(201,169,106,.22),transparent 32%)}
 .hero-inner{padding:clamp(70px,9vw,120px) 0 clamp(90px,10vw,130px)}
 .kicker{color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase}
@@ -113,7 +113,7 @@ body[data-theme="light"]{background:#f2f5f8;color:#172b43}
 body[data-theme="light"] .site-head{background:rgba(250,252,254,.97)}
 body[data-theme="light"] .brand{color:#152b43}
 body[data-theme="light"] .site-nav a{color:#435970}
-body[data-theme="light"] .hero:before{background:linear-gradient(90deg,rgba(3,10,20,.78),rgba(3,10,20,.44) 52%,rgba(3,10,20,.12)),linear-gradient(0deg,rgba(3,10,20,.5),transparent 65%),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85") center 48%/cover no-repeat}
+body[data-theme="light"] .hero:before{background:linear-gradient(90deg,rgba(3,10,20,.78),rgba(3,10,20,.44) 52%,rgba(3,10,20,.12)),linear-gradient(0deg,rgba(3,10,20,.5),transparent 65%),url("/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi") center 48%/cover no-repeat}
 body[data-theme="light"] .hero-copy{color:#eef4f7}
 body[data-theme="light"] .kpi-grid{background:#fff}
 body[data-theme="light"] .kpi span{color:#62748a}
@@ -137,6 +137,22 @@ body[data-theme="light"] .small-note{color:#60758a}
 @media(max-width:620px){.head-inner{align-items:flex-start}.head-actions{width:100%;justify-content:flex-start}.site-nav{gap:10px}.site-nav a{font-size:9px}.hero{min-height:560px}.region-grid,.photo-grid{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr 1fr}.pillar-grid{grid-template-columns:1fr}.dashboard-teaser{grid-template-columns:1fr}.kpi{padding:16px}.kpi b{font-size:23px}.section{padding:56px 0}.photo-card{min-height:220px}}
 @media(max-width:420px){.wrap,.footer-inner{width:calc(100% - 28px)}.roadmap{grid-template-columns:1fr}.brand strong{font-size:10px}.head-actions{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Fast first paint and complete responsive header for Cahaya microsite */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.site-head,.site-head .wrap,.head-inner,.brand,.head-actions,.site-nav{min-width:0;max-width:100%}
+.site-head .wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
+.head-inner{width:100%;gap:14px;align-items:center;flex-wrap:wrap}
+.site-head .brand{flex:0 1 320px;min-width:240px;max-width:100%}
+.site-head .brand img{flex:0 0 48px}
+.head-actions{flex:1 1 520px;min-width:0;max-width:100%;justify-content:flex-end;gap:8px}
+#emap-language-control{max-width:100%}
+.site-nav{width:100%;justify-content:flex-start;gap:6px 11px;padding:9px 0 13px;overflow:visible}
+.site-nav a{display:inline-flex;align-items:center;min-height:30px;padding:5px 8px;white-space:normal;line-height:1.35}
+@media(max-width:1120px){.head-inner{align-items:flex-start}.site-head .brand{flex:1 1 100%}.head-actions{flex:1 1 100%;justify-content:flex-start}}
+@media(max-width:760px){.site-head .wrap{width:calc(100% - 28px)}.site-nav{gap:5px 7px;padding:8px 0 12px}.site-nav a{font-size:9px;padding:6px 7px}.hero{min-height:520px}.hero-inner{padding:56px 0 78px}.hero h1{font-size:clamp(36px,9vw,58px)}}
+@media(prefers-reduced-motion:reduce){.site-head{backdrop-filter:none}}
+
 </style>
 </head>
 <body>
@@ -259,9 +275,9 @@ body[data-theme="light"] .small-note{color:#60758a}
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">Semangat Pembelajaran</div><h2>Ruang tumbuh, mimpi dan kesempatan.</h2><p>Visual pendukung menggambarkan nilai pembelajaran dan kolaborasi; bukan dokumentasi kegiatan lapangan program yang telah dilaksanakan.</p></div>
   <div class="photo-grid">
-   <figure class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=82" alt="Suasana kegiatan belajar di ruang kelas"><figcaption class="photo-label">Belajar dengan Harapan</figcaption></figure>
-   <figure class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=82" alt="Kelompok pelajar berdiskusi dan bekerja sama"><figcaption class="photo-label">Tumbuh Bersama</figcaption></figure>
-   <figure class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=82" alt="Buku dan bahan pembelajaran"><figcaption class="photo-label">Membuka Cakrawala</figcaption></figure>
+   <figure class="photo-card"><img loading="lazy" decoding="async" src="/eramarindo-corporation-website/assets/sulawesi-classroom-scene.jpg" alt="Suasana kegiatan belajar di ruang kelas"><figcaption class="photo-label">Belajar dengan Harapan</figcaption></figure>
+   <figure class="photo-card"><img loading="lazy" decoding="async" src="/eramarindo-corporation-website/assets/sulawesi-digital-learning.jpg" alt="Kelompok pelajar berdiskusi dan bekerja sama"><figcaption class="photo-label">Tumbuh Bersama</figcaption></figure>
+   <figure class="photo-card"><img loading="lazy" decoding="async" src="/eramarindo-corporation-website/assets/sulawesi-education-classroom.jpg" alt="Buku dan bahan pembelajaran"><figcaption class="photo-label">Membuka Cakrawala</figcaption></figure>
   </div>
  </div>
 </section>
@@ -287,10 +303,11 @@ body[data-theme="light"] .small-note{color:#60758a}
  function syncDirection(){
   const language=(document.documentElement.getAttribute("lang")||"id").toLowerCase().split("-")[0];
   const direction=rtlCodes.includes(language)?"rtl":"ltr";
-  document.documentElement.setAttribute("dir",direction);
-  if(document.body) document.body.setAttribute("dir",direction);
+  if(document.documentElement.getAttribute("dir")!==direction) document.documentElement.setAttribute("dir",direction);
+  if(document.body && document.body.getAttribute("dir")!==direction) document.body.setAttribute("dir",direction);
  }
- new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+ /* Observe language changes only. Re-observing dir while rewriting dir caused an endless mutation loop. */
+ new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  syncDirection();
 })();
 </script>
