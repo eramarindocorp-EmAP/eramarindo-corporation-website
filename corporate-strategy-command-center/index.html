@@ -107,6 +107,22 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
  .cs-hero-inner{padding:64px 18px 90px!important}
 }
 
+
+/* Modern visual refresh + functional language controls */
+.cs-language-panel{max-width:none!important;padding:12px clamp(16px,4vw,58px)!important;justify-content:center!important;gap:8px!important;background:linear-gradient(110deg,#071426,#102c42 55%,#0b332e)!important;box-shadow:0 8px 28px #0003!important}
+.cs-language-title{margin-right:8px!important;font-size:9px!important;letter-spacing:.16em!important}
+.cs-language-chip{appearance:none!important;cursor:pointer!important;font:600 11px/1.25 Inter,"Segoe UI",Arial,sans-serif!important;padding:8px 12px!important;border:1px solid rgba(201,169,106,.32)!important;border-radius:999px!important;background:rgba(255,255,255,.055)!important;color:#e8edf3!important;transition:background .18s,border-color .18s,transform .18s!important}
+.cs-language-chip:hover,.cs-language-chip:focus-visible{border-color:#ead7ae!important;background:rgba(201,169,106,.18)!important;outline:2px solid transparent!important;transform:translateY(-1px)}
+.cs-language-chip.active{background:linear-gradient(135deg,#ead7ae,#c9a96a)!important;color:#102036!important;border-color:#ead7ae!important;box-shadow:0 4px 14px #c9a96a35!important}
+.cs-language-chip[dir=rtl]{font-size:14px!important;unicode-bidi:isolate!important}
+.cs-language-status{font-size:9px;color:#a9b8c8;margin-left:8px;letter-spacing:.08em}
+.cs-hero{min-height:620px!important;background:#061426!important}
+.cs-hero:before{background-position:center 52%!important;filter:saturate(1.12) contrast(1.06)!important;transform:scale(1.015)}
+.cs-hero:after{background:linear-gradient(90deg,rgba(3,10,20,.97),rgba(3,10,20,.76) 42%,rgba(3,10,20,.12)),linear-gradient(0deg,rgba(3,10,20,.88),transparent 62%),radial-gradient(circle at 78% 22%,rgba(8,123,98,.32),transparent 38%)!important}
+.cs-gallery figure,.cs-photo{box-shadow:0 16px 38px rgba(0,0,0,.2)!important}
+.cs-gallery figure{border-color:rgba(201,169,106,.38)!important}
+.cs-gallery img{filter:saturate(1.08) contrast(1.04)!important}
+@media(max-width:760px){.cs-language-panel{justify-content:flex-start!important;padding:10px 14px!important}.cs-language-title{flex:1 0 100%!important}.cs-language-chip{font-size:10px!important;padding:7px 10px!important}.cs-language-status{flex:1 0 100%!important;margin:3px 0 0!important}}
 </style>
 </head>
 <body>
@@ -115,7 +131,7 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
 <a class="cs-brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Official Eramarindo Corporation logo"><span><strong>ERAMARINDO CORPORATION</strong><small>BUILD THE SYSTEM. STRENGTHEN THE NATION.</small></span></a>
 <div class="cs-tools"><a href="../">CORPORATE HOME ↗</a><a href="../phase-iii-iv-readiness/">PHASE III–IV ↗</a><a href="../phase-v-investment-command-center/">INVESTMENT DEVELOPMENT ↗</a><div id="emap-language-control" aria-label="13 language and display controls"></div></div>
 </div></header>
-<div class="cs-language-panel" aria-label="Website language options"><span class="cs-language-title">Select language / Pilih bahasa</span><span class="cs-language-chip active" lang="id">Bahasa Indonesia</span><span class="cs-language-chip" lang="en">English</span><span class="cs-language-chip" lang="ar" dir="rtl">العربية</span><span class="cs-language-chip" lang="de">Deutsch</span><span class="cs-language-chip" lang="fr">Français</span><span class="cs-language-chip" lang="zh-CN">中文</span><span class="cs-language-chip" lang="ja">日本語</span><span class="cs-language-chip" lang="it">Italiano</span><span class="cs-language-chip" lang="he" dir="rtl">עברית</span><span class="cs-language-chip" lang="es">Español</span><span class="cs-language-chip" lang="ko">한국어</span><span class="cs-language-chip" lang="th">ไทย</span><span class="cs-language-chip" lang="hi">हिन्दी</span></div>
+<nav class="cs-language-panel" aria-label="Choose website language"><span class="cs-language-title">LANGUAGE / BAHASA</span><button type="button" class="cs-language-chip active" data-emap-lang="id" lang="id" aria-pressed="true">Bahasa Indonesia</button><button type="button" class="cs-language-chip" data-emap-lang="en" lang="en" aria-pressed="false">English</button><button type="button" class="cs-language-chip" data-emap-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button><button type="button" class="cs-language-chip" data-emap-lang="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" class="cs-language-chip" data-emap-lang="fr" lang="fr" aria-pressed="false">Français</button><button type="button" class="cs-language-chip" data-emap-lang="zh-CN" lang="zh-CN" aria-pressed="false">中文</button><button type="button" class="cs-language-chip" data-emap-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" class="cs-language-chip" data-emap-lang="it" lang="it" aria-pressed="false">Italiano</button><button type="button" class="cs-language-chip" data-emap-lang="iw" lang="he" dir="rtl" aria-pressed="false">עברית</button><button type="button" class="cs-language-chip" data-emap-lang="es" lang="es" aria-pressed="false">Español</button><button type="button" class="cs-language-chip" data-emap-lang="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" class="cs-language-chip" data-emap-lang="th" lang="th" aria-pressed="false">ไทย</button><button type="button" class="cs-language-chip" data-emap-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button><span class="cs-language-status" id="cs-language-status" role="status" aria-live="polite">13 languages</span></nav>
 <main id="cs-main">
 <section class="cs-hero"><div class="cs-hero-inner">
 <div class="cs-eyebrow">ERAMARINDO CORPORATION · ENTERPRISE STRATEGY &amp; GOVERNANCE</div>
@@ -215,4 +231,31 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
 </main>
 <footer class="cs-footer"><div class="cs-foot-brand"><img src="../assets/emap-official-logo.jpg" alt="Eramarindo Corporation logo"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></div><small>© <span id="cs-year"></span> Eramarindo Corporation · Public strategic framework</small><a href="../" style="color:#ead7ae;font-size:10px">Corporate home ↗</a></footer>
 <script>document.getElementById("cs-year").textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+  "use strict";
+  var buttons=Array.prototype.slice.call(document.querySelectorAll("[data-emap-lang]"));
+  var status=document.getElementById("cs-language-status");
+  var aliases={id:"id",en:"en",ar:"ar",de:"de",fr:"fr","zh-cn":"zh-cn",ja:"ja",it:"it",iw:"iw",es:"es",ko:"ko",th:"th",hi:"hi"};
+  function normalize(v){return String(v||"").trim().toLowerCase().replace("zh","zh-cn");}
+  function setActive(code){var target=normalize(code);buttons.forEach(function(b){var active=normalize(b.getAttribute("data-emap-lang"))===target;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active?"true":"false");});}
+  function syncFromWidget(){var select=document.querySelector("#emap-language-switcher select");if(!select)return;var v=select.value||"";var code=normalize(v.indexOf("|")>=0?v.split("|").pop():v);if(code)setActive(code);}
+  function choose(code){
+    var wanted=aliases[normalize(code)]||normalize(code);
+    var select=document.querySelector("#emap-language-switcher select");
+    if(!select){if(status)status.textContent="Language service is loading — please try again.";return;}
+    var option=Array.prototype.slice.call(select.options).find(function(o){var value=normalize(o.value);return value===wanted||value.endsWith("|"+wanted)||(wanted==="iw"&&(value==="he"||value.endsWith("|he")));});
+    if(!option){if(status)status.textContent="This language is not available from the translation service yet.";return;}
+    select.value=option.value;select.dispatchEvent(new Event("change",{bubbles:true}));
+    var locale=wanted==="iw"?"he":wanted;document.documentElement.lang=locale;document.documentElement.dir=(wanted==="ar"||wanted==="iw")?"rtl":"ltr";
+    setActive(wanted);if(status)status.textContent="Selected: "+(option.textContent||wanted);
+  }
+  buttons.forEach(function(button){button.addEventListener("click",function(){choose(button.getAttribute("data-emap-lang"));});});
+  var widget=document.getElementById("emap-language-switcher");
+  if(widget&&window.MutationObserver){new MutationObserver(syncFromWidget).observe(widget,{childList:true,subtree:true,attributes:true});}
+  document.addEventListener("change",function(e){if(e.target&&e.target.closest&&e.target.closest("#emap-language-switcher"))syncFromWidget();});
+  syncFromWidget();
+})();
+</script>
 </body></html>
