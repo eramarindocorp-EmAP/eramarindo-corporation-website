@@ -1,0 +1,45 @@
+name: EIFC Executive Command Center CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "eifc-command-center-app/**"
+      - ".github/workflows/eifc-command-center-ci.yml"
+  pull_request:
+    paths:
+      - "eifc-command-center-app/**"
+      - ".github/workflows/eifc-command-center-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-typecheck:
+    name: Build and typecheck private dashboard scaffold
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eifc-command-center-app
+    env:
+      # Non-secret, ephemeral build placeholders only. Never reused in runtime.
+      AUTH_SECRET: "ci-placeholder-secret-not-for-runtime-000000000000"
+      AUTH_URL: "http://localhost:3000"
+      AUTH_GOOGLE_ID: "ci-placeholder"
+      AUTH_GOOGLE_SECRET: "ci-placeholder"
+      EIFC_ALLOWED_EMAILS: "ci@example.invalid"
+      EIFC_RBAC_JSON: '{"ci@example.invalid":"viewer"}'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
