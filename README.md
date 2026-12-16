@@ -59,3 +59,13 @@ Open `index.html` in a browser, or run a local static server from the repository
 ```bash
 python -m http.server 8080
 ```
+
+
+## EIFC Executive Command Center — GitHub-only public edition
+
+- \`eifc-command-center/\` — responsive public static command center with eight modules: Executive Overview, Regulatory & Legal, Risk & Compliance, Governance & Board Actions, Capital & Liquidity, Project Portfolio, Institutional Workstreams, and Reports & Assurance.
+- Uses local repository assets, permanent Eramarindo logo, shared language and Day/Night experience, responsive navigation, module search/status filtering and browser print view.
+- Public URL: https://eramarindocorp-emap.github.io/eramarindo-corporation-website/eifc-command-center/
+- No live finance, investor, client, regulatory or operational data is connected. This is a public framework view, not a private login portal.
+- GitHub Actions validates the page, stylesheet and JavaScript; the repository's GitHub Pages publication flow serves the page from \`main\`.
+- The Next.js/Auth.js source scaffold remains non-production. GitHub Pages cannot execute server-side authentication or protected API routes. Do not simulate private access controls in browser code.

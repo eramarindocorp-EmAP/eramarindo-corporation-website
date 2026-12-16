@@ -655,6 +655,7 @@
     ensure4PManagementNav();
     ensureSharpenTheAxeNav();
     ensureEIFCNav();
+    appendHomepageResourceLink("Command Center & Knowledge", ROOT + "eifc-command-center/", "EIFC Executive Command Center", "Open the public EIFC institutional readiness command center");
     ensureSiagaPenuhOperasiNav();
     appendHomepageResourceLink("Operations & Departments", ROOT + "water-desalination-ntt/", "NTT Water Security & Desalination", "Read the Kupang seawater desalination pre-feasibility study and water security roadmap");
 
