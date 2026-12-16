@@ -14,6 +14,8 @@ on:
       - "assets/emap-language-switcher.js"
       - "assets/eifc-command-center.css"
       - "assets/eifc-command-center.js"
+      - "assets/phase-iii-iv-readiness.css"
+      - "assets/phase-iii-iv-readiness.js"
       - "scripts/validate-eifc-command-center.mjs"
       - "assets/emap-site-tools.js"
       - "assets/site-search-pages.json"
@@ -93,6 +95,8 @@ jobs:
         run: node scripts/validate-eifc-command-center.mjs
       - name: Check EIFC public Command Center JavaScript syntax
         run: node --check assets/eifc-command-center.js
+      - name: Check Phase III-IV readiness dashboard JavaScript syntax
+        run: node --check assets/phase-iii-iv-readiness.js
       - name: Check global and OceanSight JavaScript syntax
         run: |
           node --check assets/emap-language-switcher.js
