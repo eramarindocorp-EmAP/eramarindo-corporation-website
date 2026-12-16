@@ -46,7 +46,7 @@
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
-      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261216-page-header-adapters1";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise6";
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
