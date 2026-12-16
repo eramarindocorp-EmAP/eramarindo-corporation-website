@@ -658,7 +658,7 @@
     var candidates = Array.prototype.slice.call(document.querySelectorAll("body *"));
     candidates.forEach(function (node) {
       if (!node || node.children.length > 4) return;
-      var ownText = (node.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+      var ownText = (node.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
       if (ownText.indexOf("13 bahasa") < 0 || ownText.indexOf("pengalaman multibahasa website") < 0) return;
       var card = node.closest("article,.card,.feature-card,[class*='card'],[class*='feature'],section");
       if (!card || card.closest("header,footer,#emap-language-control,#emap-language-switcher")) return;
