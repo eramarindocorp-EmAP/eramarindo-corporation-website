@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Implementation Framework Cahaya dari Rumah Sulawesi — governance, programme design, regional readiness, child safeguarding, monitoring and impact measurement.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Implementation Framework | Cahaya dari Rumah Sulawesi">
+<meta property="og:description" content="Kerangka pelaksanaan, tata kelola, perlindungan dan pengukuran dampak program Education & CSR Eramarindo.">
+<meta property="og:image" content="https://eramarindocorp-emap.github.io/eramarindo-corporation-website/assets/cahaya-rumah-sulawesi-campaign.svg">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-cahaya03" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261216-cahaya03" defer></script>
+<title>Implementation Framework | Cahaya dari Rumah Sulawesi</title>
+<style>
+:root{--n:#071426;--n2:#10243b;--g:#c9a96a;--g2:#ead7ae;--e:#087b62;--ink:#edf3f7;--muted:#b8c6d4;--line:rgba(201,169,106,.27)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:var(--n);color:var(--ink);font:15px/1.75 Inter,"Segoe UI",Arial,sans-serif}
+a{color:var(--g2)}
+button,select{font:inherit}
+.wrap{width:min(1280px,calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;min-width:0}
+.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--g)}
+.brand b{display:block;font-size:11px;letter-spacing:.13em;line-height:1.4}
+.brand small{display:block;color:var(--g2);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#emap-language-control{display:flex;align-items:center;gap:5px;min-width:0}
+#emap-theme-toggle{border:1px solid var(--g);border-radius:99px;padding:8px 13px;background:transparent;color:var(--g2);font-size:10px;font-weight:800;letter-spacing:.07em;cursor:pointer;white-space:nowrap}
+nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:0 0 12px}
+nav a{color:#cbd6e2;text-decoration:none;font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+nav a:hover{color:var(--g2)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:#071426}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,20,.96),rgba(3,10,20,.79) 58%,rgba(3,10,20,.27)),url("/eramarindo-corporation-website/assets/cahaya-rumah-sulawesi-campaign.svg") center 43%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 20%,rgba(201,169,106,.17),transparent 34%)}
+.hero-inner{padding:clamp(58px,8vw,100px) 0 clamp(72px,9vw,110px)}
+.crumb{font-size:10px;color:#c3cfdb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.crumb a{color:var(--g2);text-decoration:none}
+.eyebrow{font-size:10px;color:var(--g2);font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{max-width:960px;margin:16px 0;color:#fff;font:500 clamp(40px,6vw,76px)/1.05 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+.hero p{max-width:820px;color:#e0e7ed;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 17px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn-gold{background:var(--g);color:#081628;border:1px solid var(--g)}
+.btn-outline{border:1px solid rgba(234,215,174,.65);background:#07142688;color:#fff}
+.hero-state{display:inline-flex;margin-top:15px;padding:6px 11px;border:1px solid rgba(234,215,174,.46);border-radius:99px;color:#f1e1be;font-size:9px;letter-spacing:.1em;font-weight:800}
+.quickfacts{position:relative;z-index:2;margin-top:-28px}
+.factgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:11px;overflow:hidden;background:rgba(8,20,36,.97);box-shadow:0 18px 50px #0004}
+.fact{padding:18px 21px;border-right:1px solid rgba(201,169,106,.17)}
+.fact:last-child{border-right:0}
+.fact strong{display:block;color:var(--g2);font:500 26px Georgia,serif}
+.fact span{display:block;margin-top:4px;color:#b8c6d4;font-size:10px;line-height:1.6}
+main{padding:52px 0 72px}
+.section{padding:42px 0}
+.section.alt{background:#09192b;border-block:1px solid rgba(201,169,106,.14)}
+.section-head{max-width:920px;margin-bottom:25px}
+.section-head h2{margin:9px 0 11px;color:#f0e4ca;font:500 clamp(29px,4vw,45px)/1.12 Georgia,serif;letter-spacing:-.025em}
+.section-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.copy p{color:var(--muted);font-size:13px;line-height:1.95}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;background:linear-gradient(150deg,#122a43,#0a192b);min-width:0}
+.card .no{color:var(--g);font-size:10px;font-weight:800;letter-spacing:.16em}
+.card h3{margin:9px 0 7px;color:#f1e3c5;font:500 22px/1.2 Georgia,serif}
+.card p{margin:0;color:#b8c6d4;font-size:11px;line-height:1.8}
+.card ul{margin:10px 0 0;padding-left:18px;color:#b8c6d4;font-size:11px;line-height:1.9}
+.callout{margin-top:17px;padding:15px 17px;border-left:3px solid var(--g);border-radius:0 7px 7px 0;background:rgba(201,169,106,.09);color:#d7e0e8;font-size:11px;line-height:1.8}
+.architecture{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#102741,#08182a);padding:18px;overflow:hidden}
+.architecture svg{display:block;width:100%;height:auto}
+.caption{color:#91a4b8;font-size:10px;line-height:1.6;margin-top:9px}
+.phasegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.phase{position:relative;padding:17px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#112943,#09192b);min-height:178px}
+.phase .step{color:var(--g);font:500 24px Georgia,serif}
+.phase h3{margin:7px 0 6px;color:#f1e3c5;font-size:13px}
+.phase p{margin:0;color:#b7c5d2;font-size:10px;line-height:1.75}
+.phase em{display:inline-block;margin-top:12px;color:#e4d3ae;font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:16px}
+table{width:100%;min-width:800px;border-collapse:collapse;background:#0c1e32}
+th,td{padding:12px 13px;border-bottom:1px solid rgba(201,169,106,.17);text-align:left;vertical-align:top;font-size:10px}
+th{background:#18314b;color:var(--g2);font-size:9px;letter-spacing:.09em;text-transform:uppercase}
+td{color:#c4d0dc;line-height:1.7}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:4px 8px;border:1px solid rgba(201,169,106,.35);border-radius:99px;color:#ead7ae;font-size:9px;white-space:nowrap}
+.region-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:13px 0}
+.region-tools label{color:#b8c6d4;font-size:11px}
+.region-tools select{border:1px solid var(--line);border-radius:6px;padding:9px 12px;background:#10243b;color:#f3e5c8;min-width:190px}
+.region-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.region{border:1px solid var(--line);border-radius:9px;padding:16px;background:#10243b}
+.region[hidden]{display:none}
+.region b{display:block;color:#f1e3c5;font:500 18px Georgia,serif}
+.region span{display:block;margin-top:5px;color:#a8b8c8;font-size:10px;line-height:1.7}
+.region .badge{margin-top:10px}
+.workstreams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.workstream{display:flex;gap:14px;padding:17px;border:1px solid var(--line);border-radius:9px;background:#10243b}
+.workstream .icon{flex:0 0 35px;width:35px;height:35px;display:grid;place-items:center;border:1px solid rgba(201,169,106,.45);border-radius:50%;color:var(--g2);font:500 15px Georgia,serif}
+.workstream h3{margin:0 0 5px;color:#f1e3c5;font-size:13px}
+.workstream p{margin:0;color:#b8c6d4;font-size:10px;line-height:1.8}
+.policyline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.policy{padding:15px;border:1px solid var(--line);border-radius:8px;background:#10243b}
+.policy b{display:block;color:var(--g2);font-size:11px}
+.policy span{display:block;color:#b8c6d4;font-size:10px;line-height:1.7;margin-top:5px}
+.cta{padding:38px 24px;text-align:center;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 0,rgba(8,123,98,.25),transparent 65%),linear-gradient(120deg,#0c2037,#102b43)}
+.cta h2{margin:9px auto 12px;color:#f1e4ca;font:500 clamp(28px,4vw,42px)/1.15 Georgia,serif;max-width:880px}
+.cta p{max-width:760px;margin:0 auto;color:#c2cfda;font-size:12px;line-height:1.9}
+footer{padding:25px 0;border-top:1px solid var(--line);background:#040c17;color:#9eacbd;font-size:10px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.footbrand{display:flex;align-items:center;gap:9px;color:#f3f0e9}
+.footbrand img{width:33px;height:33px;border-radius:50%;object-fit:contain;background:white}
+.footbrand b{letter-spacing:.1em}
+body[data-theme="light"]{background:#f3f6f9;color:#1b3048}
+body[data-theme="light"] header{background:rgba(250,252,254,.97)}
+body[data-theme="light"] .brand{color:#1b3048}
+body[data-theme="light"] nav a{color:#435a72}
+body[data-theme="light"] main{background:#f3f6f9}
+body[data-theme="light"] .section.alt{background:#eaf0f5;border-color:#d8e1e8}
+body[data-theme="light"] .section-head h2,body[data-theme="light"] .card h3,body[data-theme="light"] .phase h3,body[data-theme="light"] .region b,body[data-theme="light"] .workstream h3{color:#203b57}
+body[data-theme="light"] .section-head p,body[data-theme="light"] .copy p{color:#566b80}
+body[data-theme="light"] .card,body[data-theme="light"] .phase,body[data-theme="light"] .region,body[data-theme="light"] .workstream,body[data-theme="light"] .policy{background:#fff;border-color:#d8e1e8}
+body[data-theme="light"] .card p,body[data-theme="light"] .card ul,body[data-theme="light"] .phase p,body[data-theme="light"] .region span,body[data-theme="light"] .workstream p,body[data-theme="light"] .policy span{color:#536a80}
+body[data-theme="light"] .architecture{background:#fff;border-color:#d8e1e8}
+body[data-theme="light"] th{background:#e4ebf2;color:#25415d}
+body[data-theme="light"] td{color:#405970;border-color:#d8e1e8}
+body[data-theme="light"] .callout{background:#f8f1e4;color:#4c6176}
+body[data-theme="light"] .region-tools label{color:#52677c}
+body[data-theme="light"] .region-tools select{background:#fff;color:#203b57;border-color:#d8e1e8}
+body[data-theme="light"] footer{background:#e5ebf0;color:#53677b}
+body[data-theme="light"] .footbrand{color:#203b57}
+@media(max-width:900px){.grid3,.region-list{grid-template-columns:repeat(2,minmax(0,1fr))}.policyline{grid-template-columns:repeat(2,minmax(0,1fr))}.factgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid rgba(201,169,106,.17)}}
+@media(max-width:640px){.head{align-items:flex-start}.controls{width:100%;justify-content:flex-start}nav{gap:10px}nav a{font-size:9px}.grid2,.grid3,.region-list,.workstreams{grid-template-columns:1fr}.phasegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{padding:15px}.fact strong{font-size:22px}.section{padding:30px 0}.wrap{width:calc(100% - 28px)}}
+@media(max-width:430px){.phasegrid,.policyline{grid-template-columns:1fr}.hero-inner{padding:54px 0 75px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+html[dir="rtl"] body,html[dir="rtl"] main,html[dir="rtl"] .section,html[dir="rtl"] .card{direction:rtl;text-align:right}
+html[dir="rtl"] nav,html[dir="rtl"] .hero-actions{direction:rtl}
+html[dir="rtl"] table{direction:rtl}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="head">
+   <a class="brand" href="/eramarindo-corporation-website/" aria-label="Eramarindo Corporation homepage">
+    <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation">
+    <span><b>ERAMARINDO CORPORATION</b><small>BUILD THE SYSTEM · STRENGTHEN THE NATION</small></span>
+   </a>
+   <div class="controls">
+    <div id="emap-language-control" aria-label="Pilihan bahasa"><div id="emap-language-switcher" class="gtranslate_wrapper"></div></div>
+    <button id="emap-theme-toggle" type="button" aria-label="Ubah mode tampilan">☀ DAY MODE</button>
+   </div>
+  </div>
+  <nav aria-label="Navigasi kerangka pelaksanaan">
+   <a href="index.html">Program</a>
+   <a href="dashboard.html">Dashboard</a>
+   <a href="#governance">Tata Kelola</a>
+   <a href="#lifecycle">Tahapan</a>
+   <a href="#regions">Wilayah</a>
+   <a href="#safeguarding">Perlindungan</a>
+   <a href="#measurement">Pengukuran</a>
+  </nav>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap hero-inner">
+  <div class="crumb"><a href="index.html">Cahaya dari Rumah Sulawesi</a> / Implementation Framework</div>
+  <div class="eyebrow">EDUCATION & CSR · PUBLIC GOVERNANCE FRAMEWORK</div>
+  <h1>From Shared Purpose to <span style="color:var(--g2)">Responsible Action.</span></h1>
+  <p>Kerangka implementasi yang menghubungkan tujuan program, tata kelola, mitra lokal, kesiapan enam provinsi, perlindungan anak, pengendalian risiko, dan pengukuran dampak. Dokumen ini merupakan rancangan tata kelola publik; bukan bukti penunjukan personel, persetujuan anggaran, atau kegiatan lapangan yang telah berjalan.</p>
+  <div class="hero-actions"><a class="btn btn-gold" href="#governance">Jelajahi Kerangka</a><a class="btn btn-outline" href="dashboard.html">Kembali ke Dashboard</a></div>
+  <span class="hero-state">FRAMEWORK EDITION · SUBJECT TO FORMAL APPROVAL</span>
+ </div>
+</section>
+<div class="wrap quickfacts">
+ <div class="factgrid">
+  <div class="fact"><strong>6 Provinsi</strong><span>Wilayah perencanaan dan validasi kebutuhan.</span></div>
+  <div class="fact"><strong>4 Pilar</strong><span>Arsitektur intervensi Education & CSR.</span></div>
+  <div class="fact"><strong>9 Gate</strong><span>Usulan tahapan keputusan dan kontrol.</span></div>
+  <div class="fact"><strong>1 Framework</strong><span>Standar bersama, pelaksanaan sesuai konteks lokal.</span></div>
+ </div>
+</div>
+<main>
+<section class="section" id="design">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">01 · Programme Design</div><h2>Satu kerangka, kebutuhan lokal yang beragam.</h2><p>Program dirancang dari kebutuhan yang dibuktikan melalui data dasar dan konsultasi. Empat pilar memberi arah yang sama, sedangkan materi, mitra, lokasi dan urutan kegiatan ditentukan setelah penilaian setempat.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="no">01 / LEARN</div><h3>Akses & Kualitas Pendidikan</h3><p>Literasi, numerasi, pembelajaran kontekstual, akses sumber belajar dan dukungan transisi pendidikan.</p><ul><li>Identifikasi hambatan belajar.</li><li>Penguatan pengalaman belajar.</li><li>Evaluasi perkembangan berbasis baseline.</li></ul></article>
+   <article class="card"><div class="no">02 / CHARACTER</div><h3>Karakter & Integritas</h3><p>Kejujuran, tanggung jawab, disiplin, kepedulian, kolaborasi dan kepemimpinan yang dapat diamati.</p><ul><li>Aktivitas pembelajaran karakter.</li><li>Keteladanan orang dewasa.</li><li>Refleksi dan umpan balik.</li></ul></article>
+   <article class="card"><div class="no">03 / CAPABILITY</div><h3>Guru & Fasilitator</h3><p>Peningkatan kompetensi pendidik, mentor dan fasilitator melalui pelatihan, praktik dan pendampingan.</p><ul><li>Pemetaan kebutuhan kompetensi.</li><li>Pelatihan dan coaching.</li><li>Observasi penerapan praktik.</li></ul></article>
+   <article class="card"><div class="no">04 / COMMUNITY</div><h3>Ekosistem & Komunitas</h3><p>Kolaborasi sekolah, keluarga, komunitas, mitra lokal dan pemangku kepentingan daerah.</p><ul><li>Konsultasi bermakna.</li><li>Kemitraan yang diuji kelayakannya.</li><li>Penguatan kepemilikan lokal.</li></ul></article>
+   <article class="card"><div class="no">SHARED STANDARD</div><h3>Standar Nasional Program</h3><p>Standar minimum untuk keselamatan, kualitas pelaksanaan, data, pengadaan dan pengawasan.</p><ul><li>Pedoman dan SOP program.</li><li>Dokumentasi bukti.</li><li>Audit dan koreksi.</li></ul></article>
+   <article class="card"><div class="no">LOCAL ADAPTATION</div><h3>Adaptasi Kontekstual</h3><p>Bahasa, budaya, aksesibilitas, kebutuhan geografis dan kesiapan mitra dipertimbangkan sebelum kegiatan dipilih.</p><ul><li>Validasi bersama komunitas.</li><li>Penyesuaian layanan.</li><li>Uji kelayakan lokasi.</li></ul></article>
+  </div>
+ </div>
+</section>
+<section class="section alt" id="governance">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">02 · Governance Architecture</div><h2>Akuntabilitas jelas pada setiap tingkat.</h2><p>Struktur di bawah adalah arsitektur peran yang direkomendasikan untuk program. Penetapan pejabat, komite, mandat dan jalur pelaporan tetap memerlukan keputusan formal Direksi.</p></div>
+  <figure class="architecture">
+   <svg viewBox="0 0 1100 555" role="img" aria-label="Diagram tata kelola program dari Board oversight, PMO, fungsi pengendalian hingga tim wilayah dan mitra lokal">
+    <defs><linearGradient id="govg" x1="0" x2="1"><stop stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+    <g stroke="url(#govg)" stroke-width="3" fill="none"><path d="M550 95V135M550 210V260M550 337V385M550 385H170V430M550 385H390V430M550 385H710V430M550 385H930V430"/></g>
+    <g fill="#17334c" stroke="#c9a96a" stroke-width="2">
+     <rect x="365" y="20" width="370" height="75" rx="12"/>
+     <rect x="365" y="135" width="370" height="75" rx="12"/>
+     <rect x="290" y="260" width="520" height="77" rx="12"/>
+     <rect x="60" y="430" width="220" height="90" rx="10"/>
+     <rect x="280" y="430" width="220" height="90" rx="10"/>
+     <rect x="600" y="430" width="220" height="90" rx="10"/>
+     <rect x="820" y="430" width="220" height="90" rx="10"/>
+    </g>
+    <g fill="#f0e2c1" text-anchor="middle" font-family="Arial">
+     <text x="550" y="52" font-size="18" font-weight="700">BOARD / DIREKSI</text><text x="550" y="75" font-size="12">Mandate · policy · reserved decisions</text>
+     <text x="550" y="167" font-size="18" font-weight="700">PROGRAMME STEERING</text><text x="550" y="190" font-size="12">Direction · priorities · escalation</text>
+     <text x="550" y="291" font-size="18" font-weight="700">PROGRAMME MANAGEMENT OFFICE</text><text x="550" y="315" font-size="12">Integrated plan · coordination · reporting</text>
+     <text x="170" y="463" font-size="15" font-weight="700">Education &amp; Learning</text><text x="170" y="488" font-size="11">Curriculum · educators · delivery</text>
+     <text x="390" y="463" font-size="15" font-weight="700">CSR &amp; Community</text><text x="390" y="488" font-size="11">Engagement · partnership · inclusion</text>
+     <text x="710" y="463" font-size="15" font-weight="700">Control Functions</text><text x="710" y="488" font-size="11">Legal · Finance · SCM · Risk · HSE</text>
+     <text x="930" y="463" font-size="15" font-weight="700">Regional Teams</text><text x="930" y="488" font-size="11">Local coordination · delivery partners</text>
+    </g>
+    <g fill="#8ea2b7" font-size="11" font-family="Arial" text-anchor="middle"><text x="550" y="552">Independent assurance and safeguarding oversight must remain sufficiently independent from delivery.</text></g>
+   </svg>
+   <figcaption class="caption">Role architecture only. Actual committees, named role-holders and delegations of authority are not implied by this diagram.</figcaption>
+  </figure>
+  <div class="table-wrap">
+   <table><thead><tr><th>Peran</th><th>Tanggung Jawab Utama</th><th>Kontrol / Bukti</th><th>Keputusan</th></tr></thead>
+    <tbody>
+     <tr><td>Board / Direksi</td><td>Mandat, kebijakan, persetujuan tahap strategis dan batas kewenangan.</td><td>Keputusan tertulis, reserved matters register.</td><td>Persetujuan sesuai kewenangan.</td></tr>
+     <tr><td>Programme Steering</td><td>Menyelaraskan prioritas, mengatasi hambatan lintas fungsi, meninjau risiko utama.</td><td>Notulen, action log, decision register.</td><td>Rekomendasi / keputusan terdelegasi.</td></tr>
+     <tr><td>PMO</td><td>Rencana terpadu, jadwal, koordinasi wilayah, pengendalian perubahan dan laporan.</td><td>Master plan, RAID log, milestone register.</td><td>Koordinasi dalam mandat yang disetujui.</td></tr>
+     <tr><td>Education & CSR Leads</td><td>Mutu desain, relevansi sosial, kesiapan pelaksana dan partisipasi komunitas.</td><td>Programme brief, partner file, field evidence.</td><td>Rekomendasi teknis.</td></tr>
+     <tr><td>Control Functions</td><td>Legal, keuangan, pengadaan, risiko, HSE, privasi dan kepatuhan.</td><td>Due diligence, approvals, compliance records.</td><td>Clearance sesuai otoritas fungsi.</td></tr>
+     <tr><td>Safeguarding & Assurance</td><td>Perlindungan penerima manfaat, jalur keluhan, monitoring independen dan tindak lanjut.</td><td>Safeguarding log terbatas, audit trail, assurance report.</td><td>Hak eskalasi / stop-work sesuai kebijakan.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+<section class="section" id="lifecycle">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">03 · Stage-Gate Delivery Model</div><h2>Sembilan gerbang keputusan sebelum perluasan.</h2><p>Setiap fase membutuhkan bukti dan keputusan yang terdokumentasi. Tidak ada tahapan yang dianggap selesai hanya karena tercantum dalam roadmap.</p></div>
+  <div class="phasegrid">
+   <article class="phase"><div class="step">G0</div><h3>Mandate & Scope</h3><p>Mandat program, pemilik tanggung jawab, batas lingkup, dan reserved decisions.</p><em>Required evidence · approved charter</em></article>
+   <article class="phase"><div class="step">G1</div><h3>Concept Validation</h3><p>Tujuan, kelompok penerima manfaat, teori perubahan dan kebutuhan awal.</p><em>Required evidence · concept note</em></article>
+   <article class="phase"><div class="step">G2</div><h3>Baseline & Consultation</h3><p>Analisis kebutuhan, baseline, konsultasi dan pemetaan risiko sosial.</p><em>Required evidence · verified baseline</em></article>
+   <article class="phase"><div class="step">G3</div><h3>Partner & Site Due Diligence</h3><p>Penilaian mitra, lokasi, legalitas, kapasitas, konflik kepentingan dan safeguarding.</p><em>Required evidence · diligence pack</em></article>
+   <article class="phase"><div class="step">G4</div><h3>Design & Control Approval</h3><p>Desain kegiatan, anggaran internal, rencana pengadaan, SOP dan risiko.</p><em>Required evidence · approved design</em></article>
+   <article class="phase"><div class="step">G5</div><h3>Pilot Authorization</h3><p>Otorisasi tertulis untuk pilot, kesiapan tim, mekanisme keluhan dan kesiapan lokasi.</p><em>Required evidence · signed go/no-go</em></article>
+   <article class="phase"><div class="step">G6</div><h3>Implementation & Monitoring</h3><p>Pelaksanaan terkendali, monitoring rutin, pencatatan perubahan dan insiden.</p><em>Required evidence · delivery records</em></article>
+   <article class="phase"><div class="step">G7</div><h3>Evaluation & Assurance</h3><p>Analisis output, outcome, unintended effects, audit dan pembelajaran.</p><em>Required evidence · evaluation report</em></article>
+   <article class="phase"><div class="step">G8</div><h3>Scale, Sustain or Close</h3><p>Keputusan perluasan, penguatan kepemilikan lokal, transisi atau penutupan.</p><em>Required evidence · formal decision</em></article>
+  </div>
+  <div class="callout">Gerbang G0–G8 adalah usulan mekanisme kontrol program. Status aktual setiap gerbang belum dinyatakan di halaman publik ini. Jangan menafsirkan diagram sebagai persetujuan pendanaan atau izin pelaksanaan.</div>
+ </div>
+</section>
+<section class="section alt" id="regions">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">04 · Regional Readiness</div><h2>Enam provinsi, dinilai dengan standar yang sama.</h2><p>Filter berikut menampilkan cakupan penilaian yang perlu dilakukan pada setiap provinsi. Data kesiapan aktual belum dimasukkan; penetapan lokasi pilot menunggu validasi dan keputusan formal.</p></div>
+  <div class="region-tools"><label for="regionFilter">Tampilkan wilayah:</label><select id="regionFilter" aria-label="Filter provinsi"><option value="all">Semua provinsi</option><option value="sulsel">Sulawesi Selatan</option><option value="sulteng">Sulawesi Tengah</option><option value="sultra">Sulawesi Tenggara</option><option value="sulut">Sulawesi Utara</option><option value="sulbar">Sulawesi Barat</option><option value="gorontalo">Gorontalo</option></select></div>
+  <div class="region-list" id="regionList">
+   <article class="region" data-region="sulsel"><b>Sulawesi Selatan</b><span>Pemetaan kebutuhan, mitra pendidikan, akses layanan dan konsultasi lokal.</span><span class="badge">Belum dinilai di dashboard publik</span></article>
+   <article class="region" data-region="sulteng"><b>Sulawesi Tengah</b><span>Pemetaan kebutuhan, mitra pendidikan, akses layanan dan konsultasi lokal.</span><span class="badge">Belum dinilai di dashboard publik</span></article>
+   <article class="region" data-region="sultra"><b>Sulawesi Tenggara</b><span>Pemetaan kebutuhan, mitra pendidikan, akses layanan dan konsultasi lokal.</span><span class="badge">Belum dinilai di dashboard publik</span></article>
+   <article class="region" data-region="sulut"><b>Sulawesi Utara</b><span>Pemetaan kebutuhan, mitra pendidikan, akses layanan dan konsultasi lokal.</span><span class="badge">Belum dinilai di dashboard publik</span></article>
+   <article class="region" data-region="sulbar"><b>Sulawesi Barat</b><span>Pemetaan kebutuhan, mitra pendidikan, akses layanan dan konsultasi lokal.</span><span class="badge">Belum dinilai di dashboard publik</span></article>
+   <article class="region" data-region="gorontalo"><b>Gorontalo</b><span>Pemetaan kebutuhan, mitra pendidikan, akses layanan dan konsultasi lokal.</span><span class="badge">Belum dinilai di dashboard publik</span></article>
+  </div>
+  <div class="table-wrap">
+   <table><thead><tr><th>Domain Penilaian</th><th>Pertanyaan Kunci</th><th>Dokumen / Bukti</th><th>Keputusan</th></tr></thead>
+    <tbody>
+     <tr><td>Education Needs</td><td>Hambatan apa yang paling memengaruhi kualitas dan akses belajar?</td><td>Baseline, data sekolah agregat, konsultasi.</td><td>Prioritas kebutuhan tervalidasi.</td></tr>
+     <tr><td>Local Partner</td><td>Apakah mitra memiliki kapasitas, tata kelola dan integritas?</td><td>Legal checks, references, capacity assessment.</td><td>Layak / bersyarat / tidak layak.</td></tr>
+     <tr><td>Safeguarding</td><td>Apakah lingkungan aman bagi anak dan kelompok rentan?</td><td>Safeguarding policy, risk assessment, referral map.</td><td>Safeguarding clearance.</td></tr>
+     <tr><td>Delivery Access</td><td>Apakah transportasi, fasilitas dan tenaga pelaksana tersedia?</td><td>Site assessment, resource and access plan.</td><td>Readiness confirmation.</td></tr>
+     <tr><td>Community Consent</td><td>Apakah konsultasi terbuka, inklusif dan terdokumentasi?</td><td>Consultation notes, feedback and grievance channels.</td><td>Community engagement acceptance.</td></tr>
+     <tr><td>Measurement</td><td>Apakah baseline dan metode monitoring dapat diandalkan?</td><td>Indicator dictionary, sampling and data quality plan.</td><td>MEL readiness clearance.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+<section class="section" id="workstreams">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">05 · Integrated Workstreams</div><h2>Disiplin kerja lintas fungsi.</h2><p>Workstream berikut adalah paket pengendalian yang perlu diorganisasikan oleh PMO bersama fungsi terkait. Penanggung jawab dan kapasitas pelaksana ditetapkan secara resmi.</p></div>
+  <div class="workstreams">
+   <article class="workstream"><span class="icon">01</span><div><h3>Programme & PMO</h3><p>Charter, master schedule, RAID log, keputusan, perubahan lingkup, laporan dan koordinasi wilayah.</p></div></article>
+   <article class="workstream"><span class="icon">02</span><div><h3>Education & Learning Quality</h3><p>Standar materi, literasi-numerasi, kapasitas pendidik, asesmen dan mutu penyelenggaraan.</p></div></article>
+   <article class="workstream"><span class="icon">03</span><div><h3>CSR & Community Partnership</h3><p>Pemetaan pemangku kepentingan, konsultasi, kemitraan, inklusi dan penguatan kepemilikan lokal.</p></div></article>
+   <article class="workstream"><span class="icon">04</span><div><h3>Legal, Ethics & Compliance</h3><p>Legal due diligence, perjanjian, izin yang relevan, konflik kepentingan dan kepatuhan.</p></div></article>
+   <article class="workstream"><span class="icon">05</span><div><h3>Finance, Procurement & Audit Trail</h3><p>Budget controls internal, segregation of duties, pengadaan kompetitif, invoice evidence dan audit trail.</p></div></article>
+   <article class="workstream"><span class="icon">06</span><div><h3>Safeguarding, HSE & Privacy</h3><p>Penilaian risiko, keselamatan, perlindungan anak, pengelolaan data, insiden dan rujukan.</p></div></article>
+   <article class="workstream"><span class="icon">07</span><div><h3>Monitoring, Evaluation & Learning</h3><p>Baseline, indikator, quality assurance, evaluasi outcome, pembelajaran dan validasi dampak.</p></div></article>
+   <article class="workstream"><span class="icon">08</span><div><h3>Communications & Disclosure</h3><p>Persetujuan materi, izin publikasi, akurasi klaim, foto, perlindungan identitas dan laporan publik.</p></div></article>
+  </div>
+ </div>
+</section>
+<section class="section alt" id="safeguarding">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">06 · Child Safeguarding & Accountability</div><h2>Keselamatan dan martabat tidak dapat ditawar.</h2><p>Program pendidikan dan sosial wajib mengutamakan kepentingan terbaik anak, privasi, partisipasi yang aman dan perlindungan dari eksploitasi, kekerasan maupun penyalahgunaan.</p></div>
+  <div class="policyline">
+   <article class="policy"><b>Safe Recruitment</b><span>Seleksi, pemeriksaan referensi dan kode etik bagi personel yang berinteraksi dengan anak.</span></article>
+   <article class="policy"><b>Informed Consent</b><span>Persetujuan yang layak dari wali serta assent anak sesuai usia dan ketentuan.</span></article>
+   <article class="policy"><b>Image & Privacy</b><span>Minimisasi data, izin foto terpisah, perlindungan identitas dan larangan publikasi sensitif.</span></article>
+   <article class="policy"><b>Reporting & Referral</b><span>Jalur pelaporan aman, penilaian risiko, rujukan kepada pihak berwenang dan tindak lanjut.</span></article>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <article class="card"><div class="no">PREVENT</div><h3>Pencegahan</h3><p>Kode perilaku, pelatihan wajib, pengawasan kegiatan, pengendalian interaksi satu-lawan-satu serta standar keamanan lokasi.</p></article>
+   <article class="card"><div class="no">RESPOND</div><h3>Penanganan</h3><p>Utamakan keselamatan korban, jaga kerahasiaan, dokumentasikan seperlunya, hindari investigasi oleh pihak yang berkonflik dan lakukan eskalasi sesuai hukum.</p></article>
+  </div>
+  <div class="callout">Website ini tidak mengumpulkan laporan insiden atau data pribadi anak. Sebelum kegiatan dimulai, organisasi harus menetapkan safeguarding lead, kanal pengaduan yang aman, jalur rujukan lokal dan protokol respons yang telah disetujui. Kontak atau petugas belum ditetapkan pada halaman publik ini.</div>
+ </div>
+</section>
+<section class="section" id="measurement">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">07 · Monitoring, Evaluation & Learning</div><h2>Bukti yang kuat sebelum menyampaikan klaim.</h2><p>Pengukuran menggunakan definisi indikator yang konsisten, baseline yang dapat diverifikasi, sumber bukti, kontrol kualitas dan proses persetujuan publikasi.</p></div>
+  <figure class="architecture">
+   <svg viewBox="0 0 1100 290" role="img" aria-label="Monitoring and evaluation cycle baseline, implement, monitor, evaluate, learn and adapt">
+    <defs><linearGradient id="mell" x1="0" x2="1"><stop stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+    <path d="M100 116H1000" stroke="url(#mell)" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#17354d" stroke="#c9a96a" stroke-width="2.5"><circle cx="110" cy="116" r="33"/><circle cx="286" cy="116" r="33"/><circle cx="462" cy="116" r="33"/><circle cx="638" cy="116" r="33"/><circle cx="814" cy="116" r="33"/><circle cx="990" cy="116" r="33"/></g>
+    <g fill="#f2e3c3" font-family="Arial" font-size="17" font-weight="700" text-anchor="middle"><text x="110" y="122">1</text><text x="286" y="122">2</text><text x="462" y="122">3</text><text x="638" y="122">4</text><text x="814" y="122">5</text><text x="990" y="122">6</text></g>
+    <g fill="#ead7ae" font-family="Arial" font-size="13" text-anchor="middle"><text x="110" y="177">Baseline</text><text x="286" y="177">Deliver</text><text x="462" y="177">Monitor</text><text x="638" y="177">Evaluate</text><text x="814" y="177">Learn</text><text x="990" y="177">Adapt</text></g>
+    <g fill="#92a6ba" font-family="Arial" font-size="10" text-anchor="middle"><text x="110" y="200">Starting point</text><text x="286" y="200">Outputs</text><text x="462" y="200">Quality data</text><text x="638" y="200">Outcomes</text><text x="814" y="200">Evidence</text><text x="990" y="200">Improve design</text></g>
+    <path d="M990 234Q550 280 110 234" stroke="#087b62" stroke-width="2.5" stroke-dasharray="8 7" fill="none"/>
+    <text x="550" y="270" fill="#b8c6d4" font-size="12" font-family="Arial" text-anchor="middle">Continuous feedback and correction</text>
+   </svg>
+   <figcaption class="caption">Conceptual evaluation cycle; not a report of completed activity or verified performance.</figcaption>
+  </figure>
+  <div class="table-wrap">
+   <table><thead><tr><th>Level</th><th>Illustrative Measures</th><th>Evidence Standard</th><th>Disclosure Rule</th></tr></thead>
+    <tbody>
+     <tr><td>Input</td><td>Approved resources, readiness and qualified personnel.</td><td>Approved plans and controlled registers.</td><td>Financial figures remain internal unless expressly cleared.</td></tr>
+     <tr><td>Activity</td><td>Learning sessions, mentoring, educator development.</td><td>Attendance, session quality, consent and facilitator logs.</td><td>Publish aggregated information only.</td></tr>
+     <tr><td>Output</td><td>Participants served, learning materials, training completion.</td><td>Deduplicated records and source verification.</td><td>State period, definition and verification status.</td></tr>
+     <tr><td>Outcome</td><td>Learning progression, educator practice and community participation.</td><td>Baseline/endline, appropriate comparison and quality checks.</td><td>Do not imply causality without a defensible method.</td></tr>
+     <tr><td>Impact</td><td>Durable educational and social change.</td><td>Attribution analysis, unintended-effects assessment and independent review.</td><td>Disclose assumptions and uncertainty.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="callout">SROI and Impact–Cost Ratio require a complete and defensible methodology, including deadweight, attribution, displacement, drop-off, valuation assumptions and sensitivity analysis. No projected ratio is published here.</div>
+ </div>
+</section>
+<section class="section alt" id="controls">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">08 · Integrity & Risk Controls</div><h2>Pengendalian yang melekat pada seluruh siklus.</h2><p>Kontrol minimum yang perlu ada sebelum dan selama pelaksanaan, termasuk pemisahan kewenangan serta bukti yang dapat diaudit.</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Risiko</th><th>Kontrol Pencegahan</th><th>Deteksi</th><th>Respons</th></tr></thead>
+   <tbody>
+    <tr><td>Partner conflict of interest</td><td>Disclosure, screening, approval independent.</td><td>Periodic declarations and spot checks.</td><td>Recusal, suspension or termination.</td></tr>
+    <tr><td>Procurement irregularity</td><td>Specification review, competition and segregation of duties.</td><td>Bid evaluation audit and supplier checks.</td><td>Hold payment, investigate and remediate.</td></tr>
+    <tr><td>Safeguarding incident</td><td>Code of conduct, safer recruitment and safe activity design.</td><td>Safe reporting channels and supervision.</td><td>Protect, refer, report and document lawfully.</td></tr>
+    <tr><td>Data privacy breach</td><td>Data minimization, access control, retention limits.</td><td>Access logs and incident monitoring.</td><td>Contain, assess, notify where required.</td></tr>
+    <tr><td>Weak outcome evidence</td><td>Indicator dictionary and baseline protocol.</td><td>Data-quality reviews and triangulation.</td><td>Correct, qualify or withdraw the claim.</td></tr>
+    <tr><td>Community exclusion</td><td>Inclusive consultation and accessibility planning.</td><td>Feedback, participation and grievance review.</td><td>Redesign engagement and remedy barriers.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+<section class="section" id="disclosure">
+ <div class="wrap">
+  <div class="cta">
+   <div class="eyebrow">Eramarindo Corporation · Education & CSR</div>
+   <h2>Trust is built through responsible delivery.</h2>
+   <p>Program akan bergerak berdasarkan kebutuhan yang tervalidasi, keputusan yang sah, perlindungan yang efektif serta bukti hasil yang dapat diperiksa. Informasi publik diperbarui hanya setelah verifikasi dan persetujuan.</p>
+   <div class="hero-actions" style="justify-content:center"><a class="btn btn-gold" href="index.html">Halaman Program</a><a class="btn btn-outline" href="dashboard.html">Public Dashboard</a></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot">
+ <div class="footbrand"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation"><b>ERAMARINDO CORPORATION</b></div>
+ <span>CAHAYA DARI RUMAH SULAWESI · IMPLEMENTATION FRAMEWORK</span>
+ <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Kembali ke atas ↑</a>
+</div></footer>
+<script>
+(function(){
+ const rtlCodes=["ar","iw","he"];
+ function syncDirection(){
+  const language=(document.documentElement.getAttribute("lang")||"id").toLowerCase().split("-")[0];
+  document.documentElement.setAttribute("dir",rtlCodes.includes(language)?"rtl":"ltr");
+ }
+ new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+ syncDirection();
+ const filter=document.getElementById("regionFilter");
+ const cards=[...document.querySelectorAll("#regionList [data-region]")];
+ if(filter)filter.addEventListener("change",function(){
+  const choice=this.value;
+  cards.forEach(card=>{card.hidden=choice!=="all"&&card.dataset.region!==choice;});
+ });
+})();
+</script>
+</body>
+</html>
