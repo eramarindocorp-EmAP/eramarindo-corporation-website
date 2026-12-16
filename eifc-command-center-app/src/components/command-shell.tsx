@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
-import type { EifcRole } from "@/lib/access-control";
-import { canViewSection } from "@/lib/access-control";
+import type { EifcRole } from "@/lib/permissions";
+import { canViewSection } from "@/lib/permissions";
 import { signOutUser } from "@/../app/workspace/actions";
 
 const options = [
@@ -73,7 +74,7 @@ export function CommandShell({
   },[theme,lang]);
 
   const labelFor=(key:string)=>text[key as keyof Copy] ?? key;
-  const section=typeof window!=="undefined"?window.location.pathname:"/workspace";
+  const section=usePathname();
 
   return (
     <div className="app-frame" dir={options.find(x=>x.code===lang)?.dir ?? "ltr"}>
