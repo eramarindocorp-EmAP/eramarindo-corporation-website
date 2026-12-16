@@ -16,6 +16,8 @@ on:
       - "assets/eifc-command-center.js"
       - "assets/phase-iii-iv-readiness.css"
       - "assets/phase-iii-iv-readiness.js"
+      - "assets/phase-v-investment-command-center.css"
+      - "assets/phase-v-investment-command-center.js"
       - "scripts/validate-eifc-command-center.mjs"
       - "assets/emap-site-tools.js"
       - "assets/site-search-pages.json"
@@ -43,6 +45,10 @@ on:
       - "assets/emap-language-switcher.js"
       - "assets/eifc-command-center.css"
       - "assets/eifc-command-center.js"
+      - "assets/phase-iii-iv-readiness.css"
+      - "assets/phase-iii-iv-readiness.js"
+      - "assets/phase-v-investment-command-center.css"
+      - "assets/phase-v-investment-command-center.js"
       - "scripts/validate-eifc-command-center.mjs"
       - "assets/emap-site-tools.js"
       - "assets/site-search-pages.json"
@@ -97,6 +103,8 @@ jobs:
         run: node --check assets/eifc-command-center.js
       - name: Check Phase III-IV readiness dashboard JavaScript syntax
         run: node --check assets/phase-iii-iv-readiness.js
+      - name: Check Phase V investment command center JavaScript syntax
+        run: node --check assets/phase-v-investment-command-center.js
       - name: Check global and OceanSight JavaScript syntax
         run: |
           node --check assets/emap-language-switcher.js
