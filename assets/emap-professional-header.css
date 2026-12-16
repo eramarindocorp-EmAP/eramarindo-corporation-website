@@ -580,3 +580,288 @@ html[dir="rtl"] .emap-global-header-shell .emap-header-services{justify-content:
   .emap-global-header-shell .topin>.brand b{font-size:10px!important}
   .emap-global-header-shell .topin>.brand small{font-size:7px!important}
 }
+
+
+/* PAGE HEADER ADAPTERS — Corporate Strategy, Cahaya Sulawesi and implementation pages */
+.emap-global-header-shell .head-inner,
+.emap-global-header-shell .cs-head,
+.emap-global-header-shell .head{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:10px 16px!important;
+  width:100%!important;
+  max-width:1600px!important;
+  min-width:0!important;
+  margin-inline:auto!important;
+  padding:10px clamp(14px,2.4vw,30px)!important;
+}
+.emap-global-header-shell .head-inner>.brand,
+.emap-global-header-shell .head>.brand,
+.emap-global-header-shell .cs-head>.cs-brand{
+  display:flex!important;
+  align-items:center!important;
+  flex:0 1 auto!important;
+  min-width:225px!important;
+  max-width:100%!important;
+  gap:10px!important;
+  white-space:normal!important;
+}
+.emap-global-header-shell .head-inner>.brand img,
+.emap-global-header-shell .head>.brand img,
+.emap-global-header-shell .cs-head>.cs-brand img{
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
+  flex:0 0 48px!important;
+  object-fit:contain!important;
+}
+.emap-global-header-shell .head-inner>.brand strong,
+.emap-global-header-shell .head-inner>.brand b,
+.emap-global-header-shell .head>.brand strong,
+.emap-global-header-shell .head>.brand b,
+.emap-global-header-shell .cs-head>.cs-brand strong{
+  display:block!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  letter-spacing:.11em!important;
+}
+.emap-global-header-shell .head-inner>.brand small,
+.emap-global-header-shell .head>.brand small,
+.emap-global-header-shell .cs-head>.cs-brand small{
+  display:block!important;
+  margin-top:3px!important;
+  font-size:8.5px!important;
+  line-height:1.35!important;
+  letter-spacing:.07em!important;
+  white-space:normal!important;
+}
+.emap-global-header-shell .head-inner>.header-actions,
+.emap-global-header-shell .head>.header-actions,
+.emap-global-header-shell .cs-head>.header-actions,
+.emap-global-header-shell .head-actions.header-actions,
+.emap-global-header-shell .controls.header-actions,
+.emap-global-header-shell .cs-tools.header-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  align-content:center!important;
+  flex:1 1 650px!important;
+  flex-wrap:wrap!important;
+  gap:6px 8px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:auto!important;
+  margin:0!important;
+}
+.emap-global-header-shell .cs-tools.header-actions{
+  flex:1 1 760px!important;
+  gap:6px 7px!important;
+}
+.emap-global-header-shell .cs-tools.header-actions>a,
+.emap-global-header-shell .head-inner .header-actions>a,
+.emap-global-header-shell .head .header-actions>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  padding:7px 10px!important;
+  border:1px solid rgba(214,182,111,.48)!important;
+  border-radius:999px!important;
+  color:#ead7ae!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  letter-spacing:.045em!important;
+  white-space:nowrap!important;
+}
+.emap-global-header-shell .head-inner .header-actions #emap-language-control,
+.emap-global-header-shell .head .header-actions #emap-language-control,
+.emap-global-header-shell .cs-tools.header-actions #emap-language-control{
+  display:flex!important;
+  align-items:center!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.emap-global-header-shell .head-inner .header-actions #emap-language-switcher,
+.emap-global-header-shell .head .header-actions #emap-language-switcher,
+.emap-global-header-shell .cs-tools.header-actions #emap-language-switcher{
+  display:inline-flex!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+.emap-global-header-shell .head-inner .header-actions #emap-language-switcher select,
+.emap-global-header-shell .head .header-actions #emap-language-switcher select,
+.emap-global-header-shell .cs-tools.header-actions #emap-language-switcher select{
+  min-width:138px!important;
+  width:158px!important;
+  max-width:190px!important;
+  min-height:36px!important;
+  font-size:10px!important;
+}
+.emap-global-header-shell .head-inner .header-actions #emap-theme-toggle,
+.emap-global-header-shell .head .header-actions #emap-theme-toggle,
+.emap-global-header-shell .cs-tools.header-actions #emap-theme-toggle,
+.emap-global-header-shell .head-inner .header-actions .theme-toggle,
+.emap-global-header-shell .head .header-actions .theme-toggle{
+  flex:0 0 auto!important;
+  min-height:36px!important;
+  padding:7px 11px!important;
+  font-size:9px!important;
+  white-space:nowrap!important;
+}
+.emap-global-header-shell .head-inner .header-actions .emap-header-services,
+.emap-global-header-shell .head .header-actions .emap-header-services,
+.emap-global-header-shell .cs-tools.header-actions .emap-header-services{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex:0 1 auto!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  min-width:0!important;
+}
+.emap-global-header-shell .head-inner .header-actions .emap-service-chip,
+.emap-global-header-shell .head .header-actions .emap-service-chip,
+.emap-global-header-shell .cs-tools.header-actions .emap-service-chip{
+  min-width:0!important;
+  padding:6px 8px!important;
+  border-radius:8px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+.emap-global-header-shell .head-inner .header-actions .emap-service-chip b,
+.emap-global-header-shell .head .header-actions .emap-service-chip b,
+.emap-global-header-shell .cs-tools.header-actions .emap-service-chip b{
+  font-size:8px!important;
+  letter-spacing:0!important;
+}
+.emap-global-header-shell .head-inner .header-actions .emap-service-chip small,
+.emap-global-header-shell .head .header-actions .emap-service-chip small,
+.emap-global-header-shell .cs-tools.header-actions .emap-service-chip small{
+  font-size:8px!important;
+}
+.emap-global-header-shell .head-inner .header-actions .emap-site-tools-launcher,
+.emap-global-header-shell .head .header-actions .emap-site-tools-launcher,
+.emap-global-header-shell .cs-tools.header-actions .emap-site-tools-launcher{
+  flex:0 0 auto!important;
+  min-height:36px!important;
+  padding:7px 10px!important;
+  font-size:9px!important;
+  line-height:1.3!important;
+  white-space:nowrap!important;
+}
+.emap-global-header-shell .site-nav,
+.emap-global-header-shell > .wrap > nav,
+.emap-global-header-shell .wrap > nav{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:7px 14px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:9px clamp(14px,2.4vw,30px) 12px!important;
+  border-top:1px solid rgba(214,182,111,.2)!important;
+}
+.emap-global-header-shell .site-nav>a,
+.emap-global-header-shell > .wrap > nav>a,
+.emap-global-header-shell .wrap > nav>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:30px!important;
+  padding:5px 4px!important;
+  font-size:10px!important;
+  line-height:1.4!important;
+  letter-spacing:.06em!important;
+  white-space:nowrap!important;
+}
+.emap-global-header-shell #emap-global-main-navigation:not(.open),
+.emap-global-header-shell nav:not(.open){
+  min-width:0!important;
+}
+@media(max-width:1120px){
+  .emap-global-header-shell .head-inner,
+  .emap-global-header-shell .cs-head,
+  .emap-global-header-shell .head{
+    gap:9px 12px!important;
+  }
+  .emap-global-header-shell .head-inner>.header-actions,
+  .emap-global-header-shell .head>.header-actions,
+  .emap-global-header-shell .cs-head>.header-actions,
+  .emap-global-header-shell .head-actions.header-actions,
+  .emap-global-header-shell .controls.header-actions,
+  .emap-global-header-shell .cs-tools.header-actions{
+    flex:1 1 100%!important;
+    justify-content:flex-start!important;
+    margin-inline-start:0!important;
+  }
+  .emap-global-header-shell .emap-header-services{
+    justify-content:flex-start!important;
+  }
+}
+@media(max-width:850px){
+  .emap-global-header-shell .head-inner,
+  .emap-global-header-shell .cs-head,
+  .emap-global-header-shell .head{
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    padding:9px 14px!important;
+  }
+  .emap-global-header-shell .head-inner>.brand,
+  .emap-global-header-shell .head>.brand,
+  .emap-global-header-shell .cs-head>.cs-brand{
+    flex:1 1 100%!important;
+  }
+  .emap-global-header-shell .head-inner>.header-actions,
+  .emap-global-header-shell .head>.header-actions,
+  .emap-global-header-shell .cs-head>.header-actions,
+  .emap-global-header-shell .head-actions.header-actions,
+  .emap-global-header-shell .controls.header-actions,
+  .emap-global-header-shell .cs-tools.header-actions{
+    flex:1 1 100%!important;
+    justify-content:flex-start!important;
+  }
+  .emap-global-header-shell .head-inner .header-actions .emap-header-services,
+  .emap-global-header-shell .head .header-actions .emap-header-services,
+  .emap-global-header-shell .cs-tools.header-actions .emap-header-services{
+    flex:1 1 100%!important;
+    justify-content:flex-start!important;
+  }
+  .emap-global-header-shell .site-nav,
+  .emap-global-header-shell > .wrap > nav,
+  .emap-global-header-shell .wrap > nav{
+    padding:8px 14px 11px!important;
+  }
+}
+@media(max-width:560px){
+  .emap-global-header-shell .head-inner .header-actions,
+  .emap-global-header-shell .head .header-actions,
+  .emap-global-header-shell .cs-tools.header-actions{
+    gap:6px!important;
+  }
+  .emap-global-header-shell .head-inner .header-actions .emap-service-chip,
+  .emap-global-header-shell .head .header-actions .emap-service-chip,
+  .emap-global-header-shell .cs-tools.header-actions .emap-service-chip{
+    flex:1 1 128px!important;
+    white-space:normal!important;
+  }
+  .emap-global-header-shell .head-inner .header-actions #emap-language-switcher select,
+  .emap-global-header-shell .head .header-actions #emap-language-switcher select,
+  .emap-global-header-shell .cs-tools.header-actions #emap-language-switcher select{
+    min-width:132px!important;
+    width:auto!important;
+    max-width:65vw!important;
+  }
+  .emap-global-header-shell .site-nav,
+  .emap-global-header-shell > .wrap > nav,
+  .emap-global-header-shell .wrap > nav{
+    gap:5px 10px!important;
+  }
+}
