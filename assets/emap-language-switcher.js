@@ -173,7 +173,8 @@
           var footerCopy = document.createElement("span");
           footerCopy.innerHTML = "<strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small>";
           footerBrand.appendChild(footerCopy);
-          footer.insertBefore(footerBrand, footer.firstChild);
+          var footerContainer = footer.querySelector(".footer-inner,.wrap,.container") || footer;
+          footerContainer.insertBefore(footerBrand, footerContainer.firstChild);
         }
       }
     }
