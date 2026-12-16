@@ -865,3 +865,77 @@ html[dir="rtl"] .emap-global-header-shell .emap-header-services{justify-content:
     gap:5px 10px!important;
   }
 }
+
+
+/* GLOBAL PAGE REPAIR — readable content, stable media and responsive layout */
+:root{
+  --emap-body-copy-size:14px;
+  --emap-small-copy-size:12px;
+}
+main,main *{min-width:0}
+main p,main li,main dd,main figcaption{
+  font-size:max(14px,1em);
+  line-height:1.75;
+}
+main :is(small,.eyebrow,.kicker,.section-kicker,.card-index,.meta,.caption){
+  line-height:1.55;
+}
+main :is(img,picture,video,svg,canvas){
+  max-width:100%;
+}
+main img{
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
+main figure{
+  width:100%;
+  margin:24px auto;
+}
+main figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid rgba(214,182,111,.18);
+  border-radius:12px;
+  background:rgba(7,22,42,.35);
+}
+main figure figcaption{
+  margin-top:9px;
+  color:#aebdcb;
+  font-size:12px;
+  line-height:1.6;
+}
+main :is(.image-card,.media-card,.visual-card,.gallery-card) img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  object-position:center;
+}
+main :is(.image-grid,.gallery-grid,.media-grid){
+  align-items:stretch;
+}
+main :is(.image-grid,.gallery-grid,.media-grid)>*{
+  min-width:0;
+  overflow:hidden;
+}
+main :is(table){
+  font-size:12px;
+  line-height:1.55;
+}
+main :is(th,td){
+  padding:10px 12px;
+}
+footer :is(p,span,small){
+  font-size:12px;
+  line-height:1.7;
+}
+@media(max-width:760px){
+  main p,main li,main dd{font-size:14px;line-height:1.75}
+  main :is(th,td){padding:8px 9px}
+  main figure{margin:18px auto}
+}
+@media(prefers-reduced-motion:reduce){
+  main img,main video{scroll-behavior:auto!important;transition:none!important}
+}
