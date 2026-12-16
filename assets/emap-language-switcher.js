@@ -61,6 +61,20 @@
     document.head.appendChild(script);
   }
 
+  // Non-critical global widgets are loaded only after the document's first
+  // full load. This keeps third-party language services and site tools from
+  // delaying the first usable render of content pages.
+  function afterInitialPageLoad(callback, delay) {
+    var schedule = function () {
+      window.setTimeout(callback, Math.max(0, Number(delay) || 0));
+    };
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+  }
+
   function createLogo(className) {
     var img = document.createElement("img");
     img.src = LOGO;
@@ -583,11 +597,20 @@
       code = "id";
     }
     var direction = RTL_LANGUAGES.indexOf(code) >= 0 ? "rtl" : "ltr";
-    document.documentElement.setAttribute("dir", direction);
-    document.documentElement.setAttribute("lang", localeForLanguage(code));
+    var locale = localeForLanguage(code);
+    if (document.documentElement.getAttribute("dir") !== direction) {
+      document.documentElement.setAttribute("dir", direction);
+    }
+    if (document.documentElement.getAttribute("lang") !== locale) {
+      document.documentElement.setAttribute("lang", locale);
+    }
     if (document.body) {
-      document.body.setAttribute("dir", direction);
-      document.body.setAttribute("lang", localeForLanguage(code));
+      if (document.body.getAttribute("dir") !== direction) {
+        document.body.setAttribute("dir", direction);
+      }
+      if (document.body.getAttribute("lang") !== locale) {
+        document.body.setAttribute("lang", locale);
+      }
     }
     document.documentElement.setAttribute("data-emap-language", code);
   }
@@ -631,7 +654,7 @@
 
   function mount() {
     ensureBrandStyles();
-    ensureSiteTools();
+    afterInitialPageLoad(ensureSiteTools, 700);
     ensureGlobalMetadata();
     ensurePermanentBranding();
     ensureHeaderSignature();
@@ -682,10 +705,11 @@
     ensureHeaderSignature();
     ensureLanguageDirection();
 
-    if (!document.querySelector('script[data-emap-gtranslate="true"]')) {
+    afterInitialPageLoad(function loadLanguageWidget() {
+      if (document.querySelector('script[data-emap-gtranslate="true"]')) return;
       var script = document.createElement("script");
       script.src = "https://cdn.gtranslate.net/widgets/latest/dropdown.js";
-      script.defer = true;
+      script.async = true;
       script.setAttribute("data-emap-gtranslate", "true");
       script.onerror = function () {
         var note = document.createElement("span");
@@ -695,7 +719,7 @@
         control.appendChild(note);
       };
       document.head.appendChild(script);
-    }
+    }, 1200);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mount, { once: true });
