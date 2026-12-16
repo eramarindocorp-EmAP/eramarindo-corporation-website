@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
-<link rel="preload" as="image" href="/eramarindo-corporation-website/assets/eifc-financial-district-hero.svg?v=20261216-premium-visuals" fetchpriority="high">
+<link rel="preload" as="image" href="/eramarindo-corporation-website/assets/eifc-financial-district-hero.jpg?v=20261216-photography" fetchpriority="high">
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-eifc01" defer></script>
 <script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261216-eifc01" defer></script>
 <title>EIFC | Eramarindo International Financial Center</title>
@@ -148,7 +148,7 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
   background-image:
     linear-gradient(90deg,rgba(3,10,20,.94) 0%,rgba(3,10,20,.76) 39%,rgba(3,10,20,.2) 78%,rgba(3,10,20,.12) 100%),
     linear-gradient(0deg,rgba(3,10,20,.72),transparent 56%),
-    url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.svg?v=20261216-premium-visuals");
+    url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.jpg?v=20261216-photography");
   background-position:center,center,center 48%;
   background-size:cover;
   background-repeat:no-repeat;
@@ -241,7 +241,7 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
     background-image:
       linear-gradient(90deg,rgba(3,10,20,.88),rgba(3,10,20,.48)),
       linear-gradient(0deg,rgba(3,10,20,.72),transparent 65%),
-      url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.svg?v=20261216-premium-visuals");
+      url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.jpg?v=20261216-photography");
     background-position:center,center,68% center;
   }
   .hero-inner{padding:76px 20px 112px}
@@ -255,6 +255,138 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
 }
 @media(prefers-reduced-motion:reduce){
   .photo,.photo img{transition:none!important}
+}
+
+
+/* EIFC PHOTO-FIRST EXPERIENCE — final responsive composition */
+html{scroll-padding-top:132px}
+.site-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:1200!important;
+  isolation:isolate;
+}
+.site-header .head{
+  min-height:76px;
+  padding:11px clamp(16px,3.5vw,54px);
+  gap:12px 18px;
+}
+.site-header .brand{
+  gap:12px;
+  font-size:12px;
+  letter-spacing:.12em;
+}
+.site-header .brand img{
+  width:54px;
+  height:54px;
+}
+.site-header .header-actions{
+  gap:8px;
+}
+.hero{
+  min-height:clamp(540px,52vw,680px);
+  align-items:center;
+}
+.hero:before{
+  background-image:
+    linear-gradient(90deg,rgba(3,10,20,.94) 0%,rgba(3,10,20,.82) 31%,rgba(3,10,20,.43) 57%,rgba(3,10,20,.12) 100%),
+    linear-gradient(0deg,rgba(3,10,20,.72),transparent 54%),
+    url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.jpg?v=20261216-photography");
+  background-position:center,center,center 52%;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.hero-inner{
+  max-width:1460px;
+  padding:70px clamp(22px,5vw,76px) 98px;
+}
+.hero h1{
+  max-width:780px;
+  font-size:clamp(42px,5.15vw,72px);
+  line-height:.98;
+  letter-spacing:-.038em;
+  margin:17px 0 18px;
+  text-wrap:balance;
+}
+.hero p{
+  max-width:670px;
+  font-size:15px;
+  line-height:1.78;
+}
+.hero-actions{margin-top:22px}
+.hero-note{margin-top:28px}
+.hero-visual-caption{margin-top:8px}
+.hero-stats{
+  max-width:1320px;
+  padding-inline:clamp(14px,3vw,28px);
+  gap:12px;
+}
+.photo-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin:25px 0 12px;
+}
+.photo{
+  min-width:0;
+  border-radius:12px;
+  background:#081a2c;
+}
+.photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center;
+  background:#0c2034;
+}
+.photo figcaption{
+  min-height:92px;
+  padding:15px 17px 17px;
+  font-size:11px;
+  line-height:1.58;
+}
+.photo figcaption b{
+  font-size:18px;
+  line-height:1.25;
+}
+.section{scroll-margin-top:136px}
+#overview,#readiness,#strategy,#architecture,#capital-pathway,#regulatory,#locations,#roadmap{
+  scroll-margin-top:136px;
+}
+@media(max-width:1100px){
+  .site-header .head{align-items:center}
+  .hero h1{font-size:clamp(42px,6vw,64px)}
+  .hero-inner{padding-block:64px 90px}
+}
+@media(max-width:760px){
+  .site-header .head{min-height:0;padding:10px 15px}
+  .site-header .brand img{width:48px;height:48px}
+  .hero{min-height:560px}
+  .hero:before{
+    background-image:
+      linear-gradient(90deg,rgba(3,10,20,.91),rgba(3,10,20,.62)),
+      linear-gradient(0deg,rgba(3,10,20,.78),transparent 65%),
+      url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.jpg?v=20261216-photography");
+    background-position:center,center,63% center;
+  }
+  .hero-inner{padding:64px 20px 96px}
+  .hero h1{font-size:clamp(38px,8.7vw,58px);max-width:650px}
+  .hero p{font-size:14px;max-width:590px}
+  .hero-stats{margin-top:-42px}
+  .photo-grid{grid-template-columns:1fr 1fr;gap:13px}
+  .photo figcaption{min-height:100px;padding:13px 14px}
+}
+@media(max-width:540px){
+  .hero{min-height:530px}
+  .hero h1{font-size:clamp(36px,10vw,48px)}
+  .hero .kicker{font-size:9px;letter-spacing:.16em}
+  .hero-visual-caption{font-size:7px;letter-spacing:.06em}
+  .hero-actions .btn{padding:12px 14px;font-size:9px}
+  .photo-grid{grid-template-columns:1fr;gap:14px}
+  .photo img{aspect-ratio:16/9}
+  .photo figcaption{min-height:0}
+  .hero-stats{grid-template-columns:1fr 1fr}
 }
 
 </style>
@@ -369,9 +501,9 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
       <article class="tile"><span class="id">PILLAR 06</span><h3>Talent &amp; Institutional Excellence</h3><p>Develop skilled finance, legal, risk, compliance, technology and operations professionals with clear accountability.</p></article>
     </div>
     <div class="photo-grid">
-      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-financial-district-gallery.svg?v=20261216-premium-visuals" alt="Visual konseptual kawasan keuangan modern dengan gedung kaca, ruang hijau dan ruang publik"><figcaption><b>Modern financial district</b>Conceptual built environment with sustainable design principles.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-institutional-team.svg?v=20261216-premium-visuals" alt="Ilustrasi forum eksekutif internasional dalam ruang rapat modern"><figcaption><b>Global professional ecosystem</b>Institutional competence, collaboration and service excellence.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-digital-infrastructure.svg?v=20261216-premium-visuals" alt="Ilustrasi infrastruktur pusat data dan teknologi keuangan yang aman"><figcaption><b>Digital financial infrastructure</b>Resilience, data governance and secure technology foundations.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-green-finance.jpg?v=20261216-photography" alt="Gedung perkantoran modern dengan taman atap dan panel surya"><figcaption><b>Green &amp; sustainable finance</b>Energy-efficient buildings, rooftop greenery and renewable infrastructure.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-boardroom.jpg?v=20261216-photography" alt="Pertemuan eksekutif profesional di ruang rapat dengan pemandangan kota"><figcaption><b>Global professional ecosystem</b>Institutional leadership, collaboration and decision-making.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-data-centre.jpg?v=20261216-photography" alt="Rak server modern dengan pencahayaan biru di pusat data"><figcaption><b>Digital financial infrastructure</b>Data-centre environments, technology resilience and secure connectivity.</figcaption></figure>
     </div>
   </section>
 
