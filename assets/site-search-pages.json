@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated_for": "Eramarindo Corporation public website",
-  "public_page_count": 144,
+  "public_page_count": 148,
   "pages": [
     "4p-management-framework/index.html",
     "ad-art-perusahaan/index.html",
@@ -34,6 +34,7 @@
     "economic-resilience-ikn/index.html",
     "education-department/index.html",
     "education-success-bamboo/index.html",
+    "eifc-international-financial-center/index.html",
     "engineering-command-center/index.html",
     "environment-sustainability-waste-management/index.html",
     "eramarindo-20-years/index.html",
@@ -151,4 +152,4 @@
     "white-orchid-culture/leadership-integrity-performance/index.html",
     "youth-employment-productivity/index.html"
   ]
-}
+}\n
