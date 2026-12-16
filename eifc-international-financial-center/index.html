@@ -389,6 +389,166 @@ html{scroll-padding-top:132px}
   .hero-stats{grid-template-columns:1fr 1fr}
 }
 
+
+/* EIFC READABILITY STANDARD — increase body, table, dashboard and helper typography. */
+body{
+  font-size:16px!important;
+  line-height:1.78!important;
+}
+.hero p{
+  font-size:clamp(15px,1.15vw,17px)!important;
+  line-height:1.82!important;
+}
+.kicker,.section-kicker{
+  font-size:11px!important;
+  letter-spacing:.18em!important;
+}
+.hero-note{
+  font-size:11px!important;
+  line-height:1.65!important;
+}
+.hero-visual-caption{
+  font-size:10px!important;
+}
+.card p,.panel p,.panel li{
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.section-lead{
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.tile .id{
+  font-size:11px!important;
+}
+.tile h3{
+  font-size:22px!important;
+  line-height:1.3!important;
+}
+.tile p{
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+.badge{
+  font-size:11px!important;
+  line-height:1.45!important;
+  padding:6px 10px!important;
+}
+.status-card .label{
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+.status-card strong{
+  font-size:21px!important;
+}
+.status-card small{
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+table{
+  font-size:13.5px!important;
+  line-height:1.65!important;
+  min-width:760px!important;
+}
+th,td{
+  font-size:13.5px!important;
+  line-height:1.65!important;
+  padding:13px 14px!important;
+}
+th{
+  font-weight:800!important;
+  letter-spacing:.015em!important;
+}
+.table-wrap{
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+.photo figcaption{
+  font-size:13px!important;
+  line-height:1.7!important;
+}
+.photo figcaption b{
+  font-size:19px!important;
+  line-height:1.35!important;
+}
+.phase .q{
+  font-size:11px!important;
+}
+.phase h3{
+  font-size:21px!important;
+}
+.phase p{
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+.gate-row{
+  font-size:14px!important;
+  line-height:1.55!important;
+  padding:12px 0!important;
+}
+.gate-name{
+  font-size:14px!important;
+}
+.gate-status{
+  font-size:12.5px!important;
+  line-height:1.45!important;
+}
+.chart-caption{
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+.warning{
+  font-size:13.5px!important;
+  line-height:1.75!important;
+}
+.callout{
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+.mini-stat span,.hero-stat span{
+  font-size:12.5px!important;
+  line-height:1.55!important;
+}
+.mini-stat b,.hero-stat b{
+  font-size:21px!important;
+}
+.source-list a{
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+.gate-row .gate-track{
+  min-height:9px;
+}
+@media(max-width:760px){
+  body{font-size:16px!important}
+  table,th,td{
+    font-size:13px!important;
+  }
+  .card p,.panel p,.panel li,.section-lead{
+    font-size:14.5px!important;
+  }
+  .tile p,.phase p{
+    font-size:14px!important;
+  }
+  .gate-row,.gate-name{
+    font-size:14px!important;
+  }
+  .warning,.callout{
+    font-size:13.5px!important;
+  }
+}
+@media(max-width:480px){
+  body{font-size:15.5px!important}
+  th,td{
+    padding:12px 13px!important;
+    font-size:12.5px!important;
+  }
+  .hero-note,.hero-visual-caption{
+    font-size:9.5px!important;
+  }
+  .badge{font-size:10.5px!important}
+}
+
 </style>
 </head>
 <body>
@@ -511,7 +671,7 @@ html{scroll-padding-top:132px}
 
   <section class="section" id="architecture">
     <div class="section-head"><div><div class="section-kicker">ENTERPRISE OPERATING MODEL</div><h2>From corporate sponsor to authorised activity</h2><p class="section-lead">The EIFC concept must preserve clear boundaries between Eramarindo corporate governance, PFII Government institutions, regulated service providers and project entities.</p></div></div>
-    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="390" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-institutional-flow.svg" alt="EIFC institutional and regulatory operating model">
+    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="390" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-institutional-flow.svg?v=20261216-readable-type" alt="EIFC institutional and regulatory operating model">
     <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Proposed role</th><th>Control boundary</th></tr></thead><tbody>
       <tr><td>Eramarindo Corporation</td><td>Strategic sponsor, corporate governance, planning and business development.</td><td>Cannot designate PFII, grant licences or exercise public regulatory powers.</td></tr>
       <tr><td>EIFC corporate platform</td><td>Potential corporate operating and investment-support entities.</td><td>Each activity, entity, client type and location requires legal classification.</td></tr>
@@ -523,7 +683,7 @@ html{scroll-padding-top:132px}
 
   <section class="section" id="capital-pathway">
     <div class="section-head"><div><div class="section-kicker">CAPITAL-TO-REAL-ECONOMY PATHWAY</div><h2>Transparent investment architecture</h2><p class="section-lead">A proposed process for assessing opportunities. It is not an offer of securities, fundraising campaign, investment mandate or commitment by any public institution.</p></div></div>
-    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="320" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-capital-to-project.svg" alt="Global capital to project investment pathway">
+    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="320" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-capital-to-project.svg?v=20261216-readable-type" alt="Global capital to project investment pathway">
     <div class="grid4">
       <article class="tile"><span class="id">STAGE 01</span><h3>Origination</h3><p>Identify counterparties, strategic fit, eligibility and initial project evidence.</p></article>
       <article class="tile"><span class="id">STAGE 02</span><h3>Due Diligence</h3><p>Verify legal, financial, technical, tax, integrity, environmental and social matters.</p></article>
@@ -558,7 +718,7 @@ html{scroll-padding-top:132px}
 
   <section class="section" id="roadmap">
     <div class="section-head"><div><div class="section-kicker">INSTITUTIONAL READINESS ROADMAP</div><h2>Readiness before physical development</h2><p class="section-lead">A stage-gated sequence for planning and internal control. Timing is indicative and subject to the publication of implementing rules, consultation outcomes and corporate approvals.</p></div></div>
-    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="300" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-readiness-stages.svg" alt="EIFC institutional readiness stages">
+    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="300" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-readiness-stages.svg?v=20261216-readable-type" alt="EIFC institutional readiness stages">
     <div class="timeline">
       <article class="phase"><div class="q">STAGE 01 · FOUNDATION</div><h3>Legal &amp; Corporate</h3><p>Verify corporate standing, PFII legal framework, activity perimeter, decision rights and regulatory watch.</p><span class="badge pending">Readiness work</span></article>
       <article class="phase"><div class="q">STAGE 02 · CONTROLS</div><h3>Governance &amp; Risk</h3><p>Adopt Board instruments, compliance framework, risk appetite, AML/CFT, data security and reporting.</p><span class="badge pending">Internal approval required</span></article>
