@@ -6,10 +6,11 @@ import { isAuthConfigurationReady } from "@/lib/access-control";
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage() {
-  const session = await auth();
-  if (session?.user?.email && session.user.role) redirect("/workspace");
-
   const ready = isAuthConfigurationReady();
+  if (ready) {
+    const session = await auth();
+    if (session?.user?.email && session.user.role) redirect("/workspace");
+  }
 
   return (
     <main className="login-screen">
