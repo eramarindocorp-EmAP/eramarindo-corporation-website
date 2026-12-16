@@ -379,9 +379,10 @@ html[dir="rtl"] table{direction:rtl}
  const rtlCodes=["ar","iw","he"];
  function syncDirection(){
   const language=(document.documentElement.getAttribute("lang")||"id").toLowerCase().split("-")[0];
-  document.documentElement.setAttribute("dir",rtlCodes.includes(language)?"rtl":"ltr");
+  const direction=rtlCodes.includes(language)?"rtl":"ltr";
+  if(document.documentElement.getAttribute("dir")!==direction) document.documentElement.setAttribute("dir",direction);
  }
- new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+ new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  syncDirection();
  const filter=document.getElementById("regionFilter");
  const cards=[...document.querySelectorAll("#regionList [data-region]")];
