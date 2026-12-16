@@ -1,6 +1,7 @@
 import { auth } from "@/../auth";
 import { redirect } from "next/navigation";
 import { signInWithGoogle } from "./actions";
+import { isAuthConfigurationReady } from "@/lib/access-control";
 
 export const dynamic = "force-dynamic";
 
@@ -8,13 +9,7 @@ export default async function LoginPage() {
   const session = await auth();
   if (session?.user?.email && session.user.role) redirect("/workspace");
 
-  const ready = Boolean(
-    process.env.AUTH_SECRET &&
-      process.env.AUTH_GOOGLE_ID &&
-      process.env.AUTH_GOOGLE_SECRET &&
-      process.env.EIFC_ALLOWED_EMAILS &&
-      process.env.EIFC_RBAC_JSON,
-  );
+  const ready = isAuthConfigurationReady();
 
   return (
     <main className="login-screen">
