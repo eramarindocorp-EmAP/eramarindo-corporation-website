@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">Capital-to-real-economy pathway</title><desc id="desc">Investor qualification, authorised financial intermediary, ring-fenced project vehicle, execution and reporting.</desc>
+<defs><linearGradient id="c" x1="0" x2="1"><stop stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+<rect width="1200" height="320" rx="20" fill="#071426"/>
+<text x="600" y="42" text-anchor="middle" fill="#ead7ae" font-family="Arial" font-size="22" font-weight="700">CAPITAL-TO-PROJECT PATHWAY</text>
+<g font-family="Arial" text-anchor="middle">
+<g><rect x="35" y="95" width="190" height="120" rx="13" fill="#122e49" stroke="#c9a96a" stroke-width="2"/><text x="130" y="137" fill="#ead7ae" font-size="17" font-weight="700">INVESTOR</text><text x="130" y="163" fill="#e7eef5" font-size="13">Eligibility · KYC</text><text x="130" y="185" fill="#9eb0c2" font-size="11">Source of funds</text></g>
+<g><rect x="275" y="95" width="190" height="120" rx="13" fill="#103d3a" stroke="#4aaf97" stroke-width="2"/><text x="370" y="137" fill="#d5f0e8" font-size="17" font-weight="700">AUTHORISED</text><text x="370" y="157" fill="#d5f0e8" font-size="17" font-weight="700">INTERMEDIARY</text><text x="370" y="185" fill="#9eb0c2" font-size="11">Mandate · safeguards</text></g>
+<g><rect x="515" y="95" width="190" height="120" rx="13" fill="#302b46" stroke="#9c8bc6" stroke-width="2"/><text x="610" y="137" fill="#eee8ff" font-size="17" font-weight="700">PROJECT SPV</text><text x="610" y="163" fill="#e7eef5" font-size="13">Ring-fenced capital</text><text x="610" y="185" fill="#b6abd3" font-size="11">Contracts · governance</text></g>
+<g><rect x="755" y="95" width="190" height="120" rx="13" fill="#3d3423" stroke="#c9a96a" stroke-width="2"/><text x="850" y="137" fill="#f6e7c8" font-size="17" font-weight="700">EXECUTION</text><text x="850" y="163" fill="#e7eef5" font-size="13">Project delivery</text><text x="850" y="185" fill="#c4b18c" font-size="11">Permits · safeguards</text></g>
+<g><rect x="995" y="95" width="170" height="120" rx="13" fill="#15324a" stroke="#70a6c4" stroke-width="2"/><text x="1080" y="137" fill="#d9effa" font-size="17" font-weight="700">REPORT</text><text x="1080" y="163" fill="#e7eef5" font-size="13">Audit · impact</text><text x="1080" y="185" fill="#9eb0c2" font-size="11">Risk · disclosure</text></g>
+</g>
+<g stroke="url(#c)" stroke-width="4" fill="none"><path d="M225 155H270"/><path d="M465 155H510"/><path d="M705 155H750"/><path d="M945 155H990"/></g>
+<text x="600" y="267" text-anchor="middle" font-family="Arial" font-size="13" fill="#b9c6d4">Separate investor assets, corporate cash, sponsor capital and project-level financing.</text>
+<text x="600" y="292" text-anchor="middle" font-family="Arial" font-size="10" fill="#ead7ae">ILLUSTRATIVE PROCESS · NOT AN OFFER OR FUNDRAISING ACTIVITY</text>
+</svg>
