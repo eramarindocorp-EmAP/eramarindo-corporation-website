@@ -652,8 +652,28 @@
     syncDirection();
   }
 
+  // Remove the standalone promotional "13 Bahasa" feature card from page content.
+  // The functional language selector remains available in the site header.
+  function removeLanguagePromotionCard() {
+    var candidates = Array.prototype.slice.call(document.querySelectorAll("body *"));
+    candidates.forEach(function (node) {
+      if (!node || node.children.length > 4) return;
+      var ownText = (node.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+      if (ownText.indexOf("13 bahasa") < 0 || ownText.indexOf("pengalaman multibahasa website") < 0) return;
+      var card = node.closest("article,.card,.feature-card,[class*='card'],[class*='feature'],section");
+      if (!card || card.closest("header,footer,#emap-language-control,#emap-language-switcher")) return;
+      card.remove();
+    });
+  }
+
   function mount() {
     ensureBrandStyles();
+    removeLanguagePromotionCard();
+    if (window.MutationObserver) {
+      var promoObserver = new MutationObserver(function () { removeLanguagePromotionCard(); });
+      promoObserver.observe(document.body, { childList: true, subtree: true });
+      window.setTimeout(function () { promoObserver.disconnect(); }, 10000);
+    }
     afterInitialPageLoad(ensureSiteTools, 700);
     ensureGlobalMetadata();
     ensurePermanentBranding();
