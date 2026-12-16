@@ -8,12 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Implementation Framework | Cahaya dari Rumah Sulawesi">
 <meta property="og:description" content="Kerangka pelaksanaan, tata kelola, perlindungan dan pengukuran dampak program Education & CSR Eramarindo.">
-<meta property="og:image" content="https://eramarindocorp-emap.github.io/eramarindo-corporation-website/assets/cahaya-rumah-sulawesi-campaign.svg">
+<meta property="og:image" content="https://eramarindocorp-emap.github.io/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi">
 <link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
-<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-cahaya03" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-cahaya04" defer></script>
 <script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261216-cahaya03" defer></script>
 <title>Implementation Framework | Cahaya dari Rumah Sulawesi</title>
 <style>
@@ -37,7 +37,7 @@ nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:0 0 12px}
 nav a{color:#cbd6e2;text-decoration:none;font-size:10px;letter-spacing:.07em;text-transform:uppercase}
 nav a:hover{color:var(--g2)}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:#071426}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(3,10,20,.97),rgba(3,10,20,.88) 48%,rgba(3,10,20,.42)),url("/eramarindo-corporation-website/assets/cahaya-rumah-sulawesi-campaign.svg");background-position:center,right center;background-size:cover,auto 100%;background-repeat:no-repeat,no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(3,10,20,.97),rgba(3,10,20,.88) 48%,rgba(3,10,20,.42)),url("/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi");background-position:center,right center;background-size:cover,cover;background-repeat:no-repeat,no-repeat}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 20%,rgba(201,169,106,.17),transparent 34%)}
 .hero-inner{padding:clamp(58px,8vw,100px) 0 clamp(72px,9vw,110px)}
 .crumb{font-size:10px;color:#c3cfdb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
@@ -138,6 +138,68 @@ body[data-theme="light"] .footbrand{color:#203b57}
 html[dir="rtl"] body,html[dir="rtl"] main,html[dir="rtl"] .section,html[dir="rtl"] .card{direction:rtl;text-align:right}
 html[dir="rtl"] nav,html[dir="rtl"] .hero-actions{direction:rtl}
 html[dir="rtl"] table{direction:rtl}
+
+/* Implementation Framework — modern imagery, deliberate header and responsive visual cards */
+header{position:sticky!important;top:0!important;z-index:1100!important}
+header .wrap>.head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:10px 16px!important;padding:10px 0!important;
+}
+header .wrap>.head>.brand{flex:0 1 310px!important;min-width:230px!important;gap:10px!important}
+header .wrap>.head>.brand img{width:50px!important;height:50px!important;flex:0 0 50px!important}
+header .wrap>.head>.brand b{font-size:11px!important;line-height:1.35!important;letter-spacing:.1em!important}
+header .wrap>.head>.brand small{font-size:8.5px!important;line-height:1.4!important;letter-spacing:.07em!important}
+header .wrap>.head>.controls.header-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:1 1 700px!important;flex-wrap:wrap!important;gap:7px!important;min-width:0!important;margin:0!important;
+}
+header .wrap>.head>.controls.header-actions .emap-header-services{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 1 auto!important;flex-wrap:wrap!important;gap:5px!important;
+}
+header .wrap>.head>.controls.header-actions .emap-service-chip{padding:6px 8px!important;white-space:nowrap!important}
+header .wrap>.head>.controls.header-actions #emap-language-switcher select{min-width:135px!important;width:155px!important;max-width:180px!important;min-height:36px!important;font-size:10px!important}
+header .wrap>.head>.controls.header-actions #emap-theme-toggle{min-height:36px!important;font-size:9px!important}
+header .wrap>.head>.controls.header-actions .emap-site-tools-launcher{min-height:36px!important;font-size:9px!important}
+header .wrap>nav{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;
+ gap:8px 14px!important;padding:9px 0 12px!important;border-top:1px solid rgba(201,169,106,.2)!important;
+}
+header .wrap>nav a{font-size:10px!important;line-height:1.5!important}
+.hero:before{
+ background-image:
+  linear-gradient(90deg,rgba(3,10,20,.91),rgba(3,10,20,.69) 50%,rgba(3,10,20,.24)),
+  linear-gradient(0deg,rgba(3,10,20,.76),transparent 64%),
+  url("/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi")!important;
+ background-position:center,center,center 48%!important;background-size:cover!important;background-repeat:no-repeat!important;
+}
+.context-visuals{padding:8px 0 18px;background:linear-gradient(180deg,#071426,#0b1d31)}
+.context-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.context-visual-grid figure{
+ margin:0;min-width:0;overflow:hidden;border:1px solid rgba(201,169,106,.3);
+ border-radius:12px;background:#10243b;box-shadow:0 14px 34px rgba(0,0,0,.2);
+}
+.context-visual-grid img{
+ display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;
+}
+.context-visual-grid figcaption{padding:12px 14px;color:#ead7ae;font-size:12px;line-height:1.5}
+.context-visual-note{margin:12px 0 0;color:#9eafc0;font-size:11px;line-height:1.65}
+@media(max-width:1050px){
+ header .wrap>.head{align-items:flex-start!important}
+ header .wrap>.head>.controls.header-actions{flex:1 1 100%!important;justify-content:flex-start!important}
+ header .wrap>.head>.controls.header-actions .emap-header-services{justify-content:flex-start!important}
+}
+@media(max-width:760px){
+ header .wrap>.head>.brand{flex:1 1 100%!important}
+ header .wrap>.head>.controls.header-actions{flex:1 1 100%!important}
+ header .wrap>.head>.controls.header-actions .emap-header-services{flex:1 1 100%!important;justify-content:flex-start!important}
+ .context-visual-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+ .context-visual-grid{grid-template-columns:1fr}
+ .context-visual-grid img{aspect-ratio:16/9}
+ .hero{min-height:540px}
+}
+
 </style>
 </head>
 <body>
@@ -180,8 +242,19 @@ html[dir="rtl"] table{direction:rtl}
   <div class="fact"><strong>4 Pilar</strong><span>Arsitektur intervensi Education & CSR.</span></div>
   <div class="fact"><strong>9 Gate</strong><span>Usulan tahapan keputusan dan kontrol.</span></div>
   <div class="fact"><strong>1 Framework</strong><span>Standar bersama, pelaksanaan sesuai konteks lokal.</span></div>
- </div>
+ 
 </div>
+</div>
+<section class="context-visuals" aria-label="Visual konteks program Cahaya dari Rumah Sulawesi">
+ <div class="wrap">
+  <div class="context-visual-grid">
+   <figure><img src="/eramarindo-corporation-website/assets/sulawesi-local-landscape.jpg?v=20261216-sulawesi" alt="Foto lanskap perbukitan dan sungai di Sulawesi Selatan"><figcaption>Wilayah dan konteks lokal</figcaption></figure>
+   <figure><img src="/eramarindo-corporation-website/assets/sulawesi-education-classroom.jpg?v=20261216-sulawesi" alt="Foto ilustratif pembelajaran siswa di ruang kelas di Indonesia"><figcaption>Akses pembelajaran · foto ilustratif</figcaption></figure>
+   <figure><img src="/eramarindo-corporation-website/assets/sulawesi-digital-learning.jpg?v=20261216-sulawesi" alt="Foto ilustratif pendampingan belajar digital di Indonesia"><figcaption>Pembelajaran digital · foto ilustratif</figcaption></figure>
+  </div>
+  <p class="context-visual-note">Foto merupakan ilustrasi konteks wilayah dan pendidikan; bukan dokumentasi kegiatan program, mitra, sekolah, atau penerima manfaat yang telah ditetapkan.</p>
+ </div>
+</section>
 <main>
 <section class="section" id="design">
  <div class="wrap">
