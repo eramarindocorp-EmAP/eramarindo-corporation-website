@@ -46,7 +46,7 @@
     if (!document.querySelector('link[data-emap-professional-header="true"]')) {
       var headerStyle = document.createElement("link");
       headerStyle.rel = "stylesheet";
-      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261214-enterprise6";
+      headerStyle.href = ROOT + "assets/emap-professional-header.css?v=20261216-page-header-adapters1";
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
@@ -243,8 +243,8 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open website navigation");
     toggle.setAttribute("data-emap-menu-toggle", "true");
-    var actions = header.querySelector(".header-actions");
-    (actions || header.querySelector(".header-inner,.toprow,.header-top") || header).appendChild(toggle);
+    var actions = header.querySelector(".header-actions,.head-actions,.cs-tools,.controls");
+    (actions || header.querySelector(".header-inner,.head-inner,.cs-head,.head,.toprow,.header-top,.wrap") || header).appendChild(toggle);
     if (!toggle.dataset.emapNavBound) {
       toggle.dataset.emapNavBound = "true";
       toggle.addEventListener("click", function () {
@@ -488,7 +488,7 @@
     var header = document.querySelector("header");
     if (!header) return;
     header.classList.add("emap-global-header-shell");
-    var headerInner = header.querySelector(".header-inner") || header.querySelector(".toprow") || header.querySelector(".header-top") || header.querySelector(".header-content") || header.querySelector(".bar") || header.querySelector(".masthead-shell") || header.querySelector(".gkp-head-inner") || header.querySelector(".wrap");
+    var headerInner = header.querySelector(".header-inner") || header.querySelector(".head-inner") || header.querySelector(".cs-head") || header.querySelector(".head") || header.querySelector(".toprow") || header.querySelector(".header-top") || header.querySelector(".header-content") || header.querySelector(".bar") || header.querySelector(".masthead-shell") || header.querySelector(".gkp-head-inner") || header.querySelector(".wrap");
     if (!headerInner) {
       headerInner = header.querySelector(":scope > .emap-global-header-inner");
     }
@@ -515,7 +515,7 @@
     }
     var actions = header.querySelector(".header-actions");
     if (!actions) {
-      actions = header.querySelector(".header-tools,.tools,.utility-actions,.controls");
+      actions = header.querySelector(".header-tools,.tools,.utility-actions,.controls,.head-actions,.cs-tools");
       if (actions) {
         actions.classList.add("header-actions");
       } else {
