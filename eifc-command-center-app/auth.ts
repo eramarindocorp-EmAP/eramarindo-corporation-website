@@ -24,8 +24,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.role =
-          typeof token.eifcRole === "string" ? token.eifcRole : null;
+        // Re-resolve from the server-side role map so arbitrary token strings
+        // can never be treated as an authorised EIFC role.
+        session.user.role = session.user.email
+          ? getConfiguredRole(session.user.email.toLowerCase())
+          : null;
       }
       return session;
     },
