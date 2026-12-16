@@ -1,6 +1,10 @@
 # EIFC Command Center — Security and Deployment Gate
 
 ## 1. Why this is separate from GitHub Pages
+
+The Vercel account inspection found only a Hobby team. Vercel's current Terms restrict that plan to personal/non-commercial use, so it is not an approved runtime for this corporate application. The selected preparation path is Firebase App Hosting, but it requires a Blaze pay-as-you-go billing project and remains unprovisioned until billing and administrator approvals are complete. See `FIREBASE-APP-HOSTING-SETUP.md`.
+
+
 GitHub Pages serves static website assets. A static page can be publicly fetched even when its UI hides content behind a JavaScript login prompt. Therefore, browser-only password prompts, localStorage flags, unverified Google tokens and hidden URLs are not acceptable access controls for EIFC information.
 
 Auth.js requires a server-capable application runtime and private environment variables. The public Eramarindo website remains on GitHub Pages; the Command Center is a separate server application whose source is version-controlled here.
