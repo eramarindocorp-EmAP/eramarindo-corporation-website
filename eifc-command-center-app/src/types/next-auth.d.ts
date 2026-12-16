@@ -1,5 +1,5 @@
 import type { DefaultSession } from "next-auth";
-import type { EifcRole } from "@/lib/access-control";
+import type { EifcRole } from "@/lib/permissions";
 
 declare module "next-auth" {
   interface Session {
