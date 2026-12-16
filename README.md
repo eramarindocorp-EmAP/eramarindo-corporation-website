@@ -73,3 +73,8 @@ python -m http.server 8080
 - No live finance, investor, client, regulatory or operational data is connected. This is a public framework view, not a private login portal.
 - GitHub Actions validates the page, stylesheet and JavaScript; the repository's GitHub Pages publication flow serves the page from \`main\`.
 - The Next.js/Auth.js source scaffold remains non-production. GitHub Pages cannot execute server-side authentication or protected API routes. Do not simulate private access controls in browser code.
+
+
+## Corporate Strategy — All Phases Command Center
+
+- `corporate-strategy-command-center/` — integrated public corporate strategy portal covering eight planning phases from corporate foundation and institutional architecture through legal readiness, treasury, investment development, project delivery, portfolio governance and global integration. Includes six strategic pillars, phased roadmap, investment development lifecycle, governance dashboards, evidence tables, repository-hosted institutional photography, official permanent Eramarindo logo, 13-language selector (including Arabic/Hebrew RTL) and global Day/Night mode. Uses GitHub Pages only. All phase statuses and charts are planning frameworks, not live performance or proof of completed execution; confidential financial, legal, bank and investor information is excluded.
