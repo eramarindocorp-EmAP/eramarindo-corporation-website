@@ -25,7 +25,7 @@ jobs:
           mkdir -p assets
 
           curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
-            "https://images.pexels.com/photos/30915368/pexels-photo-30915368/free-photo-of-skyscrapers-at-sunset-overlooking-waterfront.jpeg?auto=compress&dpr=1&h=750&w=1260" \
+            "https://images.unsplash.com/photo-1767884898865-5bbb68ef7990?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000" \
             -o assets/eifc-financial-district-hero.jpg
 
           curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
@@ -49,15 +49,16 @@ jobs:
           cat > assets/eifc-image-credits.txt <<'EOF'
           EIFC WEBSITE — PHOTOGRAPHIC ASSET CREDITS
           All four photographs are distributed under the Pexels Free License.
-          1. Waterfront cityscape — Garrison Gao
-             https://www.pexels.com/photo/skyscrapers-at-sunset-overlooking-waterfront-30915368/
+          1. Waterfront skyline at sunset — Zoshua Colah
+             https://unsplash.com/photos/modern-skyscrapers-line-a-waterfront-at-sunset-dAokWIAHtmo
           2. Green building with rooftop gardens and solar panels — Krystian B
              https://www.pexels.com/photo/modern-green-building-with-solar-panels-and-greenery-37731380/
           3. Business meeting with city skyline — RDNE Stock project
              https://www.pexels.com/photo/men-talking-to-each-other-7580827/
           4. Modern data-centre corridor — Brett Sayles
              https://www.pexels.com/photo/server-racks-on-data-center-4508751/
-          License information: https://www.pexels.com/license/
+          Pexels license information: https://www.pexels.com/license/
+          Unsplash license information: https://unsplash.com/license
           EIFC district and development status remain conceptual; photographs are illustrative references only.
           EOF
 
