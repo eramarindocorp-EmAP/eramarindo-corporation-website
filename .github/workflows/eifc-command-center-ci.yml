@@ -32,7 +32,7 @@ jobs:
       EIFC_RBAC_JSON: '{"ci@example.invalid":"viewer"}'
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
