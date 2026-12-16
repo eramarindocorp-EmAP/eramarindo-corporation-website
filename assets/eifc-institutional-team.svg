@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">International institutional team collaboration</title><desc id="desc">A diverse professional team in a modern boardroom reviewing investment and governance materials.</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#b9d2d8"/><stop offset="1" stop-color="#375b70"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#a9d1d8"/><stop offset="1" stop-color="#456b7a"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect x="60" y="60" width="1080" height="320" rx="15" fill="url(#glass)" stroke="#e4d9c4" stroke-width="8"/>
+<g stroke="#e1eceb" stroke-width="9" opacity=".8"><path d="M300 65v310M560 65v310M820 65v310M1060 65v310"/></g>
+<path d="M0 435Q600 385 1200 435V675H0Z" fill="#182e42"/><path d="M130 450Q600 400 1070 450L1130 625Q600 590 70 625Z" fill="#704f38"/><path d="M130 450Q600 400 1070 450L1095 475Q600 440 105 480Z" fill="#9d7959"/>
+<g stroke="#21384a" stroke-width="4">
+<circle cx="205" cy="340" r="64" fill="#c28b69"/><path d="M115 525Q125 408 205 405Q285 408 295 525Z" fill="#1f344d"/>
+<circle cx="410" cy="330" r="61" fill="#dba77f"/><path d="M325 520Q330 405 410 400Q495 407 500 520Z" fill="#e2e7e8"/>
+<circle cx="610" cy="315" r="64" fill="#99694f"/><path d="M520 525Q530 395 610 390Q700 395 704 525Z" fill="#263b59"/>
+<circle cx="815" cy="330" r="61" fill="#e1b58e"/><path d="M730 520Q735 407 815 400Q900 407 900 520Z" fill="#245d60"/>
+<circle cx="1010" cy="340" r="62" fill="#b77b5d"/><path d="M920 525Q925 407 1010 405Q1095 408 1100 525Z" fill="#374256"/>
+</g>
+<g fill="#26394c"><path d="M150 279q50-75 110 0l-13 26H160Z"/><path d="M360 275q50-75 100 0l-8 20h-86Z"/><path d="M555 255q55-85 112 0l-10 25h-95Z"/><path d="M765 275q55-80 104 0l-6 22h-92Z"/><path d="M960 280q55-80 106 0l-9 24h-90Z"/></g>
+<g fill="#e8d9b7" stroke="#c4a574" stroke-width="2"><rect x="360" y="475" width="175" height="75" rx="7"/><rect x="570" y="465" width="220" height="84" rx="7"/><rect x="825" y="482" width="150" height="67" rx="7"/></g>
+<g fill="#4c778a"><rect x="385" y="493" width="123" height="40" rx="4"/><rect x="600" y="484" width="160" height="47" rx="4"/><rect x="845" y="499" width="110" height="35" rx="4"/></g>
+<g fill="#e8d9b7"><path d="M75 545h100v8H75zM1000 545h110v8h-110z"/></g>
+</svg>
