@@ -1,18 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-<title id="title">International institutional team collaboration</title><desc id="desc">A diverse professional team in a modern boardroom reviewing investment and governance materials.</desc>
-<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#b9d2d8"/><stop offset="1" stop-color="#375b70"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#a9d1d8"/><stop offset="1" stop-color="#456b7a"/></linearGradient></defs>
-<rect width="1200" height="675" fill="url(#bg)"/><rect x="60" y="60" width="1080" height="320" rx="15" fill="url(#glass)" stroke="#e4d9c4" stroke-width="8"/>
-<g stroke="#e1eceb" stroke-width="9" opacity=".8"><path d="M300 65v310M560 65v310M820 65v310M1060 65v310"/></g>
-<path d="M0 435Q600 385 1200 435V675H0Z" fill="#182e42"/><path d="M130 450Q600 400 1070 450L1130 625Q600 590 70 625Z" fill="#704f38"/><path d="M130 450Q600 400 1070 450L1095 475Q600 440 105 480Z" fill="#9d7959"/>
-<g stroke="#21384a" stroke-width="4">
-<circle cx="205" cy="340" r="64" fill="#c28b69"/><path d="M115 525Q125 408 205 405Q285 408 295 525Z" fill="#1f344d"/>
-<circle cx="410" cy="330" r="61" fill="#dba77f"/><path d="M325 520Q330 405 410 400Q495 407 500 520Z" fill="#e2e7e8"/>
-<circle cx="610" cy="315" r="64" fill="#99694f"/><path d="M520 525Q530 395 610 390Q700 395 704 525Z" fill="#263b59"/>
-<circle cx="815" cy="330" r="61" fill="#e1b58e"/><path d="M730 520Q735 407 815 400Q900 407 900 520Z" fill="#245d60"/>
-<circle cx="1010" cy="340" r="62" fill="#b77b5d"/><path d="M920 525Q925 407 1010 405Q1095 408 1100 525Z" fill="#374256"/>
+<title id="title">International institutional leadership collaboration</title>
+<desc id="desc">A polished conceptual illustration of a diverse executive team in a modern boardroom reviewing governance and investment materials.</desc>
+<defs>
+ <linearGradient id="room" x2="0" y2="1"><stop stop-color="#9fc3d0"/><stop offset=".52" stop-color="#526f83"/><stop offset="1" stop-color="#10283e"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#c7e0e6"/><stop offset=".62" stop-color="#6695aa"/><stop offset="1" stop-color="#294b65"/></linearGradient>
+ <linearGradient id="table" x2="0" y2="1"><stop stop-color="#96775a"/><stop offset="1" stop-color="#263b50"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#14324c"/><stop offset="1" stop-color="#071b30"/></linearGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#061323" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#room)"/>
+<rect x="45" y="42" width="1110" height="345" rx="14" fill="url(#window)" stroke="#dfebea" stroke-width="9"/>
+<g stroke="#d5e5e7" stroke-width="7" opacity=".72"><path d="M270 48v330M510 48v330M750 48v330M990 48v330"/></g>
+<path d="M0 398H1200V675H0Z" fill="#0d243a"/>
+<path d="M55 402Q600 340 1145 402V470Q600 420 55 470Z" fill="#263f54"/>
+<!-- conference display -->
+<g filter="url(#shadow)">
+ <rect x="70" y="90" width="245" height="150" rx="9" fill="url(#panel)" stroke="#c9a96a" stroke-width="3"/>
+ <path d="M95 205h195M105 185l35-30 32 16 42-45 32 24 38-52" stroke="#45b6bf" stroke-width="4" fill="none"/>
+ <g fill="#ead7ae"><circle cx="140" cy="155" r="4"/><circle cx="174" cy="171" r="4"/><circle cx="215" cy="126" r="4"/><circle cx="246" cy="150" r="4"/></g>
+ <rect x="895" y="90" width="235" height="150" rx="9" fill="url(#panel)" stroke="#c9a96a" stroke-width="3"/>
+ <circle cx="1010" cy="165" r="54" fill="none" stroke="#43b4a0" stroke-width="8" opacity=".85"/>
+ <path d="M1010 111v108M956 165h108" stroke="#9ac9d0" stroke-width="2" opacity=".7"/>
 </g>
-<g fill="#26394c"><path d="M150 279q50-75 110 0l-13 26H160Z"/><path d="M360 275q50-75 100 0l-8 20h-86Z"/><path d="M555 255q55-85 112 0l-10 25h-95Z"/><path d="M765 275q55-80 104 0l-6 22h-92Z"/><path d="M960 280q55-80 106 0l-9 24h-90Z"/></g>
-<g fill="#e8d9b7" stroke="#c4a574" stroke-width="2"><rect x="360" y="475" width="175" height="75" rx="7"/><rect x="570" y="465" width="220" height="84" rx="7"/><rect x="825" y="482" width="150" height="67" rx="7"/></g>
-<g fill="#4c778a"><rect x="385" y="493" width="123" height="40" rx="4"/><rect x="600" y="484" width="160" height="47" rx="4"/><rect x="845" y="499" width="110" height="35" rx="4"/></g>
-<g fill="#e8d9b7"><path d="M75 545h100v8H75zM1000 545h110v8h-110z"/></g>
+<!-- executive figures -->
+<g filter="url(#shadow)" stroke="#10283f" stroke-width="4">
+ <g><circle cx="228" cy="340" r="49" fill="#b77c5e"/><path d="M160 523q5-105 68-107 63 2 68 107Z" fill="#223951"/><path d="M183 300q42-53 90 0l-8 27h-74Z" fill="#253346"/></g>
+ <g><circle cx="410" cy="326" r="49" fill="#e3b18b"/><path d="M340 516q5-104 70-107 68 4 70 107Z" fill="#e8edf0"/><path d="M366 290q44-54 88 0l-4 22h-80Z" fill="#3c4d5b"/></g>
+ <g><circle cx="600" cy="316" r="52" fill="#95664f"/><path d="M524 522q7-118 76-121 72 3 78 121Z" fill="#244c61"/><path d="M552 278q48-57 98 0l-4 23h-90Z" fill="#24354a"/></g>
+ <g><circle cx="790" cy="326" r="49" fill="#d8a27c"/><path d="M720 516q5-105 70-107 68 4 70 107Z" fill="#145b58"/><path d="M754 288q40-50 82 0l-5 23h-73Z" fill="#2c3947"/></g>
+ <g><circle cx="972" cy="340" r="48" fill="#c18769"/><path d="M904 523q7-105 68-107 67 4 68 107Z" fill="#35465d"/><path d="M932 301q38-52 80 0l-5 22h-70Z" fill="#24354b"/></g>
+</g>
+<!-- conference table, documents and devices -->
+<path d="M125 448Q600 390 1075 448L1135 590Q600 548 65 590Z" fill="url(#table)" stroke="#c6a676" stroke-width="4"/>
+<path d="M165 461Q600 423 1035 461" stroke="#e6d2aa" stroke-width="4" opacity=".65" fill="none"/>
+<g fill="#e6e9e7" stroke="#c9a96a" stroke-width="2">
+ <rect x="330" y="465" width="118" height="64" rx="5" transform="rotate(-5 330 465)"/>
+ <rect x="514" y="455" width="165" height="82" rx="6"/>
+ <rect x="748" y="467" width="122" height="63" rx="5" transform="rotate(4 748 467)"/>
+</g>
+<g fill="#4d7f91"><rect x="345" y="478" width="88" height="36" rx="3" transform="rotate(-5 345 478)"/><rect x="535" y="470" width="124" height="48" rx="3"/><rect x="765" y="480" width="88" height="37" rx="3" transform="rotate(4 765 480)"/></g>
+<path d="M75 612h1050" stroke="#c9a96a" stroke-opacity=".35" stroke-width="3"/>
 </svg>
