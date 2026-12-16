@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
+<link rel="preload" as="image" href="/eramarindo-corporation-website/assets/eifc-financial-district-hero.svg" fetchpriority="high">
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-eifc01" defer></script>
 <script src="/eramarindo-corporation-website/assets/emap-theme-manager.js?v=20261216-eifc01" defer></script>
 <title>EIFC | Eramarindo International Financial Center</title>
@@ -137,6 +138,125 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
 @media(max-width:760px){.hero{min-height:570px}.hero-inner{padding:78px 20px 112px}.hero-stats{grid-template-columns:repeat(2,1fr);margin-top:-45px}.intro-grid{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-grid{grid-template-columns:1fr 1fr}.gate-row{grid-template-columns:110px 1fr}.gate-status{grid-column:1/-1;text-align:start}}
 @media(max-width:480px){.hero{min-height:520px}.hero h1{font-size:clamp(40px,11vw,58px)}.hero p{font-size:14px}.hero-stats,.grid3,.grid4,.status-grid,.photo-grid,.timeline{grid-template-columns:1fr}.gate-row{grid-template-columns:1fr}.gate-status{grid-column:auto}.photo img{height:205px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* EIFC INTERNATIONAL VISUAL STANDARD — consistent image hierarchy and responsive media. */
+.hero{
+  min-height:clamp(590px,58vw,760px);
+  background:#061120;
+}
+.hero:before{
+  background-image:
+    linear-gradient(90deg,rgba(3,10,20,.94) 0%,rgba(3,10,20,.76) 39%,rgba(3,10,20,.2) 78%,rgba(3,10,20,.12) 100%),
+    linear-gradient(0deg,rgba(3,10,20,.72),transparent 56%),
+    url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.svg");
+  background-position:center,center,center 48%;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-visual-caption{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  padding:6px 10px;
+  border:1px solid rgba(234,215,174,.28);
+  border-radius:4px;
+  background:rgba(4,13,25,.52);
+  color:#d7c8a9;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.13em;
+}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:24px 0 10px;
+  align-items:stretch;
+}
+.photo{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border:1px solid rgba(201,169,106,.34);
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#10243b,#081727);
+  box-shadow:0 14px 38px rgba(0,0,0,.2);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.photo:hover{
+  transform:translateY(-3px);
+  border-color:rgba(234,215,174,.68);
+  box-shadow:0 20px 45px rgba(0,0,0,.28);
+}
+.photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center;
+  background:#0a192b;
+  border:0;
+}
+.photo figcaption{
+  flex:1 1 auto;
+  padding:15px 16px 17px;
+  color:#bac8d6;
+  font-size:11px;
+  line-height:1.6;
+  background:linear-gradient(180deg,#0c2035,#081727);
+}
+.photo figcaption b{
+  display:block;
+  margin:0 0 5px;
+  color:#ead7ae;
+  font:500 18px/1.25 Georgia,serif;
+  letter-spacing:.005em;
+}
+.flow-image{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+  margin:22px 0;
+  border:1px solid rgba(201,169,106,.3);
+  border-radius:12px;
+  background:#071426;
+  box-shadow:0 12px 34px rgba(0,0,0,.17);
+}
+.hero-stats{gap:12px}
+.hero-stat{border-radius:9px;backdrop-filter:blur(18px)}
+@media(max-width:1050px){
+  .hero{min-height:620px}
+  .photo-grid{gap:12px}
+}
+@media(max-width:760px){
+  .hero{min-height:580px}
+  .hero:before{
+    background-image:
+      linear-gradient(90deg,rgba(3,10,20,.88),rgba(3,10,20,.48)),
+      linear-gradient(0deg,rgba(3,10,20,.72),transparent 65%),
+      url("/eramarindo-corporation-website/assets/eifc-financial-district-hero.svg");
+    background-position:center,center,68% center;
+  }
+  .hero-inner{padding:76px 20px 112px}
+  .hero-visual-caption{font-size:8px;letter-spacing:.09em}
+}
+@media(max-width:560px){
+  .photo-grid{grid-template-columns:1fr;gap:14px}
+  .photo img{aspect-ratio:16/9}
+  .photo figcaption{padding:13px 14px 15px}
+  .flow-image{margin:15px 0;border-radius:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .photo,.photo img{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -162,6 +282,7 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
       <a class="btn btn-outline" href="#readiness">READINESS DASHBOARD</a>
     </div>
     <div class="hero-note">GLOBAL CAPITAL · NATIONAL DEVELOPMENT · INSTITUTIONAL TRUST</div>
+    <div class="hero-visual-caption">CONCEPTUAL VISUALISATION · EIFC LOCATION NOT YET SELECTED</div>
   </div>
 </section>
 
@@ -248,15 +369,15 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
       <article class="tile"><span class="id">PILLAR 06</span><h3>Talent &amp; Institutional Excellence</h3><p>Develop skilled finance, legal, risk, compliance, technology and operations professionals with clear accountability.</p></article>
     </div>
     <div class="photo-grid">
-      <figure class="photo"><img loading="lazy" src="/eramarindo-corporation-website/assets/eifc-financial-district-gallery.svg" alt="Ilustrasi pusat keuangan modern dan berkelanjutan yang disimpan di aset website Eramarindo"><figcaption><b>Modern financial district</b>Conceptual built environment with sustainable design principles.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="/eramarindo-corporation-website/assets/eifc-institutional-team.svg" alt="Ilustrasi kolaborasi tim profesional dan tata kelola institusional"><figcaption><b>Global professional ecosystem</b>Institutional competence, collaboration and service excellence.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="/eramarindo-corporation-website/assets/eifc-digital-infrastructure.svg" alt="Ilustrasi infrastruktur pusat data dan teknologi keuangan"><figcaption><b>Digital financial infrastructure</b>Resilience, data governance and secure technology foundations.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-financial-district-gallery.svg" alt="Visual konseptual kawasan keuangan modern dengan gedung kaca, ruang hijau dan ruang publik"><figcaption><b>Modern financial district</b>Conceptual built environment with sustainable design principles.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-institutional-team.svg" alt="Ilustrasi forum eksekutif internasional dalam ruang rapat modern"><figcaption><b>Global professional ecosystem</b>Institutional competence, collaboration and service excellence.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" decoding="async" width="1200" height="675" src="/eramarindo-corporation-website/assets/eifc-digital-infrastructure.svg" alt="Ilustrasi infrastruktur pusat data dan teknologi keuangan yang aman"><figcaption><b>Digital financial infrastructure</b>Resilience, data governance and secure technology foundations.</figcaption></figure>
     </div>
   </section>
 
   <section class="section" id="architecture">
     <div class="section-head"><div><div class="section-kicker">ENTERPRISE OPERATING MODEL</div><h2>From corporate sponsor to authorised activity</h2><p class="section-lead">The EIFC concept must preserve clear boundaries between Eramarindo corporate governance, PFII Government institutions, regulated service providers and project entities.</p></div></div>
-    <img class="flow-image" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-institutional-flow.svg" alt="EIFC institutional and regulatory operating model">
+    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="390" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-institutional-flow.svg" alt="EIFC institutional and regulatory operating model">
     <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Proposed role</th><th>Control boundary</th></tr></thead><tbody>
       <tr><td>Eramarindo Corporation</td><td>Strategic sponsor, corporate governance, planning and business development.</td><td>Cannot designate PFII, grant licences or exercise public regulatory powers.</td></tr>
       <tr><td>EIFC corporate platform</td><td>Potential corporate operating and investment-support entities.</td><td>Each activity, entity, client type and location requires legal classification.</td></tr>
@@ -268,7 +389,7 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
 
   <section class="section" id="capital-pathway">
     <div class="section-head"><div><div class="section-kicker">CAPITAL-TO-REAL-ECONOMY PATHWAY</div><h2>Transparent investment architecture</h2><p class="section-lead">A proposed process for assessing opportunities. It is not an offer of securities, fundraising campaign, investment mandate or commitment by any public institution.</p></div></div>
-    <img class="flow-image" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-capital-to-project.svg" alt="Global capital to project investment pathway">
+    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="320" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-capital-to-project.svg" alt="Global capital to project investment pathway">
     <div class="grid4">
       <article class="tile"><span class="id">STAGE 01</span><h3>Origination</h3><p>Identify counterparties, strategic fit, eligibility and initial project evidence.</p></article>
       <article class="tile"><span class="id">STAGE 02</span><h3>Due Diligence</h3><p>Verify legal, financial, technical, tax, integrity, environmental and social matters.</p></article>
@@ -303,7 +424,7 @@ body[data-theme="light"] .footer-brand small{color:#66788d}
 
   <section class="section" id="roadmap">
     <div class="section-head"><div><div class="section-kicker">INSTITUTIONAL READINESS ROADMAP</div><h2>Readiness before physical development</h2><p class="section-lead">A stage-gated sequence for planning and internal control. Timing is indicative and subject to the publication of implementing rules, consultation outcomes and corporate approvals.</p></div></div>
-    <img class="flow-image" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-readiness-stages.svg" alt="EIFC institutional readiness stages">
+    <img class="flow-image" loading="lazy" decoding="async" width="1200" height="300" src="/eramarindo-corporation-website/eifc-international-financial-center/assets/eifc-readiness-stages.svg" alt="EIFC institutional readiness stages">
     <div class="timeline">
       <article class="phase"><div class="q">STAGE 01 · FOUNDATION</div><h3>Legal &amp; Corporate</h3><p>Verify corporate standing, PFII legal framework, activity perimeter, decision rights and regulatory watch.</p><span class="badge pending">Readiness work</span></article>
       <article class="phase"><div class="q">STAGE 02 · CONTROLS</div><h3>Governance &amp; Risk</h3><p>Adopt Board instruments, compliance framework, risk appetite, AML/CFT, data security and reporting.</p><span class="badge pending">Internal approval required</span></article>
