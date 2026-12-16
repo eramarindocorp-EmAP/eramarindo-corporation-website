@@ -262,6 +262,45 @@ body[data-theme="light"] .route-note b{color:#795a22}
 body[data-theme="light"] .route-note p{color:#53657a}
 body[data-theme="light"] .visual-caption,body[data-theme="light"] .data-note{color:#607387}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.portfolio-card{transition:none}}
+
+/* IORA corridor map — accurate geographic basemap and clear responsive presentation */
+.route-map{
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(201,169,106,.35)!important;
+  border-radius:14px!important;
+  background:#081a2c!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.22)!important;
+}
+.route-map .iora-geographic-map{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:3/2!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:12px!important;
+  image-rendering:auto!important;
+}
+.route-grid{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr)!important;gap:24px!important;align-items:stretch!important}
+.route-notes{align-content:center!important}
+.route-note{padding:19px 21px!important;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important}
+.route-note b{font-size:21px!important;line-height:1.3!important}
+.route-note p{font-size:13px!important;line-height:1.7!important}
+.visual-caption{font-size:11px!important;line-height:1.65!important}
+@media(max-width:980px){
+ .route-grid{grid-template-columns:1fr!important}
+ .route-map .iora-geographic-map{aspect-ratio:3/2!important}
+ .route-notes{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ .io-wrap{width:calc(100% - 28px)!important}
+ .route-notes{grid-template-columns:1fr!important}
+ .route-note{padding:15px!important}
+ .route-note b{font-size:19px!important}
+ .route-note p{font-size:12.5px!important}
+}
+
 </style>
 </head>
 <body>
@@ -393,36 +432,7 @@ body[data-theme="light"] .visual-caption,body[data-theme="light"] .data-note{col
   <div class="route-grid">
    <div>
     <div class="route-map">
-     <svg viewBox="0 0 850 510" role="img" aria-labelledby="mapTitle mapDesc">
-      <title id="mapTitle">Conceptual Indian Ocean cooperation corridor</title>
-      <desc id="mapDesc">Schematic Indian Ocean region with potential assessment nodes in Indonesia, India, Oman, United Arab Emirates, Kenya, Tanzania and South Africa. Not a navigational or approved shipping route map.</desc>
-      <rect x="0" y="0" width="850" height="510" rx="12" fill="transparent"/>
-      <path class="land" d="M0 0H245L226 44 205 70 188 108 156 131 135 168 106 185 86 221 55 244 0 250Z"/>
-      <path class="land" d="M0 355L70 345 110 360 130 389 119 431 84 452 54 478 0 490Z"/>
-      <path class="land" d="M290 0L346 10 372 39 350 72 331 100 312 128 298 160 277 169 261 145 270 102 250 65Z"/>
-      <path class="land" d="M351 160L383 151 415 177 433 212 419 245 401 275 382 309 368 355 344 372 328 340 334 300 321 255 332 216Z"/>
-      <path class="land" d="M455 0L850 0V167L810 160 773 139 743 146 703 128 675 110 640 105 612 82 578 68 541 70 510 54 478 46Z"/>
-      <path class="land" d="M561 190L604 185 635 208 650 244 632 272 610 291 580 280 558 247Z"/>
-      <path class="land" d="M706 240L745 226 780 236 809 267 792 298 758 315 728 300Z"/>
-      <path class="land" d="M790 320L850 321V510H744L725 475 746 443 765 410 768 372Z"/>
-      <path class="land" d="M457 380L474 391 480 420 466 443 451 430Z"/>
-      <text class="sea-label" x="360" y="270" text-anchor="middle">INDIAN OCEAN</text>
-      <g class="route">
-       <path d="M625 322Q525 200 425 174"/>
-       <path d="M625 322Q535 235 490 164"/>
-       <path d="M625 322Q485 300 382 325"/>
-       <path d="M625 322Q480 380 410 421"/>
-       <path d="M625 322Q625 376 690 409"/>
-       <path d="M490 164Q455 150 425 174"/>
-      </g>
-      <g><circle class="node" cx="625" cy="322" r="7"/><text class="map-label" x="640" y="339">INDONESIA</text></g>
-      <g><circle class="node" cx="425" cy="174" r="7"/><text class="map-label" x="389" y="158">INDIA</text></g>
-      <g><circle class="node" cx="490" cy="164" r="7"/><text class="map-label" x="501" y="151">OMAN / UAE</text></g>
-      <g><circle class="node" cx="382" cy="325" r="7"/><text class="map-label" x="337" y="345">KENYA</text></g>
-      <g><circle class="node" cx="410" cy="421" r="7"/><text class="map-label" x="356" y="445">TANZANIA</text></g>
-      <g><circle class="node" cx="690" cy="409" r="7"/><text class="map-label" x="703" y="425">SOUTH AFRICA</text></g>
-      <text x="24" y="476" fill="#8fa4b7" font-size="10" font-family="Arial">SCHEMATIC • NOT TO SCALE</text>
-     </svg>
+     <img class="iora-geographic-map" src="/eramarindo-corporation-website/assets/iora-indian-ocean-corridor-map.svg?v=20261216-geo01" alt="Geographically proportioned Indian Ocean regional map showing conceptual assessment locations in Indonesia, India, Oman, United Arab Emirates, Kenya, Tanzania and South Africa. Dashed lines are illustrative connections only, not navigational routes." width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
     </div>
     <p class="visual-caption">Concept-only geography and route logic. Lines do not represent scheduled services, approved sea lanes, secured port access or contracted shipping routes.</p>
    </div>
