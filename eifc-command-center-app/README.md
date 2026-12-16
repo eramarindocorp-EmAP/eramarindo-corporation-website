@@ -21,6 +21,10 @@ Private institutional readiness workspace scaffold for Eramarindo Corporation.
 - Build scaffold includes no live financial, investor, client, regulatory-feed or project data.
 - All data sources remain disconnected until the relevant owners approve access, classification, retention and evidence rules.
 
+## Recommended runtime: Firebase App Hosting
+
+The repository includes `apphosting.yaml` and `FIREBASE-APP-HOSTING-SETUP.md` for a Google Cloud-backed Next.js runtime, with GitHub as the source of truth. The target root directory is `eifc-command-center-app`; the recommended nearby region is `asia-southeast1` (Singapore). Firebase App Hosting requires the Blaze pay-as-you-go plan. Billing, a Firebase backend and OAuth secrets have not been enabled or created. Do not proceed without the budget owner's approval.
+
 ## Important hosting boundary
 The parent Eramarindo corporate website is GitHub Pages, a static hosting service. It cannot execute the Auth.js server or protect confidential data by itself. This application is therefore a separate Next.js server application in this GitHub repository. It must be deployed to an approved Node.js/serverless runtime before sign-in is enabled. Do not place this application under the public GitHub Pages URL and do not load real data through a static JSON file.
 
