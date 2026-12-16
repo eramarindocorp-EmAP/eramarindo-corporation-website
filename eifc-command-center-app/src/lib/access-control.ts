@@ -1,17 +1,6 @@
-export const EIFC_ROLES = [
-  "chairman",
-  "executive",
-  "finance",
-  "investment",
-  "legal",
-  "compliance",
-  "risk",
-  "operations",
-  "auditor",
-  "viewer",
-] as const;
+import { EIFC_ROLES, type EifcRole } from "@/lib/permissions";
 
-export type EifcRole = (typeof EIFC_ROLES)[number];
+export { EIFC_ROLES } from "@/lib/permissions";
 
 type GoogleIdentity = {
   email_verified?: boolean;
@@ -54,6 +43,27 @@ export function getConfiguredRole(email: string): EifcRole | null {
   return roleMap()[email.trim().toLowerCase()] ?? null;
 }
 
+export function isAuthConfigurationReady(): boolean {
+  const secret = process.env.AUTH_SECRET ?? "";
+  const clientId = process.env.AUTH_GOOGLE_ID ?? "";
+  const clientSecret = process.env.AUTH_GOOGLE_SECRET ?? "";
+  const exactEmails = csvSet(process.env.EIFC_ALLOWED_EMAILS);
+  const allowedDomains = csvSet(process.env.EIFC_ALLOWED_DOMAINS);
+  const roles = roleMap();
+
+  if (secret.length < 32 || !clientId || !clientSecret) return false;
+  if (!exactEmails.size && !allowedDomains.size) return false;
+  if (!Object.keys(roles).length) return false;
+
+  return Object.keys(roles).some((email) => {
+    const domain = email.split("@")[1] ?? "";
+    return (
+      exactEmails.has(email) ||
+      (domain !== "gmail.com" && allowedDomains.has(domain))
+    );
+  });
+}
+
 export function isGoogleIdentityAllowed(
   email: string,
   profile?: GoogleIdentity,
@@ -61,7 +71,7 @@ export function isGoogleIdentityAllowed(
   const normalizedEmail = email.trim().toLowerCase();
   if (!normalizedEmail || profile?.email_verified !== true) return false;
 
-  // A role assignment is mandatory; allowlists alone never grant a session.
+  // A valid role assignment is mandatory; allowlists alone never grant a session.
   if (!getConfiguredRole(normalizedEmail)) return false;
 
   const allowedEmails = csvSet(process.env.EIFC_ALLOWED_EMAILS);
@@ -71,7 +81,7 @@ export function isGoogleIdentityAllowed(
   const emailDomain = normalizedEmail.split("@")[1] ?? "";
   const hostedDomain = (profile?.hd ?? "").trim().toLowerCase();
 
-  // Workspace domain access requires both the approved email suffix and Google's
+  // Workspace domain access requires both an approved email suffix and Google's
   // hosted-domain claim. A public consumer gmail.com domain must not be configured.
   return Boolean(
     emailDomain &&
@@ -79,37 +89,4 @@ export function isGoogleIdentityAllowed(
       hostedDomain === emailDomain &&
       emailDomain !== "gmail.com",
   );
-}
-
-export function canViewSection(
-  role: EifcRole,
-  section: string,
-): boolean {
-  const allSections = [
-    "overview",
-    "regulatory",
-    "risk",
-    "governance",
-    "capital",
-    "portfolio",
-    "workstreams",
-    "reports",
-  ];
-  if (!allSections.includes(section)) return false;
-  if (role === "chairman" || role === "executive" || role === "auditor") {
-    return true;
-  }
-  const access: Record<EifcRole, string[]> = {
-    chairman: allSections,
-    executive: allSections,
-    finance: ["overview", "capital", "portfolio", "workstreams", "reports"],
-    investment: ["overview", "capital", "portfolio", "workstreams", "reports"],
-    legal: ["overview", "regulatory", "governance", "workstreams", "reports"],
-    compliance: ["overview", "regulatory", "risk", "governance", "workstreams", "reports"],
-    risk: ["overview", "regulatory", "risk", "governance", "portfolio", "reports"],
-    operations: ["overview", "governance", "portfolio", "workstreams", "reports"],
-    auditor: allSections,
-    viewer: ["overview", "regulatory", "governance", "reports"],
-  };
-  return access[role].includes(section);
 }
