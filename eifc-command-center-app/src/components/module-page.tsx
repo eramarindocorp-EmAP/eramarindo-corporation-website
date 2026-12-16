@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@/../auth";
+import { canViewSection } from "@/lib/permissions";
 
 const content: Record<string,{title:string;intro:string;items:string[];owner:string}> = {
   regulatory:{
@@ -45,7 +48,12 @@ const content: Record<string,{title:string;intro:string;items:string[];owner:str
   },
 };
 
-export function ModulePage({ section }: {section:string}) {
+export async function ModulePage({ section }: {section:string}) {
+  const session = await auth();
+  const role = session?.user?.role;
+  if (!session?.user?.email || !role || !canViewSection(role, section)) {
+    redirect("/workspace?access=denied");
+  }
   const data=content[section];
   if(!data) return <section className="panel"><h2>Section unavailable</h2><Link href="/workspace">Return to overview</Link></section>;
   return (
