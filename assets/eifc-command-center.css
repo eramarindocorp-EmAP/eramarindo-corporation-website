@@ -1,7 +1,7 @@
 :root{--n:#071426;--n2:#0b1d31;--p:#10243a;--gold:#c9a96a;--gold2:#ead7ae;--em:#087b62;--txt:#f3f1eb;--muted:#aebdcd;--line:rgba(201,169,106,.24);--soft:rgba(166,190,211,.13)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--n);color:var(--txt);font:14px/1.65 Inter,"Segoe UI",Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .cc-header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.cc-header-inner{max-width:1580px;margin:auto;padding:10px clamp(16px,3vw,42px);min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.cc-brand,.cc-footer-brand{display:flex;align-items:center;gap:12px}.cc-brand img,.cc-footer-brand img{object-fit:contain;border-radius:50%;background:white;border:1px solid var(--gold)}.cc-brand span,.cc-footer-brand span{display:flex;flex-direction:column;gap:3px}.cc-brand strong{font-size:11px;letter-spacing:.12em;color:#fff}.cc-brand small,.cc-footer-brand small{font-size:9px;letter-spacing:.11em;color:var(--gold2)}.cc-header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.cc-back-link{border:1px solid rgba(201,169,106,.48);border-radius:3px;padding:8px 12px;color:var(--gold2);font-size:9px;font-weight:850;letter-spacing:.1em;white-space:nowrap}
-.cc-hero{position:relative;isolation:isolate;overflow:hidden;background:#061221;min-height:355px;display:flex;align-items:center}.cc-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,20,.96),rgba(3,10,20,.78) 48%,rgba(3,10,20,.25)),linear-gradient(0deg,rgba(3,10,20,.72),transparent 55%),url("eifc-financial-district-hero.svg") center 48%/cover no-repeat}.cc-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 24%,rgba(8,123,98,.22),transparent 30%),linear-gradient(125deg,transparent 68%,rgba(201,169,106,.1))}.cc-hero-content{width:min(1500px,100%);margin:auto;padding:55px clamp(18px,5vw,76px) 65px}.cc-eyebrow,.cc-overline{font-size:9px;letter-spacing:.2em;font-weight:850;color:var(--gold);text-transform:uppercase}.cc-eyebrow{display:flex;align-items:center;gap:9px}.cc-eyebrow i,.cc-status-strip i{width:7px;height:7px;border-radius:50%;background:#56c2a5;box-shadow:0 0 0 5px rgba(86,194,165,.13)}.cc-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:17px}.cc-title-row h1{font:500 clamp(38px,6vw,72px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:8px 0 14px;color:white}.cc-title-row h1 em{font-style:normal;color:var(--gold2)}.cc-public-stamp{display:flex;flex-direction:column;align-items:flex-start;border-left:2px solid var(--gold);padding:5px 0 5px 15px;margin-bottom:19px;min-width:140px}.cc-public-stamp small{font-size:8px;letter-spacing:.17em;color:var(--muted)}.cc-public-stamp b{font-size:16px;letter-spacing:.07em;color:var(--gold2)}.cc-hero-copy{max-width:720px;color:#c6d2df;font-size:14px;line-height:1.85;margin:0}.cc-hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#9fb0c1;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.cc-hero-meta span{display:flex;align-items:center;gap:7px}
+.cc-hero{position:relative;isolation:isolate;overflow:hidden;background:#061221;min-height:355px;display:flex;align-items:center}.cc-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,20,.96),rgba(3,10,20,.78) 48%,rgba(3,10,20,.25)),linear-gradient(0deg,rgba(3,10,20,.72),transparent 55%),url("eifc-financial-district-hero.jpg?v=20261216-cc-photo") center 54%/cover no-repeat}.cc-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 24%,rgba(8,123,98,.22),transparent 30%),linear-gradient(125deg,transparent 68%,rgba(201,169,106,.1))}.cc-hero-content{width:min(1500px,100%);margin:auto;padding:55px clamp(18px,5vw,76px) 65px}.cc-eyebrow,.cc-overline{font-size:9px;letter-spacing:.2em;font-weight:850;color:var(--gold);text-transform:uppercase}.cc-eyebrow{display:flex;align-items:center;gap:9px}.cc-eyebrow i,.cc-status-strip i{width:7px;height:7px;border-radius:50%;background:#56c2a5;box-shadow:0 0 0 5px rgba(86,194,165,.13)}.cc-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:17px}.cc-title-row h1{font:500 clamp(38px,6vw,72px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:8px 0 14px;color:white}.cc-title-row h1 em{font-style:normal;color:var(--gold2)}.cc-public-stamp{display:flex;flex-direction:column;align-items:flex-start;border-left:2px solid var(--gold);padding:5px 0 5px 15px;margin-bottom:19px;min-width:140px}.cc-public-stamp small{font-size:8px;letter-spacing:.17em;color:var(--muted)}.cc-public-stamp b{font-size:16px;letter-spacing:.07em;color:var(--gold2)}.cc-hero-copy{max-width:720px;color:#c6d2df;font-size:14px;line-height:1.85;margin:0}.cc-hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#9fb0c1;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.cc-hero-meta span{display:flex;align-items:center;gap:7px}
 .cc-status-strip{display:flex;align-items:center;gap:17px;padding:14px clamp(18px,5vw,76px);background:#0c2437;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px}.cc-status-strip strong{display:flex;align-items:center;gap:8px;color:var(--gold2);font-weight:850;letter-spacing:.13em;white-space:nowrap}.cc-status-strip p{margin:0;color:var(--muted);flex:1}.cc-status-strip a{font-weight:800;color:var(--gold2);white-space:nowrap}
 .cc-shell{max-width:1580px;margin:auto;padding:30px clamp(14px,2.8vw,40px) 52px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}.cc-sidebar{position:sticky;top:96px;min-width:0;border:1px solid var(--line);border-radius:9px;background:linear-gradient(155deg,#10243a,#091829);padding:17px 12px;box-shadow:0 24px 70px #0003}.cc-side-heading{padding:5px 8px 15px;border-bottom:1px solid var(--soft);margin-bottom:8px}.cc-side-heading b{display:block;font:500 21px Georgia,serif;color:var(--gold2);margin-top:5px}.cc-module-nav{display:grid;gap:3px}.cc-nav-item{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border:1px solid transparent;border-radius:6px;background:transparent;padding:10px 8px;color:var(--muted);cursor:pointer}.cc-nav-item:hover{background:#ffffff09;color:#fff}.cc-nav-item.is-active{background:linear-gradient(100deg,rgba(8,123,98,.22),rgba(201,169,106,.08));border-color:rgba(201,169,106,.3);color:white}.cc-nav-item>span{font-size:9px;color:var(--gold);font-weight:850}.cc-nav-item b{font-size:10px;font-weight:800;line-height:1.35}.cc-nav-item small{display:block;font-size:9px;color:#879bad;margin-top:3px;font-weight:400}.cc-sidebar-note{margin:18px 3px 2px;padding:14px 12px;border-top:1px solid var(--soft);background:rgba(201,169,106,.045)}.cc-sidebar-note b{display:block;color:var(--gold2);font:500 18px/1.25 Georgia,serif;margin:8px 0}.cc-sidebar-note p{font-size:10px;color:#94a7ba;line-height:1.65;margin:0}
 .cc-workspace{min-width:0}.cc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--soft)}.cc-breadcrumb{display:flex;align-items:center;gap:9px;color:#8fa2b6;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.cc-breadcrumb b{color:#53697f}.cc-breadcrumb strong{color:var(--gold2)}.cc-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cc-search{display:flex;align-items:center;gap:8px;border:1px solid var(--soft);border-radius:5px;padding:0 10px;background:#091a2a;color:var(--gold);min-width:205px}.cc-search input{background:transparent;border:0;outline:0;color:#e5edf5;width:100%;min-width:0;padding:8px 0;font-size:10px}.cc-search input::placeholder{color:#70859a}.cc-filter{border:1px solid var(--soft);border-radius:5px;background:#091a2a;color:#c5d1dd;padding:8px 9px;font-size:10px}.cc-print{border:1px solid rgba(201,169,106,.4);border-radius:5px;background:rgba(201,169,106,.1);color:var(--gold2);padding:8px 11px;font-size:9px;font-weight:850;letter-spacing:.1em;cursor:pointer}
@@ -19,3 +19,302 @@ body[data-theme="light"]{background:#f1f5f8;color:#1c2d3f}body[data-theme="light
 @media(max-width:380px){.cc-module-nav,.cc-kpi-grid{grid-template-columns:1fr}.cc-filter{max-width:125px}.cc-title-row h1{font-size:35px}.cc-public-stamp{min-width:88px}}
 @media print{body{background:#fff!important;color:#15283b!important}.cc-header,.cc-sidebar,.cc-tools,.cc-governance-band,.cc-footer{display:none!important}.cc-shell{display:block;padding:0}.cc-hero{min-height:0;background:#10243a!important}.cc-hero-content{padding:22px}.cc-kpi-grid article,.cc-panel,.cc-data-card{background:#fff!important;color:#15283b!important;box-shadow:none!important;break-inside:avoid}.cc-view-heading h2,.cc-panel h3,.cc-data-card>b{color:#74551f!important}.cc-lead,.cc-view-heading p{color:#405469!important}.cc-status-strip{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+/* EIFC EXECUTIVE COMMAND CENTER — executive readability & modern visual refresh */
+body{
+  font-size:16px;
+  line-height:1.78;
+}
+.cc-header-inner{
+  min-height:82px;
+  gap:20px;
+}
+.cc-brand img{
+  width:56px;
+  height:56px;
+}
+.cc-brand strong{
+  font-size:12px;
+  letter-spacing:.11em;
+}
+.cc-brand small{
+  font-size:10px;
+  letter-spacing:.09em;
+}
+.cc-back-link{
+  font-size:11px;
+  padding:10px 14px;
+}
+.cc-hero{
+  min-height:410px;
+  background:#061221;
+}
+.cc-hero:before{
+  background-image:
+    linear-gradient(90deg,rgba(3,10,20,.94) 0%,rgba(3,10,20,.84) 34%,rgba(3,10,20,.48) 63%,rgba(3,10,20,.18) 100%),
+    linear-gradient(0deg,rgba(3,10,20,.72),transparent 58%),
+    url("eifc-financial-district-hero.jpg?v=20261216-cc-photo");
+  background-position:center,center,center 54%;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.cc-hero:after{
+  background:
+    radial-gradient(circle at 77% 28%,rgba(8,123,98,.16),transparent 34%),
+    linear-gradient(120deg,transparent 55%,rgba(201,169,106,.08));
+}
+.cc-hero-content{
+  padding:66px clamp(20px,5vw,76px) 72px;
+}
+.cc-eyebrow,.cc-overline{
+  font-size:11px;
+  letter-spacing:.17em;
+  line-height:1.55;
+}
+.cc-overline{display:inline-block}
+.cc-title-row{gap:24px;margin-top:20px}
+.cc-title-row h1{
+  max-width:850px;
+  font-size:clamp(48px,5.4vw,76px);
+  line-height:1.02;
+  letter-spacing:-.035em;
+  margin:10px 0 17px;
+}
+.cc-public-stamp{
+  min-width:158px;
+  padding:8px 0 8px 18px;
+  margin-bottom:22px;
+}
+.cc-public-stamp small{
+  font-size:10px;
+  line-height:1.6;
+  letter-spacing:.14em;
+}
+.cc-public-stamp b{
+  font-size:19px;
+}
+.cc-hero-copy{
+  max-width:800px;
+  font-size:17px;
+  line-height:1.8;
+}
+.cc-hero-meta{
+  gap:20px;
+  margin-top:27px;
+  font-size:11px;
+  letter-spacing:.08em;
+}
+.cc-hero-meta i{
+  width:8px;
+  height:8px;
+}
+.cc-status-strip{
+  gap:20px;
+  padding-top:17px;
+  padding-bottom:17px;
+  font-size:13px;
+}
+.cc-status-strip strong{font-size:12px;letter-spacing:.1em}
+.cc-status-strip p{font-size:13px;line-height:1.6}
+.cc-status-strip a{font-size:12px}
+.cc-shell{
+  max-width:1640px;
+  padding-top:34px;
+  grid-template-columns:286px minmax(0,1fr);
+  gap:24px;
+}
+.cc-sidebar{top:102px;padding:20px 14px}
+.cc-side-heading{padding:7px 9px 17px}
+.cc-side-heading b{font-size:24px}
+.cc-module-nav{gap:5px}
+.cc-nav-item{
+  grid-template-columns:31px minmax(0,1fr);
+  gap:9px;
+  padding:12px 10px;
+  min-height:62px;
+}
+.cc-nav-item>span{font-size:12px}
+.cc-nav-item b{
+  font-size:14px;
+  line-height:1.4;
+}
+.cc-nav-item small{
+  font-size:12px;
+  line-height:1.5;
+  margin-top:4px;
+}
+.cc-sidebar-note{margin-top:20px;padding:16px 13px}
+.cc-sidebar-note b{font-size:21px;line-height:1.35}
+.cc-sidebar-note p{font-size:13px;line-height:1.75}
+.cc-toolbar{gap:16px;padding-bottom:17px}
+.cc-breadcrumb{font-size:12px;letter-spacing:.09em}
+.cc-tools{gap:10px}
+.cc-search{
+  min-width:230px;
+  padding-inline:12px;
+  font-size:14px;
+}
+.cc-search input{
+  padding:10px 0;
+  font-size:13px;
+}
+.cc-search input::placeholder{font-size:13px}
+.cc-filter{
+  padding:10px 11px;
+  font-size:13px;
+  min-height:40px;
+}
+.cc-print{
+  padding:10px 13px;
+  font-size:11px;
+  min-height:40px;
+}
+.cc-view-heading{padding:26px 0 19px}
+.cc-view-heading h2{
+  font-size:clamp(32px,3.1vw,42px);
+  line-height:1.15;
+}
+.cc-view-heading p{
+  max-width:850px;
+  font-size:15px;
+  line-height:1.75;
+}
+.cc-view-date{padding:6px 12px 6px 0}
+.cc-view-date small{font-size:10px}
+.cc-view-date b{font-size:19px}
+.cc-kpi-grid{gap:12px;margin-bottom:17px}
+.cc-kpi-grid article{padding:16px}
+.cc-kpi-grid small{
+  font-size:11px;
+  letter-spacing:.1em;
+  line-height:1.5;
+}
+.cc-kpi-grid b{font-size:21px;margin:9px 0 5px}
+.cc-kpi-grid span{font-size:13px;line-height:1.6}
+.cc-panel{
+  padding:clamp(19px,2vw,28px);
+  margin-bottom:16px;
+}
+.cc-panel-head{gap:16px}
+.cc-panel h3{font-size:27px;line-height:1.24}
+.cc-lead{
+  max-width:960px;
+  font-size:15px;
+  line-height:1.8;
+  margin:5px 0 19px;
+}
+.cc-tag{
+  padding:7px 11px;
+  font-size:10px;
+  letter-spacing:.09em;
+}
+.cc-card-grid{gap:12px;margin:17px 0}
+.cc-data-card{padding:18px}
+.cc-data-card>small{
+  font-size:11px;
+  letter-spacing:.1em;
+}
+.cc-data-card>b{
+  font-size:21px;
+  line-height:1.35;
+  margin:9px 0;
+}
+.cc-data-card>span{
+  padding:6px 9px;
+  font-size:11px;
+  letter-spacing:.06em;
+}
+.cc-data-card p{font-size:14px;line-height:1.75}
+.cc-callout{gap:15px;padding:16px 18px;margin-top:17px}
+.cc-callout b{min-width:170px;font-size:13px;line-height:1.6}
+.cc-callout span{font-size:14px;line-height:1.75}
+.cc-table-wrap{margin:17px 0}
+.cc-table{
+  min-width:760px;
+  font-size:13.5px;
+  line-height:1.65;
+}
+.cc-table th{
+  font-size:11px;
+  letter-spacing:.08em;
+  line-height:1.55;
+  padding:14px 15px;
+}
+.cc-table td,.cc-table th{padding:14px 15px}
+.cc-table td{font-size:13.5px;line-height:1.7}
+.cc-step-grid{gap:11px;margin:17px 0}
+.cc-step{padding:16px 15px}
+.cc-step small{font-size:11px;letter-spacing:.1em}
+.cc-step b{font-size:18px;line-height:1.35;margin:9px 0 7px}
+.cc-step p{font-size:13px;line-height:1.7}
+.cc-empty{padding:26px;font-size:14px}
+.cc-workspace-footer{
+  padding-top:16px;
+  font-size:11px;
+  letter-spacing:.08em;
+}
+.cc-governance-band{padding-top:34px;padding-bottom:34px;gap:44px}
+.cc-governance-band h2{font-size:clamp(25px,2.8vw,36px)}
+.cc-governance-band p{font-size:15px;line-height:1.8}
+.cc-footer{padding-top:28px;padding-bottom:24px}
+.cc-footer-brand img{width:48px;height:48px}
+.cc-footer-brand b{font-size:11px}
+.cc-footer-brand small{font-size:10px}
+.cc-footer-meta{font-size:12px;line-height:1.6}
+.cc-disclaimer{font-size:12px;line-height:1.75}
+@media(max-width:1120px){
+  .cc-shell{grid-template-columns:250px minmax(0,1fr);gap:18px}
+  .cc-nav-item b{font-size:13.5px}
+}
+@media(max-width:800px){
+  .cc-header-inner{min-height:0}
+  .cc-shell{grid-template-columns:1fr}
+  .cc-sidebar{position:static}
+  .cc-module-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cc-nav-item{min-height:64px}
+  .cc-hero{min-height:370px}
+  .cc-title-row h1{font-size:clamp(44px,7.5vw,62px)}
+  .cc-hero-copy{font-size:16px}
+  .cc-status-strip p{font-size:13px}
+}
+@media(max-width:560px){
+  .cc-header-inner{align-items:flex-start;flex-direction:column}
+  .cc-brand img{width:48px;height:48px}
+  .cc-header-actions{width:100%;justify-content:flex-start}
+  .cc-hero{min-height:410px}
+  .cc-hero:before{
+    background-image:
+      linear-gradient(90deg,rgba(3,10,20,.92),rgba(3,10,20,.68)),
+      linear-gradient(0deg,rgba(3,10,20,.78),transparent 65%),
+      url("eifc-financial-district-hero.jpg?v=20261216-cc-photo");
+    background-position:center,center,62% center;
+  }
+  .cc-hero-content{padding:45px 18px 50px}
+  .cc-title-row{align-items:flex-start;flex-direction:column;gap:4px}
+  .cc-title-row h1{font-size:clamp(40px,10vw,54px)}
+  .cc-public-stamp{min-width:0;margin:3px 0 8px}
+  .cc-hero-copy{font-size:15px}
+  .cc-hero-meta{font-size:10px;gap:9px 14px}
+  .cc-module-nav{grid-template-columns:1fr}
+  .cc-nav-item{min-height:58px}
+  .cc-kpi-grid{grid-template-columns:1fr 1fr}
+  .cc-kpi-grid article{padding:12px}
+  .cc-kpi-grid small{font-size:10px}
+  .cc-kpi-grid b{font-size:16px}
+  .cc-kpi-grid span{font-size:12px}
+  .cc-tools{width:100%}
+  .cc-search{flex:1;min-width:0}
+  .cc-filter{max-width:145px}
+  .cc-view-heading{align-items:flex-start}
+  .cc-view-date{display:none}
+  .cc-callout{flex-direction:column;gap:5px}
+  .cc-callout b{min-width:0}
+  .cc-workspace-footer{flex-direction:column}
+  .cc-governance-band{grid-template-columns:1fr;gap:14px}
+  .cc-governance-band p{font-size:14px}
+  .cc-table{min-width:720px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cc-nav-item,.cc-data-card{transition:none!important}
+}
