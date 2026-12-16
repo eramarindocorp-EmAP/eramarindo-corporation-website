@@ -1,0 +1,83 @@
+name: Import modern Sulawesi education visuals
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-cahaya-modern-visuals.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download Pexels photographs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/33698939/pexels-photo-33698939.jpeg?auto=compress&cs=tinysrgb&w=2200" \
+            -o assets/sulawesi-local-landscape.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/33334651/pexels-photo-33334651.jpeg?auto=compress&cs=tinysrgb&w=2200" \
+            -o assets/sulawesi-village-aerial.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/35865722/pexels-photo-35865722.jpeg?auto=compress&cs=tinysrgb&w=2200" \
+            -o assets/sulawesi-education-classroom.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/32394664/pexels-photo-32394664.jpeg?auto=compress&cs=tinysrgb&w=2200" \
+            -o assets/sulawesi-digital-learning.jpg
+
+          curl --retry 3 --retry-delay 2 -L --fail --silent --show-error \
+            "https://images.pexels.com/photos/35548841/pexels-photo-35548841.jpeg?auto=compress&cs=tinysrgb&w=2200" \
+            -o assets/sulawesi-classroom-scene.jpg
+
+          file assets/sulawesi-local-landscape.jpg assets/sulawesi-village-aerial.jpg assets/sulawesi-education-classroom.jpg assets/sulawesi-digital-learning.jpg assets/sulawesi-classroom-scene.jpg
+          test "$(stat -c%s assets/sulawesi-local-landscape.jpg)" -gt 20000
+          test "$(stat -c%s assets/sulawesi-village-aerial.jpg)" -gt 20000
+          test "$(stat -c%s assets/sulawesi-education-classroom.jpg)" -gt 20000
+          test "$(stat -c%s assets/sulawesi-digital-learning.jpg)" -gt 20000
+          test "$(stat -c%s assets/sulawesi-classroom-scene.jpg)" -gt 20000
+
+          cat > assets/cahaya-dari-rumah-sulawesi-image-credits.txt <<'EOF'
+          CAHAYA DARI RUMAH SULAWESI — IMAGE CREDITS
+          Images are illustrative visual references, not records of programme delivery or actual beneficiaries.
+          All photographs are offered under the Pexels License; see https://www.pexels.com/license/
+
+          1. Serene landscape in South Sulawesi — tuan pans
+             https://www.pexels.com/photo/serene-landscape-in-south-sulawesi-indonesia-33698939/
+          2. Aerial view of a rural village in North Sulawesi — Sebastian Elkana
+             https://www.pexels.com/photo/aerial-view-of-rural-village-in-north-sulawesi-33334651/
+          3. Indonesian students learning in a classroom — Airlangga Jati
+             https://www.pexels.com/photo/siswa-indonesia-terlibat-dalam-pembelajaran-di-kelas-35865722/
+          4. Teacher assisting a student in a computer lab — Haidar Azmi
+             https://www.pexels.com/photo/teacher-assisting-student-in-computer-lab-classroom-32394664/
+          5. Indonesian classroom scene — el jusuf
+             https://www.pexels.com/photo/indonesian-classroom-scene-with-teacher-and-students-35548841/
+          EOF
+
+      - name: Commit website-owned visual assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sulawesi-local-landscape.jpg assets/sulawesi-village-aerial.jpg assets/sulawesi-education-classroom.jpg assets/sulawesi-digital-learning.jpg assets/sulawesi-classroom-scene.jpg assets/cahaya-dari-rumah-sulawesi-image-credits.txt
+          if git diff --cached --quiet; then
+            echo "Sulawesi visual assets already exist."
+            exit 0
+          fi
+          git commit -m "Add modern Sulawesi education and community visuals"
+          git push origin HEAD:main
