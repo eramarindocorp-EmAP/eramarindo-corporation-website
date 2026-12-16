@@ -289,10 +289,10 @@ body[data-theme="light"] .small-note{color:#60758a}
  function syncDirection(){
   const language=(document.documentElement.getAttribute("lang")||"id").toLowerCase().split("-")[0];
   const direction=rtlCodes.includes(language)?"rtl":"ltr";
-  document.documentElement.setAttribute("dir",direction);
-  if(document.body) document.body.setAttribute("dir",direction);
+  if(document.documentElement.getAttribute("dir")!==direction) document.documentElement.setAttribute("dir",direction);
+  if(document.body && document.body.getAttribute("dir")!==direction) document.body.setAttribute("dir",direction);
  }
- new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+ new MutationObserver(syncDirection).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  syncDirection();
 })();
 </script>
