@@ -23,6 +23,136 @@ nav{max-width:1440px;margin:auto;padding:0 4vw 10px;display:flex;gap:16px;flex-w
 .disclaimer{border-left:3px solid var(--gold);padding:16px 20px;background:#10243b;color:#bac7d5;font-size:12px;margin-top:25px}.foot{padding:30px 5vw;background:#040c17;border-top:1px solid var(--line);color:#9caabc;font-size:11px}
 body[data-theme=light]{background:#f3f6f9;color:#17283e}body[data-theme=light] header{background:#ffffffed}body[data-theme=light] nav a{color:#263b53}body[data-theme=light] .wrap .lead,body[data-theme=light] .panel p,body[data-theme=light] .panel li,body[data-theme=light] .pillar p,body[data-theme=light] td{color:#40546b}body[data-theme=light] .card,body[data-theme=light] .panel,body[data-theme=light] .pillar,body[data-theme=light] .phase,body[data-theme=light] .disclaimer{background:#fff;color:#17283e}body[data-theme=light] table{background:#fff}body[data-theme=light] th{background:#e8edf3;color:#233b55}body[data-theme=light] .filters input,body[data-theme=light] .filters select{background:#fff;color:#17283e;border-color:#bcc9d7}body[data-theme=light] .gallery figure{background:#fff}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.pillars{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.hero{min-height:490px;padding:60px 6vw}.cards,.pillars,.gallery,.timeline{grid-template-columns:1fr}.barrow{grid-template-columns:115px 1fr 35px}.wrap{padding:55px 5vw}nav{gap:10px}}
+
+/* PORTFOLIO MATRIX — fixed column geometry and intact phase labels */
+.table-wrap{
+ width:100%!important;
+ max-width:100%!important;
+ overflow-x:auto!important;
+ overflow-y:visible!important;
+ position:relative!important;
+ border:1px solid rgba(201,169,106,.42)!important;
+ border-radius:9px!important;
+ background:#0c1b2e!important;
+ scrollbar-width:thin!important;
+ scrollbar-color:rgba(201,169,106,.75) rgba(255,255,255,.06)!important;
+ overscroll-behavior-x:contain!important;
+}
+.table-wrap::-webkit-scrollbar{height:11px!important}
+.table-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.07)!important;border-radius:12px!important}
+.table-wrap::-webkit-scrollbar-thumb{background:rgba(201,169,106,.72)!important;border:2px solid #0c1b2e!important;border-radius:12px!important}
+table#matrixTable.portfolio-matrix{
+ width:100%!important;
+ min-width:1088px!important;
+ table-layout:fixed!important;
+ border-collapse:separate!important;
+ border-spacing:0!important;
+ background:#0c1b2e!important;
+ font-size:12px!important;
+}
+#matrixTable.portfolio-matrix col.col-id{width:60px!important}
+#matrixTable.portfolio-matrix col.col-sector{width:105px!important}
+#matrixTable.portfolio-matrix col.col-program{width:165px!important}
+#matrixTable.portfolio-matrix col.col-deliverable{width:225px!important}
+#matrixTable.portfolio-matrix col.col-phase{width:98px!important}
+#matrixTable.portfolio-matrix col.col-kpi{width:245px!important}
+#matrixTable.portfolio-matrix col.col-gate{width:190px!important}
+#matrixTable.portfolio-matrix th,
+#matrixTable.portfolio-matrix td{
+ box-sizing:border-box!important;
+ padding:12px 11px!important;
+ text-align:left!important;
+ vertical-align:top!important;
+ line-height:1.55!important;
+ white-space:normal!important;
+ overflow-wrap:break-word!important;
+ word-break:normal!important;
+ hyphens:auto!important;
+}
+#matrixTable.portfolio-matrix thead th{
+ position:sticky!important;
+ top:0!important;
+ z-index:3!important;
+ min-height:42px!important;
+ color:#ead8b2!important;
+ background:#172d47!important;
+ border-bottom:1px solid rgba(201,169,106,.45)!important;
+ font-size:11.5px!important;
+ line-height:1.4!important;
+ letter-spacing:.015em!important;
+}
+#matrixTable.portfolio-matrix th:nth-child(1),
+#matrixTable.portfolio-matrix td:nth-child(1){width:60px!important}
+#matrixTable.portfolio-matrix th:nth-child(5),
+#matrixTable.portfolio-matrix td:nth-child(5){
+ width:98px!important;
+ min-width:98px!important;
+ text-align:center!important;
+ white-space:nowrap!important;
+ overflow-wrap:normal!important;
+ word-break:keep-all!important;
+ hyphens:none!important;
+}
+#matrixTable.portfolio-matrix th:nth-child(5){text-align:center!important}
+#matrixTable.portfolio-matrix td.phase-cell{
+ padding:12px 7px!important;
+ vertical-align:middle!important;
+ text-align:center!important;
+ white-space:nowrap!important;
+}
+#matrixTable.portfolio-matrix .phase-chip{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ max-width:100%!important;
+ min-height:28px!important;
+ padding:5px 8px!important;
+ border:1px solid rgba(201,169,106,.5)!important;
+ border-radius:6px!important;
+ background:rgba(201,169,106,.1)!important;
+ color:#ead8b2!important;
+ font-size:10px!important;
+ font-weight:800!important;
+ line-height:1.25!important;
+ letter-spacing:.01em!important;
+ white-space:nowrap!important;
+ overflow-wrap:normal!important;
+ word-break:keep-all!important;
+}
+#matrixTable .phase-chip.phase-foundation{border-color:rgba(201,169,106,.55)!important;background:rgba(201,169,106,.11)!important}
+#matrixTable .phase-chip.phase-execution{border-color:rgba(63,183,151,.55)!important;background:rgba(8,123,98,.17)!important;color:#bcebdd!important}
+#matrixTable .phase-chip.phase-scale-up{border-color:rgba(104,168,218,.55)!important;background:rgba(48,111,166,.18)!important;color:#c4e1f8!important}
+#matrixTable .phase-chip.phase-expansion{border-color:rgba(165,139,203,.55)!important;background:rgba(116,83,158,.18)!important;color:#e0d0f5!important}
+#matrixTable.portfolio-matrix tbody tr:hover td{background:rgba(255,255,255,.025)!important}
+.table-scroll-hint{
+ display:none!important;
+ margin:8px 2px 0!important;
+ color:#aebdcb!important;
+ font-size:10px!important;
+ line-height:1.5!important;
+}
+body[data-theme=light] .table-wrap{background:#fff!important;border-color:#cdd7e2!important}
+body[data-theme=light] table#matrixTable.portfolio-matrix{background:#fff!important}
+body[data-theme=light] #matrixTable.portfolio-matrix thead th{background:#e8edf3!important;color:#233b55!important}
+body[data-theme=light] #matrixTable.portfolio-matrix td{color:#40546b!important}
+body[data-theme=light] #matrixTable.portfolio-matrix .phase-chip{color:#6d552b!important;background:#f7f0e2!important;border-color:#d6c194!important}
+body[data-theme=light] #matrixTable .phase-chip.phase-execution{color:#17634f!important;background:#e8f6f1!important;border-color:#9bcebd!important}
+body[data-theme=light] #matrixTable .phase-chip.phase-scale-up{color:#245e87!important;background:#edf5fb!important;border-color:#a7c7df!important}
+body[data-theme=light] #matrixTable .phase-chip.phase-expansion{color:#60427d!important;background:#f4eff9!important;border-color:#c5b1dc!important}
+body[data-theme=light] .table-scroll-hint{color:#65778a!important}
+@media(max-width:900px){
+ .table-wrap{margin-top:16px!important}
+ .table-scroll-hint{display:block!important}
+ table#matrixTable.portfolio-matrix{min-width:1088px!important}
+}
+@media(max-width:560px){
+ #matrixTable.portfolio-matrix th,
+ #matrixTable.portfolio-matrix td{padding:11px 9px!important;font-size:11px!important}
+ #matrixTable.portfolio-matrix th:nth-child(5),
+ #matrixTable.portfolio-matrix td:nth-child(5){width:98px!important;min-width:98px!important}
+ #matrixTable.portfolio-matrix .phase-chip{font-size:9.5px!important}
+}
+
 </style>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 </head>
@@ -47,19 +177,29 @@ body[data-theme=light]{background:#f3f6f9;color:#17283e}body[data-theme=light] h
 </div></section>
 <section class="wrap" id="matrix"><div class="section-tag">03 / Integrated program matrix</div><h2>Portfolio program & performance matrix</h2><p class="lead">Gunakan pencarian dan filter untuk meninjau program. Target di bawah adalah kerangka KPI awal; baseline dan angka final harus disahkan melalui business case dan annual operating plan.</p>
 <div class="filters"><input id="q" type="search" placeholder="Cari program, sektor, deliverable…"><select id="sectorFilter"><option value="">Semua sektor</option><option>Agroindustry</option><option>Energy</option><option>Infrastructure</option><option>Maritime</option><option>Finance</option><option>Human Capital</option><option>Technology</option><option>SPR</option><option>Social Development</option></select><select id="phaseFilter"><option value="">Semua fase</option><option>Foundation</option><option>Execution</option><option>Scale-up</option><option>Expansion</option></select></div>
-<div class="table-wrap"><table id="matrixTable"><thead><tr><th>ID</th><th>Sektor</th><th>Program kerja</th><th>Deliverable utama</th><th>Fase</th><th>KPI pengendalian</th><th>Gate berikutnya</th></tr></thead><tbody>
-<tr data-sector="Agroindustry" data-phase="Foundation"><td>AG-01</td><td>Agroindustry</td><td>Integrated Food Estate</td><td>Land suitability, water study, crop plan, estate business case</td><td>Foundation</td><td>Ha tervalidasi; yield baseline; unit cost; offtake coverage</td><td>FS & land/legal verification</td></tr>
-<tr data-sector="Agroindustry" data-phase="Execution"><td>AG-02</td><td>Agroindustry</td><td>Agro-processing & cold chain</td><td>Processing feasibility, cold storage design, supply contracts</td><td>Execution</td><td>Utilization; post-harvest loss; throughput; gross margin</td><td>Investment approval & contracts</td></tr>
-<tr data-sector="Energy" data-phase="Foundation"><td>EN-01</td><td>Energy</td><td>Renewable Energy Program</td><td>Resource assessment, grid study, PPA pathway, project pipeline</td><td>Foundation</td><td>MW pipeline; P50/P90 yield; tariff; grid readiness</td><td>Bankable feasibility</td></tr>
-<tr data-sector="Energy" data-phase="Foundation"><td>EN-02</td><td>Energy</td><td>Refinery & downstream study</td><td>Feedstock, site alternatives, technology screening, E&S baseline</td><td>Foundation</td><td>Feedstock security; margin sensitivity; permits; capex maturity</td><td>Pre-FEED & independent review</td></tr>
-<tr data-sector="Infrastructure" data-phase="Execution"><td>IN-01</td><td>Infrastructure</td><td>Industrial estate & utilities</td><td>Masterplan, utility demand, plot plan, phasing and tenant strategy</td><td>Execution</td><td>Occupancy; utility uptime; cost variance; schedule variance</td><td>Detailed design & permits</td></tr>
-<tr data-sector="Maritime" data-phase="Foundation"><td>MA-01</td><td>Maritime</td><td>International shorebase</td><td>Marine study, port concept, HSE basis, logistics demand assessment</td><td>Foundation</td><td>Vessel calls; cargo throughput; berth utilization; safety</td><td>FS, marine approvals & anchor clients</td></tr>
-<tr data-sector="Finance" data-phase="Foundation"><td>FI-01</td><td>Finance</td><td>Investment & Treasury Governance</td><td>Capital allocation policy, treasury controls, investment committee workflow</td><td>Foundation</td><td>Cash visibility; covenant headroom; forecast accuracy; audit findings</td><td>Policy approval & control testing</td></tr>
-<tr data-sector="Human Capital" data-phase="Execution"><td>HC-01</td><td>Human Capital</td><td>Workforce & Skills Development</td><td>Job architecture, competency maps, certification and placement pathways</td><td>Execution</td><td>Certification rate; placement; retention; productivity</td><td>Employer demand validation</td></tr>
-<tr data-sector="Technology" data-phase="Execution"><td>DT-01</td><td>Technology</td><td>Trinity Command Center</td><td>Portfolio dashboard, role-based views, audit trail and data standards</td><td>Execution</td><td>Data completeness; refresh SLA; action closure; access review</td><td>UAT, cyber & governance sign-off</td></tr>
-<tr data-sector="SPR" data-phase="Foundation"><td>SP-01</td><td>SPR</td><td>Strategic Petroleum Reserve</td><td>Demand study, storage options, supply chain, emergency response model</td><td>Foundation</td><td>Days of cover; stock quality; deliverability; readiness test</td><td>Independent feasibility & approvals</td></tr>
-<tr data-sector="Social Development" data-phase="Foundation"><td>SD-01</td><td>Social Development</td><td>Regional Social Investment</td><td>Stakeholder mapping, consultation, safeguards, grievance mechanism</td><td>Foundation</td><td>Consultation coverage; grievance closure; local benefit tracking</td><td>Social baseline & safeguards review</td></tr>
+<div class="table-wrap"><table id="matrixTable" class="portfolio-matrix">
+<colgroup>
+ <col class="col-id">
+ <col class="col-sector">
+ <col class="col-program">
+ <col class="col-deliverable">
+ <col class="col-phase">
+ <col class="col-kpi">
+ <col class="col-gate">
+</colgroup><thead><tr><th>ID</th><th>Sektor</th><th>Program kerja</th><th>Deliverable utama</th><th>Fase</th><th>KPI pengendalian</th><th>Gate berikutnya</th></tr></thead><tbody>
+<tr data-sector="Agroindustry" data-phase="Foundation"><td>AG-01</td><td>Agroindustry</td><td>Integrated Food Estate</td><td>Land suitability, water study, crop plan, estate business case</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>Ha tervalidasi; yield baseline; unit cost; offtake coverage</td><td>FS & land/legal verification</td></tr>
+<tr data-sector="Agroindustry" data-phase="Execution"><td>AG-02</td><td>Agroindustry</td><td>Agro-processing & cold chain</td><td>Processing feasibility, cold storage design, supply contracts</td><td class="phase-cell"><span class="phase-chip phase-execution">Execution</span></td><td>Utilization; post-harvest loss; throughput; gross margin</td><td>Investment approval & contracts</td></tr>
+<tr data-sector="Energy" data-phase="Foundation"><td>EN-01</td><td>Energy</td><td>Renewable Energy Program</td><td>Resource assessment, grid study, PPA pathway, project pipeline</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>MW pipeline; P50/P90 yield; tariff; grid readiness</td><td>Bankable feasibility</td></tr>
+<tr data-sector="Energy" data-phase="Foundation"><td>EN-02</td><td>Energy</td><td>Refinery & downstream study</td><td>Feedstock, site alternatives, technology screening, E&S baseline</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>Feedstock security; margin sensitivity; permits; capex maturity</td><td>Pre-FEED & independent review</td></tr>
+<tr data-sector="Infrastructure" data-phase="Execution"><td>IN-01</td><td>Infrastructure</td><td>Industrial estate & utilities</td><td>Masterplan, utility demand, plot plan, phasing and tenant strategy</td><td class="phase-cell"><span class="phase-chip phase-execution">Execution</span></td><td>Occupancy; utility uptime; cost variance; schedule variance</td><td>Detailed design & permits</td></tr>
+<tr data-sector="Maritime" data-phase="Foundation"><td>MA-01</td><td>Maritime</td><td>International shorebase</td><td>Marine study, port concept, HSE basis, logistics demand assessment</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>Vessel calls; cargo throughput; berth utilization; safety</td><td>FS, marine approvals & anchor clients</td></tr>
+<tr data-sector="Finance" data-phase="Foundation"><td>FI-01</td><td>Finance</td><td>Investment & Treasury Governance</td><td>Capital allocation policy, treasury controls, investment committee workflow</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>Cash visibility; covenant headroom; forecast accuracy; audit findings</td><td>Policy approval & control testing</td></tr>
+<tr data-sector="Human Capital" data-phase="Execution"><td>HC-01</td><td>Human Capital</td><td>Workforce & Skills Development</td><td>Job architecture, competency maps, certification and placement pathways</td><td class="phase-cell"><span class="phase-chip phase-execution">Execution</span></td><td>Certification rate; placement; retention; productivity</td><td>Employer demand validation</td></tr>
+<tr data-sector="Technology" data-phase="Execution"><td>DT-01</td><td>Technology</td><td>Trinity Command Center</td><td>Portfolio dashboard, role-based views, audit trail and data standards</td><td class="phase-cell"><span class="phase-chip phase-execution">Execution</span></td><td>Data completeness; refresh SLA; action closure; access review</td><td>UAT, cyber & governance sign-off</td></tr>
+<tr data-sector="SPR" data-phase="Foundation"><td>SP-01</td><td>SPR</td><td>Strategic Petroleum Reserve</td><td>Demand study, storage options, supply chain, emergency response model</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>Days of cover; stock quality; deliverability; readiness test</td><td>Independent feasibility & approvals</td></tr>
+<tr data-sector="Social Development" data-phase="Foundation"><td>SD-01</td><td>Social Development</td><td>Regional Social Investment</td><td>Stakeholder mapping, consultation, safeguards, grievance mechanism</td><td class="phase-cell"><span class="phase-chip phase-foundation">Foundation</span></td><td>Consultation coverage; grievance closure; local benefit tracking</td><td>Social baseline & safeguards review</td></tr>
 </tbody></table></div>
+<p class="table-scroll-hint">Pada layar kecil, geser tabel ke kiri atau kanan untuk melihat seluruh kolom.</p>
 <p id="rowCount" class="map-note" aria-live="polite">Menampilkan 11 program.</p>
 <div class="disclaimer">Angka investasi dan proyeksi finansial yang belum disahkan tidak dipublikasikan sebagai komitmen. Nilai CAPEX/OPEX, NPV, IRR, ROI, DSCR, dan cash flow dimasukkan pada tahap business case yang telah melalui verifikasi serta otorisasi.</div></section>
 <section class="wrap" id="roadmap"><div class="section-tag">04 / Strategic implementation</div><h2>Roadmap 2026–2045</h2><div class="timeline">
