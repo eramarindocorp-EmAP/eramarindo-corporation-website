@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "status": "PUBLIC_REPORTED_SNAPSHOT_NOT_LIVE",
+  "statusLabel": "PUBLIC SNAPSHOT · NOT LIVE",
+  "reportedPeriod": "November 2026",
+  "reportedValueBopd": 600000,
+  "measureDescription": "Approximate national oil and condensate lifting reported by SKK Migas through November 2026. This is a public reported snapshot, not a crude-only production reading or live operational feed.",
+  "apbn2026OilLiftingTargetBopd": 610000,
+  "nationalStrategicTargetBopd": 1000000,
+  "lastPublicReportDate": "09 Dec 2026",
+  "sourceBasis": "Public media reporting of statements by SKK Migas and ESDM.",
+  "sourceLinks": [
+    {
+      "label": "ANTARA — 5 December 2026",
+      "url": "https://manado.antaranews.com/berita/328867/skk-migas-catat-lifting-minyak-dan-kondensat-nasional-600-ribu-barelhari"
+    },
+    {
+      "label": "CNBC Indonesia — 9 December 2026",
+      "url": "https://www.cnbcindonesia.com/news/20261209164103-4-792504/lifting-minyak-ri-belum-sentuh-600000-barel-per-desember-2026"
+    },
+    {
+      "label": "ESDM — 23 July 2026",
+      "url": "https://esdm.go.id/en/media-center/news-archives/north-hub-bidik-produksi-1-000-mmscfd-gas-buka-lebih-dari-8.000-lapangan-kerja"
+    }
+  ],
+  "limitations": [
+    "No authenticated government or SKK Migas real-time API is connected.",
+    "Lifting and production are different measures.",
+    "Oil, condensate, NGL and BOE must not be mixed without an explicit basis.",
+    "Approximate reported values are not a substitute for an official daily series.",
+    "This file must be updated only after a source, date, measurement basis and responsible reviewer are recorded."
+  ],
+  "updateProtocol": "A maintainer may update this versioned JSON file after validating a new public source. The website polls the file every five minutes; polling does not make the source data real-time."
+}
