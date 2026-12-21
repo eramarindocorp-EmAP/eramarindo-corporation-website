@@ -74,7 +74,7 @@ function projectAndWpSchema() {
     },
     headers: {
       ...tenantHeaderSchema,
-      required: ["x-tenant-id", "if-match"],
+      required: ["x-tenant-id"],
       properties: {
         "x-tenant-id": uuidSchema,
         "if-match": { type: "string", minLength: 1, maxLength: 80 }
@@ -326,10 +326,13 @@ export function buildApp(): FastifyInstance {
     if (error instanceof HttpError) {
       return reply.code(error.statusCode).send({ code: error.code, message: error.message, requestId: request.id });
     }
-    if (error.validation) {
+    const validation = typeof error === "object" && error !== null && "validation" in error && Boolean((error as { validation?: unknown }).validation);
+    if (validation) {
       return reply.code(400).send({ code: "VALIDATION_ERROR", message: "Request validation failed", requestId: request.id });
     }
-    request.log.error({ errorName: error.name, errorCode: (error as NodeJS.ErrnoException).code }, "Unhandled API error");
+    const errorName = error instanceof Error ? error.name : "UnknownError";
+    const errorCode = typeof error === "object" && error !== null && "code" in error ? String((error as { code: unknown }).code) : undefined;
+    request.log.error({ errorName, errorCode }, "Unhandled API error");
     return reply.code(500).send({ code: "INTERNAL_ERROR", message: "An unexpected error occurred", requestId: request.id });
   });
 
