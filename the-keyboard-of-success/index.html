@@ -380,6 +380,50 @@ th{font-size:11px!important}
  .chapter figure figcaption,.chapter p,.chapter li{color:#333!important}
 }
 
+
+/* Business Continuity — real data-centre photography with controlled editorial crop */
+.chapter figure.continuity-figure{
+ width:100%!important;
+ max-width:1120px!important;
+ margin:22px auto 25px!important;
+ padding:12px!important;
+ overflow:hidden!important;
+ border:1px solid rgba(201,169,106,.38)!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,#0b1d30,#102b40)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.2)!important;
+}
+.chapter figure.continuity-figure img.continuity-photo{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ height:auto!important;
+ aspect-ratio:16/9!important;
+ max-height:560px!important;
+ object-fit:cover!important;
+ object-position:center 52%!important;
+ margin:0 auto!important;
+ border:1px solid rgba(201,169,106,.22)!important;
+ border-radius:8px!important;
+ background:#071626!important;
+}
+.chapter figure.continuity-figure figcaption{
+ margin:11px 5px 2px!important;
+ color:#b8c6d2!important;
+ font-size:12px!important;
+ line-height:1.65!important;
+ letter-spacing:.01em!important;
+}
+@media(max-width:760px){
+ .chapter figure.continuity-figure{padding:8px!important;margin:17px 0 21px!important}
+ .chapter figure.continuity-figure img.continuity-photo{aspect-ratio:16/10!important;max-height:none!important}
+ .chapter figure.continuity-figure figcaption{font-size:11px!important}
+}
+@media print{
+ .chapter figure.continuity-figure{break-inside:avoid!important;box-shadow:none!important}
+ .chapter figure.continuity-figure img.continuity-photo{max-height:none!important;aspect-ratio:16/9!important}
+}
+
 </style>
 </head>
 <body>
@@ -733,7 +777,7 @@ th{font-size:11px!important}
     <p>Detect, Report, Contain, Recover, Investigate, Correct, Learn. Krisis menuntut perlindungan manusia, informasi yang terverifikasi, peran respons yang jelas, dan komunikasi oleh pihak berwenang.</p>
     <h3>12.6. Business Continuity</h3>
     <p>Business Impact Analysis, Recovery Time Objective, Recovery Point Objective, Business Continuity Plan, Disaster Recovery Plan, dan latihan simulasi membantu menjaga proses kritis. Nilai RTO/RPO harus ditetapkan berdasarkan kebutuhan dan kemampuan sistem yang sebenarnya.</p>
-    <figure><img src="/eramarindo-corporation-website/assets/eifc-digital-infrastructure.svg" alt="Ilustrasi infrastruktur digital dan ketahanan sistem"><figcaption>Ilustrasi konseptual infrastruktur digital dan sistem pendukung.</figcaption></figure>
+    <figure class="continuity-figure"><img class="continuity-photo" src="/eramarindo-corporation-website/assets/eifc-data-centre.jpg" alt="Fotografi ruang pusat data modern dengan deretan server rack dan koridor operasional untuk mendukung ketahanan layanan digital." loading="lazy" decoding="async"><figcaption>Ilustrasi fotografis infrastruktur pusat data dan lingkungan pemulihan layanan. Foto ini bersifat ilustratif dan bukan bukti fasilitas operasional Eramarindo.</figcaption></figure>
     <div class="callout"><strong>THINK BEFORE ACTION · PREVENT BEFORE DAMAGE · RESPOND WITH ACCOUNTABILITY.</strong></div>
    </article>
 
