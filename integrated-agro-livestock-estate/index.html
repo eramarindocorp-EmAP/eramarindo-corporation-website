@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Public project profile for Eramarindo's conceptual 30-hectare integrated agro-livestock estate and regional agricultural value-chain hub.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30 HA Integrated Agro-Livestock Estate | Eramarindo Corporation">
+<meta property="og:description" content="Integrated fruit estate, livestock, water security, packhouse, processing, farmer aggregation and digital governance.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261221-agro1" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+<title>30 HA Integrated Agro-Livestock Estate & Regional Value Chain Hub | Eramarindo</title>
+<style>
+:root{--navy:#071426;--navy2:#10263d;--panel:#10243a;--panel2:#15334a;--gold:#c9a96a;--gold2:#ead7aa;--green:#087b62;--mint:#8ed1b8;--ink:#172940;--line:rgba(201,169,106,.28);--muted:#aebdcd;--paper:#f4f6f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;background:var(--navy);color:#f4f6f8;font:15px/1.72 Inter,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;height:auto}
+button{font:inherit}
+.header{position:sticky;top:0;z-index:100;background:rgba(5,17,30,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1400px;margin:auto;padding:10px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:50px;height:50px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--gold)}
+.brand strong{display:block;font-size:11px;letter-spacing:.15em;color:#fff}
+.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.1em}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#themeToggle{border:1px solid #c9a96a88;background:transparent;color:var(--gold2);border-radius:99px;padding:8px 13px;font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+#emap-language-control{display:flex;align-items:center;min-height:34px}
+.nav{max-width:1400px;margin:auto;padding:0 clamp(16px,4vw,54px) 11px;display:flex;gap:7px 16px;flex-wrap:wrap}
+.nav a{font-size:9px;letter-spacing:.065em;text-transform:uppercase;color:#d5dee7;padding:5px 0}
+.nav a:hover{color:var(--gold2)}
+.hero{position:relative;isolation:isolate;min-height:650px;display:flex;align-items:center;overflow:hidden;background:#071426}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,12,23,.97),rgba(3,12,23,.79) 46%,rgba(3,12,23,.25)),linear-gradient(0deg,rgba(3,12,23,.72),transparent 60%),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=88") center 53%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 28%,rgba(8,123,98,.28),transparent 35%)}
+.hero-inner{width:100%;max-width:1400px;margin:auto;padding:100px clamp(22px,7vw,100px) 120px}
+.eyebrow,.kicker{color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.24em;text-transform:uppercase}
+.hero h1{max-width:1020px;font:500 clamp(43px,6.4vw,82px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:20px 0 18px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:870px;color:#d6e0e8;font-size:15px;line-height:1.85}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;background:var(--gold);color:#102137;border:1px solid var(--gold);border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.btn.alt{background:rgba(4,15,26,.28);color:var(--gold2);border-color:#c9a96a99}
+.status-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.status{border:1px solid #e7d2a655;background:rgba(4,16,27,.38);color:#f1e5cb;border-radius:99px;padding:7px 11px;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+.quick-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-34px}
+.quick{padding:20px;background:linear-gradient(140deg,#15344a,#0c1e31);border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 36px #0003}
+.quick b{display:block;color:var(--gold2);font:500 27px Georgia,serif}
+.quick span{display:block;color:#bfccd7;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.section{padding:76px 0;border-bottom:1px solid rgba(201,169,106,.15)}
+.section.alt{background:#09192b}
+.section h2{font:500 clamp(30px,4vw,49px)/1.12 Georgia,serif;color:var(--gold2);margin:9px 0 15px;letter-spacing:-.025em}
+.section h3{font:500 22px Georgia,serif;color:var(--gold2);margin:0 0 9px}
+.lead{max-width:980px;color:#c4d0da;font-size:13px;line-height:1.9}
+.sublead{font-size:11px;color:#9eafbf;max-width:980px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:23px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:23px}
+.card{padding:22px;background:linear-gradient(145deg,#122943,#0b1b2d);border:1px solid var(--line);border-radius:9px;min-width:0}
+.card p,.card li{font-size:12px;color:#c1ced9;line-height:1.8}
+.card ul,.card ol{padding-left:19px}
+.card li{margin:5px 0}
+.index{font-size:9px;color:var(--mint);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.card h3{margin:10px 0}
+.note{padding:15px 18px;margin:18px 0;border-left:3px solid var(--gold);background:rgba(201,169,106,.09);color:#d1dce5;font-size:11px;line-height:1.8}
+.note.green{border-color:var(--mint);background:rgba(8,123,98,.13)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.kpi{padding:18px;background:#10243a;border-left:2px solid var(--gold)}
+.kpi b{display:block;color:var(--gold2);font:500 24px Georgia,serif}
+.kpi span{display:block;color:#b4c2d0;font-size:10px;line-height:1.55;margin-top:4px}
+.table-wrap{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:690px;background:#0c1d30;font-size:11px}
+th,td{padding:12px 13px;border-bottom:1px solid rgba(201,169,106,.16);text-align:left;vertical-align:top}
+th{background:#18354b;color:var(--gold2);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+td{color:#c6d2dc}
+tr:last-child td{border-bottom:0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.photo{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#10243a}
+.photo img{display:block;width:100%;height:225px;object-fit:cover}
+.photo figcaption{padding:12px 14px;color:#bdc9d4;font-size:10px;line-height:1.65}
+.photo figcaption b{display:block;color:var(--gold2);font-size:12px;margin-bottom:3px}
+.photo-tag{display:inline-block;color:var(--mint);font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+.plan-frame{padding:14px;background:linear-gradient(145deg,#0e2438,#071726);border:1px solid var(--line);border-radius:10px;margin-top:22px}
+.plan-frame svg{display:block;width:100%;height:auto}
+.caption{color:#91a4b6;font-size:10px;line-height:1.7;margin-top:9px}
+.bars{display:grid;gap:11px;margin-top:20px}
+.bar{display:grid;grid-template-columns:160px minmax(60px,1fr) 56px;gap:10px;align-items:center;color:#c9d5df;font-size:10px}
+.track{height:13px;border-radius:20px;background:#25394d;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#087b62,#b89a60)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:20px}
+.step{padding:17px 10px;text-align:center;background:#102943;border:1px solid var(--line);border-radius:8px}
+.step b{display:block;color:var(--gold2);font:500 17px Georgia,serif}
+.step span{display:block;color:#b5c4d2;font-size:9px;margin-top:4px}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.pill{padding:6px 10px;border:1px solid #c9a96a55;border-radius:99px;color:#ead9b9;font-size:9px}
+.chart-card{padding:22px;background:#0d2033;border:1px solid var(--line);border-radius:9px}
+.chart-card h3{font-size:20px}
+.chart-card p{font-size:10px;color:#aebdcd}
+.map-panel{margin-top:20px;padding:14px;background:#10243a;border:1px solid var(--line);border-radius:9px}
+#region-map{height:390px;width:100%;border-radius:6px;background:#dce6e8;z-index:1}
+.map-caption{font-size:10px;color:#aab9c8;margin-top:10px;line-height:1.7}
+.map-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.map-legend span{font-size:9px;color:#cbd5df;border:1px solid var(--line);padding:6px 9px;border-radius:99px}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.phase{padding:17px;border-top:3px solid var(--gold);border-radius:6px;background:#10243a}
+.phase b{font:500 23px Georgia,serif;color:var(--gold2)}
+.phase strong{display:block;color:#f0e5d1;font-size:11px;margin:5px 0}
+.phase p{font-size:10px;color:#b8c6d3;line-height:1.7}
+.diligence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.gate{padding:16px;border:1px solid var(--line);background:#10243a;border-radius:7px}
+.gate b{display:block;color:var(--gold2);font:500 17px Georgia,serif}
+.gate span{display:block;color:#aebdcd;font-size:10px;margin-top:5px}
+.livebox{padding:20px;background:linear-gradient(135deg,#102e3d,#0d2033);border:1px solid #8ed1b855;border-radius:9px}
+.livebox .clock{font:500 clamp(25px,4vw,38px) Georgia,serif;color:#e9d8b5}
+.livebox .live-label{font-size:9px;color:var(--mint);font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.livebox p{font-size:11px;color:#b9c9d3}
+.footer{padding:29px clamp(18px,4vw,54px);background:#040c17;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;color:#8f9fb0;font-size:10px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--gold)}
+.footer-brand strong{display:block;color:var(--gold2);letter-spacing:.1em}
+.footer-brand small{display:block}
+.backtop{color:var(--gold2);font-size:10px}
+body[data-theme=light]{background:#f3f6fa;color:#172940}
+body[data-theme=light] .header{background:rgba(248,250,252,.97)}
+body[data-theme=light] .brand strong{color:#172940}
+body[data-theme=light] .nav a{color:#344b63}
+body[data-theme=light] .section.alt{background:#e8eef4}
+body[data-theme=light] .section h2,body[data-theme=light] .section h3{color:#765a27}
+body[data-theme=light] .lead,body[data-theme=light] .sublead{color:#4d6278}
+body[data-theme=light] .quick,body[data-theme=light] .card,body[data-theme=light] .chart-card,body[data-theme=light] .phase,body[data-theme=light] .gate,body[data-theme=light] .map-panel{background:#fff;border-color:#d6e0e9}
+body[data-theme=light] .quick span,body[data-theme=light] .card p,body[data-theme=light] .card li,body[data-theme=light] td,body[data-theme=light] .phase p,body[data-theme=light] .gate span,body[data-theme=light] .chart-card p{color:#53677d}
+body[data-theme=light] .quick b,body[data-theme=light] .card h3,body[data-theme=light] .gate b,body[data-theme=light] .phase strong{color:#243b55}
+body[data-theme=light] table{background:#fff}
+body[data-theme=light] th{background:#e7edf3;color:#735622}
+body[data-theme=light] td,body[data-theme=light] .bar{color:#344b63}
+body[data-theme=light] .track{background:#dce5ed}
+body[data-theme=light] .note{background:#fff;color:#40566d}
+body[data-theme=light] .photo{background:#fff}
+body[data-theme=light] .photo figcaption{color:#53677d}
+body[data-theme=light] .photo figcaption b{color:#735622}
+body[data-theme=light] .plan-frame{background:#e9eff3}
+body[data-theme=light] .caption,body[data-theme=light] .map-caption{color:#53677d}
+body[data-theme=light] .map-legend span{color:#3f566e}
+body[data-theme=light] .livebox{background:#e7f0ef}
+body[data-theme=light] .livebox p{color:#435e69}
+body[data-theme=light] .pill{color:#6e5428}
+body[data-theme=light] .footer{background:#e6edf3;color:#53677d}
+body[data-theme=light] .footer-brand strong{color:#344b63}
+@media(max-width:980px){.quick-grid,.kpis{grid-template-columns:repeat(2,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(3,1fr)}.diligence{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.header-inner{padding:10px 14px}.tools{width:100%;justify-content:flex-start}.nav{display:none;flex-direction:column;align-items:stretch;padding:8px 18px 14px}.nav.open{display:flex}.hero{min-height:560px}.hero-inner{padding:78px 22px 105px}.quick-grid{margin-top:-22px}.grid2,.grid3,.photo-grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr}.section{padding:55px 0}.bar{grid-template-columns:110px 1fr 42px}.diligence{grid-template-columns:1fr 1fr}#region-map{height:330px}}
+@media(max-width:480px){.brand img{width:44px;height:44px}.brand strong{font-size:9px}.brand small{font-size:8px}.quick-grid,.kpis,.grid4{grid-template-columns:1fr 1fr}.diligence{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.bar{grid-template-columns:92px 1fr 38px;font-size:9px}.photo img{height:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="header-inner">
+  <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official emblem"><span><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+  <div class="tools"><button id="themeToggle" type="button">☀ DAY MODE</button><div id="emap-language-control" aria-label="Language selector"></div></div>
+ </div>
+ <nav class="nav" aria-label="Project contents">
+  <a href="#overview">Overview</a><a href="#masterplan">Masterplan</a><a href="#production">Production</a><a href="#infrastructure">Infrastructure</a><a href="#value-chain">Value Chain</a><a href="#digital">Digital Governance</a><a href="#roadmap">Roadmap</a><a href="#valuation">Land & Valuation</a><a href="#diligence">Due Diligence</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">MASTER FEASIBILITY STUDY · PUBLIC PROJECT PROFILE</div>
+  <h1>30 HA INTEGRATED<br><em>AGRO-LIVESTOCK ESTATE</em><br>& REGIONAL VALUE CHAIN HUB</h1>
+  <p>From a controlled demonstration and production campus to a connected regional food system — integrating orchards, livestock, water, circular bio-resources, post-harvest infrastructure, processing, farmer partnerships and digital governance.</p>
+  <div class="actions"><a class="btn" href="#masterplan">Explore Masterplan ↓</a><a class="btn alt" href="#value-chain">Explore Value Chain ↗</a><a class="btn alt" href="#diligence">Project Readiness ↗</a></div>
+  <div class="status-row"><span class="status">Concept & feasibility stage</span><span class="status">Indicative engineering</span><span class="status">Public information edition</span><span class="status">Operational telemetry pending</span></div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="quick-grid">
+  <div class="quick"><b>30 ha</b><span>Core production estate</span></div>
+  <div class="quick"><b>Multi-commodity</b><span>Fruit, livestock & feed</span></div>
+  <div class="quick"><b>End-to-end</b><span>Farm-to-market integration</span></div>
+  <div class="quick"><b>Asset-light</b><span>Regional farmer network</span></div>
+ </div>
+</div>
+
+<section class="section" id="overview"><div class="wrap">
+ <div class="kicker">01 · Executive Overview</div><h2>Build a productive ecosystem — not just a farm.</h2>
+ <p class="lead">Eramarindo Corporation's integrated agro-livestock concept is structured as a controlled production campus and regional agricultural value-chain hub. The core estate is intended to demonstrate production standards, livestock management, water security, circular resource use, post-harvest handling and digital traceability. A wider farmer network can extend sourcing capacity without requiring the company to acquire every participating hectare.</p>
+ <div class="note green"><b>Public status statement:</b> This page describes a planning concept and preliminary design basis. It does not represent that land has been acquired, permits have been issued, funding has been disbursed, construction has started, or commercial contracts have been executed. All elements remain subject to formal due diligence, approvals and investment decisions.</div>
+ <div class="kpis">
+  <div class="kpi"><b>Production</b><span>Orchard, livestock, feed and regenerative farm management</span></div>
+  <div class="kpi"><b>Infrastructure</b><span>Water, roads, utilities, packhouse and cold chain</span></div>
+  <div class="kpi"><b>Market access</b><span>Aggregation, grading, processing and distribution</span></div>
+  <div class="kpi"><b>Governance</b><span>Trinity Agri Command Center and controlled audit trail</span></div>
+ </div>
+ <div class="photo-grid">
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=82" alt="Representative panoramic agricultural landscape"><figcaption><b>Productive landscape</b>Integrated planning across production blocks, access, water and conservation.<span class="photo-tag">Representative visual · not project-site photography</span></figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1000&q=82" alt="Representative pasture and farm landscape"><figcaption><b>Integrated land stewardship</b>Land-use decisions coordinated with soil, water and biodiversity safeguards.<span class="photo-tag">Representative visual · not project-site photography</span></figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=82" alt="Representative cultivated agricultural fields"><figcaption><b>Production discipline</b>Block-based planning, crop calendars, quality controls and traceability.<span class="photo-tag">Representative visual · not project-site photography</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="section alt" id="masterplan"><div class="wrap">
+ <div class="kicker">02 · Land Use & Engineering Masterplan</div><h2>30-hectare integrated land allocation.</h2>
+ <p class="lead">The following allocation is the reconciled concept plan used for this public profile. The layout is schematic and not to scale. Final zoning, boundaries, circulation, drainage and building footprints must be determined from cadastral, topographic, hydrological, geotechnical and environmental surveys.</p>
+ <div class="grid2">
+  <div class="plan-frame">
+   <svg viewBox="0 0 960 570" role="img" aria-labelledby="planTitle planDesc">
+    <title id="planTitle">Conceptual 30 hectare integrated agro-livestock masterplan</title><desc id="planDesc">Schematic blocks for orchard, livestock, forage, water, biocycle, packhouse, headquarters, roads and green buffers. Not a surveyed parcel plan.</desc>
+    <defs><pattern id="orchardRows" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#174b3d"/><circle cx="6" cy="6" r="3" fill="#8dbd75"/><circle cx="17" cy="16" r="3" fill="#8dbd75"/></pattern><pattern id="forageRows" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#536f36"/><path d="M0 16L16 0" stroke="#a5bb68" stroke-width="2" opacity=".7"/></pattern></defs>
+    <rect x="18" y="18" width="924" height="534" rx="18" fill="#10293a" stroke="#c9a96a" stroke-width="3"/>
+    <rect x="30" y="30" width="900" height="510" rx="12" fill="none" stroke="#7d9f78" stroke-width="12" opacity=".35"/>
+    <rect x="48" y="48" width="465" height="270" rx="9" fill="url(#orchardRows)" stroke="#d4c18f" stroke-width="2"/>
+    <text x="280" y="150" text-anchor="middle" fill="#fff" font-size="29" font-family="Georgia">FRUIT ESTATE</text><text x="280" y="184" text-anchor="middle" fill="#f5e7c8" font-size="21">12 ha · 40%</text>
+    <rect x="530" y="48" width="385" height="135" rx="9" fill="url(#forageRows)" stroke="#d4c18f" stroke-width="2"/>
+    <text x="722" y="105" text-anchor="middle" fill="#fff" font-size="24" font-family="Georgia">FEED / FORAGE</text><text x="722" y="136" text-anchor="middle" fill="#f5e7c8" font-size="19">4 ha · 13.3%</text>
+    <rect x="530" y="198" width="184" height="120" rx="9" fill="#275e75" stroke="#d4c18f" stroke-width="2"/>
+    <path d="M550 255Q585 220 620 255T695 255" fill="none" stroke="#b3d8e2" stroke-width="4"/>
+    <text x="622" y="231" text-anchor="middle" fill="#fff" font-size="20" font-family="Georgia">WATER</text><text x="622" y="293" text-anchor="middle" fill="#e4f1f4" font-size="17">2 ha · 6.7%</text>
+    <rect x="730" y="198" width="185" height="120" rx="9" fill="#68513b" stroke="#d4c18f" stroke-width="2"/>
+    <text x="822" y="243" text-anchor="middle" fill="#fff" font-size="19" font-family="Georgia">BIOCYCLE</text><text x="822" y="272" text-anchor="middle" fill="#f7e7c9" font-size="17">1 ha · 3.3%</text>
+    <rect x="48" y="335" width="315" height="190" rx="9" fill="#755238" stroke="#d4c18f" stroke-width="2"/>
+    <text x="205" y="412" text-anchor="middle" fill="#fff" font-size="25" font-family="Georgia">LIVESTOCK</text><text x="205" y="445" text-anchor="middle" fill="#f5e7c8" font-size="20">5 ha · 16.7%</text><text x="205" y="479" text-anchor="middle" fill="#f5e7c8" font-size="15">Cattle · Goat · Sheep</text>
+    <rect x="380" y="335" width="245" height="110" rx="9" fill="#31566d" stroke="#d4c18f" stroke-width="2"/>
+    <text x="502" y="378" text-anchor="middle" fill="#fff" font-size="20" font-family="Georgia">PACKHOUSE</text><text x="502" y="408" text-anchor="middle" fill="#f5e7c8" font-size="16">1.5 ha · 5%</text>
+    <rect x="642" y="335" width="273" height="110" rx="9" fill="#42544d" stroke="#d4c18f" stroke-width="2"/>
+    <text x="778" y="378" text-anchor="middle" fill="#fff" font-size="19" font-family="Georgia">GREEN BUFFER</text><text x="778" y="408" text-anchor="middle" fill="#f5e7c8" font-size="16">2 ha · 6.7%</text>
+    <rect x="380" y="460" width="130" height="65" rx="7" fill="#8b7549" stroke="#f0dfb6"/>
+    <text x="445" y="486" text-anchor="middle" fill="#fff" font-size="14">FARM HQ</text><text x="445" y="507" text-anchor="middle" fill="#fff" font-size="12">0.5 ha</text>
+    <rect x="525" y="460" width="390" height="65" rx="7" fill="#293f51" stroke="#8ba0ae"/>
+    <text x="720" y="487" text-anchor="middle" fill="#fff" font-size="15">INTERNAL ROADS & LOGISTICS · 2 ha</text><text x="720" y="509" text-anchor="middle" fill="#bfd0d8" font-size="12">Access · circulation · service yards</text>
+    <path d="M30 325H930" stroke="#d7c08a" stroke-width="7" stroke-dasharray="18 12" opacity=".65"/>
+    <text x="480" y="22" text-anchor="middle" fill="#f1deb0" font-size="13" letter-spacing="2">CONCEPTUAL ESTATE ZONING · NOT A CADASTRAL SURVEY</text>
+   </svg>
+   <div class="caption">Schematic land-use illustration. Exact shape, adjacency, slope response, setbacks, drainage reserve, fire access and buildable area remain subject to survey and authority review.</div>
+  </div>
+  <div>
+   <div class="table-wrap"><table><thead><tr><th>Functional zone</th><th>Area</th><th>Share</th></tr></thead><tbody>
+    <tr><td>Fruit estate</td><td>12.0 ha</td><td>40.0%</td></tr><tr><td>Livestock facilities</td><td>5.0 ha</td><td>16.7%</td></tr><tr><td>Feed / forage</td><td>4.0 ha</td><td>13.3%</td></tr><tr><td>Water security</td><td>2.0 ha</td><td>6.7%</td></tr><tr><td>Biocycle</td><td>1.0 ha</td><td>3.3%</td></tr><tr><td>Packhouse & processing</td><td>1.5 ha</td><td>5.0%</td></tr><tr><td>Farm HQ / command center</td><td>0.5 ha</td><td>1.7%</td></tr><tr><td>Roads & logistics</td><td>2.0 ha</td><td>6.7%</td></tr><tr><td>Green buffer / conservation</td><td>2.0 ha</td><td>6.7%</td></tr><tr><th>Total</th><th>30.0 ha</th><th>100%</th></tr>
+   </tbody></table></div>
+   <div class="note">Area allocation is a concept baseline. The legal parcel area, usable area, riparian setbacks, road reserve, slope exclusions and environmental buffers may change the final schedule.</div>
+   <h3>Design priorities</h3>
+   <ul class="lead"><li>Separate clean and dirty operational flows.</li><li>Keep livestock biosecurity zones distinct from packhouse and visitor routes.</li><li>Protect water catchments and natural drainage.</li><li>Provide emergency access, turning circles and future expansion interfaces.</li><li>Reserve utility corridors and maintainable service access.</li></ul>
+  </div>
+ </div>
+ <div class="chart-card" style="margin-top:20px"><h3>Land allocation — proportional view</h3><p>Area shares from the current concept schedule; values may change after survey and engineering.</p><div class="bars">
+  <div class="bar"><span>Fruit estate</span><div class="track"><div class="fill" style="width:100%"></div></div><b>40.0%</b></div>
+  <div class="bar"><span>Livestock</span><div class="track"><div class="fill" style="width:41.75%"></div></div><b>16.7%</b></div>
+  <div class="bar"><span>Feed / forage</span><div class="track"><div class="fill" style="width:33.25%"></div></div><b>13.3%</b></div>
+  <div class="bar"><span>Water security</span><div class="track"><div class="fill" style="width:16.75%"></div></div><b>6.7%</b></div>
+  <div class="bar"><span>Green buffer</span><div class="track"><div class="fill" style="width:16.75%"></div></div><b>6.7%</b></div>
+  <div class="bar"><span>Roads & logistics</span><div class="track"><div class="fill" style="width:16.75%"></div></div><b>6.7%</b></div>
+ </div></div>
+</div></section>
+
+<section class="section" id="production"><div class="wrap">
+ <div class="kicker">03 · Production Platform</div><h2>Multi-commodity orchard and integrated livestock.</h2>
+ <div class="grid2">
+  <article class="card"><div class="index">FRUIT ESTATE · 12 HA</div><h3>Commercial orchard + demonstration blocks</h3><p>Planting design will be block-based and staged according to soil suitability, elevation, drainage, cultivar availability, pollination, market demand and water balance.</p><div class="pill-row"><span class="pill">Durian</span><span class="pill">Avocado</span><span class="pill">Mango</span><span class="pill">Banana</span><span class="pill">Mangosteen</span><span class="pill">Guava</span><span class="pill">Jackfruit</span><span class="pill">Longan</span><span class="pill">R&D crops</span></div><h3 style="margin-top:20px">Orchard management controls</h3><ul><li>Seedling provenance and cultivar register.</li><li>Unique block and plant identification.</li><li>Soil health, irrigation and nutrient schedules.</li><li>Pruning, pest and disease monitoring.</li><li>Harvest forecasting, grading and traceability.</li></ul></article>
+  <article class="card"><div class="index">LIVESTOCK · 5 HA</div><h3>Biosecure cattle and small-ruminant platform</h3><p>Initial herd scale is subject to carrying capacity, forage balance, veterinary planning and a verified market route. Stock numbers are not fixed until the feed and animal-health studies are complete.</p><div class="pill-row"><span class="pill">Cattle</span><span class="pill">Goat</span><span class="pill">Sheep</span><span class="pill">Quarantine</span><span class="pill">Veterinary</span><span class="pill">Feed handling</span></div><h3 style="margin-top:20px">Livestock management controls</h3><ul><li>Animal ID, movement and health records.</li><li>Quarantine and controlled visitor access.</li><li>Vaccination, treatment and veterinary logs.</li><li>Feed ration, weight and breeding records.</li><li>Manure collection and biosecurity protocols.</li></ul></article>
+ </div>
+ <div class="photo-grid">
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1000&q=82" alt="Representative cattle in a green farm setting"><figcaption><b>Livestock management</b>Animal welfare, biosecurity, feed and veterinary controls.<span class="photo-tag">Representative visual</span></figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=1000&q=82" alt="Representative fresh tropical fruits"><figcaption><b>Fresh tropical produce</b>Quality, maturity, handling and grade-out management.<span class="photo-tag">Representative visual</span></figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1000&q=82" alt="Representative greenhouse and cultivation facilities"><figcaption><b>Nursery and R&D</b>Propagation, cultivar trials, field validation and technical learning.<span class="photo-tag">Representative visual</span></figcaption></figure>
+ </div>
+ <div class="note">Crop yields, tree population, livestock stocking density and production volumes are deliberately not stated as guaranteed outputs. They require a crop-by-crop and animal-by-animal production model supported by field measurements and technical references.</div>
+</div></section>
+
+<section class="section alt" id="infrastructure"><div class="wrap">
+ <div class="kicker">04 · Infrastructure & Engineering</div><h2>Water, circular resources and post-harvest infrastructure.</h2>
+ <div class="grid3">
+  <article class="card"><div class="index">WATER SECURITY</div><h3>Reservoir & irrigation</h3><p>Concept scope includes source assessment, raw-water storage, sedimentation, treatment, pumping, distribution, irrigation storage, drainage and emergency reserve. Capacity is determined by measured demand and dependable yield.</p></article>
+  <article class="card"><div class="index">BIOCYCLE</div><h3>Manure & organic resources</h3><p>Receiving, separation, controlled composting, curing, digestate management and product quality assurance. Biogas is only adopted if a verified mass and energy balance supports it.</p></article>
+  <article class="card"><div class="index">PACKHOUSE & COLD CHAIN</div><h3>Post-harvest operations</h3><p>Receiving, sampling, QC, sorting, grading, washing, drying, packing, pre-cooling, cold room, dispatch and traceability, with hygienic separation of flows.</p></article>
+ </div>
+ <div class="flow">
+  <div class="step"><b>01 · Receive</b><span>Weight, origin, lot ID</span></div>
+  <div class="step"><b>02 · Inspect</b><span>QC, sampling, rejection</span></div>
+  <div class="step"><b>03 · Grade</b><span>Size, maturity, quality</span></div>
+  <div class="step"><b>04 · Prepare</b><span>Wash, dry, pack, chill</span></div>
+  <div class="step"><b>05 · Dispatch</b><span>Cold chain, shipment, buyer</span></div>
+ </div>
+ <div class="photo-grid">
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1000&q=82" alt="Representative agricultural water system"><figcaption><b>Water management</b>Water storage, irrigation efficiency and catchment protection.<span class="photo-tag">Representative visual</span></figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=1000&q=82" alt="Representative food processing facility"><figcaption><b>Processing hygiene</b>Controlled, cleanable and traceable post-harvest handling.<span class="photo-tag">Representative visual</span></figcaption></figure>
+  <figure class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=82" alt="Representative logistics warehouse"><figcaption><b>Logistics interface</b>Warehouse, inventory, dispatch planning and delivery assurance.<span class="photo-tag">Representative visual</span></figcaption></figure>
+ </div>
+ <h3 style="margin-top:28px">Preliminary engineering design basis</h3>
+ <div class="table-wrap"><table><thead><tr><th>System</th><th>Concept basis</th><th>Required validation</th></tr></thead><tbody>
+  <tr><td>Internal road network</td><td>Main route indicative 6 m; secondary route indicative 4 m; segregated service and emergency access.</td><td>Topography, traffic study, fire access, turning radius and pavement design.</td></tr>
+  <tr><td>Water system</td><td>Reservoir, retention, sedimentation, treatment, pump and irrigation distribution.</td><td>Hydrology, dependable yield, water rights, water balance and geotechnical stability.</td></tr>
+  <tr><td>Packhouse</td><td>Receiving, QC, sorting, packing, pre-cooling, cold storage and dispatch.</td><td>Throughput, commodity temperature profile, hygiene zoning, equipment selection and buyer specifications.</td></tr>
+  <tr><td>Electrical utilities</td><td>Preliminary concept load; final capacity determined from equipment and refrigeration load list.</td><td>Utility availability, load study, harmonics, standby power and electrical safety.</td></tr>
+  <tr><td>Buildings & yards</td><td>Farm HQ, training/QA spaces, warehouse, livestock service, maintenance and circulation.</td><td>Building code, fire protection, drainage, soil bearing and occupational safety.</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="section" id="value-chain"><div class="wrap">
+ <div class="kicker">05 · Commercial & Regional Value Chain</div><h2>Connect own production with a structured farmer network.</h2>
+ <p class="lead">The core estate provides demonstration, quality standards and controlled production. Regional scaling is designed around farmer partnerships, verified sourcing, transparent weighing and grading, service-based aggregation, offtake discipline and traceable market delivery.</p>
+ <div class="flow">
+  <div class="step"><b>Farmers</b><span>Production partners</span></div><div class="step"><b>Collection</b><span>Origin & lot registration</span></div><div class="step"><b>Regional hub</b><span>QC, grading & packing</span></div><div class="step"><b>Value addition</b><span>Processing & cold chain</span></div><div class="step"><b>Market</b><span>Retail, institutions, trade</span></div>
+ </div>
+ <div class="grid2" style="margin-top:20px">
+  <div class="chart-card"><h3>Indicative farmer-network trajectory</h3><p>Planning aspiration only; participating hectares are not owned land and depend on farmer agreements, verified supply, quality and market absorption.</p>
+   <div class="bars">
+    <div class="bar"><span>Y2 · Pilot network</span><div class="track"><div class="fill" style="width:5%"></div></div><b>25–50 ha</b></div>
+    <div class="bar"><span>Y3</span><div class="track"><div class="fill" style="width:5%"></div></div><b>50 ha</b></div>
+    <div class="bar"><span>Y4</span><div class="track"><div class="fill" style="width:10%"></div></div><b>100 ha</b></div>
+    <div class="bar"><span>Y5</span><div class="track"><div class="fill" style="width:15%"></div></div><b>150 ha</b></div>
+    <div class="bar"><span>Y6</span><div class="track"><div class="fill" style="width:25%"></div></div><b>250 ha</b></div>
+    <div class="bar"><span>Y7</span><div class="track"><div class="fill" style="width:35%"></div></div><b>350 ha</b></div>
+    <div class="bar"><span>Y8</span><div class="track"><div class="fill" style="width:50%"></div></div><b>500 ha</b></div>
+    <div class="bar"><span>Y9</span><div class="track"><div class="fill" style="width:75%"></div></div><b>750 ha</b></div>
+    <div class="bar"><span>Y10</span><div class="track"><div class="fill" style="width:100%"></div></div><b>1,000 ha</b></div>
+   </div>
+  </div>
+  <div class="card"><div class="index">FARMER PARTNERSHIP MODEL</div><h3>Services and responsibilities</h3><p><b>Eramarindo platform:</b> production standards, agronomy support, seedling/input framework, training, quality assurance, digital records, collection, logistics coordination and structured market access.</p><p><b>Farmer partners:</b> land stewardship, cultivation, labour, harvest handling and compliance with agreed quality and traceability procedures.</p><p><b>Commercial safeguards:</b> transparent grading rules, published purchase criteria, weighing evidence, documented pricing formula, payment terms, complaints channel and non-exclusive participation where commercially appropriate.</p></div>
+ </div>
+</div></section>
+
+<section class="section alt" id="digital"><div class="wrap">
+ <div class="kicker">06 · Digital Operations & Governance</div><h2>TRINITY AGRI COMMAND CENTER™</h2>
+ <p class="lead">The proposed digital control layer links land, crops, livestock, water, packhouse, inventory, logistics, finance, sales, safety and ESG evidence. It is designed to provide one operational record and one auditable decision trail across the project ecosystem.</p>
+ <div class="grid2">
+  <div class="livebox"><div class="live-label">Live page clock · Asia/Jakarta</div><div class="clock" id="jakarta-clock">--:--:--</div><p id="page-refresh">Local page clock initialising…</p><p>Interface clock is live. Operational sensor, inventory, production, financial and shipment feeds have not yet been connected; no operational status is inferred from this clock.</p></div>
+  <div class="card"><div class="index">DATA INTEGRATION STATUS</div><h3>Demonstration dashboard</h3><p>This public page presents planning indicators and concept diagrams. Real-time operating data will only be displayed after approved systems, device feeds, access controls, data definitions and audit logging are connected and tested.</p><div class="pill-row"><span class="pill">Planning dataset</span><span class="pill">Live clock</span><span class="pill">Telemetry pending</span><span class="pill">No financial data exposed</span></div></div>
+ </div>
+ <div class="grid3">
+  <article class="card"><div class="index">LAND & CROP</div><h3>Farm records</h3><p>Parcel and block register, planting date, variety, tree/plant ID, crop health, input application, harvest, yield and quality grade.</p></article>
+  <article class="card"><div class="index">LIVESTOCK & FEED</div><h3>Animal records</h3><p>Animal ID, origin, weight, health, vaccination, breeding, movement, feed ration, quarantine and veterinary interventions.</p></article>
+  <article class="card"><div class="index">WATER & ENVIRONMENT</div><h3>Resource monitoring</h3><p>Source, storage level, consumption, rainfall, irrigation, wastewater, manure, compost, energy and environmental observations.</p></article>
+  <article class="card"><div class="index">PACKHOUSE</div><h3>Product traceability</h3><p>Receiving lot, QC result, grade, process batch, cold-room location, dispatch, shipment and buyer acknowledgement.</p></article>
+  <article class="card"><div class="index">FINANCE & PROCUREMENT</div><h3>Controlled spending</h3><p>Approved budgets, requisition, purchase order, goods receipt, three-way match, payment authorization and reconciliation.</p></article>
+  <article class="card"><div class="index">SALES & ESG</div><h3>Market and impact</h3><p>Buyer, sales order, delivery, receivables, farmer payments, community feedback, water efficiency and waste diversion evidence.</p></article>
+ </div>
+ <div class="note green"><b>Governance principle — NO SILENT CHANGE:</b> Request → Review → Technical Validation → Financial Validation → Authorization → Execution → Verification → Audit Trail. Material changes must retain the original baseline, reason, accountable owner and approval evidence.</div>
+</div></section>
+
+<section class="section" id="regional-map"><div class="wrap">
+ <div class="kicker">07 · Regional Context Map</div><h2>Bogor–Ciawi study corridor.</h2>
+ <p class="lead">The map is a regional orientation layer only. It intentionally does not reveal an exact parcel pin or claim cadastral boundaries. Final project location, access, zoning and land title are subject to site-specific verification.</p>
+ <div class="map-panel"><div id="region-map" role="img" aria-label="Regional map for Bogor and Ciawi orientation"></div><div class="map-legend"><span>Regional study corridor</span><span>Not a surveyed parcel boundary</span><span>Map tiles supplied by OpenStreetMap</span></div><div class="map-caption">Map display requires an internet connection. OpenStreetMap attribution is retained on the map. No exact site marker is published in this public concept edition.</div></div>
+</div></section>
+
+<section class="section alt" id="roadmap"><div class="wrap">
+ <div class="kicker">08 · Implementation Roadmap</div><h2>Stage-gated development sequence.</h2>
+ <p class="lead">The roadmap follows evidence and readiness gates rather than a fixed construction promise. Each stage is released only after the preceding technical, legal, commercial and governance requirements are satisfied.</p>
+ <div class="timeline">
+  <div class="phase"><b>01</b><strong>Due diligence & site validation</strong><p>Title, boundary, zoning, topography, soil, water, access, environment and community context.</p></div>
+  <div class="phase"><b>02</b><strong>Concept & detailed engineering</strong><p>Masterplan, mass balance, water balance, utility studies, BOQ, EPC strategy and cost validation.</p></div>
+  <div class="phase"><b>03</b><strong>Land & permits</strong><p>Acquisition/JV/lease structure, spatial conformity, environmental approvals and legal close.</p></div>
+  <div class="phase"><b>04</b><strong>Core estate development</strong><p>Access, drainage, water, fencing, orchard establishment and controlled livestock facilities.</p></div>
+  <div class="phase"><b>05</b><strong>Commercial platform</strong><p>Packhouse, cold chain, processing, anchor buyers, farmer network and hub scale-up.</p></div>
+ </div>
+ <div class="note">Indicative sequencing only. Work packages, dates, procurement route and funding releases depend on survey outputs, authority approvals, approved budgets and signed contracts.</div>
+</div></section>
+
+<section class="section" id="valuation"><div class="wrap">
+ <div class="kicker">09 · Land & Investment Governance</div><h2>Separate market indication from investment value.</h2>
+ <p class="lead">The land evaluation framework distinguishes comparable-market evidence, normalized agricultural value, negotiated acquisition terms and the maximum price supported by the project's risk-adjusted cash flow. These measures are not interchangeable.</p>
+ <div class="grid3">
+  <article class="card"><div class="index">01 · MARKET EVIDENCE</div><h3>Comparable transactions & listings</h3><p>Record parcel size, tenure, zoning, access, topography, water, development potential, listing date and whether evidence represents an asking price or completed transaction.</p></article>
+  <article class="card"><div class="index">02 · NORMALIZED VALUE</div><h3>Like-for-like adjustment</h3><p>Remove residential, tourism and commercial premiums where irrelevant. Adjust for bulk size, legal status, buildable area, slope, infrastructure and constraints.</p></article>
+  <article class="card"><div class="index">03 · INVESTMENT VALUE</div><h3>Residual land value</h3><p>Determine the maximum land price supported by verified operating cash flows, development costs, risk, financing, working capital and the required investment return.</p></article>
+ </div>
+ <div class="note"><b>Public disclosure:</b> Acquisition budgets, negotiated prices, appraisals, project financing, revenue forecasts and return metrics are confidential investment information and are not published on this page. No land valuation or acquisition price is represented as approved.</div>
+ <h3 style="margin-top:22px">Alternative land structures</h3>
+ <div class="grid3">
+  <article class="card"><h3>Direct acquisition</h3><p>Ownership provides long-term asset control but has the highest upfront capital requirement. Requires title, tax, spatial, boundary and valuation verification.</p></article>
+  <article class="card"><h3>Landowner joint venture</h3><p>Land may be contributed as in-kind equity under an independently assessed valuation, with governance, voting, reserved matters, exit and operational authority defined in binding agreements.</p></article>
+  <article class="card"><h3>Long-term lease</h3><p>May reduce upfront capital but requires robust tenure, extension, compensation, improvement ownership, termination and lender step-in protections.</p></article>
+ </div>
+</div></section>
+
+<section class="section alt" id="diligence"><div class="wrap">
+ <div class="kicker">10 · Project Readiness & Due Diligence</div><h2>Eight gates before investment commitment.</h2>
+ <p class="lead">The project remains at a conditional concept stage until all critical gates have evidence, accountable owners, closure dates and formal approvals.</p>
+ <div class="diligence">
+  <div class="gate"><b>01 · Land title</b><span>Certificate, ownership chain, encumbrances, disputes, tax and boundary survey.</span></div>
+  <div class="gate"><b>02 · Spatial</b><span>RTRW, RDTR, KKPR, permitted use, access and applicable land-use restrictions.</span></div>
+  <div class="gate"><b>03 · Topography</b><span>Contour survey, slope, earthworks, drainage, access and flood exposure.</span></div>
+  <div class="gate"><b>04 · Water</b><span>Source rights, dependable yield, seasonal balance, quality, storage and discharge.</span></div>
+  <div class="gate"><b>05 · Soil</b><span>Soil mapping, pH, texture, organic matter, infiltration and bearing capacity.</span></div>
+  <div class="gate"><b>06 · Environment & social</b><span>Environmental approval pathway, biodiversity, waste, community consultation and safeguards.</span></div>
+  <div class="gate"><b>07 · Market & offtake</b><span>Anchor buyers, product specs, farmer supply, price mechanism, logistics and payment terms.</span></div>
+  <div class="gate"><b>08 · Finance & engineering</b><span>Independent model, BOQ, vendor quotations, tax, financing terms, sensitivity and risk.</span></div>
+ </div>
+ <div class="note green"><b>Current decision posture:</b> CONDITIONAL GO to continue feasibility and due diligence only. This is not an authorization to acquire land, disburse funds, start construction or make binding commercial commitments.</div>
+</div></section>
+
+<section class="section" id="impact"><div class="wrap">
+ <div class="kicker">11 · Sustainability & Community Impact</div><h2>People. Planet. Prosperity. Purpose.</h2>
+ <div class="grid4">
+  <article class="card"><div class="index">PEOPLE</div><h3>Farmer capability</h3><p>Training, fair grading rules, safe work, local employment and accessible grievance channels.</p></article>
+  <article class="card"><div class="index">PLANET</div><h3>Regenerative practice</h3><p>Soil care, water efficiency, biodiversity buffers, organic resource recovery and responsible waste handling.</p></article>
+  <article class="card"><div class="index">PROSPERITY</div><h3>Local value creation</h3><p>Product quality, post-harvest reduction, market access, entrepreneurship and more reliable value chains.</p></article>
+  <article class="card"><div class="index">PURPOSE</div><h3>Food resilience</h3><p>More reliable food supply, traceability, responsible partnerships and long-term regional capability.</p></article>
+ </div>
+</div></section>
+
+<section class="section alt" id="publication"><div class="wrap">
+ <div class="kicker">12 · Publication & Data Transparency</div><h2>Evidence before status. Accuracy before promotion.</h2>
+ <div class="grid2">
+  <div class="card"><h3>What this public page includes</h3><ul><li>Executive project overview and strategic rationale.</li><li>Reconciled concept land allocation and schematic plan.</li><li>Illustrative engineering systems and value-chain flow.</li><li>Planning trajectory, governance and due-diligence framework.</li><li>Representative visuals, clearly distinguished from project-site photography.</li></ul></div>
+  <div class="card"><h3>What is not represented as live or approved</h3><ul><li>Real-time farm sensors, inventory, equipment or livestock telemetry.</li><li>Actual production, sales, buyer contracts or farmer supply.</li><li>Land acquisition, permits, funding disbursement or construction progress.</li><li>Confidential budgets, pricing, cash flows and investment returns.</li><li>Surveyed parcel boundaries, final engineering or as-built conditions.</li></ul></div>
+ </div>
+ <div class="livebox" style="margin-top:18px"><div class="live-label">Page information freshness</div><div class="clock" style="font-size:24px">Public concept edition · 21 December 2026</div><p>Local page clock updates continuously. Published planning content is version-controlled; operational feeds are not connected. Data status will be upgraded only when verified source systems are integrated.</p></div>
+</div></section>
+</main>
+
+<footer class="footer">
+ <div class="footer-brand"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo official emblem"><span><strong>ERAMARINDO CORPORATION</strong><small>AGRO · LIVESTOCK · PEOPLE · PLANET · PROSPERITY</small></span></div>
+ <div>Public project profile · Concept & feasibility stage · © <span id="year"></span> Eramarindo Corporation</div>
+ <a class="backtop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<script>
+(function(){
+  "use strict";
+  var clock=document.getElementById("jakarta-clock");
+  var refresh=document.getElementById("page-refresh");
+  function updateClock(){
+    var now=new Date();
+    var fmt=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    if(clock) clock.textContent=fmt.format(now)+" WIB";
+    if(refresh) refresh.textContent="Live local interface time · Updated "+new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",dateStyle:"medium",timeStyle:"medium"}).format(now);
+  }
+  updateClock(); window.setInterval(updateClock,1000);
+  var year=document.getElementById("year"); if(year) year.textContent=new Date().getFullYear();
+  var mapEl=document.getElementById("region-map");
+  if(mapEl && window.L){
+    var map=L.map("region-map",{scrollWheelZoom:false}).setView([-6.60,106.83],10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+    L.circle([-6.60,106.83],{radius:3500,color:"#087b62",weight:2,fillColor:"#8ed1b8",fillOpacity:.14}).addTo(map).bindPopup("Bogor–Ciawi regional study corridor<br>Generalized orientation only — not a parcel boundary.");
+  } else if(mapEl) {
+    mapEl.innerHTML='<div style="padding:28px;color:#253b50">The interactive map needs an internet connection. Regional map tiles are supplied by OpenStreetMap.</div>';
+  }
+})();
+</script>
+</body>
+</html>
