@@ -1,21 +1,42 @@
 openapi: 3.1.0
 info:
   title: KEK Integrated Shorebase PMO API
-  version: 1.0.0-blueprint
-  description: Provider-neutral PMO API contract. Specification only; no production API is active.
+  version: 0.2.0-development
+  description: Contract aligned to the Phase VI development scaffold. Not a production API.
 servers:
   - url: https://api.example.invalid
-    description: Placeholder only; replace after approved secure deployment.
-security:
-  - oidcBearer: []
+    description: Placeholder only; no production service is active.
 tags:
+  - name: Health
   - name: Projects
   - name: WorkPackages
   - name: Risks
-  - name: Gates
-  - name: Evidence
-  - name: Audit
+security:
+  - oidcBearer: []
 paths:
+  /health/live:
+    get:
+      tags: [Health]
+      summary: Process liveness
+      security: []
+      responses:
+        '200':
+          description: Process is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, const: alive }
+  /health/ready:
+    get:
+      tags: [Health]
+      summary: Database readiness
+      security: []
+      responses:
+        '200': { description: Database connection check passed }
+        '503': { description: Database connection unavailable }
   /v1/projects/{projectId}/dashboard:
     get:
       tags: [Projects]
@@ -23,6 +44,7 @@ paths:
       operationId: getProjectDashboard
       parameters:
         - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/TenantId'
       responses:
         '200':
           description: Project summary
@@ -39,11 +61,12 @@ paths:
       operationId: listWorkPackages
       parameters:
         - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/TenantId'
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
         '200':
-          description: Paginated records
+          description: Paginated work package list
           content:
             application/json:
               schema: { $ref: '#/components/schemas/WorkPackagePage' }
@@ -52,19 +75,13 @@ paths:
   /v1/projects/{projectId}/work-packages/{workPackageId}:
     patch:
       tags: [WorkPackages]
-      summary: Update one work package using optimistic concurrency
+      summary: Update a work package using optimistic concurrency
       operationId: updateWorkPackage
       parameters:
         - $ref: '#/components/parameters/ProjectId'
-        - name: workPackageId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
-        - name: If-Match
-          in: header
-          required: true
-          schema: { type: string }
-          description: Current ETag; stale versions return 412.
+        - $ref: '#/components/parameters/TenantId'
+        - $ref: '#/components/parameters/WorkPackageId'
+        - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
         content:
@@ -72,20 +89,27 @@ paths:
             schema: { $ref: '#/components/schemas/WorkPackageUpdate' }
       responses:
         '200':
-          description: Updated record
+          description: Updated work package with new ETag
+          headers:
+            ETag: { schema: { type: string } }
           content:
             application/json:
               schema: { $ref: '#/components/schemas/WorkPackage' }
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
+        '428': { $ref: '#/components/responses/PreconditionRequired' }
   /v1/projects/{projectId}/risk-items:
     get:
       tags: [Risks]
-      summary: List risk and issue records
+      summary: List project risk and issue records
       operationId: listRiskItems
       parameters:
         - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/TenantId'
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
@@ -94,13 +118,15 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RiskItemPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       tags: [Risks]
       summary: Create a risk or issue record
       operationId: createRiskItem
       parameters:
         - $ref: '#/components/parameters/ProjectId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/TenantId'
       requestBody:
         required: true
         content:
@@ -108,86 +134,44 @@ paths:
             schema: { $ref: '#/components/schemas/RiskItemCreate' }
       responses:
         '201':
-          description: Created
+          description: Risk item created and audit event recorded
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RiskItem' }
         '400': { $ref: '#/components/responses/BadRequest' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-  /v1/projects/{projectId}/gates/{gateId}/decisions:
-    post:
-      tags: [Gates]
-      summary: Record gate decision within delegated authority
-      operationId: createGateDecision
-      parameters:
-        - $ref: '#/components/parameters/ProjectId'
-        - name: gateId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
-        - $ref: '#/components/parameters/IdempotencyKey'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: '#/components/schemas/GateDecisionCreate' }
-      responses:
-        '201':
-          description: Decision recorded and audited
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/GateDecision' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
-  /v1/projects/{projectId}/evidence/uploads:
-    post:
-      tags: [Evidence]
-      summary: Request private evidence upload authorization
-      operationId: createEvidenceUpload
-      parameters:
-        - $ref: '#/components/parameters/ProjectId'
-        - $ref: '#/components/parameters/IdempotencyKey'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: '#/components/schemas/EvidenceUploadRequest' }
-      responses:
-        '201':
-          description: Short-lived quarantine upload instruction
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/EvidenceUploadInstruction' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-  /v1/projects/{projectId}/audit-events:
-    get:
-      tags: [Audit]
-      summary: Read audit events within assigned scope
-      operationId: listAuditEvents
-      parameters:
-        - $ref: '#/components/parameters/ProjectId'
-        - $ref: '#/components/parameters/Page'
-        - $ref: '#/components/parameters/PageSize'
-      responses:
-        '200':
-          description: Paginated audit log
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/AuditEventPage' }
-        '403': { $ref: '#/components/responses/Forbidden' }
 components:
   securitySchemes:
     oidcBearer:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Approved OIDC access token; issuer, audience and signature must be validated server-side.
+      description: Approved OIDC access token; validate signature, issuer, audience and expiry server-side.
   parameters:
     ProjectId:
       name: projectId
       in: path
       required: true
       schema: { type: string, format: uuid }
+    TenantId:
+      name: X-Tenant-ID
+      in: header
+      required: true
+      description: Untrusted tenant selector; server verifies active identity membership in the tenant and project.
+      schema: { type: string, format: uuid }
+    WorkPackageId:
+      name: workPackageId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: Current record version ETag. Missing returns 428; stale version returns 412.
+      schema: { type: string, minLength: 1, maxLength: 80 }
     Page:
       name: page
       in: query
@@ -196,37 +180,30 @@ components:
       name: pageSize
       in: query
       schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
-    IdempotencyKey:
-      name: Idempotency-Key
-      in: header
-      required: true
-      schema: { type: string, minLength: 16, maxLength: 128 }
   schemas:
     DashboardSummary:
       type: object
-      additionalProperties: false
-      required: [projectId, workPackageCount, openRiskCount, asOf]
+      required: [projectId, workPackageCount, openRiskCount, milestoneOverdueCount, gateStatus, asOf]
       properties:
         projectId: { type: string, format: uuid }
         workPackageCount: { type: integer, minimum: 0 }
         openRiskCount: { type: integer, minimum: 0 }
         milestoneOverdueCount: { type: integer, minimum: 0 }
-        gateStatus: { type: string }
+        gateStatus: { type: [string, 'null'] }
         asOf: { type: string, format: date-time }
     WorkPackage:
       type: object
-      additionalProperties: false
-      required: [id, code, title, status, progressPercent, version]
+      required: [id, code, title, status, progressPercent, ownerRole, targetDate, version, evidenceCount]
       properties:
         id: { type: string, format: uuid }
-        code: { type: string, maxLength: 40 }
-        title: { type: string, maxLength: 180 }
+        code: { type: string }
+        title: { type: string }
         status: { type: string, enum: [awaiting_authorization, not_started, in_progress, submitted_for_review, accepted, on_hold, closed] }
         progressPercent: { type: number, minimum: 0, maximum: 100 }
-        ownerRole: { type: string, maxLength: 80 }
-        targetDate: { oneOf: [{ type: string, format: date }, { type: 'null' }] }
-        evidenceCount: { type: integer, minimum: 0 }
+        ownerRole: { type: [string, 'null'] }
+        targetDate: { type: [string, 'null'], format: date }
         version: { type: integer, minimum: 1 }
+        evidenceCount: { type: integer, minimum: 0 }
     WorkPackageUpdate:
       type: object
       additionalProperties: false
@@ -235,7 +212,7 @@ components:
         status: { type: string, enum: [awaiting_authorization, not_started, in_progress, submitted_for_review, accepted, on_hold, closed] }
         progressPercent: { type: number, minimum: 0, maximum: 100 }
         ownerRole: { type: string, maxLength: 80 }
-        targetDate: { type: string, format: date, nullable: true }
+        targetDate: { type: [string, 'null'], format: date }
         evidenceReference: { type: string, maxLength: 120 }
         changeReason: { type: string, minLength: 10, maxLength: 1000 }
     WorkPackagePage:
@@ -251,15 +228,15 @@ components:
       additionalProperties: false
       required: [code, title, category, severity, description]
       properties:
-        code: { type: string, maxLength: 40 }
-        title: { type: string, maxLength: 180 }
+        code: { type: string, minLength: 2, maxLength: 40 }
+        title: { type: string, minLength: 3, maxLength: 180 }
         category: { type: string, enum: [risk, issue, dependency, change] }
         severity: { type: string, enum: [low, medium, high, critical] }
         description: { type: string, minLength: 10, maxLength: 3000 }
-        workPackageId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
-        procurementLotId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
+        workPackageId: { type: [string, 'null'], format: uuid }
+        procurementLotId: { type: [string, 'null'], format: uuid }
         ownerRole: { type: string, maxLength: 80 }
-        dueDate: { oneOf: [{ type: string, format: date }, { type: 'null' }] }
+        dueDate: { type: [string, 'null'], format: date }
     RiskItem:
       allOf:
         - $ref: '#/components/schemas/RiskItemCreate'
@@ -277,70 +254,6 @@ components:
         page: { type: integer }
         pageSize: { type: integer }
         total: { type: integer }
-    GateDecisionCreate:
-      type: object
-      additionalProperties: false
-      required: [decision, rationale, evidenceReferences]
-      properties:
-        decision: { type: string, enum: [go, hold, no_go] }
-        rationale: { type: string, minLength: 20, maxLength: 3000 }
-        evidenceReferences:
-          type: array
-          minItems: 1
-          items: { type: string, maxLength: 120 }
-        conditions:
-          type: array
-          items: { type: string, maxLength: 500 }
-    GateDecision:
-      allOf:
-        - $ref: '#/components/schemas/GateDecisionCreate'
-        - type: object
-          required: [id, gateId, recordedAt, actorId]
-          properties:
-            id: { type: string, format: uuid }
-            gateId: { type: string, format: uuid }
-            recordedAt: { type: string, format: date-time }
-            actorId: { type: string, format: uuid }
-    EvidenceUploadRequest:
-      type: object
-      additionalProperties: false
-      required: [fileName, mediaType, sizeBytes, classification, sha256]
-      properties:
-        fileName: { type: string, maxLength: 255 }
-        mediaType: { type: string, maxLength: 120 }
-        sizeBytes: { type: integer, minimum: 1, maximum: 104857600 }
-        classification: { type: string, enum: [internal, confidential, restricted] }
-        sha256: { type: string, pattern: '^[a-fA-F0-9]{64}$' }
-        linkedEntityType: { type: string, enum: [work_package, milestone, gate, risk_item, permit_access] }
-        linkedEntityId: { type: string, format: uuid }
-    EvidenceUploadInstruction:
-      type: object
-      required: [evidenceId, uploadUrl, expiresAt, status]
-      properties:
-        evidenceId: { type: string, format: uuid }
-        uploadUrl: { type: string, format: uri, description: Short-lived URL; never persist or publish it. }
-        expiresAt: { type: string, format: date-time }
-        status: { type: string, enum: [quarantined_pending_upload] }
-    AuditEvent:
-      type: object
-      required: [id, action, entityType, occurredAt, requestId]
-      properties:
-        id: { type: string, format: uuid }
-        actorId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
-        action: { type: string, maxLength: 100 }
-        entityType: { type: string, maxLength: 80 }
-        entityId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
-        occurredAt: { type: string, format: date-time }
-        requestId: { type: string, maxLength: 120 }
-        outcome: { type: string, enum: [success, denied, failed] }
-    AuditEventPage:
-      type: object
-      required: [items, page, pageSize, total]
-      properties:
-        items: { type: array, items: { $ref: '#/components/schemas/AuditEvent' } }
-        page: { type: integer }
-        pageSize: { type: integer }
-        total: { type: integer }
     ApiError:
       type: object
       required: [code, message, requestId]
@@ -348,10 +261,9 @@ components:
         code: { type: string }
         message: { type: string }
         requestId: { type: string }
-        details: { type: array, items: { type: object, additionalProperties: true } }
   responses:
     BadRequest:
-      description: Validation error
+      description: Request validation error
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
@@ -361,7 +273,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Forbidden:
-      description: No tenant, project, role or classification access
+      description: No tenant, project or role access
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
@@ -371,12 +283,17 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
-      description: Invalid state transition or duplicate idempotency key
+      description: Invalid status transition
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     PreconditionFailed:
-      description: Stale ETag or record version
+      description: Stale record version
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    PreconditionRequired:
+      description: If-Match header is required
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
