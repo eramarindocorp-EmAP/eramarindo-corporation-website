@@ -1,0 +1,21 @@
+test_id,domain,scenario,expected_result,evidence_required,priority
+SEC-001,Authentication,Expired or invalid OIDC token calls protected API,401 and no data returned,API test log,critical
+SEC-002,Tenant isolation,User A changes projectId to another tenant project,403 or non-disclosing 404; no row returned,Automated isolation test,critical
+SEC-003,RBAC,Viewer attempts POST risk item,403 and denied audit event,Authorization test log,critical
+SEC-004,RBAC,Work package owner updates unassigned WP,403 and no state change,Authorization test log,high
+SEC-005,Gate governance,Unauthorized user attempts GO decision,403 and no decision record,Gate audit event,critical
+SEC-006,Gate governance,Gate decision lacks required evidence reference,400 validation error,API validation result,high
+SEC-007,Segregation,Same maker and checker attempt financial approval,Rejected by rule,Workflow test evidence,critical
+SEC-008,Concurrency,Update with stale ETag,412 and no overwrite,Concurrency test log,high
+SEC-009,Audit,Runtime role attempts UPDATE or DELETE audit event,Database rejects mutation,DB test log,critical
+SEC-010,Evidence,Upload file remains quarantined before malware scan,Not downloadable by general users,Storage and scan logs,critical
+SEC-011,Evidence,Upload file fails checksum or scan,Rejected/quarantined; no accepted evidence record,Scan and checksum logs,high
+SEC-012,Import,Same Idempotency-Key submitted twice,No duplicate import; prior result returned,Import reconciliation report,high
+SEC-013,Input validation,Malformed dates or out-of-range progress,400; no record change,Validation test log,medium
+SEC-014,Privacy,Public website source scan for secrets and restricted records,No secrets or restricted content found,Automated secret/content scan,critical
+SEC-015,Availability,Backup restore drill,Restore meets approved RPO/RTO,Restore report,critical
+SEC-016,Operations,Session revoked while user remains logged in,Next protected call denied,Identity and API logs,high
+SEC-017,Audit,Every successful mutation creates correlated audit event,One matching immutable event,DB/API correlation report,critical
+SEC-018,CORS,Unapproved origin sends cross-origin request,Request not granted by CORS,Security test output,high
+SEC-019,Geospatial,Invalid ring/hole/topology import,Rejected with actionable validation report,GIS validation report,medium
+SEC-020,Access review,Revoked membership attempts API access,403 and no row returned,Membership/access log,critical
