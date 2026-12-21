@@ -23,6 +23,283 @@ main{min-width:0}.chapter{border:1px solid var(--ln);background:#ffffff06;border
 footer{padding:28px 0;border-top:1px solid var(--ln);color:var(--mu);font-size:11px}
 body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] header,body[data-theme=light] .side,body[data-theme=light] footer{background:#fff;color:#172940}body[data-theme=light] .chapter,body[data-theme=light] .tile,body[data-theme=light] .domain,body[data-theme=light] .phase-body,body[data-theme=light] .cover-card{background:#fff;color:#172940;border-color:#d8e0e9}body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] td,body[data-theme=light] .phase-body p,body[data-theme=light] .tile small,body[data-theme=light] .domain span,body[data-theme=light] .cover-card p{color:#53657a}body[data-theme=light] .chapter h2,body[data-theme=light] .chapter h3,body[data-theme=light] .tile b,body[data-theme=light] .domain b,body[data-theme=light] .cover-card h3{color:#795a22}body[data-theme=light] th{background:#e9eff5;color:#243b56}body[data-theme=light] .phase-label{background:#e9eff5;color:#795a22}body[data-theme=light] .callout{background:#fff;color:#35465a}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.wrap{width:calc(100% - 26px)}.grid,.domain-grid,.covers{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr;gap:5px}.toc{grid-template-columns:1fr}.chapter{padding:18px}.top{align-items:flex-start}}
+
+/* PACKAGE 43 — accurate national map, precise equation hierarchy and editorial footer */
+.education-ecosystem-map{
+ display:block!important;
+ width:100%!important;
+ margin:20px 0 24px!important;
+ padding:17px!important;
+ overflow:hidden!important;
+ border:1px solid rgba(201,169,106,.36)!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,#102a43,#071827)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.18)!important;
+}
+.education-ecosystem-map .education-map-image{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ height:auto!important;
+ aspect-ratio:1400/540!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ margin:0 auto!important;
+ border:1px solid rgba(121,153,174,.38)!important;
+ border-radius:9px!important;
+ background:#071726!important;
+}
+.education-ecosystem-map .caption{
+ display:block!important;
+ margin:12px 3px 15px!important;
+ color:#bac8d5!important;
+ font-size:12px!important;
+ line-height:1.7!important;
+ text-align:left!important;
+}
+.ecosystem-pillars{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+.ecosystem-pillar{
+ display:flex!important;
+ align-items:flex-start!important;
+ gap:11px!important;
+ min-width:0!important;
+ padding:13px 14px!important;
+ border:1px solid rgba(201,169,106,.24)!important;
+ border-radius:8px!important;
+ background:rgba(255,255,255,.035)!important;
+}
+.pillar-index{
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 30px!important;
+ width:30px!important;height:30px!important;
+ border:1px solid rgba(201,169,106,.52)!important;
+ border-radius:50%!important;
+ color:#e8d5ab!important;
+ font-size:10px!important;font-weight:800!important;
+}
+.ecosystem-pillar strong{
+ display:block!important;
+ color:#e9d7b3!important;
+ font-size:10px!important;
+ line-height:1.45!important;
+ letter-spacing:.055em!important;
+}
+.ecosystem-pillar small{
+ display:block!important;
+ margin-top:4px!important;
+ color:#b8c5d2!important;
+ font-size:10px!important;
+ line-height:1.55!important;
+}
+.decision-equations{
+ display:grid!important;
+ gap:13px!important;
+ margin:24px 0 21px!important;
+}
+.equation-panel{
+ min-width:0!important;
+ padding:18px 20px!important;
+ border:1px solid rgba(201,169,106,.35)!important;
+ border-radius:10px!important;
+ background:linear-gradient(145deg,#102a40,#0b1d30)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.13)!important;
+}
+.equation-heading{
+ display:flex!important;
+ align-items:center!important;
+ gap:11px!important;
+ margin-bottom:13px!important;
+}
+.equation-heading>span{
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 32px!important;width:32px!important;height:32px!important;
+ border-radius:7px!important;
+ background:rgba(201,169,106,.15)!important;
+ border:1px solid rgba(201,169,106,.42)!important;
+ color:#efdcb4!important;
+ font-size:11px!important;font-weight:800!important;
+}
+.equation-heading strong{
+ display:block!important;
+ color:#f0ddb8!important;
+ font-size:13px!important;
+ line-height:1.4!important;
+ letter-spacing:.1em!important;
+}
+.equation-heading small{
+ display:block!important;
+ margin-top:3px!important;
+ color:#9fb2c3!important;
+ font-size:11px!important;
+ line-height:1.45!important;
+}
+.equation-terms{
+ display:flex!important;
+ align-items:center!important;
+ flex-wrap:wrap!important;
+ gap:8px!important;
+ min-width:0!important;
+}
+.equation-terms span{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:32px!important;
+ padding:6px 10px!important;
+ border:1px solid rgba(110,151,177,.32)!important;
+ border-radius:6px!important;
+ background:rgba(255,255,255,.045)!important;
+ color:#d3dee7!important;
+ font-size:10px!important;
+ line-height:1.4!important;
+ font-weight:750!important;
+ letter-spacing:.04em!important;
+ white-space:normal!important;
+}
+.equation-result{
+ display:flex!important;
+ align-items:center!important;
+ flex-wrap:wrap!important;
+ gap:10px!important;
+ margin-top:14px!important;
+ padding-top:13px!important;
+ border-top:1px solid rgba(201,169,106,.24)!important;
+}
+.equation-symbol{
+ display:grid!important;
+ place-items:center!important;
+ width:28px!important;height:28px!important;
+ border-radius:6px!important;
+ color:#082036!important;
+ background:#d8bd86!important;
+ font-size:17px!important;font-weight:900!important;
+}
+.equation-result strong{
+ display:inline-flex!important;
+ align-items:center!important;
+ min-height:34px!important;
+ padding:7px 13px!important;
+ border-radius:6px!important;
+ background:rgba(8,123,98,.2)!important;
+ border:1px solid rgba(57,178,147,.42)!important;
+ color:#d7f0e8!important;
+ font-size:12px!important;
+ line-height:1.45!important;
+ letter-spacing:.06em!important;
+}
+.equation-connector{
+ display:flex!important;align-items:center!important;gap:12px!important;
+ color:#c8b184!important;
+ font-size:10px!important;font-weight:800!important;letter-spacing:.1em!important;
+ text-align:center!important;
+}
+.equation-connector span{height:1px!important;flex:1 1 auto!important;background:linear-gradient(90deg,transparent,rgba(201,169,106,.5),transparent)!important}
+.closing-note{
+ margin:18px 0 0!important;
+ padding:17px 20px!important;
+ border-left:3px solid #c9a96a!important;
+ border-radius:0 8px 8px 0!important;
+ background:rgba(255,255,255,.035)!important;
+}
+.closing-label{
+ display:block!important;
+ margin-bottom:5px!important;
+ color:#d9bf8b!important;
+ font-size:10px!important;font-weight:850!important;letter-spacing:.15em!important;
+}
+.closing-note p{
+ margin:0!important;
+ color:#d0dbe5!important;
+ font-size:14px!important;line-height:1.7!important;
+}
+.closing-note p strong{color:#f0ddb8!important;font-weight:700!important}
+.package-footer{
+ margin-top:40px!important;
+ padding:27px 0 30px!important;
+ border-top:1px solid rgba(201,169,106,.28)!important;
+ background:#061323!important;
+ color:#b6c4d1!important;
+}
+.footer-inner{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(250px,auto)!important;
+ align-items:center!important;
+ column-gap:24px!important;
+ row-gap:17px!important;
+}
+.footer-brand{
+ display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;
+}
+.footer-brand img{
+ display:block!important;width:46px!important;height:46px!important;flex:0 0 46px!important;
+ object-fit:contain!important;border-radius:50%!important;background:#fff!important;
+}
+.footer-brand strong{
+ display:block!important;color:#e9d7b3!important;
+ font-size:11px!important;line-height:1.45!important;letter-spacing:.12em!important;
+}
+.footer-brand small{
+ display:block!important;margin-top:3px!important;color:#aab8c5!important;
+ font-size:9px!important;line-height:1.45!important;letter-spacing:.06em!important;
+}
+.footer-edition{
+ justify-self:end!important;text-align:right!important;
+ color:#91a4b6!important;font-size:10px!important;line-height:1.7!important;letter-spacing:.035em!important;
+}
+.footer-edition strong{color:#e4d0a7!important;font-size:10px!important;letter-spacing:.08em!important}
+.footer-notice{
+ grid-column:1/-1!important;
+ width:100%!important;max-width:none!important;
+ margin:0!important;padding-top:13px!important;
+ border-top:1px solid rgba(201,169,106,.16)!important;
+ color:#98aaba!important;
+ font-size:10px!important;line-height:1.75!important;
+ text-align:left!important;
+}
+body[data-theme=light] .education-ecosystem-map{background:#fff!important;border-color:#d8e0e9!important}
+body[data-theme=light] .education-ecosystem-map .caption,
+body[data-theme=light] .ecosystem-pillar small{color:#53657a!important}
+body[data-theme=light] .ecosystem-pillar{background:#f8fafc!important;border-color:#d8e0e9!important}
+body[data-theme=light] .ecosystem-pillar strong{color:#31475d!important}
+body[data-theme=light] .equation-panel{background:linear-gradient(145deg,#fff,#f3f6fa)!important;border-color:#d8e0e9!important}
+body[data-theme=light] .equation-heading strong,
+body[data-theme=light] .equation-result strong{color:#31475d!important}
+body[data-theme=light] .equation-heading small{color:#64768b!important}
+body[data-theme=light] .equation-terms span{background:#f1f5f9!important;color:#354b62!important;border-color:#d8e0e9!important}
+body[data-theme=light] .closing-note{background:#f8fafc!important}
+body[data-theme=light] .closing-note p{color:#40566d!important}
+body[data-theme=light] .package-footer{background:#fff!important;color:#53657a!important;border-color:#d8e0e9!important}
+body[data-theme=light] .footer-brand strong{color:#31475d!important}
+body[data-theme=light] .footer-brand small,
+body[data-theme=light] .footer-notice,
+body[data-theme=light] .footer-edition{color:#64768b!important}
+@media(max-width:900px){
+ .ecosystem-pillars{grid-template-columns:1fr!important}
+ .ecosystem-pillar{padding:12px!important}
+ .footer-inner{grid-template-columns:1fr!important;gap:12px!important}
+ .footer-edition{justify-self:start!important;text-align:left!important}
+ .footer-notice{grid-column:1!important}
+}
+@media(max-width:620px){
+ .education-ecosystem-map{padding:9px!important}
+ .education-ecosystem-map .education-map-image{aspect-ratio:1400/700!important}
+ .education-ecosystem-map .caption{font-size:11px!important}
+ .equation-panel{padding:15px!important}
+ .equation-terms{gap:6px!important}
+ .equation-terms span{font-size:9px!important;min-height:30px!important}
+ .equation-heading strong{font-size:12px!important}
+ .equation-result strong{font-size:11px!important}
+ .equation-connector{font-size:9px!important}
+ .closing-note{padding:14px 15px!important}
+ .footer-notice{font-size:10px!important;line-height:1.8!important}
+}
+
 </style>
 </head>
 <body>
@@ -137,26 +414,23 @@ body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] h
 
 <section class="chapter" id="map"><h2>07. Peta Konseptual Ekosistem Indonesia</h2>
 <p>Peta berikut menggambarkan orientasi jaringan pendidikan dan aliran pengetahuan dari Indonesia ke jejaring global. Peta tidak menandai kampus, cabang, sekolah, atau lokasi operasional.</p>
-<div class="mapbox"><svg viewBox="0 0 900 390" role="img" aria-label="Peta konseptual kepulauan Indonesia untuk ekosistem pendidikan">
-<defs><linearGradient id="island" x1="0" x2="1"><stop offset="0" stop-color="#c9a96a"/><stop offset="1" stop-color="#5fc9b0"/></linearGradient></defs>
-<rect x="5" y="5" width="890" height="380" rx="16" fill="#0a1d30" stroke="#35516c"/>
-<g fill="url(#island)" stroke="#ead8b2" stroke-width="1.2" opacity=".95">
-<path d="M105 98l20-10 23 7 10 22-19 18-18 27-14 28-15-8 7-32-9-23z"/>
-<path d="M145 230l47 5 51 4 58 10-3 9-60 6-53-3-37-12z"/>
-<path d="M282 90l43-17 54 8 29 19-13 30-42 6-37-10-29 4-22-15z"/>
-<path d="M345 190l18-25 21 5 12 29-8 40-18 27-15-16 8-25z"/>
-<path d="M440 133l18-13 17 18-11 31-20 17-15-21z"/>
-<path d="M475 206l33-9 24 8 16 14-28 11-38-4-18-9z"/>
-<path d="M544 230l34-3 27 12 24 3-13 10-41-2-26-8z"/>
-<path d="M640 158l20-31 17-3 13 23-12 29-22 8z"/>
-<path d="M685 195l33-12 50 2 32 14-22 22-65 2-31-9z"/>
-<path d="M788 104l20-15 30 11 16 29-20 21-29-12z"/>
-</g>
-<g stroke="#63a9d1" stroke-width="2" stroke-dasharray="5 6" fill="none"><path d="M160 122Q350 20 475 160T735 205"/><path d="M170 245Q420 315 705 205"/></g>
-<g fill="#e9d6ad" font-family="Arial" font-size="15" font-weight="700"><text x="100" y="65">SUMATERA</text><text x="200" y="286">JAWA</text><text x="310" y="60">KALIMANTAN</text><text x="420" y="100">SULAWESI</text><text x="570" y="285">NUSA TENGGARA</text><text x="635" y="105">MALUKU</text><text x="755" y="75">PAPUA</text></g>
-<g fill="#fff" font-family="Arial" font-size="12"><text x="30" y="350">LEARNING NETWORK</text><text x="360" y="350">INDUSTRY &amp; COMMUNITY PARTNERSHIPS</text><text x="700" y="350">GLOBAL KNOWLEDGE</text></g>
-</svg><p class="caption">Peta ilustratif kepulauan Indonesia—bukan peta batas administrasi, bukan data GIS resmi, dan bukan bukti keberadaan unit atau fasilitas.</p></div>
-</section>
+<figure class="mapbox education-ecosystem-map" aria-label="Peta Indonesia dengan pembagian 38 provinsi">
+<img
+ class="education-map-image"
+ src="/eramarindo-corporation-website/assets/indonesia-modern-provinces.svg?v=20261221-package43-map02"
+ alt="Peta vektor kepulauan Indonesia dengan garis batas 38 provinsi dan label wilayah Sumatra, Jawa, Kalimantan, Sulawesi, Bali dan Nusa Tenggara, Maluku, serta Papua."
+ width="1400"
+ height="540"
+ loading="lazy"
+ decoding="async">
+<figcaption class="caption">Peta orientasi geografis Indonesia dengan referensi pembagian 38 provinsi. Visual ini membantu membaca cakupan ekosistem pendidikan secara nasional; bukan peta kampus, jaringan cabang, lokasi kegiatan, data GIS operasional, atau bukti keberadaan fasilitas.</figcaption>
+<div class="ecosystem-pillars" aria-label="Dimensi ekosistem pendidikan">
+ <div class="ecosystem-pillar"><span class="pillar-index">01</span><div><strong>LEARNING NETWORK</strong><small>Jaringan pembelajaran dan pertukaran pengetahuan.</small></div></div>
+ <div class="ecosystem-pillar"><span class="pillar-index">02</span><div><strong>INDUSTRY &amp; COMMUNITY PARTNERSHIPS</strong><small>Kolaborasi pendidikan dengan industri dan komunitas.</small></div></div>
+ <div class="ecosystem-pillar"><span class="pillar-index">03</span><div><strong>GLOBAL KNOWLEDGE</strong><small>Akses referensi, praktik, dan wawasan global.</small></div></div>
+</div>
+</figure>
+</section></section>
 
 <section class="chapter" id="decision"><h2>08. Decision Intelligence &amp; Decision Package</h2>
 <p>Alur keputusan wajib dimulai dari pertanyaan yang jelas, bukan dari keinginan untuk membenarkan keputusan yang sudah ditetapkan.</p>
@@ -231,9 +505,34 @@ body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] h
 <div class="domain"><b>NO HUMAN REVIEW</b><span>No critical AI decision.</span></div><div class="domain"><b>NO MODEL GOVERNANCE</b><span>No trusted model.</span></div>
 <div class="domain"><b>NO VERIFICATION</b><span>No closed initiative.</span></div><div class="domain"><b>NO CHANGE CONTROL</b><span>No material KPI/model change.</span></div>
 </div>
-<div class="callout"><b>Persamaan akhir:</b> DATA + CONTEXT + KNOWLEDGE + EVIDENCE + ANALYTICS + FORECAST + SCENARIO + RISK + AUTHORITY = DECISION INTELLIGENCE. Selanjutnya: HUMAN JUDGMENT + EXECUTION + EVIDENCE + VERIFICATION = MEASURABLE OUTCOME.</div>
-<p><b>Penutup:</b> Turning Data into Decisions. For People, For Education, For a Better Tomorrow.</p>
+<section class="decision-equations" aria-label="Persamaan decision intelligence dan measurable outcome">
+ <div class="equation-panel">
+  <div class="equation-heading"><span>01</span><div><strong>DECISION INTELLIGENCE</strong><small>Fondasi analisis dan keputusan</small></div></div>
+  <div class="equation-terms" aria-label="Data ditambah konteks, pengetahuan, bukti, analitik, forecast, skenario, risiko, dan kewenangan">
+   <span>DATA</span><span>CONTEXT</span><span>KNOWLEDGE</span><span>EVIDENCE</span><span>ANALYTICS</span><span>FORECAST</span><span>SCENARIO</span><span>RISK</span><span>AUTHORITY</span>
+  </div>
+  <div class="equation-result"><span class="equation-symbol">=</span><strong>DECISION INTELLIGENCE</strong></div>
+ </div>
+ <div class="equation-connector" aria-hidden="true"><span></span><b>HUMAN JUDGMENT &amp; EXECUTION</b><span></span></div>
+ <div class="equation-panel outcome-panel">
+  <div class="equation-heading"><span>02</span><div><strong>MEASURABLE OUTCOME</strong><small>Pelaksanaan, pemeriksaan, dan pembelajaran</small></div></div>
+  <div class="equation-terms" aria-label="Human judgment ditambah execution, evidence, dan verification">
+   <span>HUMAN JUDGMENT</span><span>EXECUTION</span><span>EVIDENCE</span><span>VERIFICATION</span>
+  </div>
+  <div class="equation-result"><span class="equation-symbol">=</span><strong>MEASURABLE OUTCOME</strong></div>
+ </div>
+</section>
+<div class="closing-note"><span class="closing-label">PENUTUP</span><p>Turning Data into Decisions. <strong>For People. For Education. For a Better Tomorrow.</strong></p></div>
 </section>
 </main></div>
-<footer><div class="wrap">© Eramarindo Corporation · Eramarindo Education Intelligence System · Package 43 · Online Reading Edition. Materi ini merupakan kerangka sistem dan rancangan tata kelola; data operasional, hasil aktual, persetujuan, dan status implementasi hanya ditampilkan setelah diverifikasi.</div></footer>
+<footer class="package-footer">
+ <div class="wrap footer-inner">
+  <div class="footer-brand">
+   <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo Eramarindo Corporation" width="46" height="46" loading="lazy">
+   <div><strong>ERAMARINDO CORPORATION</strong><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></div>
+  </div>
+  <div class="footer-edition">ERAMARINDO EDUCATION INTELLIGENCE SYSTEM<br><strong>PACKAGE 43 · ONLINE READING EDITION</strong></div>
+  <p class="footer-notice">© Eramarindo Corporation. Materi ini merupakan kerangka sistem dan rancangan tata kelola. Data operasional, hasil aktual, persetujuan, dan status implementasi hanya ditampilkan setelah diverifikasi.</p>
+ </div>
+</footer>
 </body></html>
