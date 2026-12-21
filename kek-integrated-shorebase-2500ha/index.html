@@ -564,6 +564,79 @@ document.querySelectorAll('[data-area-id]').forEach(function(el){
  el.addEventListener('mouseleave',function(){var id=el.getAttribute('data-area-id');document.querySelectorAll('[data-area-id="'+id+'"]').forEach(function(x){x.classList.remove('active');});});
 });
 
+
+var siteCriteria=[
+ {id:'land',label:'Contiguous land area and parcel geometry',weight:20},
+ {id:'title',label:'Land title, acquisition and encumbrance readiness',weight:15},
+ {id:'spatial',label:'RTRW/RDTR conformity and KEK proposal pathway',weight:15},
+ {id:'marine',label:'Bathymetry, wave climate, sedimentation and navigation',weight:15},
+ {id:'environment',label:'Protected areas, biodiversity and environmental carrying capacity',weight:15},
+ {id:'hazard',label:'Flood, storm surge, tsunami, landslide and climate exposure',weight:10},
+ {id:'access',label:'Port, road, hinterland and logistics accessibility',weight:5},
+ {id:'social',label:'Community acceptance, livelihoods and social safeguards',weight:5}
+];
+var siteOptions=[{id:'a',name:'Lasalimu / Nambo–Talaga Baru'},{id:'b',name:'Lawele'},{id:'c',name:'Banabungi / Pasarwajo'}];
+var scoreBody=document.getElementById('siteScoreRows');
+scoreBody.innerHTML=siteCriteria.map(function(c){
+ return '<tr><td>'+c.label+'</td><td>'+c.weight+'%</td>'+
+ siteOptions.map(function(o){
+  return '<td><select class="site-score" data-site="'+o.id+'" data-criterion="'+c.id+'" aria-label="'+o.name+' — '+c.label+'"><option value="">Unscored</option><option value="0">0 — Fatal / unsuitable</option><option value="1">1 — Very weak</option><option value="2">2 — Weak</option><option value="3">3 — Conditional</option><option value="4">4 — Strong</option><option value="5">5 — Very strong</option></select></td>';
+ }).join('')+'</tr>';
+}).join('');
+function calcSiteScores(){
+ var results={};
+ siteOptions.forEach(function(o){
+  var els=Array.prototype.slice.call(document.querySelectorAll('.site-score[data-site="'+o.id+'"]'));
+  var complete=els.every(function(e){return e.value!=='';});
+  var score=0,fatal=false;
+  els.forEach(function(e){
+   var c=siteCriteria.find(function(x){return x.id===e.dataset.criterion;});
+   if(e.value!==''){var n=Number(e.value);score+=n*c.weight/5;if(n===0)fatal=true;}
+  });
+  results[o.id]={complete:complete,score:score,fatal:fatal};
+  var display=complete?(fatal?'FATAL FLAG':score.toFixed(1)+'/100'):'Unscored';
+  document.getElementById('siteScore'+o.id.toUpperCase()).textContent=display;
+  document.getElementById('score'+o.id.toUpperCase()).textContent=display;
+ });
+ var allComplete=siteOptions.every(function(o){return results[o.id].complete;});
+ var hasFatal=siteOptions.some(function(o){return results[o.id].fatal;});
+ document.getElementById('siteGate').textContent=!allComplete?'OPEN':(hasFatal?'FATAL REVIEW':'TECHNICAL REVIEW');
+}
+document.querySelectorAll('.site-score').forEach(function(e){e.addEventListener('change',calcSiteScores);});
+document.getElementById('resetSiteScores').addEventListener('click',function(){
+ document.querySelectorAll('.site-score').forEach(function(e){e.value='';});
+ calcSiteScores();
+});
+calcSiteScores();
+var evidenceItems=[
+ 'Cadastral and topographic survey covering the candidate parcel',
+ 'Land title register, ownership chain, encumbrance and land dispute search',
+ 'Evidence of contiguous developable land area and access corridors',
+ 'Latest RTRW/RDTR overlay and land-space conformity confirmation',
+ 'Coastal / sea-space zoning overlay and applicable KKPRL pathway',
+ 'Port masterplan, bathymetry, hydrographic survey and navigation study',
+ 'Wave, current, storm surge, coastal erosion and sedimentation modelling',
+ 'Geotechnical, seismic, liquefaction, flood and landslide investigation',
+ 'Protected forest, conservation, biodiversity, river and beach setback overlay',
+ 'Environmental and marine baseline with AMDAL screening',
+ 'Social baseline, customary/community rights, fisher access and consultation record',
+ 'Road, bridge, logistics, power, telecom and water service capacity assessment',
+ 'Tenant/offtake demand evidence and industrial market study',
+ 'Preliminary safety, fire protection, QRA and hazardous-facility separation study',
+ 'Independent engineering cost plan, phasing, CAPEX/OPEX and downside business case'
+];
+var evidence=document.getElementById('siteEvidenceChecklist');
+evidence.innerHTML=evidenceItems.map(function(label,i){
+ return '<label style="display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid #c9a96a2a;border-radius:6px;background:#0d2037;color:#c8d5df;font-size:11px;line-height:1.6"><input class="site-evidence" type="checkbox" style="margin-top:3px;accent-color:#087b62"><span><b style="color:#e7d2a6">'+String(i+1).padStart(2,'0')+'.</b> '+label+'</span></label>';
+}).join('');
+function countEvidence(){
+ var els=Array.prototype.slice.call(document.querySelectorAll('.site-evidence'));
+ var n=els.filter(function(e){return e.checked;}).length;
+ document.getElementById('siteChecklistProgress').textContent=n+' / '+els.length+' complete';
+}
+document.querySelectorAll('.site-evidence').forEach(function(e){e.addEventListener('change',countEvidence);});
+countEvidence();
+
 var financeRows=document.getElementById('financeRows');
 financeRows.innerHTML=clusters.map(function(c){
  return '<tr><td><strong>'+c.name+'</strong><br><small>'+c.area+' ha</small></td><td>'+c.capex+'</td><td>'+c.opex+'</td><td><input class="money-input" data-kind="capex" data-cluster="'+c.id+'" type="number" min="0" step="0.01" placeholder="Input internal" aria-label="CAPEX '+c.name+' dalam Rp miliar"></td><td><input class="money-input" data-kind="opex" data-cluster="'+c.id+'" type="number" min="0" step="0.01" placeholder="Input internal" aria-label="Annual OPEX '+c.name+' dalam Rp miliar"></td><td><input class="money-input" data-kind="revenue" data-cluster="'+c.id+'" type="number" min="0" step="0.01" placeholder="Input internal" aria-label="Annual revenue '+c.name+' dalam Rp miliar"></td></tr>';
