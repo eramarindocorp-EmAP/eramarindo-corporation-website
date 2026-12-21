@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Eramarindo Education Package 43 — Data, Analytics, Performance Intelligence, Forecasting, Scenario & Decision Support System.">
+<title>Package 43 | Eramarindo Education Intelligence System</title>
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-theme-manager.js" defer></script>
+<style>
+:root{--n:#071426;--n2:#10243c;--g:#c9a96a;--g2:#ead8b2;--e:#087b62;--tx:#edf2f7;--mu:#b8c4d2;--ln:rgba(201,169,106,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;background:var(--n);color:var(--tx);font:15px/1.8 Inter,Arial,sans-serif}a{color:var(--g2);text-decoration:none}.wrap{width:min(1240px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(4,13,25,.96);border-bottom:1px solid var(--ln);backdrop-filter:blur(14px)}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:11px 0;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;color:#fff}.brand img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff}.brand strong{display:block;font-size:11px;letter-spacing:.14em}.brand small{display:block;color:var(--g2);font-size:9px;letter-spacing:.1em}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.control{border:1px solid var(--ln);border-radius:30px;padding:7px 12px;background:transparent;color:var(--g2);font-size:10px;cursor:pointer}
+.hero{position:relative;min-height:500px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 78% 35%,rgba(38,137,210,.25),transparent 35%),linear-gradient(110deg,#06101f,#102b49 65%,#06101f);border-bottom:1px solid var(--ln)}.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent,#000,transparent)}.hero-content{position:relative;z-index:1;padding:75px 0;max-width:970px}.kicker{font-size:10px;letter-spacing:.29em;text-transform:uppercase;color:var(--g2);font-weight:800}.hero h1{font:500 clamp(38px,6vw,68px)/1.05 Georgia,serif;letter-spacing:-.035em;color:#fff;margin:18px 0}.hero h1 em{font-style:normal;color:var(--g2)}.hero p{max-width:850px;color:#d5dee8;font-size:16px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chip{border:1px solid rgba(201,169,106,.5);border-radius:30px;padding:5px 11px;color:var(--g2);font-size:10px;letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:30px 0 80px;align-items:start}.side{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;border:1px solid var(--ln);background:#0d1d31;border-radius:9px;padding:16px}.side h2{font:500 20px Georgia,serif;color:var(--g2);margin:0 0 10px}.toc{display:grid;gap:3px}.toc a{padding:7px 9px;color:#bdc8d4;font-size:11px;border-left:2px solid transparent}.toc a:hover{color:var(--g2);border-left-color:var(--g);background:#ffffff0b}
+main{min-width:0}.chapter{border:1px solid var(--ln);background:#ffffff06;border-radius:9px;padding:25px;margin-bottom:17px;scroll-margin-top:100px}.chapter h2{font:500 clamp(23px,3vw,31px)/1.2 Georgia,serif;color:var(--g2);margin:0 0 12px}.chapter h3{font:500 20px Georgia,serif;color:var(--g2);margin:22px 0 8px}.chapter p,.chapter li{color:var(--mu)}.lead{font-size:16px}.callout{border-left:3px solid var(--g);padding:13px 17px;background:#ffffff09;color:#d7dfeb;margin:17px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.tile{padding:17px;border:1px solid var(--ln);border-radius:7px;background:linear-gradient(145deg,#112943,#0b1a2c)}.tile b{display:block;color:var(--g2);font:500 19px Georgia,serif}.tile small{color:var(--mu);font-size:11px}.table-wrap{overflow:auto;border:1px solid var(--ln);border-radius:7px;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:700px;font-size:12px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:top}th{background:#17304a;color:var(--g2)}td{color:var(--mu)}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.cover-card{padding:15px;border:1px solid var(--ln);border-radius:9px;background:linear-gradient(145deg,#10243a,#081524);text-align:center}.cover-card img{width:min(100%,320px);height:auto;display:block;margin:auto;border-radius:5px;box-shadow:0 14px 36px #0008}.cover-card h3{margin:12px 0 4px;color:var(--g2);font:500 19px Georgia,serif}.cover-card p{font-size:11px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.flow .step{position:relative;padding:14px;border:1px solid var(--ln);border-radius:7px;background:#10263e;text-align:center;color:#e8dfcc;font-size:12px}.flow .step b{display:block;color:var(--g2);font:500 16px Georgia,serif;margin-bottom:3px}
+.chartbox,.mapbox{border:1px solid var(--ln);border-radius:8px;padding:15px;background:linear-gradient(145deg,#102a43,#081827);margin:18px 0}.chartbox svg,.mapbox svg{width:100%;height:auto;display:block}.caption{font-size:10px;color:#aeb9c7;margin-top:9px}.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.domain{padding:15px;border:1px solid var(--ln);border-radius:7px;background:#ffffff06}.domain b{display:block;color:var(--g2);font-size:13px}.domain span{display:block;color:var(--mu);font-size:11px;margin-top:4px}
+.roadmap{display:grid;gap:10px;margin:18px 0}.phase{display:grid;grid-template-columns:110px 1fr;gap:12px}.phase-label{display:grid;place-items:center;text-align:center;border:1px solid var(--ln);background:#12304a;border-radius:6px;color:var(--g2);font-weight:800;font-size:12px;padding:12px}.phase-body{border:1px solid var(--ln);border-radius:6px;padding:12px 15px;background:#ffffff05}.phase-body strong{color:#f2dfb7}.phase-body p{margin:3px 0 0;font-size:12px}
+footer{padding:28px 0;border-top:1px solid var(--ln);color:var(--mu);font-size:11px}
+body[data-theme=light]{background:#f3f6fa;color:#172940}body[data-theme=light] header,body[data-theme=light] .side,body[data-theme=light] footer{background:#fff;color:#172940}body[data-theme=light] .chapter,body[data-theme=light] .tile,body[data-theme=light] .domain,body[data-theme=light] .phase-body,body[data-theme=light] .cover-card{background:#fff;color:#172940;border-color:#d8e0e9}body[data-theme=light] .chapter p,body[data-theme=light] .chapter li,body[data-theme=light] td,body[data-theme=light] .phase-body p,body[data-theme=light] .tile small,body[data-theme=light] .domain span,body[data-theme=light] .cover-card p{color:#53657a}body[data-theme=light] .chapter h2,body[data-theme=light] .chapter h3,body[data-theme=light] .tile b,body[data-theme=light] .domain b,body[data-theme=light] .cover-card h3{color:#795a22}body[data-theme=light] th{background:#e9eff5;color:#243b56}body[data-theme=light] .phase-label{background:#e9eff5;color:#795a22}body[data-theme=light] .callout{background:#fff;color:#35465a}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.wrap{width:calc(100% - 26px)}.grid,.domain-grid,.covers{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr;gap:5px}.toc{grid-template-columns:1fr}.chapter{padding:18px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><strong>ERAMARINDO CORPORATION</strong><small>EDUCATION SYSTEM · KNOWLEDGE · IMPACT</small></span></a>
+<div class="controls"><a class="control" href="/eramarindo-corporation-website/education-department/">← Education Network</a><span id="emap-language-control"></span><span id="emap-language-switcher"></span><button class="control" id="emap-theme-toggle" type="button">☀ DAY MODE</button></div>
+</div></header>
+<section class="hero"><div class="wrap hero-content">
+<div class="kicker">ERAMARINDO EDUCATION · DIGITAL BOOK · PACKAGE 43</div>
+<h1>DATA, ANALYTICS &amp; <em>DECISION INTELLIGENCE</em></h1>
+<p>Performance Intelligence, Forecasting, Scenario &amp; Decision Support System untuk TK, SD, SMP, dan SMK. Mengubah data menjadi pemahaman, pemahaman menjadi keputusan, dan keputusan menjadi hasil pendidikan yang terukur.</p>
+<div class="chips"><span class="chip">MEASURE</span><span class="chip">UNDERSTAND</span><span class="chip">FORECAST</span><span class="chip">SIMULATE</span><span class="chip">DECIDE</span><span class="chip">LEARN</span></div>
+</div></section>
+
+<div class="wrap layout">
+<aside class="side"><h2>Daftar Isi Package 43</h2><nav class="toc">
+<a href="#cover">Sampul Buku</a><a href="#overview">Executive Overview</a><a href="#architecture">Arsitektur Intelligence</a><a href="#engines">10 Intelligence Engines</a><a href="#data">Data &amp; KPI Governance</a><a href="#analytics">Analytics &amp; Performance</a><a href="#forecast">Forecast &amp; Scenario</a><a href="#map">Peta Konseptual</a><a href="#decision">Decision Intelligence</a><a href="#risk">Risk &amp; Early Warning</a><a href="#ai">AI Governance</a><a href="#command">Executive Control Tower</a><a href="#registers">Master Registers</a><a href="#roadmap">Roadmap &amp; Maturity</a><a href="#doctrine">Final Doctrine</a>
+</nav></aside>
+<main>
+<section class="chapter" id="cover"><h2>Pratinjau Sampul Buku</h2><p class="lead">Edisi digital Package 43 — ERAMARINDO EDUCATION.</p>
+<div class="covers">
+<article class="cover-card"><img src="/eramarindo-corporation-website/assets/package-43-cover-front.webp" alt="Sampul depan buku Package 43 Eramarindo Education" loading="lazy"><h3>Sampul Depan</h3><p>Data, Analytics, Performance Intelligence, Forecasting, Scenario &amp; Decision Support System.</p></article>
+<article class="cover-card"><img src="/eramarindo-corporation-website/assets/package-43-cover-back.webp" alt="Sampul belakang buku Package 43 Eramarindo Education" loading="lazy"><h3>Sampul Belakang</h3><p>Ringkasan isi, manfaat, pemangku kepentingan, dan pesan penutup.</p></article>
+</div>
+<div class="callout"><b>Catatan penerbitan:</b> gambar sampul merupakan pratinjau desain. Nomor ISBN, barcode, dan QR dekoratif pada gambar belum merupakan identitas penerbitan atau tautan resmi.</div>
+</section>
+
+<section class="chapter" id="overview"><h2>01. Executive Overview</h2>
+<p class="lead">ERAMARINDO EDUCATION INTELLIGENCE SYSTEM (EEIS) adalah lapisan intelligence yang menghubungkan data, konteks, pengetahuan, bukti, analitik, proyeksi, skenario, risiko, dan kewenangan keputusan untuk seluruh ekosistem pendidikan TK • SD • SMP • SMK.</p>
+<p>Tujuannya bukan sekadar menampilkan dashboard. EEIS membangun kemampuan institusi untuk memahami kondisi saat ini, mengenali penyebab penyimpangan, memperkirakan kemungkinan masa depan, menguji pilihan tindakan, dan memantau hasilnya melalui bukti yang dapat ditelusuri.</p>
+<div class="grid"><div class="tile"><b>10 Engines</b><small>Data, performance, diagnostic, forecast, scenario, decision, risk, resource, benchmark, executive intelligence.</small></div><div class="tile"><b>1 Evidence Trail</b><small>Setiap insight dan rekomendasi terhubung ke sumber, tanggal data, metodologi, asumsi, dan peninjau.</small></div><div class="tile"><b>Human Authority</b><small>AI membantu analisis; keputusan material tetap pada pejabat berwenang.</small></div></div>
+<div class="callout"><b>Prinsip utama:</b> Data menjawab apa yang terjadi. Analytics membantu memahami mengapa. Forecast menunjukkan apa yang mungkin terjadi. Scenario menguji apa yang dapat terjadi. Decision Intelligence membantu menyiapkan pilihan—bukan menggantikan otoritas manusia.</div>
+</section>
+
+<section class="chapter" id="architecture"><h2>02. Arsitektur Intelligence Terpadu</h2>
+<p>Alur end-to-end menghubungkan sistem sumber dengan proses keputusan dan pembelajaran institusi.</p>
+<div class="flow">
+<div class="step"><b>01 · DATA</b>Master data, transaksi, dan event</div><div class="step"><b>02 · CONTEXT</b>Tujuan, periode, pemilik, dan kondisi</div><div class="step"><b>03 · EVIDENCE</b>Lineage, kualitas, validasi, dan jejak audit</div><div class="step"><b>04 · ANALYTICS</b>Deskripsi, diagnosis, tren, dan kinerja</div>
+<div class="step"><b>05 · FORECAST</b>Model, asumsi, horizon, dan ketidakpastian</div><div class="step"><b>06 · SCENARIO</b>What-if, stress test, dan sensitivitas</div><div class="step"><b>07 · DECISION</b>Opsi, risiko, dampak, dan kewenangan</div><div class="step"><b>08 · EXECUTION</b>PIC, aksi, bukti, verifikasi, outcome</div>
+</div>
+<div class="chartbox"><svg viewBox="0 0 900 280" role="img" aria-label="Diagram alur intelligence dari data ke outcome">
+<defs><linearGradient id="p43flow" x1="0" x2="1"><stop offset="0" stop-color="#087b62"/><stop offset="1" stop-color="#c9a96a"/></linearGradient></defs>
+<g font-family="Arial" text-anchor="middle"><g fill="#12304a" stroke="#c9a96a"><rect x="18" y="86" width="125" height="70" rx="10"/><rect x="173" y="86" width="125" height="70" rx="10"/><rect x="328" y="86" width="125" height="70" rx="10"/><rect x="483" y="86" width="125" height="70" rx="10"/><rect x="638" y="86" width="125" height="70" rx="10"/><rect x="793" y="86" width="95" height="70" rx="10"/></g><g fill="#ead8b2" font-size="15" font-weight="700"><text x="80" y="116">DATA</text><text x="235" y="116">INSIGHT</text><text x="390" y="116">FORECAST</text><text x="545" y="116">SCENARIO</text><text x="700" y="116">DECISION</text><text x="840" y="116">OUTCOME</text></g><g fill="#b8c4d2" font-size="10"><text x="80" y="137">Source records</text><text x="235" y="137">Meaning</text><text x="390" y="137">Possibilities</text><text x="545" y="137">Alternatives</text><text x="700" y="137">Authority</text><text x="840" y="137">Verified</text></g><g stroke="url(#p43flow)" stroke-width="3" fill="none"><path d="M143 121 H169 M298 121 H324 M453 121 H479 M608 121 H634 M763 121 H789"/></g><g fill="#c9a96a"><path d="M169 115l8 6-8 6z M324 115l8 6-8 6z M479 115l8 6-8 6z M634 115l8 6-8 6z M789 115l8 6-8 6z"/></g><text x="450" y="214" fill="#b8c4d2" font-size="13">EXECUTE → EVIDENCE → VERIFY → LEARN → UPDATE INSTITUTIONAL MEMORY</text></g></svg><p class="caption">Ilustrasi arsitektur konseptual EEIS, bukan diagram koneksi sistem produksi yang telah diimplementasikan.</p></div>
+</section>
+
+<section class="chapter" id="engines"><h2>03. Sepuluh Intelligence Engines</h2>
+<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Engine</th><th>Pertanyaan utama</th><th>Output kendali</th></tr></thead><tbody>
+<tr><td>INT-01</td><td>Data Intelligence</td><td>Apakah data lengkap, konsisten, mutakhir, dan dapat ditelusuri?</td><td>Data quality, lineage, source status</td></tr>
+<tr><td>INT-02</td><td>Performance Intelligence</td><td>Apakah sasaran dan KPI tercapai?</td><td>Actual, target, variance, trend</td></tr>
+<tr><td>INT-03</td><td>Diagnostic Analytics</td><td>Faktor apa yang mungkin menjelaskan penyimpangan?</td><td>Hypothesis, root-cause review</td></tr>
+<tr><td>INT-04</td><td>Forecast Intelligence</td><td>Apa yang mungkin terjadi pada horizon berikutnya?</td><td>Forecast, confidence, error review</td></tr>
+<tr><td>INT-05</td><td>Scenario &amp; Simulation</td><td>Apa yang terjadi bila asumsi berubah?</td><td>Scenario comparison, sensitivity</td></tr>
+<tr><td>INT-06</td><td>Decision Intelligence</td><td>Pilihan mana yang layak dipertimbangkan?</td><td>Decision package, options, approval</td></tr>
+<tr><td>INT-07</td><td>Risk Intelligence</td><td>Apa risiko, exposure, dan trigger yang meningkat?</td><td>Risk signal, residual risk, action</td></tr>
+<tr><td>INT-08</td><td>Resource &amp; Economic Intelligence</td><td>Apakah kapasitas orang, ruang, alat, waktu, dan dana selaras?</td><td>Capacity, bottleneck, unit economics</td></tr>
+<tr><td>INT-09</td><td>Benchmark &amp; Comparative Intelligence</td><td>Apakah perbandingan dilakukan dengan definisi setara?</td><td>Comparable benchmark, gap</td></tr>
+<tr><td>INT-10</td><td>Executive Intelligence</td><td>Apa yang perlu diketahui dan diputuskan pimpinan?</td><td>Executive brief, decision queue</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" id="data"><h2>04. Data, KPI &amp; Evidence Governance</h2>
+<p>Setiap KPI wajib mempunyai definisi, rumus, satuan, baseline, target, threshold, pemilik KPI, pemilik data, sumber sistem, frekuensi, tanggal data, bukti, reviewer, dan riwayat perubahan.</p>
+<div class="table-wrap"><table><thead><tr><th>Dimensi kualitas</th><th>Kontrol minimum</th><th>Makna status</th></tr></thead><tbody>
+<tr><td>Accuracy</td><td>Rekonsiliasi terhadap sumber otoritatif dan sampling.</td><td>Nilai sesuai fakta sumber.</td></tr>
+<tr><td>Completeness</td><td>Field wajib dan periode pelaporan terisi.</td><td>Tidak ada kekosongan material.</td></tr>
+<tr><td>Consistency</td><td>Definisi, satuan, dan kode seragam.</td><td>Tidak ada konflik tanpa rekonsiliasi.</td></tr>
+<tr><td>Timeliness</td><td>Timestamp, cutoff, dan SLA pembaruan.</td><td>Data masih relevan untuk pertanyaan.</td></tr>
+<tr><td>Validity</td><td>Rule, format, domain, dan batas nilai.</td><td>Data sesuai aturan validasi.</td></tr>
+<tr><td>Uniqueness</td><td>Master ID dan deteksi duplikasi.</td><td>Satu objek memiliki identitas terkendali.</td></tr>
+<tr><td>Traceability</td><td>Source, transformation, owner, version, evidence.</td><td>Nilai dapat ditelusuri dari asalnya.</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Aturan KPI:</b> status GREEN / AMBER / RED / BLACK harus dihitung dari definisi, ambang, data yang valid, dan kontrol kritis. Tampilan dashboard semata bukan bukti kinerja.</div>
+<h3>Formula dasar</h3>
+<div class="table-wrap"><table><thead><tr><th>Ukuran</th><th>Rumus / definisi</th><th>Catatan</th></tr></thead><tbody><tr><td>Variance</td><td>Actual − Target</td><td>Interpretasi arah baik/buruk harus ditetapkan untuk setiap KPI.</td></tr><tr><td>Forecast Error</td><td>Forecast − Actual</td><td>Evaluasi dilakukan setelah data aktual tersedia.</td></tr><tr><td>Data Freshness</td><td>Waktu evaluasi − waktu pembaruan terakhir</td><td>Batas keterlambatan harus disepakati pemilik data.</td></tr><tr><td>Capacity Gap</td><td>Demand − Available Capacity</td><td>Memperhitungkan kualifikasi, jadwal, keselamatan, dan batas pemakaian.</td></tr></tbody></table></div>
+</section>
+
+<section class="chapter" id="analytics"><h2>05. Analytics &amp; Performance Intelligence</h2>
+<p>Analitik menggabungkan pertanyaan yang tepat, data dengan definisi konsisten, konteks, dan bukti. Analisis diagnostik menghasilkan hipotesis; hipotesis harus diperiksa oleh pemilik proses sebelum dinyatakan sebagai akar penyebab.</p>
+<div class="domain-grid">
+<div class="domain"><b>Student &amp; Learning</b><span>Enrollment, attendance, learning growth, assessment, portfolio, transition.</span></div>
+<div class="domain"><b>People &amp; Teacher</b><span>Teacher capacity, workload, competency, performance, development, retention.</span></div>
+<div class="domain"><b>Campus &amp; Facility</b><span>Room utilization, asset uptime, work orders, maintenance, lab readiness.</span></div>
+<div class="domain"><b>Finance &amp; Resource</b><span>Budget, commitment, cash, receivables, unit cost, reserve and cost drivers.</span></div>
+<div class="domain"><b>Quality &amp; Safety</b><span>Audit findings, CAPA effectiveness, safeguarding controls, incidents, readiness.</span></div>
+<div class="domain"><b>Industry &amp; Graduate</b><span>Skills gap, internship readiness, certification, employment outcome, alumni.</span></div>
+</div>
+<div class="chartbox"><h3 style="margin:0 0 8px;color:#ead8b2">Contoh Grafik Tren KPI</h3><svg viewBox="0 0 820 310" role="img" aria-label="Contoh grafik tren KPI dengan data ilustratif">
+<g stroke="#53657a" stroke-opacity=".55" stroke-width="1"><path d="M65 35H790 M65 90H790 M65 145H790 M65 200H790 M65 255H790" fill="none"/></g>
+<g fill="#b8c4d2" font-family="Arial" font-size="11"><text x="65" y="283">P1</text><text x="205" y="283">P2</text><text x="345" y="283">P3</text><text x="485" y="283">P4</text><text x="625" y="283">P5</text><text x="765" y="283">P6</text><text x="15" y="39">100</text><text x="25" y="94">75</text><text x="25" y="149">50</text><text x="25" y="204">25</text><text x="35" y="259">0</text></g>
+<polyline points="65,190 205,165 345,175 485,125 625,108 765,70" fill="none" stroke="#5fc9b0" stroke-width="4"/><polyline points="65,220 205,205 345,185 485,190 625,150 765,135" fill="none" stroke="#d7b779" stroke-width="4"/>
+<g fill="#5fc9b0"><circle cx="65" cy="190" r="5"/><circle cx="205" cy="165" r="5"/><circle cx="345" cy="175" r="5"/><circle cx="485" cy="125" r="5"/><circle cx="625" cy="108" r="5"/><circle cx="765" cy="70" r="5"/></g><g fill="#d7b779"><circle cx="65" cy="220" r="5"/><circle cx="205" cy="205" r="5"/><circle cx="345" cy="185" r="5"/><circle cx="485" cy="190" r="5"/><circle cx="625" cy="150" r="5"/><circle cx="765" cy="135" r="5"/></g>
+<g font-family="Arial" font-size="11" fill="#ead8b2"><text x="70" y="18">■ KPI A (contoh)</text><text x="220" y="18">■ KPI B (contoh)</text></g>
+</svg><p class="caption"><b>DATA ILUSTRATIF:</b> grafik ini hanya contoh bentuk visual dashboard. Titik dan garis bukan pengukuran, baseline, atau capaian aktual Eramarindo Education.</p></div>
+</section>
+
+<section class="chapter" id="forecast"><h2>06. Forecasting, Scenario &amp; Simulation</h2>
+<p>Forecast wajib menampilkan horizon, cutoff date, sumber, model, asumsi, rentang ketidakpastian, confidence, owner, dan hasil evaluasi terhadap data aktual. Forecast bukan fakta; skenario bukan prediksi.</p>
+<div class="table-wrap"><table><thead><tr><th>Scenario ID</th><th>Perubahan asumsi</th><th>Variabel yang diuji</th><th>Keputusan yang disiapkan</th></tr></thead><tbody>
+<tr><td>SCN-ENR-01</td><td>Enrollment meningkat atau menurun.</td><td>Kelas, guru, ruang, beban layanan, biaya operasi.</td><td>Kapasitas dan rencana penerimaan.</td></tr>
+<tr><td>SCN-WF-02</td><td>Kekurangan guru pada kompetensi tertentu.</td><td>Teaching load, jadwal, substitusi, pelatihan.</td><td>Rekrutmen, pengembangan, atau penataan jadwal.</td></tr>
+<tr><td>SCN-CAP-03</td><td>Inflasi biaya pembangunan atau keterlambatan proyek.</td><td>CAPEX, critical path, cash forecast, readiness.</td><td>Re-sequencing, redesign, atau penundaan.</td></tr>
+<tr><td>SCN-ENE-04</td><td>Biaya dan konsumsi energi berubah.</td><td>kWh, peak demand, biaya, efisiensi.</td><td>Konservasi energi dan opsi teknologi.</td></tr>
+<tr><td>SCN-IND-05</td><td>Kebutuhan kompetensi industri bergeser.</td><td>Job role, skills gap, lab, sertifikasi, internship.</td><td>Review kurikulum dan kemitraan industri.</td></tr>
+<tr><td>SCN-RES-06</td><td>Gangguan operasional atau insiden kritis.</td><td>Keselamatan, fungsi kritis, fallback, recovery.</td><td>Aktivasi respons dan continuity plan.</td></tr>
+</tbody></table></div>
+<div class="chartbox"><h3 style="margin:0 0 8px;color:#ead8b2">Pola Uji Tekanan Skenario</h3><svg viewBox="0 0 820 245" role="img" aria-label="Grafik konseptual uji tekanan skenario">
+<g font-family="Arial" font-size="12" fill="#b8c4d2"><text x="8" y="38">Enrollment shift</text><text x="8" y="88">Teacher gap</text><text x="8" y="138">Campus delay</text><text x="8" y="188">Industry shift</text></g>
+<g fill="#123c52" stroke="#c9a96a"><rect x="165" y="18" width="585" height="24" rx="5"/><rect x="165" y="68" width="585" height="24" rx="5"/><rect x="165" y="118" width="585" height="24" rx="5"/><rect x="165" y="168" width="585" height="24" rx="5"/></g>
+<g fill="#c9a96a"><rect x="165" y="18" width="260" height="24" rx="5"/><rect x="165" y="68" width="335" height="24" rx="5"/><rect x="165" y="118" width="410" height="24" rx="5"/><rect x="165" y="168" width="295" height="24" rx="5"/></g>
+<g fill="#b8c4d2" font-family="Arial" font-size="10"><text x="165" y="220">Tinggi visual = intensitas contoh untuk demonstrasi tampilan, bukan skor risiko.</text></g></svg><p class="caption"><b>SIMULASI VISUAL:</b> panjang batang sengaja dibuat sebagai contoh antarmuka, bukan penilaian tingkat risiko aktual. Skor hanya boleh dihitung setelah metodologi dan data disetujui.</p></div>
+</section>
+
+<section class="chapter" id="map"><h2>07. Peta Konseptual Ekosistem Indonesia</h2>
+<p>Peta berikut menggambarkan orientasi jaringan pendidikan dan aliran pengetahuan dari Indonesia ke jejaring global. Peta tidak menandai kampus, cabang, sekolah, atau lokasi operasional.</p>
+<div class="mapbox"><svg viewBox="0 0 900 390" role="img" aria-label="Peta konseptual kepulauan Indonesia untuk ekosistem pendidikan">
+<defs><linearGradient id="island" x1="0" x2="1"><stop offset="0" stop-color="#c9a96a"/><stop offset="1" stop-color="#5fc9b0"/></linearGradient></defs>
+<rect x="5" y="5" width="890" height="380" rx="16" fill="#0a1d30" stroke="#35516c"/>
+<g fill="url(#island)" stroke="#ead8b2" stroke-width="1.2" opacity=".95">
+<path d="M105 98l20-10 23 7 10 22-19 18-18 27-14 28-15-8 7-32-9-23z"/>
+<path d="M145 230l47 5 51 4 58 10-3 9-60 6-53-3-37-12z"/>
+<path d="M282 90l43-17 54 8 29 19-13 30-42 6-37-10-29 4-22-15z"/>
+<path d="M345 190l18-25 21 5 12 29-8 40-18 27-15-16 8-25z"/>
+<path d="M440 133l18-13 17 18-11 31-20 17-15-21z"/>
+<path d="M475 206l33-9 24 8 16 14-28 11-38-4-18-9z"/>
+<path d="M544 230l34-3 27 12 24 3-13 10-41-2-26-8z"/>
+<path d="M640 158l20-31 17-3 13 23-12 29-22 8z"/>
+<path d="M685 195l33-12 50 2 32 14-22 22-65 2-31-9z"/>
+<path d="M788 104l20-15 30 11 16 29-20 21-29-12z"/>
+</g>
+<g stroke="#63a9d1" stroke-width="2" stroke-dasharray="5 6" fill="none"><path d="M160 122Q350 20 475 160T735 205"/><path d="M170 245Q420 315 705 205"/></g>
+<g fill="#e9d6ad" font-family="Arial" font-size="15" font-weight="700"><text x="100" y="65">SUMATERA</text><text x="200" y="286">JAWA</text><text x="310" y="60">KALIMANTAN</text><text x="420" y="100">SULAWESI</text><text x="570" y="285">NUSA TENGGARA</text><text x="635" y="105">MALUKU</text><text x="755" y="75">PAPUA</text></g>
+<g fill="#fff" font-family="Arial" font-size="12"><text x="30" y="350">LEARNING NETWORK</text><text x="360" y="350">INDUSTRY &amp; COMMUNITY PARTNERSHIPS</text><text x="700" y="350">GLOBAL KNOWLEDGE</text></g>
+</svg><p class="caption">Peta ilustratif kepulauan Indonesia—bukan peta batas administrasi, bukan data GIS resmi, dan bukan bukti keberadaan unit atau fasilitas.</p></div>
+</section>
+
+<section class="chapter" id="decision"><h2>08. Decision Intelligence &amp; Decision Package</h2>
+<p>Alur keputusan wajib dimulai dari pertanyaan yang jelas, bukan dari keinginan untuk membenarkan keputusan yang sudah ditetapkan.</p>
+<div class="flow"><div class="step"><b>QUESTION</b>Masalah dan tujuan</div><div class="step"><b>CONTEXT</b>Kondisi dan batas</div><div class="step"><b>EVIDENCE</b>Data dan sumber</div><div class="step"><b>OPTIONS</b>Pilihan yang tersedia</div><div class="step"><b>SCENARIOS</b>Dampak dan sensitivitas</div><div class="step"><b>RISK</b>Eksposur dan mitigasi</div><div class="step"><b>AUTHORITY</b>Pemeriksaan kewenangan</div><div class="step"><b>DECISION</b>Persetujuan dan alasan</div></div>
+<h3>Komponen Decision Package</h3>
+<div class="table-wrap"><table><thead><tr><th>Komponen</th><th>Konten minimum</th></tr></thead><tbody><tr><td>Question &amp; Context</td><td>Pertanyaan keputusan, latar, kondisi saat ini, tanggal data.</td></tr><tr><td>Evidence &amp; Assumptions</td><td>Sumber, metode, batas data, asumsi, serta ketidakpastian.</td></tr><tr><td>Options &amp; Scenarios</td><td>Alternatif realistis, dampak, konsekuensi, dan skenario pembanding.</td></tr><tr><td>Risk &amp; Dependency</td><td>Risiko, kontrol, dependensi, serta kondisi yang dapat menggagalkan.</td></tr><tr><td>Recommendation</td><td>Rekomendasi, alasan, dan kondisi pelaksanaan.</td></tr><tr><td>Authority &amp; Approval</td><td>Pemilik keputusan, batas kewenangan, reviewer, dan persetujuan.</td></tr><tr><td>Action &amp; Verification</td><td>PIC, tenggat, bukti pelaksanaan, verifikasi, outcome, lesson learned.</td></tr></tbody></table></div>
+</section>
+
+<section class="chapter" id="risk"><h2>09. Risk Intelligence &amp; Early Warning</h2>
+<p>Early warning mengidentifikasi sinyal yang perlu divalidasi sebelum ditetapkan sebagai insiden atau fakta. Setiap sinyal harus memiliki pemilik, tingkat urgensi, sumber, tanggal, tindakan, dan jalur eskalasi.</p>
+<div class="table-wrap"><table><thead><tr><th>Domain</th><th>Contoh sinyal</th><th>Respons awal</th></tr></thead><tbody>
+<tr><td>Student</td><td>Penurunan kehadiran atau learning gap.</td><td>Validasi data, telaah wali kelas, dukungan manusia yang sesuai.</td></tr>
+<tr><td>People</td><td>Vacancy, overload, atau gap kompetensi pengajar.</td><td>Periksa kapasitas, jadwal, pengembangan, dan rencana pengganti.</td></tr>
+<tr><td>Campus</td><td>Kerusakan fasilitas, downtime aset, atau utilitas abnormal.</td><td>Prioritaskan keselamatan, isolasi bahaya, work order dan verifikasi.</td></tr>
+<tr><td>Finance</td><td>Budget variance, cash pressure, atau piutang menua.</td><td>Rekonsiliasi, forecast ulang, tinjauan otoritas dan tindakan.</td></tr>
+<tr><td>Quality</td><td>Finding berulang atau CAPA terlambat.</td><td>RCA, pemilik CAPA, verifikasi efektivitas, eskalasi.</td></tr>
+<tr><td>Digital</td><td>Cyber alert, data pipeline gagal, atau sistem tidak tersedia.</td><td>Validasi alert, containment, incident process, recovery plan.</td></tr>
+<tr><td>Industry</td><td>Perubahan permintaan keterampilan atau risiko mitra.</td><td>Review skills map, due diligence, dan kurikulum.</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Aturan eskalasi:</b> dugaan tidak sama dengan temuan terverifikasi. Indikasi anomali tidak otomatis membuktikan kesalahan atau pelanggaran. Pemeriksaan dilakukan oleh pemilik proses dan pihak berwenang.</div>
+</section>
+
+<section class="chapter" id="ai"><h2>10. AI Governance &amp; Human-in-the-Loop</h2>
+<p>AI dapat membantu meringkas KPI, mendeteksi pola, mengajukan hipotesis, menyusun opsi, membandingkan skenario, serta menyiapkan draft executive brief. Output harus menyertakan sumber, tanggal data, metode, asumsi, dan ketidakpastian.</p>
+<div class="table-wrap"><table><thead><tr><th>AI boleh membantu</th><th>AI tidak boleh menetapkan secara mandiri</th></tr></thead><tbody><tr><td>Menemukan anomali, menyiapkan analisis, dan menyusun draft rekomendasi.</td><td>Persetujuan CAPEX, anggaran, kontrak, atau komitmen material.</td></tr><tr><td>Membandingkan skenario dan mengidentifikasi dependensi.</td><td>Keputusan disiplin, safeguarding, atau penilaian berisiko tinggi terhadap peserta didik.</td></tr><tr><td>Menyusun laporan dan menelusuri bukti yang diberikan.</td><td>Rekrutmen, pemberhentian, promosi, atau keputusan material kepegawaian.</td></tr><tr><td>Menyarankan tindak lanjut berdasarkan aturan yang disetujui.</td><td>Menutup temuan audit/insiden kritis, mengesahkan akreditasi, atau mengklaim kepatuhan.</td></tr></tbody></table></div>
+<h3>Kontrak jawaban AI</h3><div class="domain-grid"><div class="domain"><b>FACT</b><span>Didukung sumber yang dapat diperiksa.</span></div><div class="domain"><b>CALCULATION</b><span>Hasil perhitungan dengan rumus yang dinyatakan.</span></div><div class="domain"><b>INFERENCE</b><span>Kesimpulan analitis yang masih perlu pemeriksaan.</span></div><div class="domain"><b>FORECAST / SCENARIO</b><span>Hasil model, bukan fakta aktual.</span></div><div class="domain"><b>ASSUMPTION</b><span>Asumsi eksplisit yang dapat diuji.</span></div><div class="domain"><b>UNKNOWN / CONFLICT</b><span>Data tidak tersedia atau sumber saling bertentangan.</span></div></div>
+</section>
+
+<section class="chapter" id="command"><h2>11. Executive Intelligence &amp; Control Tower</h2>
+<p>Education Intelligence Control Tower menyajikan pengecualian, tren, keputusan yang tertunda, risiko material, dependensi kritis, dan tindak lanjut lintas fungsi. Control Tower tidak menggantikan pemilik fungsi atau sistem pencatatan resmi.</p>
+<div class="grid"><div class="tile"><b>Daily Brief</b><small>Insiden, prioritas, data yang berubah, dan tugas kritis hari ini.</small></div><div class="tile"><b>Weekly Review</b><small>KPI, penyimpangan, blocker, keputusan, dan aksi tertunda.</small></div><div class="tile"><b>Monthly Pack</b><small>Kinerja, risiko, keuangan, kualitas, forecast, dan manfaat.</small></div></div>
+<p><b>Integrasi Trinity:</b> eskalasi difokuskan pada pengecualian, risiko material, keputusan yang diperlukan, dependensi kritis, perubahan penting, dan tugas yang terlambat. Data mentah dan data pribadi peserta didik tidak ditampilkan tanpa otorisasi dan kebutuhan yang sah.</p>
+</section>
+
+<section class="chapter" id="registers"><h2>12. Master Registers &amp; Evidence Room</h2>
+<p>Register utama menjaga identitas, kepemilikan, kualitas, metodologi, perubahan, serta jejak audit seluruh objek intelligence.</p>
+<div class="table-wrap"><table><thead><tr><th>Register ID</th><th>Nama</th><th>Fungsi kendali</th></tr></thead><tbody>
+<tr><td>EDU-INT-001</td><td>Intelligence Governance</td><td>Mandat, peran, kontrol, dan kebijakan intelligence.</td></tr>
+<tr><td>EDU-DAT-INT-001</td><td>Intelligence Data</td><td>Sumber, definisi, data owner, dan data date.</td></tr>
+<tr><td>EDU-KPI-INT-001</td><td>KPI Intelligence</td><td>Kamus KPI, baseline, target, threshold, dan formula.</td></tr>
+<tr><td>EDU-ANL-001</td><td>Analytics Master</td><td>Metode, analisis, asumsi, dan reviewer.</td></tr>
+<tr><td>EDU-FCST-001</td><td>Forecast Master</td><td>Horizon, model, cutoff, uncertainty, dan evaluasi.</td></tr>
+<tr><td>EDU-SCN-INT-001</td><td>Scenario Master</td><td>Asumsi, variabel, sensitivitas, dan hasil simulasi.</td></tr>
+<tr><td>EDU-DEC-INT-001</td><td>Decision Intelligence</td><td>Opsi, rekomendasi, authority, dan keputusan.</td></tr>
+<tr><td>EDU-RSK-INT-001</td><td>Risk Intelligence</td><td>Eksposur, kontrol, trigger, dan residual risk.</td></tr>
+<tr><td>EDU-MDL-001</td><td>Model Master</td><td>Versi, validasi, bias, drift, dan model risk.</td></tr>
+<tr><td>EDU-INT-EVD-001</td><td>Intelligence Evidence</td><td>Bukti, lineage, validasi, dan audit trail.</td></tr>
+<tr><td>EDU-INT-AUD-001</td><td>Intelligence Audit</td><td>Pengujian kontrol dan assurance.</td></tr>
+<tr><td>EDU-INT-CHG-001</td><td>Intelligence Change Control</td><td>Persetujuan perubahan KPI, model, dan metodologi.</td></tr>
+</tbody></table></div>
+<p>Evidence Room menyimpan sumber yang disetujui, definisi, versi model, perhitungan, review, keputusan, bukti tindakan, dan hasil verifikasi. Status bukti: DRAFT → VALIDATED → APPROVED → EFFECTIVE; status DISPUTED dan OBSOLETE tetap tercatat dalam riwayat.</p>
+</section>
+
+<section class="chapter" id="roadmap"><h2>13. Roadmap Implementasi &amp; Maturity</h2>
+<div class="roadmap">
+<div class="phase"><div class="phase-label">PHASE 1<br>MEASURE</div><div class="phase-body"><strong>Fondasi definisi dan data.</strong><p>Kamus KPI, master data, data owner, lineage, baseline, dan aturan kualitas.</p></div></div>
+<div class="phase"><div class="phase-label">PHASE 2<br>UNDERSTAND</div><div class="phase-body"><strong>Analitik dan kendali kinerja.</strong><p>Dashboard, variance analysis, diagnostic review, evidence room, dan executive brief.</p></div></div>
+<div class="phase"><div class="phase-label">PHASE 3<br>FORECAST</div><div class="phase-body"><strong>Prediksi yang terukur.</strong><p>Forecast model, assumption register, uncertainty, dan evaluasi hasil terhadap actual.</p></div></div>
+<div class="phase"><div class="phase-label">PHASE 4<br>SIMULATE</div><div class="phase-body"><strong>Scenario &amp; stress testing.</strong><p>What-if analysis, capacity, resource, financial, campus, industry, dan resilience scenario.</p></div></div>
+<div class="phase"><div class="phase-label">PHASE 5<br>DECIDE</div><div class="phase-body"><strong>Decision intelligence.</strong><p>Decision package, authority gate, decision queue, execution link, dan verification.</p></div></div>
+<div class="phase"><div class="phase-label">PHASE 6<br>LEARN</div><div class="phase-body"><strong>Institutional learning.</strong><p>Outcome review, forecast calibration, lessons learned, memory, dan standard update.</p></div></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Maturity</th><th>Kondisi</th><th>Exit evidence</th></tr></thead><tbody><tr><td>L1 · Reporting</td><td>Pelaporan dasar tersedia.</td><td>Definisi, sumber, dan periode laporan.</td></tr><tr><td>L2 · Dashboard</td><td>KPI dan pemilik data dikendalikan.</td><td>KPI dictionary, lineage, dan review.</td></tr><tr><td>L3 · Diagnostic</td><td>Analisis penyebab dan tindakan terhubung.</td><td>Validated hypothesis, RCA, action evidence.</td></tr><tr><td>L4 · Predictive</td><td>Forecast dan skenario dievaluasi.</td><td>Model validation, error tracking, uncertainty.</td></tr><tr><td>L5 · Decision Intelligence</td><td>Insight terhubung dengan keputusan dan outcome.</td><td>Authority, approvals, verification, benefit review.</td></tr></tbody></table></div>
+</section>
+
+<section class="chapter" id="doctrine"><h2>14. Final Doctrine — Package 43</h2>
+<div class="domain-grid">
+<div class="domain"><b>NO DEFINITION</b><span>No trusted KPI.</span></div><div class="domain"><b>NO BASELINE</b><span>No credible target.</span></div>
+<div class="domain"><b>NO CURRENT DATA</b><span>No current conclusion.</span></div><div class="domain"><b>NO DATA LINEAGE</b><span>No trusted analytics.</span></div>
+<div class="domain"><b>NO EVIDENCE</b><span>No performance claim.</span></div><div class="domain"><b>FORECAST IS NOT FACT</b><span>Scenario is not fact.</span></div>
+<div class="domain"><b>NO UNCERTAINTY DISCLOSURE</b><span>No high-confidence forecast claim.</span></div><div class="domain"><b>NO AUTHORITY</b><span>No material decision.</span></div>
+<div class="domain"><b>NO HUMAN REVIEW</b><span>No critical AI decision.</span></div><div class="domain"><b>NO MODEL GOVERNANCE</b><span>No trusted model.</span></div>
+<div class="domain"><b>NO VERIFICATION</b><span>No closed initiative.</span></div><div class="domain"><b>NO CHANGE CONTROL</b><span>No material KPI/model change.</span></div>
+</div>
+<div class="callout"><b>Persamaan akhir:</b> DATA + CONTEXT + KNOWLEDGE + EVIDENCE + ANALYTICS + FORECAST + SCENARIO + RISK + AUTHORITY = DECISION INTELLIGENCE. Selanjutnya: HUMAN JUDGMENT + EXECUTION + EVIDENCE + VERIFICATION = MEASURABLE OUTCOME.</div>
+<p><b>Penutup:</b> Turning Data into Decisions. For People, For Education, For a Better Tomorrow.</p>
+</section>
+</main></div>
+<footer><div class="wrap">© Eramarindo Corporation · Eramarindo Education Intelligence System · Package 43 · Online Reading Edition. Materi ini merupakan kerangka sistem dan rancangan tata kelola; data operasional, hasil aktual, persetujuan, dan status implementasi hanya ditampilkan setelah diverifikasi.</div></footer>
+</body></html>
