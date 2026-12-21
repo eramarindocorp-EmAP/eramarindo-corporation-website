@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
-<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261221-keyboard-book" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261221-keyboard-book02" defer></script>
 <style>
 :root{--navy:#071426;--navy2:#10243b;--panel:#10243a;--panel2:#142d47;--gold:#c9a96a;--gold2:#e8d5ad;--emerald:#087b62;--paper:#f4f6f8;--ink:#17263b;--muted:#b8c4d1;--line:rgba(201,169,106,.27)}
 *{box-sizing:border-box}
@@ -171,6 +171,215 @@ body[data-theme=light] footer{background:#e7edf3;color:#53657a}
 @media(max-width:980px){.hero-inner{grid-template-columns:1fr;gap:30px}.keyboard-visual{max-width:600px}.quick-grid{grid-template-columns:repeat(2,1fr)}.quick{border-bottom:1px solid rgba(201,169,106,.17)}.quick:nth-child(2){border-right:0}.reader-layout{grid-template-columns:1fr}.toc{position:relative;top:auto;max-height:none}.toc-list{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.wrap{width:calc(100% - 30px)}.head{align-items:flex-start;flex-direction:column}.head-actions{width:100%;justify-content:flex-start}.hero-inner{padding:65px 0 85px}.hero h1{font-size:clamp(45px,13vw,68px)}.quick-grid{grid-template-columns:1fr 1fr}.quick{padding:15px}.section{padding:58px 0}.grid-2,.grid-3,.image-band{grid-template-columns:1fr}.photo{height:210px}.chapter-toolbar{top:65px}.toc-list{grid-template-columns:1fr}.key-cards{grid-template-columns:repeat(2,1fr)}.key-cycle{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:1fr}.bar-line{grid-template-columns:105px 1fr 35px}.chapter{padding:19px 15px}h2{font-size:33px}}
 @media print{header,.chapter-toolbar,.toc,.quick-strip,.hero-actions,.home-link,#themeToggle,#emap-language-control,footer{display:none!important}.hero{background:#fff!important;color:#172940}.hero-inner{display:block;padding:24px 0}.hero h1,.hero p{color:#172940}.reader-layout{display:block}.chapter{break-inside:avoid;background:#fff!important;color:#172940;border:1px solid #ccc;box-shadow:none;margin:0 0 18px}.chapter h2,.chapter h3,.chapter h4,.chapter p,.chapter li,.chapter td{color:#172940!important}.section{padding:20px 0}.closing{background:#fff!important;color:#172940}.closing h2,.closing p{color:#172940!important}}
+
+/* THE KEYBOARD OF SUCCESS — precision layout and editorial image system */
+:root{
+ --reader-header-height:82px;
+ --reader-toolbar-offset:82px;
+}
+html{scroll-padding-top:164px}
+body{font-size:15px;line-height:1.78}
+header{
+ position:sticky!important;top:0!important;z-index:120!important;
+ width:100%!important;
+}
+header>.wrap.head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:10px 18px!important;
+ width:min(1460px,calc(100% - 40px))!important;
+ min-height:74px!important;padding:9px 0!important;
+}
+header .brand{
+ display:flex!important;align-items:center!important;flex:0 1 320px!important;
+ min-width:235px!important;gap:11px!important;line-height:1.35!important;
+}
+header .brand img{width:48px!important;height:48px!important;flex:0 0 48px!important}
+header .brand span{display:block!important;font-size:11px!important;line-height:1.4!important;letter-spacing:.11em!important}
+header .brand small{display:block!important;font-size:8.5px!important;line-height:1.4!important;letter-spacing:.07em!important}
+header .head-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:1 1 620px!important;flex-wrap:wrap!important;gap:7px!important;
+ min-width:0!important;max-width:100%!important;
+}
+header .head-actions>a,
+header .head-actions>button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:36px!important;padding:8px 11px!important;
+ font-size:9px!important;line-height:1.3!important;letter-spacing:.05em!important;white-space:nowrap!important;
+}
+header .head-actions #emap-language-switcher{
+ display:inline-flex!important;align-items:center!important;min-width:0!important;max-width:100%!important;
+}
+header .head-actions #emap-language-switcher select,
+header .head-actions #emap-language-switcher .gt_selector{
+ min-width:140px!important;width:156px!important;max-width:190px!important;min-height:36px!important;
+ font-size:10px!important;line-height:1.3!important;
+}
+header .head-actions .emap-header-services{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:0 1 auto!important;flex-wrap:wrap!important;gap:5px!important;min-width:0!important;
+}
+header .head-actions .emap-service-chip{padding:6px 8px!important;white-space:nowrap!important}
+.chapter-toolbar{
+ position:sticky!important;top:0!important;z-index:100!important;
+ background:rgba(6,18,32,.97)!important;
+ border-top:1px solid rgba(201,169,106,.16)!important;
+ box-shadow:0 8px 18px rgba(0,0,0,.12)!important;
+}
+.toolbar-inner{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ flex-wrap:nowrap!important;padding:9px 0!important;
+}
+.search{
+ min-width:0!important;flex:1 1 auto!important;height:42px!important;
+ padding:10px 14px!important;font-size:13px!important;
+}
+.toolbar-btn{flex:0 0 auto!important;min-height:42px!important;padding:10px 15px!important;font-size:10px!important}
+.reader-layout{
+ grid-template-columns:minmax(245px,275px) minmax(0,1fr)!important;
+ gap:22px!important;padding-top:24px!important;align-items:start!important;
+}
+.toc{
+ top:calc(var(--reader-header-height) + 58px)!important;
+ max-height:calc(100vh - var(--reader-header-height) - 78px)!important;
+ padding:16px!important;
+}
+.toc h3{font-size:22px!important;margin-bottom:13px!important}
+.toc-list{gap:6px!important}
+.toc a{
+ grid-template-columns:34px minmax(0,1fr)!important;
+ gap:9px!important;padding:9px!important;
+ font-size:11px!important;line-height:1.48!important;
+}
+.toc a b{width:32px!important;height:32px!important;font-size:11px!important}
+.toc small{font-size:9px!important;line-height:1.4!important}
+.chapter-list{gap:20px!important;min-width:0!important}
+.chapter{
+ scroll-margin-top:164px!important;
+ padding:clamp(22px,2.6vw,36px)!important;
+ border-radius:14px!important;
+}
+.chapter-top{margin-bottom:11px!important;gap:12px!important}
+.chapter-number{font-size:10px!important;letter-spacing:.16em!important}
+.chapter h2{
+ font-size:clamp(29px,3vw,40px)!important;
+ line-height:1.15!important;letter-spacing:-.02em!important;
+ max-width:100%!important;margin:8px 0 13px!important;
+}
+.chapter .subtitle{font-size:16px!important;line-height:1.5!important;margin-bottom:17px!important}
+.chapter .chapter-lead{font-size:15px!important;line-height:1.82!important;max-width:1000px!important}
+.chapter h3{font-size:22px!important;line-height:1.3!important;margin:30px 0 11px!important}
+.chapter h4{font-size:14px!important;line-height:1.45!important;margin:19px 0 8px!important}
+.chapter p{font-size:14px!important;line-height:1.85!important;max-width:1050px}
+.chapter ul,.chapter ol{margin:11px 0 17px!important;padding-left:23px!important}
+.chapter li{font-size:14px!important;line-height:1.75!important;padding:4px 0!important}
+.chapter figure{
+ display:block!important;width:100%!important;min-width:0!important;
+ margin:24px 0 27px!important;padding:11px!important;
+ border:1px solid rgba(201,169,106,.29)!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#0a1c2d,#0d2538)!important;
+ overflow:hidden!important;
+}
+.chapter figure img{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;max-height:620px!important;
+ margin:0 auto!important;
+ object-fit:contain!important;object-position:center!important;
+ border:1px solid rgba(201,169,106,.22)!important;border-radius:8px!important;
+ background:#071626!important;
+}
+.chapter figure figcaption{
+ display:block!important;margin:11px 4px 2px!important;
+ color:#b4c2ce!important;font-size:12px!important;line-height:1.65!important;
+ text-align:left!important;letter-spacing:.01em!important;
+}
+.chapter figure.roadmap-figure{
+ padding:12px!important;
+ border-color:rgba(201,169,106,.52)!important;
+ box-shadow:0 18px 45px rgba(0,0,0,.2)!important;
+}
+.chapter figure img.roadmap-illustration{
+ width:100%!important;height:auto!important;max-height:none!important;
+ aspect-ratio:1600/820!important;object-fit:contain!important;
+ border:0!important;border-radius:8px!important;
+}
+.image-band{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;margin:24px 0!important}
+.image-band img{
+ display:block!important;width:100%!important;height:clamp(210px,23vw,310px)!important;
+ object-fit:cover!important;object-position:center!important;
+ border-radius:10px!important;border:1px solid rgba(201,169,106,.28)!important;
+}
+.photo-card{display:flex!important;flex-direction:column!important;min-width:0!important}
+.photo-card .photo{
+ width:100%!important;height:clamp(190px,18vw,250px)!important;min-height:0!important;
+ object-fit:cover!important;object-position:center!important;
+}
+.photo-card>div{flex:1 1 auto!important}
+.photo-caption{font-size:12px!important;line-height:1.65!important}
+.table-wrap{margin:20px 0!important;border-radius:10px!important}
+table{min-width:680px!important}
+th,td{font-size:12.5px!important;line-height:1.65!important;padding:13px 15px!important}
+th{font-size:11px!important}
+.quick-strip{z-index:4!important}
+@media(max-width:1050px){
+ header>.wrap.head{align-items:flex-start!important}
+ header .brand{flex:1 1 100%!important}
+ header .head-actions{flex:1 1 100%!important;justify-content:flex-start!important}
+ header .head-actions .emap-header-services{justify-content:flex-start!important}
+ .reader-layout{grid-template-columns:235px minmax(0,1fr)!important;gap:15px!important}
+ .toc{top:118px!important}
+ .chapter{padding:22px!important}
+}
+@media(max-width:760px){
+ header>.wrap.head{width:calc(100% - 28px)!important;padding:9px 0!important}
+ header .brand{min-width:0!important}
+ header .head-actions{gap:6px!important}
+ header .head-actions .emap-header-services{flex:1 1 100%!important;justify-content:flex-start!important}
+ header .head-actions #emap-language-switcher select,
+ header .head-actions #emap-language-switcher .gt_selector{width:auto!important;max-width:70vw!important}
+ .toolbar-inner{flex-wrap:wrap!important;gap:8px!important}
+ .search{flex:1 1 100%!important;width:100%!important}
+ .toolbar-btn{min-height:39px!important}
+ .reader-layout{grid-template-columns:1fr!important;gap:15px!important;padding-top:16px!important}
+ .toc{position:relative!important;top:auto!important;max-height:260px!important}
+ .chapter-list{gap:14px!important}
+ .chapter{padding:18px!important;scroll-margin-top:120px!important}
+ .chapter h2{font-size:clamp(27px,5vw,34px)!important}
+ .chapter .chapter-lead,.chapter p{font-size:14px!important}
+ .chapter h3{font-size:20px!important}
+ .chapter figure{padding:8px!important;margin:18px 0 22px!important}
+ .chapter figure img{max-height:none!important}
+ .chapter figure figcaption{font-size:11px!important}
+ .image-band{gap:12px!important}
+ .image-band img{height:clamp(170px,32vw,240px)!important}
+ .key-cycle{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .roadmap{grid-template-columns:1fr!important}
+ .key-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ .wrap{width:calc(100% - 28px)!important}
+ .hero-inner{padding-top:45px!important;padding-bottom:70px!important}
+ .hero h1{font-size:clamp(38px,11vw,54px)!important;line-height:1.02!important}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .quick{padding:15px!important}
+ .quick b{font-size:18px!important}
+ .quick span{font-size:10px!important}
+ .image-band{grid-template-columns:1fr!important}
+ .image-band img{height:auto!important;aspect-ratio:16/9!important}
+ .chapter figure img.roadmap-illustration{aspect-ratio:1600/820!important}
+ .chapter .subtitle{font-size:14px!important}
+ .chapter li{font-size:13px!important}
+ .chapter .table-wrap{margin-inline:-2px!important}
+}
+@media print{
+ header,.chapter-toolbar,.toc,.skip{display:none!important}
+ .reader-layout{display:block!important;padding:0!important}
+ .chapter{break-inside:avoid!important;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}
+ .chapter figure{break-inside:avoid!important;background:#fff!important;border:1px solid #bbb!important}
+ .chapter figure img{max-height:none!important}
+ .chapter figure figcaption,.chapter p,.chapter li{color:#333!important}
+}
+
 </style>
 </head>
 <body>
@@ -468,7 +677,7 @@ body[data-theme=light] footer{background:#e7edf3;color:#53657a}
     <p>Program dapat mencakup classroom training, digital learning, SCORM, workshop, on-the-job training, mentoring, coaching, job rotation, dan sertifikasi. Dashboard memantau partisipasi, penyelesaian, asesmen, sertifikasi, peningkatan kompetensi, biaya, dan efektivitas.</p>
     <h3>9.6. Talent & Succession</h3>
     <p>Talent management mencakup identifikasi, asesmen, pengembangan, penempatan, dan retensi. Succession readiness dapat ditetapkan menjadi Ready Now, Ready in 1–2 Years, Ready in 3–5 Years, atau Development Required. Kategori ini bukan jaminan promosi.</p>
-    <figure><img src="/eramarindo-corporation-website/assets/integrity-generational-roadmap.svg" alt="Ilustrasi pertumbuhan karakter dan pengembangan generasi"><figcaption>Pengembangan manusia adalah proses berkelanjutan. Roadmap visual bersifat ilustratif.</figcaption></figure>
+    <figure class="roadmap-figure"><img class="roadmap-illustration" src="/eramarindo-corporation-website/assets/integrity-generational-roadmap.svg" alt="Roadmap fotografis empat tahap pengembangan: nilai dan disiplin, penguatan sistem, hasil terukur, serta warisan berkelanjutan pada periode 2026–2045"><figcaption>Roadmap konseptual 2026–2045: internalisasi nilai, penguatan kompetensi dan institusi, hasil yang terukur, serta keberlanjutan lintas generasi. Periode ini merupakan kerangka pengembangan, bukan jaminan pencapaian.</figcaption></figure>
     <div class="callout"><strong>LEARN – DEVELOP – APPLY – SHARE – GROW.</strong></div>
    </article>
 
@@ -599,7 +808,7 @@ body[data-theme=light] footer{background:#e7edf3;color:#53657a}
   </div>
   <div class="grid-2" style="margin-top:18px">
    <figure><img src="/eramarindo-corporation-website/assets/growth-initiative-mindset-cycle.svg" alt="Siklus pertumbuhan dan inisiatif"><figcaption class="photo-caption">Siklus pengembangan pola pikir dan inisiatif.</figcaption></figure>
-   <figure><img src="/eramarindo-corporation-website/assets/integrity-generational-roadmap.svg" alt="Roadmap pertumbuhan integritas dan generasi"><figcaption class="photo-caption">Ilustrasi pertumbuhan integritas dan pengembangan generasi.</figcaption></figure>
+   <figure class="roadmap-figure"><img class="roadmap-illustration" src="/eramarindo-corporation-website/assets/integrity-generational-roadmap.svg" alt="Roadmap fotografis pengembangan integritas dan keberlanjutan lintas generasi 2026–2045"><figcaption class="photo-caption">Roadmap pengembangan integritas dan keberlanjutan lintas generasi.</figcaption></figure>
   </div>
  </div>
 </section>
