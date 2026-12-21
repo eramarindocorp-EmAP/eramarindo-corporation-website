@@ -33,6 +33,35 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
 @media(max-width:1000px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.gate-list{grid-template-columns:repeat(3,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.header-inner{padding-block:10px;align-items:flex-start;flex-direction:column}.head-actions{width:100%;justify-content:space-between}.hero{min-height:590px}.hero-content{padding-block:72px 90px}.hero p{font-size:14px}.section{padding-block:62px}.grid.two,.grid.three,.grid.four,.calc-grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.gate-list{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-rail{position:relative;top:auto}.bar-row{grid-template-columns:100px 1fr}.source-list{columns:1}.notice{padding:15px}.botanical-card figure{height:220px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* ERAMARINDO BOTANICALS MAP & LEGIBILITY REFINEMENT — 2026-12-22 */
+html{scroll-padding-top:170px}
+.section#map .section-head{max-width:980px}
+.section#map .lead{font-size:16px;line-height:1.8}
+.section#map .map-frame{padding:18px;background:linear-gradient(145deg,#102a43,#07172a);border:1px solid rgba(201,169,106,.42);box-shadow:0 20px 50px rgba(0,0,0,.24)}
+.section#map .map-scroll{width:100%;overflow-x:auto;overflow-y:hidden;border-radius:7px;scrollbar-color:#8e7545 #10243a}
+.section#map .world-network{position:relative;width:100%;min-width:780px;aspect-ratio:1100/560;overflow:hidden;border-radius:7px;background:radial-gradient(ellipse at 68% 48%,#163c58 0%,#0a2037 64%,#061628 100%);isolation:isolate}
+.section#map .world-map-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.68;filter:grayscale(1) brightness(1.55) sepia(.16) hue-rotate(145deg) saturate(.62);mix-blend-mode:screen}
+.section#map .world-network-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.section#map .map-legend{gap:18px 24px;padding:14px 4px 3px;font-size:12px;line-height:1.5}
+.section#map .map-legend .dot{width:10px;height:10px}
+.section#map .map-note{font-size:12px;line-height:1.7;color:#aebdca;border-top:1px solid rgba(201,169,106,.18);padding-top:12px}
+.section#map .map-scroll-hint{display:none;font-size:11px;color:#d8c79d;margin-top:8px}
+.section#map .grid.three{gap:18px}
+.section#map .grid.three .card-body{padding:22px}
+.section#map .grid.three .card h3{font-size:22px}
+.section#map .grid.three .card p{font-size:14px;line-height:1.75}
+body[data-theme=light] .section#map .map-frame{background:#e8f0f4}
+body[data-theme=light] .section#map .world-network{background:radial-gradient(ellipse at 68% 48%,#e2edf2 0%,#d5e4eb 64%,#c7d9e3 100%)}
+body[data-theme=light] .section#map .world-map-base{opacity:.8;filter:grayscale(1) brightness(.9) sepia(.12) hue-rotate(150deg) saturate(.75);mix-blend-mode:multiply}
+body[data-theme=light] .section#map .map-note{color:#536a7d}
+@media(max-width:650px){
+ .section#map .map-frame{padding:10px}
+ .section#map .world-network{min-width:780px}
+ .section#map .map-scroll-hint{display:block}
+ .section#map .map-legend{font-size:11px;gap:10px 14px}
+}
+
 </style>
 </head>
 <body>
@@ -190,34 +219,71 @@ body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .
  <div class="wrap">
   <div class="section-head"><div class="kicker">08 · Strategic maps & distribution network</div><h2>Indonesia supply development connected to screened global markets.</h2><p class="lead">The map below is a strategic schematic of candidate supply survey regions and market clusters. It is not a cadastral map, confirmed farm register, live inventory map, shipping route or navigational chart.</p></div>
   <div class="map-frame">
-   <svg viewBox="0 0 1100 560" role="img" aria-label="Schematic map of Indonesia candidate supply areas and global target market clusters">
-    <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d2942"/><stop offset="1" stop-color="#071629"/></linearGradient><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#c9a96a" stroke-width="1"/></marker></defs>
-    <rect x="8" y="8" width="1084" height="544" rx="12" fill="url(#sea)" stroke="#c9a96a" stroke-opacity=".4"/>
-    <g fill="#23445b" stroke="#628096" stroke-width="1.5">
-     <path d="M90 180 l65 -30 60 10 40 35 -30 38 -66 8 -55 -22z"/>
-     <path d="M225 310 l80 -18 55 25 -20 40 -75 8 -48 -28z"/>
-     <path d="M360 220 l90 -28 62 25 18 45 -50 35 -92 -16 -40 -30z"/>
-     <path d="M500 350 l85 -25 65 25 20 35 -75 30 -88 -22z"/>
-     <path d="M690 240 l95 -32 70 25 25 38 -52 30 -95 -12 -55 -24z"/>
-     <path d="M855 350 l70 -18 65 28 -20 42 -80 10 -50 -34z"/>
-    </g>
-    <g fill="none" stroke="#c9a96a" stroke-width="2" stroke-dasharray="7 7" opacity=".85" marker-end="url(#arr)">
-     <path d="M540 335 Q410 250 270 210"/><path d="M540 335 Q570 205 650 150"/><path d="M540 335 Q740 300 850 230"/><path d="M540 335 Q800 390 930 430"/>
-    </g>
-    <g fill="#e8d5aa" stroke="#071426" stroke-width="3">
-     <circle cx="540" cy="335" r="11"/><circle cx="470" cy="315" r="7"/><circle cx="595" cy="340" r="7"/><circle cx="650" cy="300" r="7"/><circle cx="720" cy="345" r="7"/>
-    </g>
-    <g fill="#2bc091" stroke="#071426" stroke-width="3"><circle cx="270" cy="210" r="9"/><circle cx="650" cy="150" r="9"/><circle cx="850" cy="230" r="9"/><circle cx="930" cy="430" r="9"/></g>
-    <g font-family="Arial" fill="#f2ead9">
-     <text x="540" y="372" text-anchor="middle" font-size="17" font-weight="bold">INDONESIA</text><text x="540" y="394" text-anchor="middle" font-size="11" fill="#b7c6d4">Supply validation & processing base</text>
-     <text x="260" y="185" text-anchor="middle" font-size="14">EUROPE / UK</text><text x="260" y="228" text-anchor="middle" font-size="10" fill="#b7c6d4">Market screening</text>
-     <text x="650" y="125" text-anchor="middle" font-size="14">EAST ASIA</text><text x="650" y="169" text-anchor="middle" font-size="10" fill="#b7c6d4">Importer qualification</text>
-     <text x="850" y="205" text-anchor="middle" font-size="14">GULF / MIDDLE EAST</text><text x="850" y="250" text-anchor="middle" font-size="10" fill="#b7c6d4">Distributor screening</text>
-     <text x="930" y="405" text-anchor="middle" font-size="14">AUSTRALIA / NZ</text><text x="930" y="448" text-anchor="middle" font-size="10" fill="#b7c6d4">Biosecurity review</text>
-     <text x="80" y="490" font-size="11" fill="#b7c6d4">Schematic — not to scale · Candidate markets only · No confirmed routes or shipment data</text>
-    </g>
-   </svg>
-   <div class="map-legend"><span><i class="dot"></i>Indonesia / supply development</span><span><i class="dot green"></i>Candidate international market cluster</span></div>
+   <div class="map-scroll">
+    <div class="world-network" role="img" aria-label="Peta dunia dengan hub pasokan Indonesia dan koridor indikatif menuju Eropa, Asia Timur, kawasan Teluk dan Australia Selandia Baru">
+     <img class="world-map-base" src="https://commons.wikimedia.org/wiki/Special:FilePath/NED_worldmap_110m.svg" alt="Basemap dunia Natural Earth dengan garis pantai dan batas negara" loading="lazy">
+     <svg class="world-network-overlay" viewBox="0 0 1100 560" aria-hidden="true" focusable="false">
+      <defs>
+       <linearGradient id="routeGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d999"/><stop offset="1" stop-color="#c99f52"/></linearGradient>
+       <filter id="marketGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+       <pattern id="mapGrid" width="110" height="70" patternUnits="userSpaceOnUse"><path d="M110 0H0V70" fill="none" stroke="#a9c5d5" stroke-opacity=".12" stroke-width="1"/></pattern>
+      </defs>
+      <rect x="0" y="0" width="1100" height="560" fill="url(#mapGrid)" opacity=".7"/>
+      <g fill="none" stroke="#e5c47e" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round" opacity=".92">
+       <path d="M876 294 C790 218 685 144 550 120"/>
+       <path d="M876 294 C888 252 911 213 925 177"/>
+       <path d="M876 294 C830 254 775 224 720 200"/>
+       <path d="M876 294 C927 323 970 356 1010 388"/>
+      </g>
+      <g fill="none" stroke="#55c8bd" stroke-width="2" opacity=".7">
+       <path d="M852 280 Q865 292 885 301 Q900 279 920 286 Q945 289 968 292"/>
+      </g>
+      <g fill="#26b48d" stroke="#e8f7ef" stroke-width="2.5" filter="url(#marketGlow)">
+       <circle cx="550" cy="120" r="9"/><circle cx="925" cy="177" r="9"/><circle cx="720" cy="200" r="9"/><circle cx="1010" cy="388" r="9"/>
+      </g>
+      <g fill="#e9c879" stroke="#081b2e" stroke-width="4">
+       <circle cx="876" cy="294" r="13"/>
+       <circle cx="852" cy="280" r="5"/><circle cx="885" cy="301" r="5"/><circle cx="900" cy="279" r="5"/><circle cx="920" cy="286" r="5"/><circle cx="968" cy="292" r="5"/>
+      </g>
+      <g font-family="Inter,Arial,sans-serif">
+       <g transform="translate(448 54)">
+        <rect width="205" height="52" rx="8" fill="#07182b" fill-opacity=".9" stroke="#c9a96a" stroke-opacity=".6"/>
+        <text x="14" y="22" fill="#f4e4bd" font-size="17" font-weight="800" letter-spacing="1">EUROPE / UK</text>
+        <text x="14" y="40" fill="#bdcbd7" font-size="12">Buyer &amp; compliance screening</text>
+       </g>
+       <g transform="translate(805 104)">
+        <rect width="220" height="52" rx="8" fill="#07182b" fill-opacity=".9" stroke="#c9a96a" stroke-opacity=".6"/>
+        <text x="14" y="22" fill="#f4e4bd" font-size="17" font-weight="800" letter-spacing="1">EAST ASIA</text>
+        <text x="14" y="40" fill="#bdcbd7" font-size="12">Importer qualification</text>
+       </g>
+       <g transform="translate(616 222)">
+        <rect width="204" height="52" rx="8" fill="#07182b" fill-opacity=".9" stroke="#c9a96a" stroke-opacity=".6"/>
+        <text x="14" y="22" fill="#f4e4bd" font-size="16" font-weight="800" letter-spacing=".5">GULF / MIDDLE EAST</text>
+        <text x="14" y="40" fill="#bdcbd7" font-size="12">Distributor &amp; import screening</text>
+       </g>
+       <g transform="translate(850 428)">
+        <rect width="220" height="52" rx="8" fill="#07182b" fill-opacity=".9" stroke="#c9a96a" stroke-opacity=".6"/>
+        <text x="14" y="22" fill="#f4e4bd" font-size="16" font-weight="800" letter-spacing=".5">AUSTRALIA / NZ</text>
+        <text x="14" y="40" fill="#bdcbd7" font-size="12">Biosecurity &amp; market review</text>
+       </g>
+       <g transform="translate(642 330)">
+        <rect width="230" height="64" rx="9" fill="#09253c" fill-opacity=".96" stroke="#e2c17a" stroke-width="1.5"/>
+        <text x="14" y="24" fill="#f4d995" font-size="19" font-weight="900" letter-spacing="1">INDONESIA</text>
+        <text x="14" y="43" fill="#edf4f7" font-size="13" font-weight="700">Supply &amp; processing hub</text>
+        <text x="14" y="57" fill="#aebfce" font-size="10">Candidate origin network · validation required</text>
+       </g>
+       <text x="28" y="522" fill="#b5c5d3" font-size="12" letter-spacing=".3">INDICATIVE MARKET CORRIDORS · NOT SHIPPING ROUTES · NO LIVE LOGISTICS OR SHIPMENT DATA</text>
+      </g>
+     </svg>
+    </div>
+   </div>
+   <div class="map-legend">
+    <span><i class="dot"></i>Indonesia supply &amp; processing hub</span>
+    <span><i class="dot green"></i>Candidate international market cluster</span>
+    <span><i class="dot" style="background:#e5c47e"></i>Illustrative screening corridor</span>
+   </div>
+   <div class="map-note">Basemap: Natural Earth 1:110m, via Wikimedia Commons, public domain. Country boundaries are geographic context only; markers show candidate market screening areas, not confirmed buyers or contracts.</div>
+   <div class="map-scroll-hint">Pada layar kecil, geser peta secara horizontal untuk membaca semua label.</div>
   </div>
   <div class="grid three" style="margin-top:20px"><article class="card"><div class="card-body"><div class="index">SUPPLY MAP</div><h3>Candidate regions</h3><p>Survey potential, source identity, land rights, crop calendar, logistics and community participation.</p></div></article><article class="card"><div class="card-body"><div class="index">MARKET MAP</div><h3>Market screening</h3><p>Demand, regulatory pathway, freight economics, buyer qualification and payment risk.</p></div></article><article class="card"><div class="card-body"><div class="index">ROUTE CONTROL</div><h3>Shipment planning</h3><p>Named port, carrier, transit time, cold chain and freight cost are confirmed per shipment.</p></div></article></div>
  </div>
