@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Fase VII — Secure PMO Workspace Integration & Staging Readiness untuk KEK & Integrated Shorebase 2.500 ha.">
+<meta property="og:title" content="KEK PMO Workspace Integration & Staging | Eramarindo Corporation">
+<meta property="og:description" content="Integration client, local staging package, PostgreSQL RLS tests and release readiness.">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<title>KEK PMO Workspace Integration & Staging | Eramarindo Corporation</title>
+<style>
+:root{--navy:#071426;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--line:rgba(201,169,106,.28);--muted:#aebdcb}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.7 Inter,Arial,sans-serif}a{color:var(--gold2);text-decoration:none}
+.site-header{position:sticky;top:0;z-index:80;background:rgba(4,13,25,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1480px;margin:auto;padding:10px clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}.brand img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--gold)}
+.brand b{display:block;font-size:11px;letter-spacing:.15em}.brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.08em}
+.theme-btn{border:1px solid var(--gold);border-radius:99px;background:transparent;color:var(--gold2);padding:8px 12px;font-size:10px;cursor:pointer}
+.navline{display:flex;gap:8px;flex-wrap:wrap;max-width:1480px;margin:auto;padding:0 clamp(16px,4vw,58px) 11px}.navline a{font-size:10px;color:#d1dae4;padding:5px 8px}
+.hero{background:radial-gradient(circle at 83% 12%,rgba(8,123,98,.3),transparent 35%),linear-gradient(118deg,#071426,#0e2944 68%,#12394a);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1480px;margin:auto;padding:74px clamp(18px,5vw,78px) 62px}
+.kicker,.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+h1{font:500 clamp(36px,5.4vw,68px)/1.07 Georgia,serif;max-width:1080px;margin:17px 0;color:#fff}h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:1100px;color:#d1dbe4;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:4px;font-size:10px;font-weight:850;letter-spacing:.07em;border:1px solid var(--gold)}
+.btn-gold{background:linear-gradient(135deg,#d7bd83,#a98243);color:#102236}.btn-line{background:transparent;color:var(--gold2)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.meta span{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:#d7e0e9;font-size:9px}
+.stats{max-width:1360px;margin:-23px auto 0;position:relative;z-index:3;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{background:#0b1c30;border:1px solid var(--line);padding:17px 18px}.stat b{display:block;color:var(--gold2);font:500 23px Georgia,serif}.stat small{font-size:9px;letter-spacing:.07em;color:var(--muted)}
+.wrap{max-width:1480px;margin:auto;padding:46px clamp(18px,5vw,78px);border-bottom:1px solid rgba(201,169,106,.16)}
+.section-title{font:500 clamp(27px,3.4vw,42px)/1.15 Georgia,serif;color:#f5ead5;margin:8px 0 14px}.lead{max-width:1120px;color:#bdcad6;font-size:13px;line-height:1.9}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{min-width:0;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#11263d,#0a1a2d);padding:18px}
+.card h3{margin:8px 0;color:var(--gold2);font:500 20px Georgia,serif}.card p{color:#bfccd8;font-size:11px;line-height:1.8}
+.index{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.16em}
+.note{border-left:3px solid var(--emerald);background:#087b6218;padding:14px 16px;color:#d4e6e1;border-radius:0 6px 6px 0;font-size:11px;margin:16px 0}
+.note.warn{border-color:#cb9856;background:#cb985615;color:#eadfc9}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}
+.step{background:#0b1c30;border:1px solid var(--line);border-radius:7px;padding:13px;min-height:105px}
+.step b{display:block;color:var(--gold2);font:500 15px Georgia,serif}.step small{display:block;color:#aebdcb;font-size:9px;margin-top:7px;line-height:1.6}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:7px;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:10px}th,td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid #c9a96a25}
+th{background:#172e48;color:var(--gold2);font-size:9px;letter-spacing:.07em;text-transform:uppercase}td{color:#c7d2dd}tr:last-child td{border-bottom:0}
+.linkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.linkcard{background:#0b1c30;border:1px solid var(--line);border-radius:7px;padding:14px}
+.linkcard b{display:block;font-size:11px;color:#f0e5d0}.linkcard small{display:block;font-size:9px;color:#aebdcb;line-height:1.6;margin:7px 0}
+.linkcard a{font-size:10px;color:var(--gold2);font-weight:800}
+.footer{padding:25px clamp(18px,5vw,78px);background:#040c17;border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;color:#9aa9b8;font-size:10px}
+body[data-theme=light]{background:#f2f5f8;color:#172940}body[data-theme=light] .section-title{color:#172940}body[data-theme=light] .lead{color:#53657a}
+body[data-theme=light] .card,body[data-theme=light] .stat,body[data-theme=light] .step,body[data-theme=light] .linkcard,body[data-theme=light] .table-wrap{background:#fff;border-color:#d8e0e9}
+body[data-theme=light] .card p,body[data-theme=light] td,body[data-theme=light] .step small,body[data-theme=light] .linkcard small{color:#53657a}
+body[data-theme=light] .card h3,body[data-theme=light] .step b,body[data-theme=light] .linkcard b{color:#20354c}body[data-theme=light] th{background:#e8edf3;color:#20354c}
+@media(max-width:950px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.linkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g3{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.linkgrid{grid-template-columns:1fr}.navline{overflow-x:auto;flex-wrap:nowrap}.navline a{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a><button class="theme-btn" id="themeToggle" type="button">DAY / NIGHT</button></div>
+<nav class="navline" aria-label="Navigasi"><a href="#workspace">Workspace</a><a href="#database">Database tests</a><a href="#staging">Local staging</a><a href="#client">API client</a><a href="#release">Release gate</a></nav></header>
+<section class="hero"><div class="hero-inner"><div class="kicker">KEK & INTEGRATED SHOREBASE · PHASE VII · INTEGRATION FOUNDATION</div>
+<h1>SECURE PMO WORKSPACE<br><em>INTEGRATION & STAGING READINESS</em></h1>
+<p>Fase VII menyatukan fondasi API dengan adapter frontend yang aman, menyiapkan lingkungan staging lokal berbasis Docker Compose, dan memperkuat verifikasi isolasi tenant pada PostgreSQL. Website publik tetap berada di GitHub Pages; service API dan database berjalan terpisah.</p>
+<div class="hero-actions"><a class="btn btn-gold" href="#staging">Lihat local staging package</a><a class="btn btn-line" href="/eramarindo-corporation-website/kek-pmo-secure-platform-implementation/">Phase VI · Secure platform</a><a class="btn btn-line" href="/eramarindo-corporation-website/kek-pmo-platform-architecture/">Phase V · Architecture blueprint</a></div>
+<div class="meta"><span>PostgreSQL 17 · ephemeral CI</span><span>Docker Compose · local staging</span><span>API client · OIDC callback adapter</span><span>Not a production deployment</span></div></div></section>
+<div class="stats"><div class="stat"><b>2 tenants</b><small>SYNTHETIC RLS TEST FIXTURES</small></div><div class="stat"><b>6 checks</b><small>DATABASE SECURITY SCENARIOS</small></div><div class="stat"><b>3 tests</b><small>API CLIENT TESTS</small></div><div class="stat"><b>1 compose stack</b><small>LOCAL API + POSTGRES</small></div></div>
+<main>
+<section class="wrap" id="workspace"><div class="eyebrow">01 · Workspace integration</div><h2 class="section-title">Access token diperoleh dari identity provider, bukan disimpan oleh browser adapter.</h2>
+<p class="lead">Adapter API menerima callback OIDC untuk mendapatkan token pada saat request dilakukan. Adapter membatasi request ke origin API, mengirim tenant scope, menolak redirect, menghindari cookies, dan menggunakan cache no-store. Integrasi OIDC sebenarnya tetap menunggu keputusan provider dan konfigurasi domain.</p>
+<div class="flow"><div class="step"><b>01 · OIDC SDK</b><small>Authenticate user and obtain a short-lived API access token.</small></div><div class="step"><b>02 · API client</b><small>Token callback; no localStorage/sessionStorage persistence.</small></div><div class="step"><b>03 · HTTPS API</b><small>Authorization bearer, tenant scope and request validation.</small></div><div class="step"><b>04 · Membership</b><small>Server checks active identity and project membership.</small></div><div class="step"><b>05 · Database</b><small>RLS and role policy enforce tenant separation.</small></div></div>
+<div class="note warn"><strong>Belum ada login workspace yang aktif.</strong> OIDC provider, issuer, audience, JWKS, MFA policy, workspace origin and user provisioning have not been configured. This phase creates the integration adapter and contract, not an operational login experience.</div>
+<div class="grid g3"><article class="card"><span class="index">CLIENT</span><h3>Token callback</h3><p>Authentication remains the responsibility of the selected OIDC SDK. The adapter does not persist tokens in browser storage.</p></article><article class="card"><span class="index">NETWORK</span><h3>Origin and transport</h3><p>Production calls require HTTPS. Origin checks, tenant header, no cookies, no redirects and no-store are applied.</p></article><article class="card"><span class="index">ERRORS</span><h3>Safe error mapping</h3><p>API errors map to status, code and request ID without exposing stack traces or internal SQL details.</p></article></div></section>
+<section class="wrap" id="database"><div class="eyebrow">02 · PostgreSQL integration assurance</div><h2 class="section-title">Isolasi tenant diuji dengan dua tenant sintetis di CI.</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Scenario</th><th>Expected control</th></tr></thead><tbody>
+<tr><td>DB-01</td><td>Inspect runtime database role</td><td>NO SUPERUSER and NO BYPASSRLS</td></tr>
+<tr><td>DB-02</td><td>Read projects and memberships under tenant A context</td><td>Only tenant A rows are visible</td></tr>
+<tr><td>DB-03</td><td>Use tenant A scope to query tenant B project ID</td><td>Zero records returned</td></tr>
+<tr><td>DB-04</td><td>Update approved work package fields, then tenant ownership</td><td>Approved update succeeds; ownership mutation denied</td></tr>
+<tr><td>DB-05</td><td>Append audit event, then attempt UPDATE / DELETE</td><td>INSERT permitted; UPDATE and DELETE denied</td></tr>
+<tr><td>DB-06</td><td>Read restricted financial commitments</td><td>Permission denied to API runtime role</td></tr></tbody></table></div>
+<div class="note">All test data is synthetic and created only in the ephemeral CI database. Passing CI does not prove production security; hosted database, real OIDC tokens, network controls and independent penetration testing remain separate gates.</div></section>
+<section class="wrap" id="staging"><div class="eyebrow">03 · Local staging package</div><h2 class="section-title">API dan database dijalankan terpisah dari website publik.</h2>
+<div class="grid g3"><article class="card"><span class="index">SERVICE 01</span><h3>PostgreSQL 17</h3><p>Local volume, dedicated runtime role, Phase V schema and constrained API grants.</p></article><article class="card"><span class="index">SERVICE 02</span><h3>Fastify API</h3><p>Node.js container, non-root runtime, health endpoint and loopback-bound port.</p></article><article class="card"><span class="index">SERVICE 03</span><h3>CI assurance</h3><p>Ephemeral PostgreSQL, synthetic fixtures, unit tests and database RLS checks.</p></article></div>
+<div class="linkgrid"><div class="linkcard"><b>Local staging instructions</b><small>Environment setup, Docker Compose commands, initialization sequence and hosted-staging checklist.</small><a href="/eramarindo-corporation-website/kek-pmo-platform-api/docs/staging-deployment.md">Open staging runbook →</a></div>
+<div class="linkcard"><b>Compose stack</b><small>Local API + PostgreSQL definition. Requires local .env values.</small><a href="/eramarindo-corporation-website/kek-pmo-platform-api/compose.yaml">Open compose.yaml →</a></div>
+<div class="linkcard"><b>Environment example</b><small>Placeholder values only; no credentials or secrets are included.</small><a href="/eramarindo-corporation-website/kek-pmo-platform-api/.env.compose.example">Open environment example →</a></div></div></section>
+<section class="wrap" id="client"><div class="eyebrow">04 · API client adapter</div><h2 class="section-title">Kontrak integrasi yang netral terhadap provider OIDC.</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Fungsi</th><th>Control</th></tr></thead><tbody>
+<tr><td>src/api-client.ts</td><td>Browser API client for authenticated workspace</td><td>HTTPS, origin lock, tenant header, no cookies, no-store</td></tr>
+<tr><td>src/api-client.test.ts</td><td>Client behavior and URL boundary checks</td><td>Three unit tests</td></tr>
+<tr><td>scripts/rls-integration.test.mjs</td><td>PostgreSQL RLS and runtime grant suite</td><td>Six database security scenarios</td></tr>
+<tr><td>database/002_runtime_grants.sql</td><td>Least-privilege database runtime grants</td><td>No global tenant list or restricted finance grants</td></tr></tbody></table></div></section>
+<section class="wrap" id="release"><div class="eyebrow">05 · Staging release gate</div><h2 class="section-title">Sebelum staging cloud, keputusan dan bukti harus tersedia.</h2>
+<div class="grid g3"><article class="card"><span class="index">GATE A</span><h3>Provider & residency</h3><p>Approve API hosting, PostgreSQL region, private storage, DNS, TLS and operating cost owner.</p></article><article class="card"><span class="index">GATE B</span><h3>OIDC & membership</h3><p>Approve issuer, audience, JWKS, MFA, user roster, provisioning and membership lifecycle.</p></article><article class="card"><span class="index">GATE C</span><h3>Assurance</h3><p>Pass database integration tests, threat model, dependency scan, penetration test, backup restore and PMO UAT.</p></article></div>
+<div class="note warn">Tidak ada staging cloud yang diaktifkan pada fase ini. Docker Compose adalah paket lokal; CI database merupakan lingkungan sementara. Migrasi data Fase IV hanya dilakukan setelah target database dan otorisasi migrasi ditetapkan.</div>
+<div class="hero-actions"><a class="btn btn-line" href="/eramarindo-corporation-website/kek-pmo-secure-platform-implementation/">Phase VI · API foundation</a><a class="btn btn-line" href="/eramarindo-corporation-website/kek-site-verification-command-center/">Phase IV · PMO Control Center</a></div></section>
+</main>
+<footer class="footer"><strong>ERAMARINDO CORPORATION · ONE GATE · ONE STANDARD · ONE COMMAND</strong><span>KEK & Integrated Shorebase 2.500 ha · Phase VII · Staging readiness</span></footer>
+<script>(function(){const k='emap-kek-pmo-theme';if(localStorage.getItem(k)==='light')document.body.setAttribute('data-theme','light');const b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){const l=document.body.getAttribute('data-theme')!=='light';if(l){document.body.setAttribute('data-theme','light');localStorage.setItem(k,'light')}else{document.body.removeAttribute('data-theme');localStorage.setItem(k,'dark')}})})();</script>
+</body></html>

@@ -1,6 +1,6 @@
 {
   "name": "eramarindo-kek-pmo-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Private API scaffold for KEK & Integrated Shorebase PMO; not a production deployment.",
@@ -9,7 +9,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "dev": "npm run build && node --env-file-if-exists=.env dist/server.js",
-    "test": "npm run build && node --test dist/policy.test.js"
+    "test": "npm run build && node --test dist/*.test.js",
+    "test:db": "node --test scripts/rls-integration.test.mjs"
   },
   "dependencies": {
     "@fastify/cors": "11.4.3",

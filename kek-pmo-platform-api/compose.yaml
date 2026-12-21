@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${POSTGRES_DB:?Copy .env.compose.example to .env and set POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in local .env}
+      PMO_API_DB_PASSWORD: ${PMO_API_DB_PASSWORD:?Set PMO_API_DB_PASSWORD in local .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pmo_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init/000_create_runtime_role.sh:/docker-entrypoint-initdb.d/000_create_runtime_role.sh:ro
+      - ../kek-pmo-platform-architecture/database/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+      - ./database/002_runtime_grants.sql:/docker-entrypoint-initdb.d/002_runtime_grants.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://pmo_api:${PMO_API_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATABASE_SSL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pmo_pgdata:

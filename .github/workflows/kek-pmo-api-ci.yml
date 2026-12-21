@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "kek-pmo-platform-api/**"
+      - "kek-pmo-platform-architecture/database/001_initial_schema.sql"
       - ".github/workflows/kek-pmo-api-ci.yml"
   pull_request:
     paths:
       - "kek-pmo-platform-api/**"
+      - "kek-pmo-platform-architecture/database/001_initial_schema.sql"
       - ".github/workflows/kek-pmo-api-ci.yml"
   workflow_dispatch:
 
@@ -18,9 +20,26 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: pmo_ci_admin_password
+          POSTGRES_DB: pmo_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pmo_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     defaults:
       run:
         working-directory: kek-pmo-platform-api
+    env:
+      POSTGRES_ADMIN_PASSWORD: pmo_ci_admin_password
+      DATABASE_URL: postgresql://pmo_api:pmo_ci_runtime_password@127.0.0.1:5432/pmo_ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,7 +49,19 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: TypeScript build
-        run: npm run build
-      - name: Unit tests
-        run: node --test dist/policy.test.js
+      - name: TypeScript build and unit tests
+        run: npm test
+      - name: Create least-privilege CI runtime role
+        env:
+          PGPASSWORD: ${{ env.POSTGRES_ADMIN_PASSWORD }}
+        run: |
+          psql -h 127.0.0.1 -U postgres -d pmo_ci -v ON_ERROR_STOP=1 -c "CREATE ROLE pmo_api LOGIN PASSWORD 'pmo_ci_runtime_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;"
+      - name: Apply PMO schema and runtime grants
+        env:
+          PGPASSWORD: ${{ env.POSTGRES_ADMIN_PASSWORD }}
+        run: |
+          psql -h 127.0.0.1 -U postgres -d pmo_ci -v ON_ERROR_STOP=1 -f ../kek-pmo-platform-architecture/database/001_initial_schema.sql
+          psql -h 127.0.0.1 -U postgres -d pmo_ci -v ON_ERROR_STOP=1 -f database/002_runtime_grants.sql
+          psql -h 127.0.0.1 -U postgres -d pmo_ci -v ON_ERROR_STOP=1 -f scripts/ci-seed.sql
+      - name: Verify PostgreSQL RLS and runtime grants
+        run: npm run test:db

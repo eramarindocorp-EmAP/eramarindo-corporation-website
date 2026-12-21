@@ -70,3 +70,17 @@ Included unit tests cover least-privilege role policy, work-package lifecycle tr
 - jose JWT/JWKS documentation: https://github.com/panva/jose
 - node-postgres: https://node-postgres.com/
 - PostgreSQL Row Security Policies: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+
+
+## Phase VII — workspace integration and staging
+
+Phase VII adds:
+- a provider-neutral `PmoApiClient` that receives an access-token callback from the selected OIDC SDK;
+- URL-origin validation, HTTPS enforcement in production, tenant header, no cookies, no redirects and no-store requests;
+- Docker Compose for a local PostgreSQL 17 + API environment;
+- a local staging runbook in `docs/staging-deployment.md`;
+- an ephemeral CI PostgreSQL service that applies the Phase V schema and runtime grants and verifies RLS, tenant isolation, restricted financial access and audit immutability.
+
+Run `npm test` for TypeScript build and API policy/client unit tests. Run `npm run test:db` only after provisioning the synthetic CI fixture database described in the CI workflow. These tests do not use real project data.
+
+See `client/README.md` and `docs/staging-deployment.md`. No OIDC provider, hosted staging environment or production database has been configured. No secrets are committed. Do not migrate operational data until provider approval, identity setup and formal migration authorization are complete.

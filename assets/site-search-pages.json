@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated_for": "Eramarindo Corporation public website",
-  "public_page_count": 177,
+  "public_page_count": 178,
   "pages": [
     "4p-management-framework/index.html",
     "ad-art-perusahaan/index.html",
@@ -101,6 +101,7 @@
     "kek-integrated-shorebase-2500ha/index.html",
     "kek-pmo-platform-architecture/index.html",
     "kek-pmo-secure-platform-implementation/index.html",
+    "kek-pmo-workspace-integration-staging/index.html",
     "kek-procurement-mobilization-readiness/index.html",
     "kek-site-verification-command-center/index.html",
     "kek-site-verification-tor-rfp/index.html",
