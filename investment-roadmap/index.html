@@ -153,6 +153,223 @@ body[data-theme=light] .table-scroll-hint{color:#65778a!important}
  #matrixTable.portfolio-matrix .phase-chip{font-size:9.5px!important}
 }
 
+
+/* GOVERNANCE SECTION & FOOTER — balanced cards, editorial hierarchy and precise alignment */
+.governance-section{padding-bottom:58px!important}
+.governance-section>h2{max-width:900px!important;margin-bottom:12px!important}
+.governance-lead{
+ max-width:850px!important;
+ margin:0 0 24px!important;
+ color:#b8c6d4!important;
+ font-size:14px!important;
+ line-height:1.75!important;
+}
+.governance-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:22px!important;
+ align-items:stretch!important;
+ margin:0!important;
+}
+.governance-grid>.governance-card{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ height:100%!important;
+ min-height:100%!important;
+ padding:25px 26px!important;
+ border:1px solid rgba(201,169,106,.32)!important;
+ border-radius:11px!important;
+ background:linear-gradient(145deg,#10263d 0%,#0b1d30 100%)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.14)!important;
+}
+.governance-grid>.governance-card h3{
+ margin:0 0 15px!important;
+ padding:0 0 12px!important;
+ border-bottom:1px solid rgba(201,169,106,.22)!important;
+ color:#ead7ad!important;
+ font:500 24px/1.25 Georgia,serif!important;
+}
+.governance-grid>.governance-card ul{
+ display:grid!important;
+ gap:8px!important;
+ margin:0!important;
+ padding:0 0 0 20px!important;
+}
+.governance-grid>.governance-card li{
+ margin:0!important;
+ padding:0 0 0 2px!important;
+ color:#c4d0dc!important;
+ font-size:13px!important;
+ line-height:1.68!important;
+ overflow-wrap:break-word!important;
+}
+.governance-grid>.governance-card li::marker{color:#d5b978!important}
+.governance-disclaimer{
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:1120px!important;
+ margin:22px auto 0!important;
+ padding:18px 22px!important;
+ border-left:3px solid #c9a96a!important;
+ border-top:1px solid rgba(201,169,106,.2)!important;
+ border-right:1px solid rgba(201,169,106,.16)!important;
+ border-bottom:1px solid rgba(201,169,106,.16)!important;
+ border-radius:0 9px 9px 0!important;
+ background:linear-gradient(100deg,rgba(201,169,106,.075),rgba(16,36,59,.92))!important;
+ color:#bac8d5!important;
+ font-size:12px!important;
+ line-height:1.78!important;
+}
+.governance-disclaimer .disclaimer-label{
+ display:block!important;
+ margin:0 0 7px!important;
+ color:#dfc58f!important;
+ font-size:9px!important;
+ line-height:1.4!important;
+ font-weight:850!important;
+ letter-spacing:.15em!important;
+}
+.governance-disclaimer p{
+ max-width:1000px!important;
+ margin:0!important;
+ padding:0!important;
+ color:#bdcbd7!important;
+ font-size:12px!important;
+ line-height:1.8!important;
+}
+.investment-footer{
+ width:100%!important;
+ margin:0!important;
+ padding:30px clamp(24px,5vw,72px) 22px!important;
+ border-top:1px solid rgba(201,169,106,.28)!important;
+ background:#040d19!important;
+ color:#aab8c7!important;
+}
+.investment-footer .foot-inner{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(300px,auto)!important;
+ align-items:center!important;
+ gap:20px 30px!important;
+ width:100%!important;
+ max-width:1400px!important;
+ margin:0 auto!important;
+}
+.investment-footer .foot-brand{
+ display:flex!important;
+ align-items:center!important;
+ gap:13px!important;
+ min-width:0!important;
+}
+.investment-footer .foot-brand img{
+ display:block!important;
+ flex:0 0 48px!important;
+ width:48px!important;height:48px!important;
+ object-fit:contain!important;
+ border-radius:50%!important;
+ background:#fff!important;
+}
+.investment-footer .foot-brand strong{
+ display:block!important;
+ color:#ead8b2!important;
+ font-size:11px!important;
+ line-height:1.5!important;
+ font-weight:850!important;
+ letter-spacing:.14em!important;
+}
+.investment-footer .foot-brand span{
+ display:block!important;
+ margin-top:3px!important;
+ color:#9eafbf!important;
+ font-size:9px!important;
+ line-height:1.5!important;
+ letter-spacing:.055em!important;
+}
+.investment-footer .foot-edition{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-end!important;
+ gap:5px!important;
+ min-width:0!important;
+ text-align:right!important;
+}
+.investment-footer .foot-edition strong{
+ color:#d8c395!important;
+ font-size:10px!important;
+ line-height:1.5!important;
+ letter-spacing:.08em!important;
+}
+.investment-footer .foot-edition span{
+ color:#9aabba!important;
+ font-size:11px!important;
+ line-height:1.5!important;
+}
+.investment-footer .foot-notice{
+ grid-column:1/-1!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:14px 0 13px!important;
+ border-top:1px solid rgba(201,169,106,.16)!important;
+ color:#aebbc8!important;
+ font-size:11px!important;
+ line-height:1.75!important;
+ text-align:left!important;
+}
+.investment-footer .foot-bottom{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ flex-wrap:wrap!important;
+ gap:7px 18px!important;
+ grid-column:1/-1!important;
+ padding-top:10px!important;
+ border-top:1px solid rgba(201,169,106,.12)!important;
+ color:#8093a5!important;
+ font-size:9px!important;
+ line-height:1.5!important;
+ letter-spacing:.075em!important;
+}
+body[data-theme=light] .governance-lead{color:#54677b!important}
+body[data-theme=light] .governance-grid>.governance-card{
+ background:linear-gradient(145deg,#fff,#f3f6fa)!important;
+ border-color:#d7e0e9!important;box-shadow:0 10px 24px rgba(30,50,70,.06)!important;
+}
+body[data-theme=light] .governance-grid>.governance-card h3{color:#31465b!important;border-color:#dce4eb!important}
+body[data-theme=light] .governance-grid>.governance-card li{color:#455a70!important}
+body[data-theme=light] .governance-disclaimer{background:#f5f7fa!important;border-color:#d6e0e9!important;color:#465a70!important}
+body[data-theme=light] .governance-disclaimer .disclaimer-label{color:#8a6a31!important}
+body[data-theme=light] .governance-disclaimer p{color:#465a70!important}
+body[data-theme=light] .investment-footer{background:#fff!important;border-color:#d9e1e9!important}
+body[data-theme=light] .investment-footer .foot-brand strong{color:#31465b!important}
+body[data-theme=light] .investment-footer .foot-brand span,
+body[data-theme=light] .investment-footer .foot-edition span,
+body[data-theme=light] .investment-footer .foot-notice,
+body[data-theme=light] .investment-footer .foot-bottom{color:#62758a!important}
+@media(max-width:900px){
+ .governance-grid{grid-template-columns:1fr!important;gap:15px!important}
+ .governance-grid>.governance-card{height:auto!important;min-height:0!important;padding:21px!important}
+ .investment-footer .foot-inner{grid-template-columns:1fr!important;gap:13px!important}
+ .investment-footer .foot-edition{align-items:flex-start!important;text-align:left!important}
+ .investment-footer .foot-notice,.investment-footer .foot-bottom{grid-column:1!important}
+}
+@media(max-width:560px){
+ .governance-section{padding-bottom:38px!important}
+ .governance-grid>.governance-card{padding:18px!important}
+ .governance-grid>.governance-card h3{font-size:22px!important}
+ .governance-grid>.governance-card li{font-size:12px!important;line-height:1.72!important}
+ .governance-disclaimer{padding:15px 16px!important;margin-top:17px!important}
+ .governance-disclaimer p{font-size:11px!important}
+ .investment-footer{padding:24px 20px 18px!important}
+ .investment-footer .foot-bottom{justify-content:flex-start!important;flex-direction:column!important;align-items:flex-start!important}
+}
+@media print{
+ .governance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .governance-grid>.governance-card{break-inside:avoid!important;box-shadow:none!important}
+ .investment-footer{break-inside:avoid!important}
+}
+
 </style>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 </head>
@@ -223,10 +440,23 @@ body[data-theme=light] .table-scroll-hint{color:#65778a!important}
 <section class="wrap" id="map"><div class="section-tag">06 / Geographic overview</div><h2>Indonesia investment geography</h2><p class="lead">Peta referensi nasional untuk konteks regional. Titik yang ditampilkan adalah penanda kawasan/region ilustratif untuk navigasi perencanaan, bukan koordinat lokasi proyek, kepemilikan lahan, atau lokasi investasi yang telah disetujui.</p><div id="investmentMap" role="application" aria-label="Peta referensi Indonesia"></div><p class="map-note">Basemap © OpenStreetMap contributors. Lokasi proyek harus diperbarui hanya berdasarkan data survei, legalitas lahan, dan keputusan proyek yang tervalidasi.</p></section>
 <section class="wrap" id="visuals"><div class="section-tag">07 / Visual reference library</div><h2>Sector visual references</h2><p class="lead">Gambar editorial untuk membantu pembaca memahami jenis infrastruktur dan aktivitas sektor. Gambar bukan bukti pembangunan atau representasi fasilitas Eramarindo yang sudah beroperasi.</p>
 <div class="gallery"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Agricultural fields and farming landscape"><figcaption>Agroindustry & sustainable food systems</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=80" alt="Power transmission infrastructure"><figcaption>Energy infrastructure & grid connectivity</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=900&q=80" alt="Container port and logistics"><figcaption>Ports, shipping & logistics networks</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Digital technology and analytics"><figcaption>Digital systems & data governance</figcaption></figure><figure><img loading="lazy" src="../assets/spr-sulabesi/spr-tank-farm.webp" alt="Illustrative petroleum storage tanks"><figcaption>Strategic petroleum storage reference</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Professional team collaboration"><figcaption>Human capital & institutional capability</figcaption></figure></div></section>
-<section class="wrap" id="governance"><div class="section-tag">08 / Governance & assurance</div><h2>Investment governance and control system</h2><div class="two"><div class="panel"><h3>Decision rights</h3><ul><li>Board / President Director: strategic mandate and reserved matters.</li><li>Investment Committee: appraisal, prioritization, approval recommendation and portfolio review.</li><li>PMO: schedule, scope, cost, risk, dependency and benefits tracking.</li><li>Finance & Treasury: funding, cash flow, covenant and financial control.</li><li>Legal, Risk, HSE, ESG & Audit: independent challenge and assurance.</li><li>Project Director: delivery accountability within approved baseline.</li></ul></div><div class="panel"><h3>Minimum KPI set</h3><ul><li>Strategic fit and readiness score.</li><li>CAPEX/OPEX variance and forecast at completion.</li><li>Schedule variance and milestone reliability.</li><li>NPV, IRR, ROI, DSCR and downside sensitivity.</li><li>Safety, environment, social safeguards and grievance closure.</li><li>Procurement integrity, audit findings and corrective-action closure.</li></ul></div></div>
-<div class="disclaimer">Governance principle: no project shall be represented as funded, approved, under construction, operational, or nationally designated unless supported by formal documentary evidence and authorized disclosure. Public pages exclude confidential financial models, personal data, security details, and non-public counterpart information.</div></section>
+<section class="wrap governance-section" id="governance"><div class="section-tag">08 / Governance & assurance</div><h2>Investment governance and control system</h2><p class="lead governance-lead">Clear accountability, independent oversight and measurable performance controls across the investment lifecycle.</p><div class="two governance-grid"><div class="panel governance-card decision-card"><h3>Decision rights</h3><ul><li>Board / President Director: strategic mandate and reserved matters.</li><li>Investment Committee: appraisal, prioritization, approval recommendation and portfolio review.</li><li>PMO: schedule, scope, cost, risk, dependency and benefits tracking.</li><li>Finance & Treasury: funding, cash flow, covenant and financial control.</li><li>Legal, Risk, HSE, ESG & Audit: independent challenge and assurance.</li><li>Project Director: delivery accountability within approved baseline.</li></ul></div><div class="panel governance-card kpi-card"><h3>Minimum KPI set</h3><ul><li>Strategic fit and readiness score.</li><li>CAPEX/OPEX variance and forecast at completion.</li><li>Schedule variance and milestone reliability.</li><li>NPV, IRR, ROI, DSCR and downside sensitivity.</li><li>Safety, environment, social safeguards and grievance closure.</li><li>Procurement integrity, audit findings and corrective-action closure.</li></ul></div></div>
+<div class="disclaimer governance-disclaimer"><span class="disclaimer-label">GOVERNANCE & PUBLIC DISCLOSURE PRINCIPLE</span><p>A project must not be described as funded, approved, under construction, operational, or nationally designated unless supported by formal documentary evidence and an authorized disclosure decision. Public-facing pages must not disclose confidential financial models, personal data, security-sensitive details, or non-public counterparty information.</p></div></section>
 </main>
-<footer class="foot">© Eramarindo Corporation • Investment Roadmap & Integrated Program Matrix • 2026–2045<br>Published for corporate information and strategic planning. All project-specific figures and milestones remain subject to formal validation and approval.</footer>
+<footer class="foot investment-footer">
+ <div class="foot-inner">
+  <div class="foot-brand">
+   <img src="../assets/emap-official-logo.jpg" alt="Eramarindo Corporation emblem" width="48" height="48" loading="lazy">
+   <div><strong>ERAMARINDO CORPORATION</strong><span>PT. ERAMARINDO ANUGERAH PRATAMA</span></div>
+  </div>
+  <div class="foot-edition">
+   <strong>INVESTMENT ROADMAP &amp; INTEGRATED PROGRAM MATRIX</strong>
+   <span>Strategic planning framework · 2026–2045</span>
+  </div>
+  <p class="foot-notice">Published for corporate information and strategic planning. All project-specific figures, readiness assessments and milestones remain subject to formal validation, documentary evidence and authorized approval.</p>
+  <div class="foot-bottom"><span>© Eramarindo Corporation</span><span>One Gate · One Standard · One Command</span></div>
+ </div>
+</footer>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script><script src="../assets/emap-theme-manager.js" defer></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
