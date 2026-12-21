@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-permanent-brand.css">
-<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261221-keyboard-book02" defer></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261221-keyboard-book03" defer></script>
 <style>
 :root{--navy:#071426;--navy2:#10243b;--panel:#10243a;--panel2:#142d47;--gold:#c9a96a;--gold2:#e8d5ad;--emerald:#087b62;--paper:#f4f6f8;--ink:#17263b;--muted:#b8c4d1;--line:rgba(201,169,106,.27)}
 *{box-sizing:border-box}
@@ -424,6 +424,98 @@ th{font-size:11px!important}
  .chapter figure.continuity-figure img.continuity-photo{max-height:none!important;aspect-ratio:16/9!important}
 }
 
+
+/* FINAL VISUAL CORRECTION — Indonesia map, learning cycle and generational roadmap */
+.chapter figure.indonesia-map-figure{
+ width:100%!important;max-width:1120px!important;margin:22px auto 26px!important;
+ padding:12px!important;overflow:hidden!important;
+ border:1px solid rgba(201,169,106,.38)!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#0a1c2d,#0d263a)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.18)!important;
+}
+.chapter figure.indonesia-map-figure img.indonesia-map-visual{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;aspect-ratio:1400/540!important;max-height:none!important;
+ object-fit:contain!important;object-position:center!important;
+ border-radius:8px!important;background:#071726!important;
+}
+.chapter figure.indonesia-map-figure figcaption{
+ margin:11px 5px 2px!important;color:#bac8d3!important;
+ font-size:12px!important;line-height:1.65!important;text-align:left!important;
+}
+.legacy-visual-pair{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ gap:20px!important;align-items:stretch!important;margin:25px 0 22px!important;
+}
+.legacy-visual-pair>.learning-cycle-figure{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ min-width:0!important;margin:0!important;
+}
+.legacy-visual-pair>.learning-cycle-figure img.learning-cycle-image{
+ display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:2/1!important;max-height:none!important;object-fit:contain!important;
+}
+.legacy-overview-card{
+ min-width:0!important;padding:clamp(20px,2vw,30px)!important;
+ border:1px solid rgba(201,169,106,.35)!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#102a40,#0a1d30)!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+.legacy-overview-card>.eyebrow{
+ color:#d9bd82!important;font-size:10px!important;font-weight:800!important;
+ letter-spacing:.17em!important;line-height:1.5!important;
+}
+.legacy-overview-card h3{
+ margin:9px 0 12px!important;color:#f1dfbb!important;
+ font-family:Georgia,serif!important;font-size:clamp(22px,2.2vw,30px)!important;
+ line-height:1.22!important;
+}
+.legacy-overview-card p{
+ max-width:none!important;margin:0 0 17px!important;
+ color:#c7d3dc!important;font-size:13px!important;line-height:1.75!important;
+}
+.legacy-principle{
+ display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;
+ gap:10px!important;padding:11px 0!important;
+ border-top:1px solid rgba(201,169,106,.22)!important;
+}
+.legacy-principle b{
+ color:#ead6aa!important;font-size:10px!important;letter-spacing:.08em!important;line-height:1.5!important;
+}
+.legacy-principle span{color:#c7d3dc!important;font-size:12px!important;line-height:1.55!important}
+.chapter figure.roadmap-figure.roadmap-full-width{
+ display:block!important;width:100%!important;max-width:1120px!important;
+ margin:22px auto 30px!important;padding:13px!important;overflow:hidden!important;
+ border:1px solid rgba(201,169,106,.52)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#0a1b2d,#10283b)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.22)!important;
+}
+.chapter figure.roadmap-full-width img.roadmap-illustration{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;max-height:none!important;aspect-ratio:1600/820!important;
+ object-fit:contain!important;object-position:center!important;border:0!important;border-radius:8px!important;
+}
+.chapter figure.roadmap-full-width figcaption{
+ margin:12px 5px 2px!important;color:#bac8d3!important;
+ font-size:12px!important;line-height:1.7!important;
+}
+@media(max-width:760px){
+ .chapter figure.indonesia-map-figure{padding:8px!important;margin:17px 0 21px!important}
+ .chapter figure.indonesia-map-figure img.indonesia-map-visual{aspect-ratio:1400/620!important}
+ .legacy-visual-pair{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ .legacy-overview-card{padding:18px!important}
+ .legacy-overview-card h3{font-size:24px!important}
+ .legacy-principle{grid-template-columns:100px minmax(0,1fr)!important}
+ .chapter figure.roadmap-figure.roadmap-full-width{padding:8px!important;margin:17px 0 23px!important}
+ .chapter figure.roadmap-full-width img.roadmap-illustration{aspect-ratio:1600/1000!important}
+ .chapter figure.roadmap-full-width figcaption{font-size:11px!important}
+}
+@media print{
+ .chapter figure.indonesia-map-figure,.chapter figure.roadmap-figure.roadmap-full-width{break-inside:avoid!important;box-shadow:none!important}
+ .legacy-visual-pair{break-inside:avoid!important}
+ .chapter figure.roadmap-full-width img.roadmap-illustration{max-height:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -701,7 +793,7 @@ th{font-size:11px!important}
     <p>Setiap orang perlu merasa aman untuk menyampaikan pendapat, mengakui kesalahan, meminta bantuan, dan melaporkan risiko. Perundungan, pelecehan, kekerasan, diskriminasi, dan pembalasan terhadap pelapor beritikad baik harus dicegah serta ditangani melalui mekanisme yang adil.</p>
     <h3>8.5. Employee Listening & Measurement</h3>
     <ul><li>Daily briefing dan weekly coordination sesuai kebutuhan.</li><li>Monthly town hall dan leadership dialogue.</li><li>Pulse survey secara berkala.</li><li>Grievance channel dan tindak lanjut.</li><li>Engagement, retention, absenteeism, safety, dan participation indicators.</li></ul>
-    <figure><img src="/eramarindo-corporation-website/assets/indonesia-modern-provinces.svg" alt="Peta Indonesia dengan pembagian 38 provinsi"><figcaption>Indonesia sebagai ruang kontribusi dan pengembangan manusia. Peta ini bersifat ilustratif dan tidak menunjukkan sebaran kantor atau program Eramarindo.</figcaption></figure>
+    <figure class="indonesia-map-figure"><img class="indonesia-map-visual" src="/eramarindo-corporation-website/assets/indonesia-modern-provinces.svg?v=20261221-xmlfix02" alt="Peta vektor Indonesia dengan pembagian 38 provinsi dan wilayah utama kepulauan." width="1400" height="540" loading="lazy" decoding="async"><figcaption>Indonesia sebagai ruang kontribusi dan pengembangan manusia. Peta ini bersifat ilustratif dan tidak menunjukkan sebaran kantor atau program Eramarindo.</figcaption></figure>
     <div class="callout"><strong>WE GROW TOGETHER.</strong> Kebersamaan harus berjalan bersama profesionalisme, perlindungan manusia, dan perlakuan yang adil.</div>
    </article>
 
@@ -814,7 +906,7 @@ th{font-size:11px!important}
     <p>Bangun manusia, sistem, kepercayaan, penerus, dan institusi berkelanjutan. Pemimpin yang baik meninggalkan orang-orang yang lebih kompeten serta sistem yang dapat berjalan dengan akuntabilitas.</p>
     <h3>14.5. Kontribusi kepada Indonesia</h3>
     <p>Komitmen sebagai agen pembangunan diwujudkan melalui pengembangan sumber daya manusia, pekerjaan yang bermartabat, produktivitas, integritas usaha, teknologi yang bermanfaat, kepatuhan, dan perhatian terhadap dampak sosial serta lingkungan.</p>
-    <figure><img src="/eramarindo-corporation-website/assets/indonesia-modern-provinces.svg" alt="Peta Indonesia modern dengan pembagian provinsi"><figcaption>Visual Indonesia untuk mengingatkan bahwa pertumbuhan organisasi harus memiliki tanggung jawab terhadap manusia dan masyarakat. Bukan peta lokasi operasional.</figcaption></figure>
+    <figure><img class="indonesia-map-visual" src="/eramarindo-corporation-website/assets/indonesia-modern-provinces.svg?v=20261221-xmlfix02" alt="Peta vektor Indonesia dengan pembagian 38 provinsi dan wilayah utama kepulauan." width="1400" height="540" loading="lazy" decoding="async"><figcaption>Visual Indonesia untuk mengingatkan bahwa pertumbuhan organisasi harus memiliki tanggung jawab terhadap manusia dan masyarakat. Bukan peta lokasi operasional.</figcaption></figure>
     <h3>14.6. Final 90-Day Commitment</h3>
     <div class="roadmap"><div class="phase"><b>Days 1–30</b><h4>Change Yourself</h4><p>Refleksi, pengendalian diri, disiplin, dan kebiasaan baru.</p></div><div class="phase"><b>Days 31–60</b><h4>Improve Your Team</h4><p>Komunikasi, kolaborasi, dan penyelesaian masalah.</p></div><div class="phase"><b>Days 61–90</b><h4>Create Impact</h4><p>Perbaikan terukur, bukti, dan pembelajaran organisasi.</p></div></div>
     <div class="callout"><strong>BUILD PEOPLE. BUILD CHARACTER. BUILD SYSTEMS. BUILD TRUST. BUILD THE FUTURE.</strong></div>
@@ -850,10 +942,21 @@ th{font-size:11px!important}
    </div><p class="note">Bobot usulan untuk diskusi dan kalibrasi. Total 100%; bukan sistem penilaian yang telah disahkan.</p></div>
    <div class="card"><h3>Culture Maturity — Lima Tahap</h3><div class="key-cycle"><div>01<small>Awareness</small></div><div>02<small>Adoption</small></div><div>03<small>Consistency</small></div><div>04<small>Integration</small></div><div>05<small>Sustainable</small></div></div><p>Setiap tahap membutuhkan bukti pelaksanaan dan evaluasi. Kenaikan level tidak boleh ditetapkan hanya karena program telah diumumkan.</p></div>
   </div>
-  <div class="grid-2" style="margin-top:18px">
-   <figure><img src="/eramarindo-corporation-website/assets/growth-initiative-mindset-cycle.svg" alt="Siklus pertumbuhan dan inisiatif"><figcaption class="photo-caption">Siklus pengembangan pola pikir dan inisiatif.</figcaption></figure>
-   <figure class="roadmap-figure"><img class="roadmap-illustration" src="/eramarindo-corporation-website/assets/integrity-generational-roadmap.svg" alt="Roadmap fotografis pengembangan integritas dan keberlanjutan lintas generasi 2026–2045"><figcaption class="photo-caption">Roadmap pengembangan integritas dan keberlanjutan lintas generasi.</figcaption></figure>
+  <div class="grid-2 legacy-visual-pair" style="margin-top:18px">
+   <figure class="learning-cycle-figure"><img class="learning-cycle-image" src="/eramarindo-corporation-website/assets/growth-initiative-mindset-cycle.svg?v=20261221-layout02" alt="Siklus pertumbuhan berkelanjutan: tetapkan tujuan, bertindak, evaluasi bukti dan perbaiki." width="1200" height="600" loading="lazy" decoding="async"><figcaption class="photo-caption">Siklus pengembangan pola pikir, tindakan, evaluasi, dan perbaikan berkelanjutan.</figcaption></figure>
+   <article class="legacy-overview-card">
+    <span class="eyebrow">LEADERSHIP LEGACY</span>
+    <h3>Build what continues beyond today.</h3>
+    <p>Keberhasilan berkelanjutan tidak berhenti pada pencapaian individu. Keberhasilan harus diwariskan melalui manusia yang semakin kompeten, sistem yang semakin kuat, dan kepercayaan yang dijaga dengan integritas.</p>
+    <div class="legacy-principle"><b>01 · PEOPLE</b><span>Develop capability, character, and future leaders.</span></div>
+    <div class="legacy-principle"><b>02 · SYSTEMS</b><span>Strengthen governance, resilience, and accountability.</span></div>
+    <div class="legacy-principle"><b>03 · TRUST</b><span>Turn values into consistent and responsible conduct.</span></div>
+   </article>
   </div>
+  <figure class="roadmap-figure roadmap-full-width">
+   <img class="roadmap-illustration" src="/eramarindo-corporation-website/assets/integrity-generational-roadmap.svg?v=20261221-embedded01" alt="Roadmap fotografis empat tahap pengembangan integritas dan keberlanjutan lintas generasi, 2026–2045." width="1600" height="820" loading="lazy" decoding="async">
+   <figcaption class="photo-caption">Roadmap konseptual 2026–2045: internalisasi nilai, penguatan kompetensi dan institusi, hasil terukur, serta keberlanjutan lintas generasi. Periode ini merupakan kerangka pengembangan, bukan jaminan pencapaian.</figcaption>
+  </figure>
  </div>
 </section>
 
