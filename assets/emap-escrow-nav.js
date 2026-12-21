@@ -4,7 +4,7 @@
   var root="/eramarindo-corporation-website/";
   function addLink(path,label,description,pattern){
     var panel=document.getElementById("resourcePanel");
-    if(!panel || panel.querySelector('a[href="'+root+path+'/" ]') || panel.querySelector('a[href="'+root+path+'/"]')) return;
+    if(!panel || panel.querySelector('a[href="'+root+path+'/"]')) return;
     var groups=[].slice.call(panel.querySelectorAll(".resource-group"));
     var group=groups.find(function(g){var h=g.querySelector("h3");return h && pattern.test(h.textContent);});
     var a=document.createElement("a");
@@ -19,6 +19,7 @@
     addLink("market-intelligence","Market & News Intelligence Hub","Open the curated news, market charts and source verification directory",/business|investment|market|finance|knowledge/i);
     addLink("security-management-services","Eramarindo Security Management & Services","Read the ESMS public library: BUJP service model, workforce governance, operating standards and Trinity Security Command Center",/operations|security|governance|knowledge/i);
     addLink("chasana-cash-management","CHASANA Management & Cash Management","Read the Chasana organization, job descriptions, cash governance, modular facility concept, KPIs and implementation roadmap",/governance|finance|command center|knowledge/i);
+    addLink("enterprise-institutional-architecture","Enterprise Institutional Architecture","Read the institutional master document: executive summary, governance, food-water-energy resilience, roadmap and legacy",/governance|strategy|knowledge|corporate/i);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",add,{once:true}); else add();
 })();
