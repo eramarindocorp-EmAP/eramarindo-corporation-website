@@ -1,0 +1,455 @@
+openapi: 3.1.0
+info:
+  title: Eramarindo Trinity Energy Command API
+  version: 0.1.0-draft
+  summary: Backend contract for the Indonesia 1 Million BOPD portfolio control tower.
+  description: >
+    Draft API contract only. No production API endpoint is deployed or connected.
+    Production, financial and operator data require lawful source authorization,
+    identity controls, validation and publication approval.
+servers:
+  - url: https://api.example.invalid
+    description: Placeholder only — replace after an approved backend deployment.
+security:
+  - bearerAuth: []
+tags:
+  - name: System
+  - name: Production
+  - name: Portfolio
+  - name: Stage Gates
+  - name: Risk
+  - name: Audit
+  - name: Ingestion
+paths:
+  /api/v1/health:
+    get:
+      tags: [System]
+      operationId: getHealth
+      security: []
+      summary: Health and readiness status
+      responses:
+        "200":
+          description: Service health.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /api/v1/production/snapshot:
+    get:
+      tags: [Production]
+      operationId: getProductionSnapshot
+      summary: Retrieve the latest validated production/lifting snapshot.
+      parameters:
+        - in: query
+          name: measurementType
+          schema:
+            type: string
+            enum: [production, lifting]
+        - in: query
+          name: hydrocarbon
+          schema:
+            type: string
+            enum: [crude, condensate, ngl, gas]
+        - in: query
+          name: period
+          schema:
+            type: string
+            enum: [daily, monthly]
+      responses:
+        "200":
+          description: Validated snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductionSnapshot"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/production/measurements:
+    get:
+      tags: [Production]
+      operationId: listProductionMeasurements
+      summary: Query authorised production or lifting measurements.
+      parameters:
+        - in: query
+          name: assetId
+          schema: { type: string }
+        - in: query
+          name: fieldId
+          schema: { type: string }
+        - in: query
+          name: wellId
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date-time }
+        - in: query
+          name: to
+          schema: { type: string, format: date-time }
+        - in: query
+          name: validationStatus
+          schema:
+            type: string
+            enum: [unreviewed, validated, rejected, superseded]
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        "200":
+          description: Measurement page.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductionMeasurementPage"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/projects:
+    get:
+      tags: [Portfolio]
+      operationId: listProjects
+      summary: List project slots and qualified projects visible to the caller.
+      parameters:
+        - in: query
+          name: cluster
+          schema: { type: string }
+        - in: query
+          name: stage
+          schema: { type: string }
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        "200":
+          description: Portfolio page.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectPage"
+  /api/v1/projects/{projectId}:
+    get:
+      tags: [Portfolio]
+      operationId: getProject
+      summary: Retrieve a project detail within the caller's authorised scope.
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string, pattern: "^[A-Z]{2,4}-[0-9]{3}$" }
+      responses:
+        "200":
+          description: Project detail.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Project not found or not visible to the caller.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/stage-gates/{projectId}/decisions:
+    post:
+      tags: [Stage Gates]
+      operationId: createStageGateDecision
+      summary: Submit a stage-gate decision for maker-checker review.
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 16, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StageGateDecisionRequest"
+      responses:
+        "202":
+          description: Decision request accepted for approval workflow.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DecisionSubmission"
+        "409":
+          description: Conflicting project version or duplicate transition.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/risks:
+    get:
+      tags: [Risk]
+      operationId: listRisks
+      summary: List risk records in authorised project or portfolio scope.
+      parameters:
+        - in: query
+          name: projectId
+          schema: { type: string }
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [open, mitigating, accepted, closed]
+      responses:
+        "200":
+          description: Risk register.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskPage"
+  /api/v1/audit-events:
+    get:
+      tags: [Audit]
+      operationId: listAuditEvents
+      summary: Query immutable audit events; access is restricted.
+      parameters:
+        - in: query
+          name: entityType
+          schema: { type: string }
+        - in: query
+          name: entityId
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date-time }
+        - in: query
+          name: to
+          schema: { type: string, format: date-time }
+      responses:
+        "200":
+          description: Audit event page.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditPage"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/ingestion/production:
+    post:
+      tags: [Ingestion]
+      operationId: ingestProductionBatch
+      summary: Submit production measurements from an approved source system.
+      description: >
+        Machine-to-machine ingestion only. Requires a registered source,
+        source-specific credential, schema validation, anti-replay controls,
+        idempotency and independent reviewer validation before publication.
+      security:
+        - ingestionKey: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 16, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductionIngestionBatch"
+      responses:
+        "202":
+          description: Batch received; measurements remain unreviewed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IngestionReceipt"
+        "400":
+          description: Invalid measurement schema or unit.
+        "401":
+          description: Source authentication failed.
+        "409":
+          description: Duplicate idempotency key or replayed source batch.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: OIDC-issued access token; verify issuer, audience, expiry, signature and scopes.
+    ingestionKey:
+      type: apiKey
+      in: header
+      name: X-Source-Credential
+      description: Placeholder source credential scheme; deploy using a managed secret store and rotation.
+  responses:
+    Forbidden:
+      description: Caller lacks role, scope or project assignment.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+    HealthResponse:
+      type: object
+      required: [status, apiVersion, dataFeeds]
+      properties:
+        status: { type: string, enum: [ok, degraded, unavailable] }
+        apiVersion: { type: string }
+        dataFeeds:
+          type: array
+          items:
+            type: object
+            required: [feedId, status]
+            properties:
+              feedId: { type: string }
+              status: { type: string, enum: [connected, stale, unavailable, not_authorised] }
+              lastSuccessfulSync: { type: [string, "null"], format: date-time }
+    ProductionSnapshot:
+      type: object
+      required: [measurementType, hydrocarbon, value, unit, periodStart, periodEnd, source, validationStatus]
+      properties:
+        measurementType: { type: string, enum: [production, lifting] }
+        hydrocarbon: { type: string, enum: [crude, condensate, ngl, gas] }
+        value: { type: number, minimum: 0 }
+        unit: { type: string, enum: [bopd, stb_d, mmscfd, boe_d] }
+        periodStart: { type: string, format: date-time }
+        periodEnd: { type: string, format: date-time }
+        source: { type: string }
+        sourcePublishedAt: { type: [string, "null"], format: date-time }
+        validationStatus: { type: string, enum: [unreviewed, validated, rejected, superseded] }
+        isPublic: { type: boolean }
+    ProductionMeasurement:
+      type: object
+      required: [measurementId, sourceSystem, measurementType, hydrocarbon, value, unit, periodStart, periodEnd, validationStatus]
+      properties:
+        measurementId: { type: string, format: uuid }
+        assetId: { type: [string, "null"] }
+        fieldId: { type: [string, "null"] }
+        wellId: { type: [string, "null"] }
+        sourceSystem: { type: string }
+        measurementType: { type: string, enum: [production, lifting] }
+        hydrocarbon: { type: string, enum: [crude, condensate, ngl, gas] }
+        value: { type: number, minimum: 0 }
+        unit: { type: string }
+        periodStart: { type: string, format: date-time }
+        periodEnd: { type: string, format: date-time }
+        recordedAt: { type: string, format: date-time }
+        receivedAt: { type: string, format: date-time }
+        validationStatus: { type: string, enum: [unreviewed, validated, rejected, superseded] }
+        sourceReference: { type: [string, "null"] }
+    ProductionMeasurementPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ProductionMeasurement" }
+        nextCursor: { type: [string, "null"] }
+    Project:
+      type: object
+      required: [projectId, cluster, name, stage, status, targetBopd, dataClassification]
+      properties:
+        projectId: { type: string }
+        cluster: { type: string }
+        name: { type: string }
+        stage: { type: string, enum: [G0, G1, G2, G3, G4, G5, G6, G7, G8, G9] }
+        status: { type: string }
+        targetBopd: { type: integer, minimum: 0 }
+        assetId: { type: [string, "null"] }
+        operatorId: { type: [string, "null"] }
+        verifiedCurrentBopd: { type: [number, "null"] }
+        reservesBasis: { type: [string, "null"] }
+        probabilityOfSuccess: { type: [number, "null"], minimum: 0, maximum: 1 }
+        dataClassification: { type: string, enum: [public, internal, confidential, restricted] }
+    ProjectPage:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Project" }
+        total: { type: integer }
+        nextCursor: { type: [string, "null"] }
+    StageGateDecisionRequest:
+      type: object
+      required: [fromStage, requestedStage, recommendation, rationale, evidenceReferences]
+      properties:
+        fromStage: { type: string }
+        requestedStage: { type: string }
+        recommendation: { type: string, enum: [go, conditional_go, hold, rework, no_go] }
+        rationale: { type: string, minLength: 30, maxLength: 5000 }
+        evidenceReferences:
+          type: array
+          minItems: 1
+          items: { type: string }
+        expectedVersion: { type: integer, minimum: 1 }
+    DecisionSubmission:
+      type: object
+      required: [decisionId, status, approvalRequired]
+      properties:
+        decisionId: { type: string, format: uuid }
+        status: { type: string, enum: [submitted, awaiting_checker, approved, rejected] }
+        approvalRequired: { type: boolean }
+    RiskPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [riskId, category, title, status, owner]
+            properties:
+              riskId: { type: string, format: uuid }
+              projectId: { type: [string, "null"] }
+              category: { type: string }
+              title: { type: string }
+              likelihood: { type: integer, minimum: 1, maximum: 5 }
+              impact: { type: integer, minimum: 1, maximum: 5 }
+              status: { type: string, enum: [open, mitigating, accepted, closed] }
+              owner: { type: string }
+              mitigation: { type: string }
+    AuditPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [eventId, actorId, action, entityType, entityId, occurredAt, correlationId]
+            properties:
+              eventId: { type: string, format: uuid }
+              actorId: { type: string }
+              action: { type: string }
+              entityType: { type: string }
+              entityId: { type: string }
+              occurredAt: { type: string, format: date-time }
+              correlationId: { type: string, format: uuid }
+              reason: { type: [string, "null"] }
+        nextCursor: { type: [string, "null"] }
+    ProductionIngestionBatch:
+      type: object
+      required: [sourceSystem, sourceBatchId, measurementBasis, measurements]
+      properties:
+        sourceSystem: { type: string }
+        sourceBatchId: { type: string }
+        sourceGeneratedAt: { type: string, format: date-time }
+        measurementBasis:
+          type: object
+          required: [timezone, averagingMethod]
+          properties:
+            timezone: { type: string, example: UTC }
+            averagingMethod: { type: string, enum: [daily_total, daily_average, monthly_average, instantaneous] }
+        measurements:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items: { $ref: "#/components/schemas/ProductionMeasurement" }
+    IngestionReceipt:
+      type: object
+      required: [batchId, status, acceptedCount, rejectedCount]
+      properties:
+        batchId: { type: string, format: uuid }
+        status: { type: string, enum: [received, quarantined, rejected] }
+        acceptedCount: { type: integer }
+        rejectedCount: { type: integer }
+        validationStatus: { type: string, enum: [unreviewed] }
