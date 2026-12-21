@@ -1,0 +1,8 @@
+source_phase_iv_register,target_entity,field_mapping,transform_or_validation,classification,approval_gate
+WP progress register,work_packages,"code,title,status,progress_percent,owner_role,target_date,evidence_reference","Validate status enum; progress 0-100; reject invalid dates; reconcile WP code uniqueness",internal,Gate 3
+Milestone register,milestones,"code,title,target_date,actual_date,status,owner_role,evidence_reference","Normalize dates to ISO-8601; map known status values; preserve original export",internal,Gate 3
+Risk issue change register,risk_items,"code,title,category,severity,description,status,work_package_id,owner_role,due_date","Map category and severity enums; resolve WP references; do not auto-close",confidential,Gate 3
+Decision gate log,decision_gates + decisions,"gate_code,gate_status,decision,rationale,evidence_references,actor","Decision actor and authority must be re-verified; imported decision is not deemed valid until reviewed",confidential,Gate 4
+Permit access register,permit_access,"code,activity,authority,status,valid_from,valid_until,reference_number,evidence_reference","Validate date interval and permit status; evidence reference must resolve to authorized object",confidential,Gate 3
+Evidence files,evidence_records,"file_name,storage_key,sha256,classification,scan_status,linked_entity","Re-upload to quarantine; verify checksum and malware scan; never import public link as trusted storage key",restricted,Gate 4
+Budget commitment control,restricted_financial_commitments,"commitment_reference,status,amount_minor,currency,maker_id,checker_id","Do not migrate via public website; require finance authorization, maker-checker review and restricted import channel",restricted,Separate finance approval
