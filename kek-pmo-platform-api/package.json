@@ -1,0 +1,27 @@
+{
+  "name": "eramarindo-kek-pmo-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Private API scaffold for KEK & Integrated Shorebase PMO; not a production deployment.",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "npm run build && node --env-file-if-exists=.env dist/server.js",
+    "test": "npm run build && node --test dist/policy.test.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/helmet": "13.2.1",
+    "@fastify/rate-limit": "11.3.0",
+    "fastify": "5.12.10",
+    "jose": "6.3.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/pg": "8.15.6",
+    "typescript": "5.9.3"
+  }
+}
