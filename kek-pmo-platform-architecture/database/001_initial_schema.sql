@@ -48,7 +48,7 @@ CREATE TABLE pmo.work_packages (
  owner_role text, target_date date, evidence_reference text,
  version integer NOT NULL DEFAULT 1 CHECK(version > 0),
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
- UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id),
+ UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id), UNIQUE(tenant_id,project_id,id),
  FOREIGN KEY(tenant_id,project_id) REFERENCES pmo.projects(tenant_id,id)
 );
 CREATE TABLE pmo.procurement_lots (
@@ -58,7 +58,7 @@ CREATE TABLE pmo.procurement_lots (
  owner_role text, contract_reference text, evidence_reference text,
  version integer NOT NULL DEFAULT 1 CHECK(version > 0),
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
- UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id),
+ UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id), UNIQUE(tenant_id,project_id,id),
  FOREIGN KEY(tenant_id,project_id) REFERENCES pmo.projects(tenant_id,id)
 );
 CREATE TABLE pmo.milestones (
@@ -76,7 +76,7 @@ CREATE TABLE pmo.decision_gates (
  status text NOT NULL DEFAULT 'not_ready' CHECK(status IN ('not_ready','ready_for_review','go','hold','no_go','superseded')),
  authority_role pmo.member_role NOT NULL, version integer NOT NULL DEFAULT 1 CHECK(version > 0),
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
- UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id),
+ UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id), UNIQUE(tenant_id,project_id,id),
  FOREIGN KEY(tenant_id,project_id) REFERENCES pmo.projects(tenant_id,id)
 );
 CREATE TABLE pmo.risk_items (
@@ -87,8 +87,8 @@ CREATE TABLE pmo.risk_items (
  created_by uuid REFERENCES pmo.app_users(id), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(tenant_id,project_id,code), UNIQUE(tenant_id,id),
  FOREIGN KEY(tenant_id,project_id) REFERENCES pmo.projects(tenant_id,id),
- FOREIGN KEY(tenant_id,work_package_id) REFERENCES pmo.work_packages(tenant_id,id),
- FOREIGN KEY(tenant_id,procurement_lot_id) REFERENCES pmo.procurement_lots(tenant_id,id)
+ FOREIGN KEY(tenant_id,project_id,work_package_id) REFERENCES pmo.work_packages(tenant_id,project_id,id),
+ FOREIGN KEY(tenant_id,project_id,procurement_lot_id) REFERENCES pmo.procurement_lots(tenant_id,project_id,id)
 );
 CREATE TABLE pmo.permit_access (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL, project_id uuid NOT NULL,
