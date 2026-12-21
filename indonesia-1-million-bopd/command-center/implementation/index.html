@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Technical implementation blueprint for the Eramarindo Trinity Energy Command Center: API contract, PostgreSQL data model, OIDC/RBAC, production ingestion, audit, cybersecurity and deployment gates.">
+<meta property="og:title" content="Trinity Energy Command Center — Implementation Blueprint">
+<meta property="og:description" content="Architecture, data governance and secure integration blueprint for the BOPD portfolio control tower.">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261221-energycc01" defer></script>
+<title>Trinity Energy Command Center — Implementation Blueprint | Eramarindo</title>
+<style>
+:root{--bg:#061426;--panel:#102941;--panel2:#163751;--gold:#d6b36c;--gold2:#f0d79e;--cyan:#55c8ec;--green:#39b99a;--text:#f2f5f8;--muted:#b5c4d2;--line:rgba(214,179,108,.25)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#163954 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.68 Inter,Segoe UI,Arial,sans-serif}a{color:var(--gold2)}button{font:inherit}.header{position:sticky;top:0;z-index:30;background:rgba(4,13,25,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head{max-width:1400px;margin:auto;padding:10px clamp(14px,3vw,35px);display:flex;align-items:center;justify-content:space-between;gap:13px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:42px;height:42px;object-fit:contain;background:#071426;border:1px solid var(--gold);border-radius:50%}.brand b{display:block;color:#fff;font-size:10px;letter-spacing:.16em}.brand small{display:block;color:var(--gold2);font-size:9px}.actions{display:flex;gap:7px;flex-wrap:wrap}.ctrl{padding:7px 11px;border:1px solid #937d50;border-radius:99px;background:#0c2137;color:#f4e7c8;font-size:9px;font-weight:900;letter-spacing:.08em;text-decoration:none;cursor:pointer}.hero{max-width:1400px;margin:22px auto 0;padding:clamp(22px,4vw,48px);border:1px solid var(--line);border-radius:15px;background:linear-gradient(115deg,rgba(5,18,34,.96),rgba(13,40,62,.9)),url('/eramarindo-corporation-website/assets/images/design-engineering/upstream-offshore.webp') center/cover}.eyebrow,.kicker{color:var(--gold2);font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.hero h1{font:500 clamp(30px,4vw,50px)/1.07 Georgia,serif;margin:12px 0;color:#fff}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{color:#c5d2de;max-width:960px}.wrap{max-width:1400px;margin:auto;padding:22px clamp(14px,3vw,35px) 55px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}.side{position:sticky;top:77px;align-self:start;max-height:calc(100vh - 95px);overflow:auto;padding:15px;border:1px solid var(--line);border-radius:12px;background:#0c243b}.side b{display:block;color:var(--gold2);font-size:10px;letter-spacing:.12em;margin-bottom:8px}.side a{display:block;text-decoration:none;color:#b6c6d4;font-size:11px;padding:7px 8px;border-radius:6px}.side a:hover{background:#d6b36c18;color:#fff}.main{min-width:0}.section{scroll-margin-top:85px;margin-bottom:14px;padding:clamp(17px,2.5vw,26px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(15,40,62,.97),rgba(7,25,43,.97))}.section h2{font:500 clamp(22px,2.8vw,32px)/1.15 Georgia,serif;color:#f1e4c9;margin:7px 0 13px}.section h3{font-size:14px;color:var(--gold2);margin:19px 0 8px}.section p,.section li{color:#c1cfdb}.grid{display:grid;gap:11px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:14px;border:1px solid #ffffff1c;border-radius:9px;background:#112f49}.card h3{margin:0 0 7px}.card p{font-size:11px;margin:0}.tag{display:inline-block;padding:4px 8px;border:1px solid #d6b36c77;color:var(--gold2);border-radius:99px;font-size:9px}.note{margin:12px 0;padding:13px 15px;border-left:3px solid var(--gold);background:#d6b36c12;border-radius:0 7px 7px 0;color:#e2d7c3;font-size:11px}.warn{border-left-color:#e6a55e;background:#e6a55e12}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:13px 0}.flow div{padding:13px 9px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#132f49;color:#f2e4c7;font-size:10px;font-weight:800}.flow small{display:block;font-size:9px;color:#9db0c1;font-weight:400;margin-top:5px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:12px 0}table{width:100%;border-collapse:collapse;min-width:670px;font-size:10px}th,td{text-align:left;vertical-align:top;padding:10px 11px;border-bottom:1px solid #ffffff16}th{background:#183a56;color:var(--gold2);font-size:9px;text-transform:uppercase;letter-spacing:.08em}td{color:#c4d0dc}.code{padding:13px;border-radius:8px;background:#061a2d;border:1px solid #55c8ec40;color:#d1e3ef;font:10px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow:auto}.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.step:last-child{border:0}.step b{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#d6b36c;color:#13283d;font-size:11px}.step strong{display:block;color:var(--gold2);font-size:11px}.step span{display:block;color:#b9c7d4;font-size:10px}.footer{padding:23px;background:#040d18;border-top:1px solid var(--line);color:#91a4b6;font-size:10px}.footin{max-width:1400px;margin:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body[data-theme=light]{background:#eef3f7;color:#172d44}body[data-theme=light] .header{background:#fff}body[data-theme=light] .brand b{color:#172d44}body[data-theme=light] .brand small{color:#80632c}body[data-theme=light] .ctrl{background:#fff;color:#28415a}body[data-theme=light] .section,body[data-theme=light] .side{background:#fff;border-color:#d6e0e8}body[data-theme=light] .section h2{color:#1b3550}body[data-theme=light] .section h3{color:#765a28}body[data-theme=light] .section p,body[data-theme=light] .section li,body[data-theme=light] td,body[data-theme=light] .side a{color:#546a7e}body[data-theme=light] .card{background:#f6f9fb;border-color:#d7e1e9}body[data-theme=light] .card p{color:#5b7185}body[data-theme=light] .flow div{background:#edf3f7;color:#1d3852}body[data-theme=light] .flow small{color:#60788d}body[data-theme=light] th{background:#e8eff4;color:#3a526a}body[data-theme=light] .code{background:#f3f7fa;color:#27445c}body[data-theme=light] .note{color:#53687c;background:#f5f0e5}body[data-theme=light] .footer{background:#e4ebf1;color:#5d7185}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.side nav{display:grid;grid-template-columns:repeat(3,1fr)}}@media(max-width:680px){.head{flex-wrap:wrap}.actions{width:100%}.side nav{grid-template-columns:repeat(2,1fr)}.g2,.g3{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.hero{margin:10px 10px 0;padding:20px}.wrap{padding:14px 10px 40px}.section{padding:16px}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="header"><div class="head">
+ <a class="brand" href="/eramarindo-corporation-website/"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Eramarindo Corporation official logo"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
+ <div class="actions"><button id="emap-theme-toggle" class="ctrl" type="button">☀ DAY MODE</button><a class="ctrl" href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/">COMMAND CENTER</a><a class="ctrl" href="/eramarindo-corporation-website/indonesia-1-million-bopd/">MASTERPLAN</a></div>
+</div></header>
+<section class="hero"><div class="eyebrow">TECHNICAL ARCHITECTURE · SECURITY · DATA GOVERNANCE</div><h1>TRINITY ENERGY<br><em>IMPLEMENTATION BLUEPRINT</em></h1><p>Rancangan teknis untuk mengubah dashboard publik menjadi sistem kendali portofolio yang aman dan dapat diaudit. Dokumen ini menetapkan pemisahan antara public reader, private operational API, sumber data berotorisasi, database, identity, dan pengendalian keputusan.</p><span class="tag">DESIGN SPECIFICATION · NOT DEPLOYED</span></section>
+<div class="wrap">
+<aside class="side"><b>BLUEPRINT INDEX</b><nav>
+<a href="#boundary">01 · System Boundary</a><a href="#architecture">02 · Architecture</a><a href="#api">03 · API Contract</a><a href="#data">04 · Data Model</a><a href="#security">05 · Identity &amp; RBAC</a><a href="#ingestion">06 · Data Ingestion</a><a href="#audit">07 · Audit &amp; Security</a><a href="#release">08 · Release Gates</a><a href="#roadmap">09 · Delivery Roadmap</a>
+</nav></aside>
+<main class="main">
+<section class="section" id="boundary"><div class="kicker">01 · Platform Boundary</div><h2>Public reader and private operational system are separate.</h2><div class="grid g2">
+<div class="card"><span class="tag">PUBLIC · GITHUB PAGES</span><h3>Publication layer</h3><p>Source-cleared national context, portfolio planning targets, approved project summaries, public source dates and conceptual visualisations. No credentials, confidential investor material or operator data.</p></div>
+<div class="card"><span class="tag">PRIVATE · FUTURE DEPLOYMENT</span><h3>Operational layer</h3><p>Authenticated project, asset, well, production, finance, risk, decision and audit records. Requires approved backend provider, source owner authorisation, security review and data-sharing agreement.</p></div>
+</div><div class="note warn"><strong>Current status:</strong> the public dashboard is published in planning mode. No production SCADA feed, KKKS/operator API, private API, production database, authentication or private RBAC enforcement has been deployed by this work.</div></section>
+
+<section class="section" id="architecture"><div class="kicker">02 · Logical Architecture</div><h2>One controlled data path, multiple authorised roles.</h2>
+<div class="flow"><div>AUTHORITATIVE SOURCES<small>Operator · Well · ERP · Public reporting</small></div><div>SECURE INGESTION<small>Source identity · Schema · Idempotency</small></div><div>DATA PLATFORM<small>PostgreSQL · Lineage · Validation</small></div><div>PRIVATE API<small>OIDC · RBAC · Audit</small></div><div>APPROVED VIEWS<small>SC · IC · OC · PMO</small></div></div>
+<div class="grid g3"><div class="card"><h3>System of record</h3><p>Canonical master data, source measurements, project stage, risks and financial model versions.</p></div><div class="card"><h3>Decision governance</h3><p>Stage-gate submission, evidence review, maker-checker, delegated authority and immutable decision log.</p></div><div class="card"><h3>Public publisher</h3><p>Separately approved aggregate projection to public static files; never exposes private API responses directly.</p></div></div></section>
+
+<section class="section" id="api"><div class="kicker">03 · API Contract</div><h2>Draft REST API surface.</h2><p>Full OpenAPI 3.1 specification is prepared as a technical artifact. Endpoints below are contracts only; the placeholder API host is not operational.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th><th>Access class</th></tr></thead><tbody>
+<tr><td>GET</td><td>/api/v1/health</td><td>Service and source-feed readiness</td><td>Public service status</td></tr>
+<tr><td>GET</td><td>/api/v1/production/snapshot</td><td>Latest validated public or authorised snapshot</td><td>Role &amp; disclosure scoped</td></tr>
+<tr><td>GET</td><td>/api/v1/production/measurements</td><td>Daily/monthly production and lifting measurements</td><td>Restricted operational</td></tr>
+<tr><td>GET</td><td>/api/v1/projects</td><td>Filter portfolio projects by cluster and stage</td><td>Project scope</td></tr>
+<tr><td>GET</td><td>/api/v1/projects/{projectId}</td><td>Project detail and evidence summary</td><td>Project scope</td></tr>
+<tr><td>POST</td><td>/api/v1/stage-gates/{projectId}/decisions</td><td>Submit stage decision to checker workflow</td><td>Investment authority</td></tr>
+<tr><td>GET</td><td>/api/v1/risks</td><td>Project and portfolio risks</td><td>Project scope</td></tr>
+<tr><td>GET</td><td>/api/v1/audit-events</td><td>Traceable event history</td><td>Audit / authorised only</td></tr>
+<tr><td>POST</td><td>/api/v1/ingestion/production</td><td>Receive authorised source batches</td><td>Machine-to-machine</td></tr>
+</tbody></table></div>
+<div class="note">API errors must return a correlation ID. Use pagination, request validation, idempotency keys for writes, optimistic version checks for stage transitions and rate limits per caller/source.</div></section>
+
+<section class="section" id="data"><div class="kicker">04 · Data Model</div><h2>Canonical entities and data lineage.</h2><div class="grid g3">
+<div class="card"><h3>Identity</h3><p>Users, OIDC subject, roles, project assignments, expiry, revocation and approval authority.</p></div>
+<div class="card"><h3>Portfolio</h3><p>Project slots, verified assets, operators, cluster, stage, target, status and source record.</p></div>
+<div class="card"><h3>Production</h3><p>Source batches, measurements, well/field IDs, basis, units, period, validation and reviewer.</p></div>
+<div class="card"><h3>Investment</h3><p>Versioned CAPEX/OPEX/NPV/IRR/DSCR records, assumptions, maker, checker and approver.</p></div>
+<div class="card"><h3>Risk</h3><p>Category, likelihood, impact, owner, mitigation, due date and closure evidence.</p></div>
+<div class="card"><h3>Audit</h3><p>Actor, action, entity, prior/new hash, correlation ID, reason, timestamp and event sequence.</p></div>
+</div><h3>Measurement basis is mandatory</h3><div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Allowed values / requirement</th><th>Control</th></tr></thead><tbody>
+<tr><td>Measurement type</td><td>Production or lifting</td><td>Never implicitly interchange</td></tr>
+<tr><td>Hydrocarbon</td><td>Crude, condensate, NGL or gas</td><td>No unapproved aggregation</td></tr>
+<tr><td>Unit</td><td>BOPD, STB/d, MMSCFD, BOE/d, bbl</td><td>Versioned conversion rules</td></tr>
+<tr><td>Time basis</td><td>Daily total, daily average, monthly average, instantaneous</td><td>Period start/end + timezone</td></tr>
+<tr><td>Validation</td><td>Unreviewed, validated, rejected, superseded</td><td>Maker-checker validation</td></tr>
+<tr><td>Provenance</td><td>Source, source record ID, received time</td><td>Lineage and immutable audit</td></tr>
+</tbody></table></div></section>
+
+<section class="section" id="security"><div class="kicker">05 · Identity &amp; RBAC</div><h2>Least privilege, assigned project scope, no self-approval.</h2><div class="table-wrap"><table><thead><tr><th>Role</th><th>Read</th><th>Prepare / Update</th><th>Validate</th><th>Approve</th></tr></thead><tbody>
+<tr><td>Public Reader</td><td>Cleared public data</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>PMO Analyst</td><td>Assigned project</td><td>Project records / milestones</td><td>No</td><td>No</td></tr>
+<tr><td>Technical Authority</td><td>Assigned technical data</td><td>Technical evidence</td><td>Technical review</td><td>Technical sign-off only</td></tr>
+<tr><td>Finance Controller</td><td>Assigned finance records</td><td>Finance model preparation</td><td>Finance review</td><td>Within delegated finance controls</td></tr>
+<tr><td>Investment Committee</td><td>Approved IC pack</td><td>Decision rationale</td><td>Evidence challenge</td><td>Gate decision</td></tr>
+<tr><td>System Administrator</td><td>Technical metadata</td><td>Account/platform configuration</td><td>Technical checks</td><td>No business approval override</td></tr>
+</tbody></table></div><ul><li>OIDC server-side validation; MFA for privileged roles; short-lived access tokens.</li><li>Project-level access assignments must be explicit, time-bound and periodically recertified.</li><li>Requester cannot approve their own project stage transition or financial model.</li><li>System administrator cannot read restricted financial payloads by virtue of technical role alone.</li><li>Secrets stored only in managed secret storage; never in static HTML or public repository variables.</li></ul></section>
+
+<section class="section" id="ingestion"><div class="kicker">06 · Production Data Ingestion</div><h2>Source onboarding, quarantine, validation, controlled publication.</h2>
+<div class="step"><b>1</b><div><strong>Source registration</strong><span>Verify source owner, agreement, source system ID, permitted fields and approved credentials.</span></div></div>
+<div class="step"><b>2</b><div><strong>Authenticated ingestion</strong><span>Machine identity, request signature, schema checks, timestamp, unit, period and idempotency.</span></div></div>
+<div class="step"><b>3</b><div><strong>Quarantine &amp; validation</strong><span>New measurements enter unreviewed state; a separate reviewer reconciles them against evidence.</span></div></div>
+<div class="step"><b>4</b><div><strong>Role-scoped operational use</strong><span>Only validated data is served to authorised users within their approved project scope.</span></div></div>
+<div class="step"><b>5</b><div><strong>Public aggregate approval</strong><span>Separate disclosure review publishes only approved aggregate snapshots to the static public site.</span></div></div>
+<div class="note warn">No authenticated SKK Migas/KKKS/SCADA feed or data-sharing agreement is implied by this architecture. Source onboarding must be authorised by the legitimate data owner.</div></section>
+
+<section class="section" id="audit"><div class="kicker">07 · Audit &amp; Cybersecurity</div><h2>Evidence must survive challenge and reconstruction.</h2><div class="grid g2">
+<div class="card"><h3>Audit event envelope</h3><div class="code">event_id
+actor_id + actor_role
+action + entity_type + entity_id
+occurred_at + correlation_id
+reason + approval_reference
+before_hash + after_hash
+source_reference + metadata</div></div>
+<div class="card"><h3>Minimum platform controls</h3><ul><li>TLS in transit and encryption at rest.</li><li>Secret rotation and source credential separation.</li><li>Network and workload isolation.</li><li>Immutable or append-only audit stream.</li><li>Backups, restore drills and incident response.</li><li>Penetration testing and dependency review.</li></ul></div>
+</div></section>
+
+<section class="section" id="release"><div class="kicker">08 · Activation Gates</div><h2>Conditions before any live-data release.</h2><div class="table-wrap"><table><thead><tr><th>Gate</th><th>Required evidence</th><th>Release outcome</th></tr></thead><tbody>
+<tr><td>R0 · Authority</td><td>Named data owner, lawful sharing authority, signed agreement</td><td>Source can be onboarded</td></tr>
+<tr><td>R1 · Security</td><td>Threat model, identity, RBAC, MFA, secrets, penetration test</td><td>Private backend security acceptance</td></tr>
+<tr><td>R2 · Data</td><td>Canonical mapping, measurement basis, reconciliation, lineage</td><td>Validated ingestion enabled</td></tr>
+<tr><td>R3 · Governance</td><td>Maker-checker, IC authority, public disclosure approval</td><td>Controlled decisions and publishing</td></tr>
+<tr><td>R4 · Resilience</td><td>Backup restore, monitoring, incident and recovery drills</td><td>Operational readiness</td></tr>
+<tr><td>R5 · Release</td><td>Formal change approval and UAT evidence</td><td>Production activation authorised</td></tr>
+</tbody></table></div></section>
+
+<section class="section" id="roadmap"><div class="kicker">09 · Delivery Roadmap</div><h2>Sequenced work packages.</h2><div class="grid g3">
+<div class="card"><span class="tag">PHASE A</span><h3>Foundation &amp; Data Authority</h3><p>Data owner, data sharing, legal scope, canonical master data, classification and source agreements.</p></div>
+<div class="card"><span class="tag">PHASE B</span><h3>Identity &amp; Backend</h3><p>OIDC, RBAC, API gateway, PostgreSQL, audit, environment segregation and secret management.</p></div>
+<div class="card"><span class="tag">PHASE C</span><h3>Controlled Ingestion</h3><p>Source connectors, batch processing, validation, lineage, maker-checker and reconciliation.</p></div>
+<div class="card"><span class="tag">PHASE D</span><h3>Project &amp; Finance Workflow</h3><p>Stage-gates, milestone, risk, CAPEX/OPEX, cashflow, NPV/IRR/DSCR and access segregation.</p></div>
+<div class="card"><span class="tag">PHASE E</span><h3>Operational UAT</h3><p>Authorised pilot, security tests, operator validation, end-user training and service readiness.</p></div>
+<div class="card"><span class="tag">PHASE F</span><h3>Public Disclosure</h3><p>Aggregate publishing pipeline, review gate, cache control, public evidence and change log.</p></div>
+</div><div class="note">Technology vendor, cloud provider, database host, API deployment target and identity provider remain subject to a separate approved architecture and procurement decision. The current public website remains GitHub Pages and does not host the private backend.</div></section>
+</main>
+</div>
+<footer class="footer"><div class="footin"><b>ERAMARINDO CORPORATION</b><span>TRINITY ENERGY COMMAND CENTER · TECHNICAL BLUEPRINT</span><span>ONE GATE · ONE STANDARD · ONE COMMAND</span></div></footer>
+</body></html>
