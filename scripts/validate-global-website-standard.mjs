@@ -103,7 +103,7 @@ if (siteToolsScript) {
   ]) {
     if (!siteToolsScript.includes(zone)) failures.push("World clock missing time zone: " + zone);
   }
-  if (!siteToolsScript.includes("assets/site-search-pages.json?v=20261216-eifc01")) failures.push("Global site search must use the current cache-busted page manifest.");
+  if (!siteToolsScript.includes("assets/site-search-pages.json?v=20261221-bopd01")) failures.push("Global site search must use the current cache-busted page manifest.");
   if (!siteToolsScript.includes("function runSearch()") || !siteToolsScript.includes("function updateClocks()")) {
     failures.push("Global site tools must provide both internal search and live world clock functions.");
   }
