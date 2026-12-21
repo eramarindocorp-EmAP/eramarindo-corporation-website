@@ -186,7 +186,7 @@ body[data-theme=light] .navline a{color:#344b65}
   <div class="header-actions" aria-label="Pengaturan website"></div>
  </div>
  <nav class="navline" aria-label="Navigasi halaman">
-  <a href="#overview">Overview</a><a href="#land-use">Land use</a><a href="#masterplan-map">Masterplan</a><a href="#facilities">Fasilitas</a><a href="#utilities">Utilities</a><a href="#financial">CAPEX/OPEX</a><a href="#roadmap">Roadmap</a><a href="#governance">Governance</a>
+  <a href="#overview">Overview</a><a href="#land-use">Land use</a><a href="#masterplan-map">Masterplan</a><a href="#site-screening">Site study</a><a href="#facilities">Fasilitas</a><a href="#utilities">Utilities</a><a href="#financial">CAPEX/OPEX</a><a href="#roadmap">Roadmap</a><a href="#governance">Governance</a>
  </nav>
 </header>
 <section class="hero" id="overview">
@@ -303,6 +303,72 @@ body[data-theme=light] .navline a{color:#344b65}
   <span><i style="background:#197b9a"></i>Marine & logistics</span><span><i style="background:#94602f"></i>Oil & gas</span><span><i style="background:#827044"></i>Industrial</span><span><i style="background:#2b7465"></i>Energy & water</span><span><i style="background:#4b834c"></i>Food & agriculture</span><span><i style="background:#47775a"></i>Green buffer</span>
  </div>
  <div class="note warning">Peta ini adalah zoning diagram untuk komunikasi konsep, bukan GIS layer, bukan peta batas tanah, bukan hasil survei drone dan bukan dasar pengadaan lahan. Setelah lokasi dipilih, layout harus dibangun ulang dengan koordinat geospasial terverifikasi, sistem referensi EPSG:4326 untuk pertukaran data, dan sistem proyeksi metrik yang tepat untuk pengukuran luas serta desain teknik.</div>
+</section>
+
+
+<section class="wrap" id="site-screening">
+ <div class="eyebrow">04 · Site screening & location verification</div>
+ <h2 class="section-title">Buton — kandidat koridor kajian, bukan penetapan lokasi final.</h2>
+ <p class="lead">Kajian awal memprioritaskan koridor Kabupaten Buton, Sulawesi Tenggara, karena dokumen perencanaan daerah mengidentifikasi KSK Lasalimu (Nambo dan sekitarnya) untuk diusulkan sebagai KEK industri terpadu berorientasi Aspal Buton dan SKPT. Namun, status tersebut harus dibedakan dari KEK yang telah ditetapkan secara nasional. Ketersediaan lahan utuh 2.500 ha, status hak, kedalaman perairan, izin, dan kelayakan teknis belum dibuktikan.</p>
+ <div class="note warning"><strong>Regulatory status — wajib dibaca:</strong> Peraturan Bupati Buton Nomor 7 Tahun 2024 menyebut KSK Lasalimu sebagai kawasan yang akan diusulkan kepada Pemerintah Pusat untuk dikembangkan sebagai KEK. Portal resmi distribusi KEK tidak mencantumkan Buton dalam daftar KEK yang ditetapkan. Halaman ini menggunakan istilah <strong>candidate KSK / proposed KEK pathway</strong>, bukan “KEK Buton telah ditetapkan” atau “telah beroperasi”.</div>
+ <div class="grid grid-3" style="margin-top:22px">
+  <article class="card"><span class="tag">Candidate A · Primary study corridor</span><h3>Lasalimu — Nambo / Talaga Baru</h3><p>Selaras dengan KSK Lasalimu dalam RUPM Buton 2024 untuk industri terpadu Aspal Buton, penguatan pelabuhan, jalan, energi, air bersih dan SKPT. Perlu pembuktian batas lahan, status tanah, perlindungan kawasan, akses laut dan bidang yang saling terhubung.</p><small>Planning alignment: documented · Land availability: unverified · KEK designation: not evidenced</small></article>
+  <article class="card"><span class="tag">Candidate B · Marine / industrial interface</span><h3>Lawele — port & industrial interface</h3><p>Pelabuhan Lawele tercantum dalam Perpres 116/2024 tentang Rencana Zonasi Kawasan Antarwilayah Laut Banda. Dapat dikaji sebagai simpul marine/logistics dan keterkaitan rantai pasok industri; kapasitas dermaga, draft, throughput, akses darat, ruang ekspansi dan kondisi lingkungan harus diukur.</p><small>Port planning reference: listed · Operational capacity: requires verification</small></article>
+  <article class="card"><span class="tag">Candidate C · Existing service node</span><h3>Banabungi — Pasarwajo</h3><p>Pelabuhan Banabungi Pasarwajo tercantum dalam Perpres 116/2024 dan Pasarwajo diidentifikasi sebagai pusat pertumbuhan dalam RUPM Buton. Dokumen daerah juga mencantumkan Banabungi dan sejumlah desa/kelurahan Pasarwajo sebagai kawasan rawan gelombang pasang. Hazard mapping wajib sebelum menempatkan tank farm, hunian, rumah sakit atau aset kritis.</p><small>Port planning reference: listed · Coastal hazard flag: documented</small></article>
+ </div>
+ <div class="toolbar"><div><strong style="color:var(--gold2)">Interpretasi kajian:</strong><br><small>Lasalimu/Nambo–Talaga Baru menjadi koridor pertama untuk diuji terhadap kebutuhan lahan. Lawele dan Banabungi/Pasarwajo menjadi simpul pembanding atau jaringan pendukung — bukan otomatis bagian dari satu bidang 2.500 ha yang menyatu.</small></div><a class="btn btn-line" href="https://kek.go.id/id/investment/distribution" target="_blank" rel="noopener">Periksa daftar resmi KEK →</a></div>
+ <h3 style="font:500 24px Georgia,serif;color:var(--gold2);margin:30px 0 12px">Site-screening map — administrative / port anchors</h3>
+ <div class="map-frame">
+  <svg viewBox="0 0 1000 520" role="img" aria-label="Peta skematik tiga koridor kajian lokasi di Kabupaten Buton">
+   <defs><pattern id="seaGrid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M0 0H35V35" stroke="#78aebd" stroke-opacity=".12" fill="none"/></pattern></defs>
+   <rect width="1000" height="520" rx="10" fill="#0b3650"/><rect width="1000" height="520" rx="10" fill="url(#seaGrid)"/>
+   <path d="M0 0H370 Q410 70 380 125 Q335 180 405 235 Q450 280 390 345 Q355 410 440 520 H0Z" fill="#294d45" stroke="#a4b98b" stroke-width="3"/>
+   <path d="M370 0 Q410 70 380 125 Q335 180 405 235 Q450 280 390 345 Q355 410 440 520" fill="none" stroke="#d9d4a5" stroke-width="4"/>
+   <path d="M0 120 Q220 130 390 125 M0 355 Q240 335 390 345" stroke="#c1b184" stroke-width="1.5" stroke-dasharray="7 7" opacity=".8"/>
+   <g font-family="Arial"><text x="680" y="44" fill="#d6e9f0" font-size="15" letter-spacing="3" text-anchor="middle">BUTON SEA / WATERS</text><text x="170" y="42" fill="#d7e9c9" font-size="13" letter-spacing="2" text-anchor="middle">PULAU BUTON — SCHEMATIC</text>
+   <circle cx="335" cy="170" r="13" fill="#e5ba66" stroke="#fff" stroke-width="2"/><circle cx="335" cy="170" r="27" fill="none" stroke="#e5ba66" stroke-opacity=".5" stroke-width="2"/><text x="370" y="164" fill="#fff" font-size="17" font-weight="bold">A · LASALIMU</text><text x="370" y="185" fill="#d4e0e8" font-size="12">Nambo / Talaga Baru study corridor</text>
+   <circle cx="265" cy="315" r="13" fill="#7fd0bd" stroke="#fff" stroke-width="2"/><circle cx="265" cy="315" r="27" fill="none" stroke="#7fd0bd" stroke-opacity=".5" stroke-width="2"/><text x="300" y="310" fill="#fff" font-size="17" font-weight="bold">B · LAWELE</text><text x="300" y="331" fill="#d4e0e8" font-size="12">Port / industrial interface</text>
+   <circle cx="188" cy="445" r="13" fill="#e28e62" stroke="#fff" stroke-width="2"/><circle cx="188" cy="445" r="27" fill="none" stroke="#e28e62" stroke-opacity=".5" stroke-width="2"/><text x="222" y="440" fill="#fff" font-size="17" font-weight="bold">C · BANABUNGI</text><text x="222" y="461" fill="#d4e0e8" font-size="12">Pasarwajo service / port node</text>
+   <text x="960" y="500" fill="#b5cbd7" font-size="10" text-anchor="end">SCHEMATIC — NOT A SURVEY OR BOUNDARY MAP</text></g>
+  </svg>
+  <div class="map-caption"><span>Anchor locations are for regional orientation only.</span><span>No 2,500 ha parcel boundary is established by this illustration.</span></div>
+ </div>
+ <div class="note warning">Perbup Buton 7/2024 juga mengidentifikasi sempadan pantai dan sungai, hutan lindung, Cagar Alam Kakenauwe di Kecamatan Lasalimu, Suaka Margasatwa Lambusango di beberapa kecamatan, serta risiko gelombang pasang dan longsor pada lokasi tertentu. Overlay kawasan lindung, sempadan dan bahaya harus diselesaikan sebelum pemilihan parcel dan penempatan fasilitas migas/energi.</div>
+ <h3 style="font:500 24px Georgia,serif;color:var(--gold2);margin:30px 0 12px">Weighted site selection — input evidence before ranking</h3>
+ <p class="lead">Skor default sengaja kosong. Tim teknis harus memberi nilai 0–5 setelah menerima bukti lapangan dan dokumen. Sistem baru mengeluarkan hasil bila seluruh kriteria untuk suatu kandidat terisi; skor tanpa bukti tidak boleh dipakai sebagai keputusan investasi.</p>
+ <div class="table-wrap"><table aria-label="Matriks pembobotan pemilihan lokasi">
+  <thead><tr><th>Assessment criterion</th><th>Weight</th><th>Lasalimu / Nambo–Talaga Baru</th><th>Lawele</th><th>Banabungi / Pasarwajo</th></tr></thead>
+  <tbody id="siteScoreRows"></tbody>
+  <tfoot><tr><th>Total weighted score</th><th>100%</th><th id="siteScoreA">Unscored</th><th id="siteScoreB">Unscored</th><th id="siteScoreC">Unscored</th></tr></tfoot>
+ </table></div>
+ <div class="toolbar"><small>Skala 0–5: 0 = tidak layak / fatal constraint; 1 = sangat lemah; 2 = lemah; 3 = memadai bersyarat; 4 = kuat; 5 = sangat kuat. Nilai wajib didukung bukti yang dapat diperiksa.</small><button class="pill" id="resetSiteScores" type="button">Reset site scoring</button></div>
+ <div class="metrics">
+  <div class="metric"><small>Lasalimu weighted score</small><b id="scoreA">Belum dinilai</b><em>Score out of 100</em></div>
+  <div class="metric"><small>Lawele weighted score</small><b id="scoreB">Belum dinilai</b><em>Score out of 100</em></div>
+  <div class="metric"><small>Banabungi weighted score</small><b id="scoreC">Belum dinilai</b><em>Score out of 100</em></div>
+  <div class="metric"><small>Site selection gate</small><b id="siteGate">OPEN</b><em>Requires full evidence and fatal-flaw screening</em></div>
+ </div>
+ <h3 style="font:500 24px Georgia,serif;color:var(--gold2);margin:30px 0 12px">Due-diligence evidence checklist</h3>
+ <p class="lead">Checklist ini adalah register pekerjaan awal. Centang hanya setelah dokumen diterima, diperiksa, diberi sumber, tanggal, penanggung jawab dan status validasinya. Progress checklist dihitung lokal pada browser.</p>
+ <div class="card">
+  <div class="toolbar" style="margin-top:0"><strong style="color:var(--gold2)">Readiness progress</strong><b id="siteChecklistProgress" style="color:var(--gold2)">0 / 15 complete</b></div>
+  <div id="siteEvidenceChecklist" class="grid grid-2"></div>
+ </div>
+ <h3 style="font:500 24px Georgia,serif;color:var(--gold2);margin:30px 0 12px">Regulatory and planning register</h3>
+ <div class="table-wrap"><table aria-label="Register regulasi dan perencanaan lokasi Buton">
+  <thead><tr><th>Instrument / official source</th><th>Relevance to site screening</th><th>Interpretation / control</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://peraturan.bpk.go.id/Download/362209/PERBUP%20NO%207%20TAHUN%202024.pdf" target="_blank" rel="noopener">Perbup Buton No. 7/2024 — Rencana Umum Penanaman Modal</a></td><td>Local strategic areas, KSK Lasalimu, proposed KEK pathway, port and infrastructure planning, protected areas and hazard references.</td><td>Evidence of local planning intent, not national KEK designation or proof of land availability.</td></tr>
+   <tr><td><a href="https://kek.go.id/id/investment/distribution" target="_blank" rel="noopener">Official KEK distribution — Kemenko Perekonomian</a></td><td>Verify nationally designated KEKs and the formal proposal pathway.</td><td>Buton is not shown in the published designated-KEK list inspected for this study; re-check before regulatory filing.</td></tr>
+   <tr><td><a href="https://peraturan.bpk.go.id/Details/161949/pp-no-40-tahun-2021" target="_blank" rel="noopener">PP No. 40/2021 — KEK implementation</a></td><td>Proposal, establishment, construction, operation, institutions, governance and incentives.</td><td>Formal establishment and operating status require the national legal instrument and required process.</td></tr>
+   <tr><td><a href="https://peraturan.bpk.go.id/Details/319773/pp-no-28-tahun-2025" target="_blank" rel="noopener">PP No. 28/2025 — Risk-Based Business Licensing</a></td><td>Basic requirements, business licensing, supporting licences, OSS processes and supervision.</td><td>Use this current PBBR framework; PP No. 5/2021 has been revoked.</td></tr>
+   <tr><td><a href="https://peraturan.bpk.go.id/Details/161851/pp-no-21-tahun-2021" target="_blank" rel="noopener">PP No. 21/2021 — Spatial Planning</a></td><td>Spatial plans, land use conformity, control and spatial approval process.</td><td>Verify land-side conformity and applicable detailed spatial plan; coastal/sea-space alignment is a separate workstream.</td></tr>
+   <tr><td><a href="https://peraturan.bpk.go.id/Details/308173/perpres-no-116-tahun-2024" target="_blank" rel="noopener">Perpres No. 116/2024 — RZ Kawasan Antarwilayah Laut Banda</a></td><td>Sea-space pattern, national port network, navigation and marine infrastructure alignment.</td><td>Banabungi Pasarwajo, Lasalimu and Lawele appear in the port-network list; map each proposal to the applicable sea-space layers.</td></tr>
+   <tr><td><a href="https://peraturan.bpk.go.id/Details/161858/pp-no-27-tahun-2021" target="_blank" rel="noopener">PP No. 27/2021 — Marine and Fisheries Sector</a></td><td>Marine structures and installations, fishery management, quality, fishery vessels and fishing ports.</td><td>Confirm applicable permits and technical requirements for each marine installation and fishery facility.</td></tr>
+   <tr><td><a href="https://peraturan.bpk.go.id/Details/161852/pp-no-22-tahun-2021" target="_blank" rel="noopener">PP No. 22/2021 — Environmental Protection</a></td><td>Environmental approval, water/air/sea quality, environmental control and waste management.</td><td>Determine the AMDAL/UKL-UPL pathway with the competent authority for the integrated and associated activities.</td></tr>
+  </tbody>
+ </table></div>
+ <div class="note">Regulatory register ini adalah starting register untuk pemeriksaan penasihat hukum dan perizinan, bukan legal opinion. Periksa perubahan peraturan, aturan pelaksana sektoral, RTRW/RDTR terbaru, rencana zonasi laut serta persyaratan OSS sesuai KBLI dan risiko kegiatan saat pengajuan aktual.</div>
 </section>
 
 <section class="wrap" id="facilities">
