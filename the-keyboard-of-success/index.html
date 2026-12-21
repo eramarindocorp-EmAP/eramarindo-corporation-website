@@ -292,8 +292,6 @@ body[data-theme=light] footer{background:#e7edf3;color:#53657a}
 <div class="chapter-toolbar" id="reader">
  <div class="wrap toolbar-inner">
   <input class="search" id="chapterSearch" type="search" placeholder="Cari bab, topik, atau kata kunci..." aria-label="Cari isi buku">
-  <button class="toolbar-btn" id="expandAll" type="button">BUKA SEMUA BAB</button>
-  <button class="toolbar-btn" id="collapseAll" type="button">TUTUP SEMUA BAB</button>
   <button class="toolbar-btn" id="printBook" type="button">CETAK / SIMPAN PDF</button>
  </div>
  <div class="progress-wrap"><div class="progress" id="readingProgress"></div></div>
@@ -631,8 +629,6 @@ body[data-theme=light] footer{background:#e7edf3;color:#53657a}
  var chapters=Array.prototype.slice.call(document.querySelectorAll(".chapter"));
  var search=document.getElementById("chapterSearch");
  var tocLinks=Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
- var expand=document.getElementById("expandAll");
- var collapse=document.getElementById("collapseAll");
  var print=document.getElementById("printBook");
  function applySearch(){
   var q=(search.value||"").trim().toLowerCase();
@@ -646,8 +642,6 @@ body[data-theme=light] footer{background:#e7edf3;color:#53657a}
   });
  }
  search.addEventListener("input",applySearch);
- expand.addEventListener("click",function(){chapters.forEach(function(ch){ch.hidden=false;});search.value="";applySearch();});
- collapse.addEventListener("click",function(){chapters.forEach(function(ch){ch.hidden=false;});search.value="";applySearch();window.scrollTo({top:document.getElementById("reader").offsetTop-80,behavior:"smooth"});});
  print.addEventListener("click",function(){window.print();});
  var observer=new IntersectionObserver(function(entries){
   entries.forEach(function(e){if(e.isIntersecting){tocLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});}});
