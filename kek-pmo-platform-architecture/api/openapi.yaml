@@ -49,12 +49,17 @@ paths:
               schema: { $ref: '#/components/schemas/WorkPackagePage' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/projects/{projectId}/work-packages/{workPackageId}:
     patch:
       tags: [WorkPackages]
-      summary: Update work package using optimistic concurrency
+      summary: Update one work package using optimistic concurrency
       operationId: updateWorkPackage
       parameters:
         - $ref: '#/components/parameters/ProjectId'
+        - name: workPackageId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
         - name: If-Match
           in: header
           required: true
@@ -219,7 +224,7 @@ components:
         status: { type: string, enum: [awaiting_authorization, not_started, in_progress, submitted_for_review, accepted, on_hold, closed] }
         progressPercent: { type: number, minimum: 0, maximum: 100 }
         ownerRole: { type: string, maxLength: 80 }
-        targetDate: { type: string, format: date, nullable: true }
+        targetDate: { oneOf: [{ type: string, format: date }, { type: 'null' }] }
         evidenceCount: { type: integer, minimum: 0 }
         version: { type: integer, minimum: 1 }
     WorkPackageUpdate:
@@ -251,10 +256,10 @@ components:
         category: { type: string, enum: [risk, issue, dependency, change] }
         severity: { type: string, enum: [low, medium, high, critical] }
         description: { type: string, minLength: 10, maxLength: 3000 }
-        workPackageId: { type: string, format: uuid, nullable: true }
-        procurementLotId: { type: string, format: uuid, nullable: true }
+        workPackageId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
+        procurementLotId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
         ownerRole: { type: string, maxLength: 80 }
-        dueDate: { type: string, format: date, nullable: true }
+        dueDate: { oneOf: [{ type: string, format: date }, { type: 'null' }] }
     RiskItem:
       allOf:
         - $ref: '#/components/schemas/RiskItemCreate'
@@ -321,10 +326,10 @@ components:
       required: [id, action, entityType, occurredAt, requestId]
       properties:
         id: { type: string, format: uuid }
-        actorId: { type: string, format: uuid, nullable: true }
+        actorId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
         action: { type: string, maxLength: 100 }
         entityType: { type: string, maxLength: 80 }
-        entityId: { type: string, format: uuid, nullable: true }
+        entityId: { oneOf: [{ type: string, format: uuid }, { type: 'null' }] }
         occurredAt: { type: string, format: date-time }
         requestId: { type: string, maxLength: 120 }
         outcome: { type: string, enum: [success, denied, failed] }
