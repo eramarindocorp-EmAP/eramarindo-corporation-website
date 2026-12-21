@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="TOR/RFP framework and controlled data-room standard for KEK & Integrated Shorebase 2,500 ha site verification programme in Buton — Eramarindo Corporation.">
+<meta property="og:title" content="Site Verification TOR/RFP & Data Room Standard | Eramarindo Corporation">
+<meta property="og:description" content="Ten work-package terms of reference, procurement controls, data request templates, deliverable acceptance and secure data-room governance.">
+<link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
+<link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-theme.css">
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js" defer></script>
+<title>Site Verification TOR/RFP & Data Room Standard | Eramarindo Corporation</title>
+<style>
+:root{--navy:#071426;--navy2:#0d2340;--navy3:#17314c;--gold:#c9a96a;--gold2:#e7d2a6;--emerald:#087b62;--ink:#172940;--muted:#aebdcb;--line:rgba(201,169,106,.28);--panel:#0c1c30;--water:#174c68}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.72 Inter,Arial,sans-serif}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+.site-header{position:sticky;top:0;z-index:80;background:rgba(4,13,25,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1540px;margin:auto;padding:10px clamp(14px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--gold)}
+.brand b{display:block;font-size:11px;letter-spacing:1.7px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}
+.header-actions{display:flex;align-items:center;gap:8px}
+.navline{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 14px 12px;border-top:1px solid rgba(255,255,255,.05)}
+.navline a{font-size:11px;color:#dce5ec;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.035)}
+.navline a:hover{background:rgba(201,169,106,.16)}
+.hero{background:radial-gradient(circle at 82% 15%,rgba(10,113,92,.33),transparent 32%),linear-gradient(118deg,#071426,#0e2944 68%,#12394a);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1480px;margin:auto;padding:70px clamp(18px,5vw,76px) 58px}
+.kicker,.eyebrow{font-size:10px;letter-spacing:2.1px;text-transform:uppercase;color:var(--gold2);font-weight:700}
+h1{font:500 clamp(34px,5.1vw,66px)/1.07 Georgia,serif;max-width:1000px;margin:18px 0;color:#fff}
+h1 em{color:var(--gold2);font-style:normal}
+.hero p{max-width:940px;color:#d3dce4;font-size:16px}
+.hero-actions,.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:5px;padding:11px 16px;font-size:12px;font-weight:700;letter-spacing:.25px;border:1px solid var(--gold);cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#d7bd83,#a98243);color:#102236}
+.btn-line{background:transparent;color:var(--gold2)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.meta span,.tag{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:#d8e3e9;font-size:10px}
+.status-strip{border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.stats{max-width:1480px;margin:auto;padding:16px clamp(18px,5vw,76px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{padding:12px 14px;border-left:2px solid var(--gold);background:rgba(255,255,255,.025)}
+.stat b{display:block;color:var(--gold2);font:500 25px Georgia,serif}.stat small{font-size:9px;letter-spacing:1px;color:var(--muted)}
+.wrap{max-width:1480px;margin:auto;padding:44px clamp(18px,5vw,76px);border-bottom:1px solid var(--line)}
+.section-title{font:500 clamp(26px,3vw,40px)/1.18 Georgia,serif;color:#fff;margin:12px 0}
+.lead{max-width:1100px;color:#c6d2dd;margin:8px 0 20px}
+.grid{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(19,44,68,.94),rgba(9,27,46,.96));border:1px solid var(--line);border-radius:9px;padding:20px;min-width:0}
+.card h3{font:500 21px Georgia,serif;color:var(--gold2);margin:8px 0 10px}
+.card p,.card li{color:#c8d4df;font-size:13px}
+.card ul{padding-left:18px;margin:10px 0}
+.card .tag{border-color:rgba(201,169,106,.42);color:var(--gold2)}
+.note{border-left:3px solid var(--emerald);background:rgba(8,123,98,.12);padding:14px 17px;margin:18px 0;color:#d5e2e9;border-radius:0 6px 6px 0;font-size:13px}
+.note.warning{border-left-color:#d6a557;background:rgba(214,165,87,.1)}
+.note.danger{border-left-color:#ba6b62;background:rgba(186,107,98,.11)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:7px;margin:16px 0}
+table{width:100%;border-collapse:collapse;min-width:780px;background:rgba(255,255,255,.015)}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.09);font-size:12px}
+th{background:rgba(201,169,106,.12);color:var(--gold2);font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+td{color:#cbd7e0}
+tr:last-child td{border-bottom:0}
+.phase{border-left:2px solid var(--gold);padding:6px 0 8px 17px;margin:14px 0}
+.phase h3{margin:0;color:var(--gold2);font:500 20px Georgia,serif}.phase p{margin:5px 0;color:#c8d4df;font-size:13px}
+.pill{border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold2);padding:8px 12px;font-size:11px;cursor:pointer}
+.copy-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+pre,code{font-family:Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#06101d;border:1px solid rgba(201,169,106,.24);padding:14px;border-radius:7px;color:#d8e4ec;font-size:12px}
+.footer{padding:28px clamp(18px,5vw,76px);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#b9c6d1;background:#050f1c;font-size:11px}
+.footer strong{color:var(--gold2);letter-spacing:1.4px}
+.callout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.callout{padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:7px}
+.callout b{display:block;color:var(--gold2);font:500 22px Georgia,serif}.callout small{color:var(--muted);font-size:10px}
+@media(max-width:900px){.grid-3,.callout-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-2,.grid-3,.callout-grid{grid-template-columns:1fr}.hero-inner{padding-top:48px}.stats{grid-template-columns:repeat(2,1fr)}.navline{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.navline a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand" href="/eramarindo-corporation-website/" aria-label="Eramarindo Corporation home">
+   <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Official Eramarindo Corporation logo">
+   <span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span>
+  </a>
+  <div class="header-actions"></div>
+ </div>
+ <nav class="navline" aria-label="Page navigation">
+  <a href="#overview">Overview</a><a href="#procurement">Procurement</a><a href="#workpackages">10 Work Packages</a><a href="#acceptance">Acceptance</a><a href="#datarequest">Data Request</a><a href="#dataroom">Data Room</a><a href="#gates">Decision Gates</a><a href="#references">References</a>
+ </nav>
+</header>
+<section class="hero" id="overview">
+ <div class="hero-inner">
+  <div class="kicker">KEK & INTEGRATED SHOREBASE · PHASE II IMPLEMENTATION DOCUMENT</div>
+  <h1>SITE VERIFICATION<br><em>TOR / RFP FRAMEWORK</em></h1>
+  <p>Kerangka acuan kerja dan dokumen permintaan proposal untuk investigasi lokasi kawasan pesisir terpadu minimum 2.500 ha. Dokumen ini menyatukan sepuluh paket survei dan verifikasi ke dalam satu sistem procurement, quality assurance, data governance, serta keputusan lokasi.</p>
+  <div class="hero-actions">
+   <a class="btn btn-gold" href="#workpackages">Lihat 10 paket kerja</a>
+   <a class="btn btn-line" href="#dataroom">Standar Data Room</a>
+   <a class="btn btn-line" href="/eramarindo-corporation-website/kek-integrated-shorebase-2500ha/">Kembali ke masterplan KEK</a>
+  </div>
+  <div class="meta"><span>Draft for procurement planning</span><span>Buton candidate corridors · not final site</span><span>10 integrated work packages</span><span>Version 1.0 · 21 December 2026</span></div>
+ </div>
+</section>
+<div class="status-strip"><div class="stats">
+ <div class="stat"><b>10 WP</b><small>SURVEY & VERIFICATION PACKAGES</small></div>
+ <div class="stat"><b>16 weeks</b><small>INDICATIVE PROGRAMME WINDOW</small></div>
+ <div class="stat"><b>4 levels</b><small>INFORMATION CLASSIFICATION</small></div>
+ <div class="stat"><b>3 gates</b><small>ACCEPTANCE · INTEGRATION · DECISION</small></div>
+</div></div>
+<main id="main">
+<section class="wrap" id="procurement">
+ <div class="eyebrow">01 · Procurement strategy and RFP structure</div>
+ <h2 class="section-title">Satu procurement framework, sepuluh paket yang dapat ditenderkan secara terpisah.</h2>
+ <p class="lead">RFP ini adalah kerangka persiapan pengadaan jasa konsultansi dan survei. Pemilik proyek dapat menggunakan satu kontrak terintegrasi atau beberapa kontrak spesialis dengan satu Project Management Office (PMO) dan satu GIS/Data Manager. Pemilihan bentuk kontrak harus mempertimbangkan independensi pemeriksaan, koordinasi lapangan, risiko interface, dan kapasitas pengendalian.</p>
+ <div class="note warning"><strong>Status dokumen:</strong> Draft TOR/RFP untuk perencanaan pengadaan. Dokumen ini bukan undangan tender, surat penunjukan, persetujuan anggaran, izin akses lahan/laut, atau perintah mobilisasi. Nilai kontrak, jadwal final, nama pemilik bidang, koordinat parcel, dan data sensitif sengaja tidak dicantumkan pada halaman publik.</div>
+ <div class="grid grid-3">
+  <article class="card"><span class="tag">Contract option A</span><h3>Integrated lead consultant</h3><p>Satu konsultan utama bertanggung jawab atas integrasi jadwal, metode, QA/QC, keselamatan, dan konsolidasi laporan. Spesialis sub-konsultan tetap harus diungkapkan dan disetujui.</p><ul><li>Keunggulan: satu titik akuntabilitas.</li><li>Kontrol: interface dan independensi reviewer.</li><li>Cocok bila kapasitas integrator terbukti.</li></ul></article>
+  <article class="card"><span class="tag">Contract option B</span><h3>Multi-lot specialist procurement</h3><p>WP-01 sampai WP-09 ditenderkan sebagai lot spesialis; PMO/GIS integrator mengendalikan standar, dependensi, dan penerimaan lintas paket.</p><ul><li>Keunggulan: kompetisi dan keahlian mendalam.</li><li>Kontrol: risiko interface dan format data.</li><li>Memerlukan integrator yang kuat.</li></ul></article>
+  <article class="card"><span class="tag">Independent assurance</span><h3>WP-10 independent reviewer</h3><p>Penelaah independen memeriksa kecukupan bukti dan konsistensi laporan. Reviewer harus mengungkap konflik kepentingan dan tidak boleh mengesahkan pekerjaannya sendiri tanpa kontrol yang memadai.</p><ul><li>Review metodologi dan sumber.</li><li>Audit QA/QC dan uncertainty.</li><li>Rekomendasi GO / HOLD / NO-GO.</li></ul></article>
+ </div>
+ <h3 class="section-title" style="font-size:26px;margin-top:28px">Dokumen minimum dalam satu RFP</h3>
+ <div class="table-wrap"><table><thead><tr><th>Dokumen</th><th>Isi minimum</th><th>Fungsi pengendalian</th></tr></thead><tbody>
+  <tr><td>RFP / Invitation to Propose</td><td>Tujuan pengadaan, lot, eligibility, jadwal, tata cara tanya-jawab, format proposal, masa berlaku penawaran dan contact point resmi.</td><td>Kesetaraan informasi dan jejak komunikasi.</td></tr>
+  <tr><td>Terms of Reference (TOR)</td><td>Latar belakang, tujuan, lingkup, metodologi minimum, deliverable, milestone, acceptance criteria, kompetensi dan kewajiban HSE/E&S.</td><td>Baseline penilaian teknis dan pelaksanaan.</td></tr>
+  <tr><td>Employer's Requirements & Data Specification</td><td>Area kajian yang diotorisasi, data tersedia, CRS, metadata, format, akurasi/uncertainty yang disyaratkan berdasarkan penggunaan.</td><td>Menurunkan risiko ketidaksesuaian data.</td></tr>
+  <tr><td>Proposal forms</td><td>Technical response, personnel CV, experience matrix, work plan, compliance matrix, deviations, assumptions dan commercial schedule.</td><td>Proposal dapat dibandingkan secara objektif.</td></tr>
+  <tr><td>Draft contract & schedules</td><td>Ruang lingkup, harga, pembayaran milestone, perubahan, data/IP, kerahasiaan, asuransi, liability, dispute, termination dan handover.</td><td>Hak, kewajiban, risiko dan pemulihan.</td></tr>
+  <tr><td>HSE & E&S requirements</td><td>Field risk assessment, marine safety, emergency response, community engagement, biodiversity protection, incident reporting dan stop-work authority.</td><td>Perlindungan pekerja, warga dan lingkungan.</td></tr>
+ </tbody></table></div>
+ <div class="note"><strong>Prinsip evaluasi:</strong> Persyaratan wajib (legal eligibility, konflik kepentingan, keselamatan, kompetensi dan kepatuhan data) diperiksa lebih dahulu. Setelah itu proposal teknis dievaluasi dengan matriks yang disetujui komite pengadaan; evaluasi komersial hanya dilakukan menurut aturan tender dan approval matrix yang ditetapkan. Bobot dan ambang lulus tidak dikunci oleh halaman publik ini.</div>
+</section>
+
+<section class="wrap" id="workpackages">
+ <div class="eyebrow">02 · Detailed terms of reference</div>
+ <h2 class="section-title">Sepuluh TOR: lingkup, metode, deliverable dan acceptance criteria.</h2>
+ <p class="lead">Setiap TOR di bawah merupakan baseline minimum. Penyedia harus mengembangkan metodologi rinci, sampling design, kebutuhan izin, ketidakpastian, HSE, jadwal dan daftar asumsi sebelum mobilisasi. Target akurasi atau jumlah sampel tidak ditetapkan secara seragam; semuanya harus disesuaikan dengan tujuan desain, skala, kondisi lapangan, standar teknis dan persetujuan otoritas.</p>
+
+ <article class="card" id="wp01"><span class="tag">WP-01 · Land and legal due diligence</span><h3>Parcel, cadastral and land-rights verification</h3>
+ <p><strong>Objective:</strong> membangun register bidang yang dapat ditelusuri dan menguji apakah lahan yang dibutuhkan tersedia secara hukum, fisik dan akses.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Kompilasi peta bidang, data pendaftaran tanah yang dapat diakses secara sah, dokumen hak, riwayat penguasaan, batas, akses dan beban.</li>
+  <li>Walkover dengan pemegang hak/pihak berwenang; cocokkan tanda batas dan penggunaan aktual tanpa melakukan pengukuran batas resmi di luar kewenangan surveyor.</li>
+  <li>Identifikasi overlap, klaim, sengketa, okupasi, akses publik, hak lintas, fasilitas eksisting dan potensi konsolidasi.</li>
+  <li>Verifikasi jalur konsultasi dan pengadaan tanah berdasarkan status pemilik, status penggunaan, dan tujuan proyek.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Land status register per parcel ID; parcel index map; title/encumbrance matrix; claims, access and occupation register.</li>
+  <li>Setiap klaim memiliki sumber, tanggal, status verifikasi dan penanggung jawab tindak lanjut.</li>
+  <li>Tidak ada klaim "clear title" tanpa pemeriksaan dokumen otoritatif dan legal review.</li>
+  <li>Dokumen hak, NIK, tanda tangan, alamat pribadi dan data sensitif disimpan hanya pada ruang data terbatas.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp02" style="margin-top:14px"><span class="tag">WP-02 · GIS and geodesy</span><h3>Geospatial base mapping and data integrity</h3>
+ <p><strong>Objective:</strong> menghasilkan satu master geodatabase dengan basis referensi, metadata, topologi dan riwayat data yang konsisten.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Desain geodetic control, datum/epoch, metode GNSS, transformasi koordinat dan network adjustment.</li>
+  <li>Bangun layer parcel, shoreline, topography, bathymetry, zoning, protected area, hazard, utilities, transport, settlement dan social receptors.</li>
+  <li>Validasi polygon/multipolygon, winding, hole containment, duplicate geometry, overlap/gap, invalid ring, CRS mismatch dan outlier.</li>
+  <li>Gunakan SRGI2013 sebagai referensi nasional; GeoJSON EPSG:4326 sebagai format pertukaran yang ditentukan proyek; gunakan CRS proyeksi metrik sesuai lokasi untuk luas/jarak/desain.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>GeoPackage master, GeoJSON exchange, map atlas PDF, CRS/metadata register, data lineage, QA/QC log dan transform report.</li>
+  <li>Semua layer punya unique ID, source, acquisition date, update date, scale/resolution, accuracy/uncertainty, license dan verification state.</li>
+  <li>Geometry validation harus menghasilkan zero unexplained fatal errors; setiap exception memiliki issue ID dan disposition.</li>
+  <li>Standar data geospasial memperhatikan PerBIG 13/2021 dan PerBIG 3/2025; spesifikasi proyek harus dinyatakan eksplisit di RFP.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp03" style="margin-top:14px"><span class="tag">WP-03 · Topographic survey</span><h3>Terrestrial, topographic and coastal baseline</h3>
+ <p><strong>Objective:</strong> menyediakan model permukaan dan peta dasar untuk penilaian grading, drainase, akses, koridor utilitas dan area pengembangan.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Control points dan benchmark; kontur/elevasi; batas garis pantai; sungai, drainase, jalan, bangunan dan obyek penghalang.</li>
+  <li>GNSS/RTK, total station, leveling, UAV/LiDAR atau teknik lain hanya sesuai izin, kondisi, terrain dan kebutuhan akurasi.</li>
+  <li>Uraikan datum horizontal/vertikal, geoid model, metode kontrol, densitas titik, klasifikasi area dan keterbatasan vegetasi.</li>
+  <li>Siapkan DTM/DSM, orthomosaic bila diperlukan, breaklines dan cross-sections untuk area kritis.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Survey control report, point file, contours, DTM/DSM, orthomosaic, CAD/GIS native files, field notes dan QA report.</li>
+  <li>Acceptance didasarkan pada spesifikasi akurasi yang disetujui untuk skala desain, bukti check points, residual dan coverage.</li>
+  <li>Area tidak tersurvei, occlusion, akses terbatas dan asumsi interpolasi ditandai eksplisit.</li>
+  <li>Semua output harus dapat direproduksi dari raw data dan processing log.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp04" style="margin-top:14px"><span class="tag">WP-04 · Hydrography and metocean</span><h3>Bathymetry, tide, waves, currents and navigation</h3>
+ <p><strong>Objective:</strong> menguji akses laut, keselamatan navigasi, kebutuhan pengerukan, risiko sedimentasi serta dasar desain fasilitas pesisir.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Batimetri dengan sensor dan line spacing sesuai kedalaman, relief dasar, risiko navigasi dan tujuan desain; kalibrasi dan patch tests bila dipersyaratkan.</li>
+  <li>Observasi pasut dan penentuan vertical datum; arus, gelombang, angin dan parameter metocean dengan representativitas musiman.</li>
+  <li>Shoreline change, sediment transport, shoaling, turning basin, approach channel, under-keel clearance dan dredging/disposal options.</li>
+  <li>HSE marine operation, navigational safety, izin survei dan koordinasi otoritas.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Raw sounding, processed sounding, bathymetric surface/chart, tide/datum report, metocean dataset, uncertainty report dan navigation constraint memo.</li>
+  <li>Datum, sound velocity, calibration, positioning, uncertainty budget, coverage gaps dan seasonal limitations dijelaskan.</li>
+  <li>Quality standard dan survey order ditetapkan di TOR berdasarkan tujuan; rujuk standar hidrografi yang berlaku dan persyaratan otoritas terkait.</li>
+  <li>Tidak ada klaim draft/kapasitas pelabuhan tanpa data terukur dan review navigasi.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp05" style="margin-top:14px"><span class="tag">WP-05 · Geotechnical and geohazard</span><h3>Ground investigation and hazard baseline</h3>
+ <p><strong>Objective:</strong> mengidentifikasi parameter tanah/batuan dan geohazard yang mengontrol fondasi, platform industri, jalan, tangki dan fasilitas pesisir.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Desk study geologi, geomorfologi, kegempaan, likuefaksi, longsor, banjir, abrasi, tsunami/storm surge dan perubahan iklim.</li>
+  <li>Rancang boreholes, CPT/CPTu, SPT, test pits, geophysics dan pengujian laboratorium sesuai stratigrafi serta kategori struktur.</li>
+  <li>Uji daya dukung, settlement, groundwater, corrosivity, seismic site class, slope stability dan ground improvement options.</li>
+  <li>Koordinasikan investigasi dekat pantai dengan persyaratan lingkungan, akses warga dan keselamatan.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Factual ground investigation report, borehole/CPT logs, lab certificates, interpreted geotechnical report dan hazard constraint maps.</li>
+  <li>Setiap parameter desain memuat sumber, metode, korelasi, batas applicability dan uncertainty.</li>
+  <li>Jumlah/kedalaman titik uji harus disetujui geotechnical lead; tidak boleh dikurangi tanpa change approval.</li>
+  <li>Critical geohazards masuk fatal-flaw register dan tidak boleh ditutupi oleh weighted score.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp06" style="margin-top:14px"><span class="tag">WP-06 · Environment and biodiversity</span><h3>Environmental, coastal and marine baseline</h3>
+ <p><strong>Objective:</strong> menentukan sensitivitas lingkungan, peluang penghindaran dampak, kebutuhan survei musiman dan jalur persetujuan lingkungan.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Inventaris habitat darat, mangrove, lamun, terumbu karang, estuari, pesisir dan ekosistem laut sesuai temuan desk study.</li>
+  <li>Baseline air, sedimen, udara, kebisingan dan biota; sampling design, laboratorium, chain-of-custody dan QA data.</li>
+  <li>Overlay kawasan lindung, sempadan, kawasan konservasi, spawning/nursery grounds, fisheries use dan cumulative impacts.</li>
+  <li>Gunakan mitigation hierarchy: avoid, minimize, restore, dan offset bila diperbolehkan serta memenuhi syarat.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Environmental baseline report, habitat/sensitive receptor atlas, sampling data, lab results, seasonal gap register dan AMDAL pathway memo.</li>
+  <li>Metode, koordinat sampling, tanggal/musim, QA/QC, detection limits, chain-of-custody dan kompetensi laboratorium dapat diaudit.</li>
+  <li>Area sensitif dan alternatif penghindaran ditampilkan pada peta constraint, bukan hanya dijelaskan di laporan.</li>
+  <li>Survei awal tidak dianggap sebagai AMDAL atau persetujuan lingkungan.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp07" style="margin-top:14px"><span class="tag">WP-07 · Social and livelihood</span><h3>Stakeholder, customary interests and livelihood baseline</h3>
+ <p><strong>Objective:</strong> memahami pemanfaatan ruang, hak/kepentingan masyarakat, sumber penghidupan dan dampak sosial sebelum opsi lokasi dipersempit.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Stakeholder mapping: desa/kelurahan, pemegang hak, nelayan, pelaku usaha, kelompok rentan, tokoh adat, perempuan dan pemuda.</li>
+  <li>Mapping akses pantai, fishing grounds, landing sites, jalur melaut, ruang budaya, sumber air dan area yang digunakan warga.</li>
+  <li>Consultation protocol, informed engagement, record of questions/objections, grievance redress mechanism dan response timeline.</li>
+  <li>Screening risiko pembatasan akses, pengadaan tanah, pemindahan, dampak terhadap pendapatan dan kebutuhan livelihood restoration.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Social baseline, stakeholder register, meeting/consultation records, issue-response matrix, grievance register dan social risk assessment.</li>
+  <li>Partisipasi dan keberatan dicatat secara akurat; tidak menganggap kehadiran rapat sebagai persetujuan.</li>
+  <li>Metode melindungi identitas responden dan data pribadi; informed consent dan batas penggunaan data diterapkan.</li>
+  <li>Isu hak adat, hak akses dan dampak mata pencaharian harus mendapat legal/safeguard review tersendiri.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp08" style="margin-top:14px"><span class="tag">WP-08 · Infrastructure and market interface</span><h3>Utilities, logistics and demand verification</h3>
+ <p><strong>Objective:</strong> membedakan kapasitas infrastruktur eksisting, tersedia, direncanakan dan belum terverifikasi serta menguji demand dari calon pengguna kawasan.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Audit akses jalan/jembatan, pelabuhan, navigasi, jaringan listrik, air baku, telekomunikasi, fuel, waste, health, emergency response dan transportasi.</li>
+  <li>Load and water balance konseptual; pilihan koneksi, desalination/WTP, wastewater dan waste-to-resource dengan batasan lingkungan.</li>
+  <li>Tenant/offtaker interviews, market sounding, cargo profile, fish landing, vessel demand, storage and industrial demand.</li>
+  <li>Setiap pernyataan kapasitas harus menyebut sumber, tanggal, pemilik aset, utilisasi dan status ketersediaan.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Infrastructure inventory, capacity/gap matrix, logistics study, demand/offtake evidence register dan utility corridor options.</li>
+  <li>Kapasitas tidak boleh digolongkan "available" hanya karena tercantum dalam rencana pemerintah atau presentasi pihak ketiga.</li>
+  <li>Wawancara pasar dibedakan dari komitmen binding; surat minat bukan kontrak offtake.</li>
+  <li>Semua asumsi input masuk daftar asumsi dan sensitivitas pre-feasibility.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp09" style="margin-top:14px"><span class="tag">WP-09 · Integrated constraints and options</span><h3>Parcel scenarios, net developable area and masterplan fit</h3>
+ <p><strong>Objective:</strong> menguji apakah kombinasi bidang yang sah dan layak dapat memenuhi program kawasan tanpa menghitung area eksklusi sebagai area efektif.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Integrasikan seluruh layer WP-01 sampai WP-08 dalam satu GIS master; tetapkan source-of-truth dan conflict resolution.</li>
+  <li>Susun opsi batas kawasan dan phased parcels; hitung gross area, exclusions, setbacks, buffers, corridors, public access dan net developable area.</li>
+  <li>Uji kecocokan cluster allocation 2.500 ha, kebutuhan frontage, port/industrial buffers, tank farm safety distances dan area hijau.</li>
+  <li>Bandingkan alternatif tanpa menggabungkan titik pelabuhan yang berjauhan menjadi satu parcel fiktif.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Integrated constraints atlas, alternatives map, parcel scenario model, area reconciliation, land-balance sheet dan issue register.</li>
+  <li>Gross-to-net reconciliation harus dapat direproduksi per polygon dan per alasan eksklusi.</li>
+  <li>Setiap alternatif menampilkan kendala yang belum terselesaikan, kebutuhan akses dan konsekuensi fase.</li>
+  <li>Tidak ada scenario yang disebut feasible sebelum WP-10 independen menerima kecukupan data.</li>
+ </ul></div></div></article>
+
+ <article class="card" id="wp10" style="margin-top:14px"><span class="tag">WP-10 · Independent assurance</span><h3>Independent QA, decision dossier and gate recommendation</h3>
+ <p><strong>Objective:</strong> memberi pemeriksaan independen atas data, metode, risiko, legal status, safeguard dan konsistensi opsi sebelum keputusan manajemen.</p>
+ <div class="grid grid-2"><div><strong>Lingkup dan metode</strong><ul>
+  <li>Audit sample/raw data, CRS, metadata, uncertainty, processing logs, survey coverage, assumptions dan chain-of-custody.</li>
+  <li>Challenge technical conclusions, fatal-flaw screening, land title evidence, permit pathway, social consultation and environmental findings.</li>
+  <li>Review conflicts of interest, scope deviations, change orders, acceptance trail dan unresolved comments.</li>
+  <li>Facilitate risk workshop dan independent management challenge session.</li>
+ </ul></div><div><strong>Deliverables dan acceptance</strong><ul>
+  <li>Independent QA report, completeness matrix, unresolved issues log, gate paper dan signed recommendation (GO / HOLD / NO-GO).</li>
+  <li>Setiap finding dikelompokkan critical/major/minor, assigned owner, due date dan closure evidence.</li>
+  <li>Reviewer tidak menghapus opini berbeda; management decision dan dissent dicatat.</li>
+  <li>Rekomendasi bukan persetujuan regulator, legal title certification atau izin membangun.</li>
+ </ul></div></div></article>
+</section>
+
+<section class="wrap" id="acceptance">
+ <div class="eyebrow">03 · Deliverable quality and acceptance protocol</div>
+ <h2 class="section-title">Satu prosedur penerimaan yang berlaku untuk seluruh paket.</h2>
+ <div class="grid grid-3">
+  <article class="card"><span class="tag">Stage 1</span><h3>Submission control</h3><p>Penyedia menyampaikan transmittal, daftar file, revision, deliverable ID, metode, raw/native file, metadata, QA checklist, limitations dan daftar deviasi.</p></article>
+  <article class="card"><span class="tag">Stage 2</span><h3>Technical review</h3><p>Lead disiplin, GIS/Data Manager, PMO, HSE/E&S dan pihak berwenang memeriksa kelengkapan serta kesesuaian acceptance criteria. Semua komentar diberi ID dan status.</p></article>
+  <article class="card"><span class="tag">Stage 3</span><h3>Close-out and acceptance</h3><p>Penyedia menanggapi komentar, menyerahkan revisi dan bukti penutupan. Acceptance hanya diterbitkan oleh pejabat yang diberi delegasi tertulis.</p></article>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Acceptance test</th><th>Minimum evidence</th><th>Rejection / hold trigger</th></tr></thead><tbody>
+  <tr><td>Completeness</td><td>Semua deliverable dan sub-file sesuai deliverable register, native/raw data tersedia sesuai kontrak.</td><td>Missing file, missing layer, unreadable file, no metadata, absent raw source.</td></tr>
+  <tr><td>Traceability</td><td>Unique ID, source, date, author, method, reviewer, version, checksum dan issue link.</td><td>Source/date tidak diketahui atau file tidak dapat dipetakan ke laporan.</td></tr>
+  <tr><td>Technical compliance</td><td>Memenuhi spesifikasi TOR, CRS, skala, uncertainty, sampling, standards dan approved method statement.</td><td>CRS tidak sesuai, metode berubah tanpa persetujuan, uncertainty tidak dinyatakan.</td></tr>
+  <tr><td>GIS / topology</td><td>Geometry valid, IDs konsisten, spatial joins benar, projection/units jelas, exception log diselesaikan.</td><td>Unexplained overlaps/gaps, invalid polygon, orphan holes, broken geometry.</td></tr>
+  <tr><td>HSE / E&S</td><td>Permit/access evidence, incident log, consultation record, chain-of-custody dan safeguards action.</td><td>Unreported incident, unsafe mobilization, unauthorized access or sampling.</td></tr>
+  <tr><td>Decision usability</td><td>Findings, limitations, risk, assumptions, confidence and recommended next action clear.</td><td>Kesimpulan melebihi bukti atau risiko material disembunyikan.</td></tr>
+ </tbody></table></div>
+ <div class="note warning"><strong>No deemed acceptance:</strong> Tidak ada deliverable yang dianggap diterima hanya karena tenggat komentar terlewati. Kontrak harus menyatakan periode review, format komentar, jumlah siklus revisi, kondisi penerimaan bersyarat, dan otoritas penandatangan.</div>
+</section>
+
+<section class="wrap" id="datarequest">
+ <div class="eyebrow">04 · Data request and transmittal templates</div>
+ <h2 class="section-title">Format standar permintaan data dan pengendalian dokumen.</h2>
+ <p class="lead">Formulir berikut adalah skema kolom untuk diadopsi pada workbook proyek. Nilai contoh hanya placeholder dan tidak berisi data bidang, pemilik tanah, responden atau koordinat parcel aktual.</p>
+ <div class="table-wrap"><table><thead><tr><th>Field</th><th>Required?</th><th>Isi / aturan</th></tr></thead><tbody>
+  <tr><td>Request ID</td><td>Wajib</td><td>DRQ-YYYY-NNNN; unik dan tidak digunakan ulang.</td></tr>
+  <tr><td>Work package / data domain</td><td>Wajib</td><td>WP-01 sampai WP-10; pilih domain tanah, GIS, survei, hydro, geoteknik, E&S, infrastruktur atau legal.</td></tr>
+  <tr><td>Dataset / document title</td><td>Wajib</td><td>Nama spesifik data/dokumen dan uraian cakupan.</td></tr>
+  <tr><td>Custodian / issuing authority</td><td>Wajib</td><td>Organisasi pemilik data atau instansi penerbit; PIC personal disimpan di ruang data terbatas.</td></tr>
+  <tr><td>Geographic coverage</td><td>Wajib jika spasial</td><td>Wilayah/administrasi, batas area, coverage dan CRS; jangan menggunakan koordinat perkiraan untuk batas resmi.</td></tr>
+  <tr><td>Time coverage / as-of date</td><td>Wajib</td><td>Tanggal survei, periode data, tanggal penerbitan, tanggal pembaruan.</td></tr>
+  <tr><td>Format / scale / resolution</td><td>Wajib</td><td>Native format, GIS/CAD format, skala/resolusi, satuan, datum dan akurasi/uncertainty.</td></tr>
+  <tr><td>Purpose / legal basis</td><td>Wajib</td><td>Tujuan penggunaan, otorisasi permintaan, persetujuan akses dan pembatasan penggunaan.</td></tr>
+  <tr><td>Information classification</td><td>Wajib</td><td>PUBLIC / INTERNAL / CONFIDENTIAL / RESTRICTED sesuai klasifikasi proyek.</td></tr>
+  <tr><td>Due date / status / evidence</td><td>Wajib</td><td>Requested, received, partial, rejected, verified; cantumkan bukti penerimaan dan verifikator.</td></tr>
+ </tbody></table></div>
+ <div class="grid grid-2">
+  <article class="card"><h3>Template data request register</h3><pre id="drqTemplate">Request ID,WP,Dataset Title,Custodian,Geographic Coverage,CRS,Time Coverage,Format,Scale-Resolution,Accuracy-Uncertainty,Classification,Purpose,Requested Date,Due Date,Status,Verification Evidence,Reviewer,Notes
+DRQ-2027-0001,WP-02,Base map and official boundary layers,[Custodian],[Coverage],[CRS],[As-of date],GeoPackage/GeoJSON,[Scale/Resolution],[Accuracy],INTERNAL,Site verification,YYYY-MM-DD,YYYY-MM-DD,REQUESTED,[Evidence ID],[Reviewer],[Notes]</pre><div class="copy-row"><button class="pill" type="button" data-copy="drqTemplate">Copy CSV header and sample</button></div></article>
+  <article class="card"><h3>Template deliverable transmittal</h3><pre id="transmittalTemplate">Transmittal ID:
+Contract / Lot:
+Work Package:
+Deliverable ID and Title:
+Revision / Status:
+Submission Date:
+Files and Checksums:
+CRS / Datum / Epoch (if spatial):
+Method Statement Reference:
+QA/QC Certificate:
+HSE / E&S Evidence:
+Known Limitations / Deviations:
+Submitted By:
+Received By:
+Review Due Date:
+Acceptance Status:</pre><div class="copy-row"><button class="pill" type="button" data-copy="transmittalTemplate">Copy transmittal template</button></div></article>
+ </div>
+ <div class="note">Fitur copy hanya menyalin template pada perangkat pengguna. Halaman ini tidak mengirim formulir ke server dan tidak membuat rekaman proyek. Gunakan register terkontrol di lingkungan penyimpanan resmi setelah pengelola data ditunjuk.</div>
+</section>
+
+<section class="wrap" id="dataroom">
+ <div class="eyebrow">05 · Site Verification Data Room standard</div>
+ <h2 class="section-title">Struktur ruang data, klasifikasi, kontrol akses dan audit trail.</h2>
+ <div class="note danger"><strong>Security boundary:</strong> Halaman publik ini hanya menjelaskan struktur dan tata kelola data room. Jangan mengunggah sertifikat tanah, identitas pemilik, NIK, tanda tangan, data responden, koordinat aset kritis, dokumen negosiasi, penawaran komersial atau temuan keamanan ke website publik. Ruang data aktual harus ditempatkan pada platform terpisah yang memiliki autentikasi, otorisasi per pengguna, MFA, enkripsi, audit log, backup dan mekanisme pencabutan akses.</div>
+ <div class="grid grid-2">
+  <article class="card"><h3>Recommended folder architecture</h3><pre>SVDR/
+  00_GOVERNANCE_AND_INDEX/
+  01_PROJECT_AUTHORITY_AND_SCOPE/
+  02_DATA_REQUESTS_AND_TRANSMITTALS/
+  03_LAND_AND_CADASTRAL_RESTRICTED/
+  04_SPATIAL_PLANS_AND_PERMITS/
+  05_GIS_GEODESY_AND_BASEMAP/
+  06_TOPOGRAPHIC_SURVEY/
+  07_HYDROGRAPHIC_AND_METOCEAN/
+  08_GEOTECHNICAL_AND_GEOHAZARD/
+  09_ENVIRONMENT_AND_BIODIVERSITY/
+  10_SOCIAL_AND_LIVELIHOOD_RESTRICTED/
+  11_INFRASTRUCTURE_AND_UTILITIES/
+  12_MARKET_AND_TENANT_EVIDENCE/
+  13_INTEGRATED_CONSTRAINTS_AND_OPTIONS/
+  14_CONSULTANT_SUBMISSIONS/
+  15_QA_QC_AND_REVIEW_COMMENTS/
+  16_DECISION_GATES_AND_APPROVALS/
+  17_CHANGE_CONTROL_AND_ISSUES/
+  18_AUDIT_LOGS_AND_ARCHIVE/</pre></article>
+  <article class="card"><h3>Information classification</h3>
+   <div class="phase"><h3>PUBLIC</h3><p>Ringkasan program, status pekerjaan agregat, referensi regulasi dan visual konseptual yang telah disetujui untuk publikasi.</p></div>
+   <div class="phase"><h3>INTERNAL</h3><p>TOR, metodologi, daftar dokumen umum, jadwal, template dan register non-personal untuk penggunaan tim yang berwenang.</p></div>
+   <div class="phase"><h3>CONFIDENTIAL</h3><p>Proposal, harga, model kontrak, data teknis belum diumumkan, kajian komersial dan komunikasi negosiasi.</p></div>
+   <div class="phase"><h3>RESTRICTED</h3><p>Identitas dan dokumen pemegang hak, data pribadi, informasi masyarakat yang dapat diidentifikasi, sengketa, koordinat sensitif dan data keamanan.</p></div>
+  </article>
+ </div>
+ <h3 class="section-title" style="font-size:25px;margin-top:28px">File naming, versioning and access model</h3>
+ <pre>KEK-BTN-[WP]-[DISCIPLINE]-[DOCUMENT]-[YYYYMMDD]-[REV]-[CLASS].[ext]
+Example: KEK-BTN-WP04-HYD-BATHY-20270115-R00-RESTRICTED.gpkg
+
+REVISION CONTROL:
+WIP  = Work in progress
+IFA  = Issued for review
+IFC  = Issued for coordination (not for construction)
+AFC  = Approved for construction only after formal design approval
+ASB  = As-built, only after verified construction records</pre>
+ <div class="table-wrap"><table><thead><tr><th>Role</th><th>Access scope</th><th>Control</th></tr></thead><tbody>
+  <tr><td>Project Owner / Authorized Executive</td><td>Read access to all approved decision records; restricted detail only where legally authorized.</td><td>Approval of access policy and exception.</td></tr>
+  <tr><td>Data Room Administrator</td><td>Manage accounts, folders, permissions, retention and audit export.</td><td>Admin actions logged; no unilateral approval of content acceptance.</td></tr>
+  <tr><td>PMO / Document Controller</td><td>Project registers, transmittals, issues, approved reports and status metadata.</td><td>Controlled versioning and document numbering.</td></tr>
+  <tr><td>Discipline Consultant</td><td>Only assigned WP folders and approved source layers required for its scope.</td><td>Time-bound least-privilege access and NDA/contract linkage.</td></tr>
+  <tr><td>Legal / Land Team</td><td>Land and title records, claims, access agreements and protected personal data.</td><td>Restricted group; download and onward sharing controls.</td></tr>
+  <tr><td>Independent Reviewer</td><td>Read-only access to agreed audit scope and submitted evidence.</td><td>Read-only where possible; findings recorded separately.</td></tr>
+ </tbody></table></div>
+ <div class="grid grid-3">
+  <article class="card"><h3>Identity and access</h3><ul><li>Named accounts; MFA; SSO if supported.</li><li>Least privilege and separate admin roles.</li><li>Time-bound external access; periodic recertification.</li><li>Immediate revocation on exit or role change.</li></ul></article>
+  <article class="card"><h3>Data protection</h3><ul><li>Encryption in transit and at rest.</li><li>Classification labels and watermarking.</li><li>Backup, restore testing and retention schedule.</li><li>Data minimization and lawful purpose.</li></ul></article>
+  <article class="card"><h3>Audit and incident</h3><ul><li>Log upload, download, view, edit and permission changes.</li><li>Immutable evidence where platform supports it.</li><li>Incident escalation and preservation of evidence.</li><li>Legal hold and controlled archive.</li></ul></article>
+ </div>
+ <div class="note warning"><strong>Public website limitation:</strong> Static public pages are not an authenticated project data room. Checklist di halaman masterplan dan template pada halaman ini berjalan lokal di browser; tidak ada backend penyimpanan, user account, atau kontrol akses proyek yang aktif.</div>
+</section>
+
+<section class="wrap" id="gates">
+ <div class="eyebrow">06 · Procurement readiness and decision authority</div>
+ <h2 class="section-title">Urutan sebelum RFP diterbitkan dan survei dimulai.</h2>
+ <div class="grid grid-2">
+  <div>
+   <div class="phase"><h3>Gate P0 — Internal authority</h3><p>Project sponsor, scope boundary, procurement route, approval matrix, budget authority dan funding availability telah dibuktikan dengan keputusan tertulis.</p></div>
+   <div class="phase"><h3>Gate P1 — Data and access readiness</h3><p>Data request pack, source inventory, land/sea access protocol, consultation plan, HSE risk assessment dan izin survei yang diperlukan telah dipetakan.</p></div>
+   <div class="phase"><h3>Gate P2 — RFP approval</h3><p>TOR, deliverable schedule, acceptance criteria, draft contract, evaluation method, confidentiality terms dan data ownership disetujui.</p></div>
+  </div>
+  <div>
+   <div class="phase"><h3>Gate P3 — Award and mobilization</h3><p>Due diligence vendor, conflict checks, signed contract, insurance, named personnel, method statements, HSE/E&S plans dan mobilization authorization selesai.</p></div>
+   <div class="phase"><h3>Gate P4 — Data acceptance</h3><p>Deliverable review, comment close-out, native/raw data handover, QA report dan formal acceptance oleh pihak yang berwenang.</p></div>
+   <div class="phase"><h3>Gate P5 — Location decision</h3><p>WP-10 menyerahkan independent dossier. Manajemen memutuskan GO, HOLD atau NO-GO dengan catatan syarat, risiko residual dan keputusan tertulis.</p></div>
+  </div>
+ </div>
+ <div class="note warning"><strong>Important separation:</strong> RFP readiness bukan bukti pendanaan cair, bukan persetujuan pengadaan tanah, bukan izin survei, dan bukan penetapan KEK. Semua keputusan tetap melalui pemilik kewenangan dan regulator sesuai hukum yang berlaku.</div>
+</section>
+
+<section class="wrap" id="references">
+ <div class="eyebrow">07 · Official references and document control</div>
+ <h2 class="section-title">Regulatory reference register — review before every procurement release.</h2>
+ <div class="table-wrap"><table><thead><tr><th>Source</th><th>Relevance</th><th>Control note</th></tr></thead><tbody>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/217085/peraturan-big-no-13-tahun-2021" target="_blank" rel="noopener">PerBIG No. 13/2021 — SRGI</a></td><td>National geospatial reference framework.</td><td>Declare datum, epoch, realization and transformations in each survey specification.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/325171/peraturan-big-no-3-tahun-2025" target="_blank" rel="noopener">PerBIG No. 3/2025 — Geospatial Data Standards</a></td><td>Proposal, harmonization, establishment, dissemination, review and evaluation of geospatial data standards.</td><td>Applicable standard data and metadata requirements must be checked by data custodian and competent agency.</td></tr>
+  <tr><td><a href="https://e-sea.kkp.go.id/perizinan" target="_blank" rel="noopener">KKP E-SEA / KKPRL</a></td><td>Marine spatial conformity and related permit process.</td><td>Confirm applicable OSS/E-SEA pathway and rules for each marine activity and applicant.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/319773/pp-no-28-tahun-2025" target="_blank" rel="noopener">PP No. 28/2025 — Risk-Based Business Licensing</a></td><td>Business licensing, basic requirements, supporting permits and OSS oversight.</td><td>Current risk-based licensing framework; PP 5/2021 is revoked by this regulation.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/161851/pp-no-21-tahun-2021" target="_blank" rel="noopener">PP No. 21/2021 — Spatial Planning</a></td><td>Land spatial planning and conformity framework.</td><td>Confirm current RTRW/RDTR and relevant spatial instruments at site and application date.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/161949/pp-no-40-tahun-2021" target="_blank" rel="noopener">PP No. 40/2021 — KEK</a></td><td>KEK proposal, designation, development and operation framework.</td><td>Do not claim KEK designation without the applicable formal national legal decision.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/161858/pp-no-27-tahun-2021" target="_blank" rel="noopener">PP No. 27/2021 — Marine and Fisheries</a></td><td>Marine and fisheries activity interfaces.</td><td>Review sectoral changes and implementing rules for each scope.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Details/161852/pp-no-22-tahun-2021" target="_blank" rel="noopener">PP No. 22/2021 — Environmental Protection</a></td><td>Environmental approval and environmental management framework.</td><td>Determine applicable environmental document pathway from the actual project components and risk.</td></tr>
+  <tr><td><a href="https://peraturan.bpk.go.id/Download/362209/PERBUP%20NO%207%20TAHUN%202024.pdf" target="_blank" rel="noopener">Perbup Buton No. 7/2024 — RUPM</a></td><td>Local planning context, candidate KSK Lasalimu and area constraints.</td><td>Local planning intent is not national KEK designation or land availability evidence.</td></tr>
+ </tbody></table></div>
+ <div class="note">Daftar ini adalah reference register, bukan legal opinion atau daftar izin final. Legal counsel dan permitting lead harus memeriksa perubahan peraturan, aturan sektoral, kewenangan pemerintah pusat/daerah, status ruang darat/laut dan persyaratan OSS tepat sebelum RFP diterbitkan dan sebelum permohonan izin.</div>
+ <div class="toolbar"><div><strong style="color:var(--gold2)">Document control</strong><br><small>KEK-BTN-SVDR-TOR-RFP · Version 1.0 · Draft for procurement planning · 21 December 2026</small></div><a class="btn btn-line" href="/eramarindo-corporation-website/kek-integrated-shorebase-2500ha/">Return to 2,500 ha masterplan</a></div>
+</section>
+</main>
+<footer class="footer"><div><strong>ERAMARINDO CORPORATION</strong><br><small>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND</small></div><small>Site Verification TOR/RFP & Data Room Standard · Version 1.0</small><small><a href="/eramarindo-corporation-website/">Home</a> · <a href="/eramarindo-corporation-website/kek-integrated-shorebase-2500ha/">KEK Masterplan</a></small></footer>
+<script>
+(function(){
+ "use strict";
+ document.querySelectorAll("[data-copy]").forEach(function(button){
+  button.addEventListener("click",function(){
+   var node=document.getElementById(button.getAttribute("data-copy"));
+   if(!node)return;
+   var value=node.textContent||"";
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(value).then(function(){button.textContent="Copied";}).catch(function(){button.textContent="Copy unavailable";});
+   }else{
+    var area=document.createElement("textarea");area.value=value;document.body.appendChild(area);area.select();
+    try{document.execCommand("copy");button.textContent="Copied";}catch(e){button.textContent="Copy unavailable";}
+    area.remove();
+   }
+  });
+ });
+})();
+</script>
+</body>
+</html>
