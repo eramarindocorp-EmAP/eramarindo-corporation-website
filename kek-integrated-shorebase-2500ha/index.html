@@ -497,6 +497,235 @@ body[data-theme=light] .card-note{color:#607489!important}
  .shorebase-photo figcaption{font-size:9px!important}
 }
 
+
+/* PAGE END REFINEMENT — document link panel and corporate footer hierarchy */
+.master-document-link{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:center!important;
+ gap:22px!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ margin:22px 0 0!important;
+ padding:21px 23px!important;
+ border:1px solid rgba(201,169,106,.38)!important;
+ border-radius:10px!important;
+ background:linear-gradient(110deg,#102941 0%,#0b1d30 70%,#10263a 100%)!important;
+ box-shadow:0 9px 24px rgba(0,0,0,.12)!important;
+}
+.master-document-copy{min-width:0!important}
+.master-document-kicker{
+ display:block!important;
+ margin:0 0 7px!important;
+ color:#d6bd86!important;
+ font-size:9px!important;
+ font-weight:850!important;
+ line-height:1.4!important;
+ letter-spacing:.15em!important;
+}
+.master-document-copy h3{
+ margin:0 0 6px!important;
+ color:#f0dfbd!important;
+ font:500 22px/1.25 Georgia,serif!important;
+}
+.master-document-copy p{
+ max-width:760px!important;
+ margin:0!important;
+ color:#b8c7d4!important;
+ font-size:12px!important;
+ line-height:1.7!important;
+ overflow-wrap:break-word!important;
+}
+.master-document-copy p strong{color:#e5d3ab!important;font-weight:750!important}
+.master-document-button{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:13px!important;
+ min-width:230px!important;
+ min-height:46px!important;
+ padding:11px 16px!important;
+ box-sizing:border-box!important;
+ white-space:normal!important;
+ text-align:center!important;
+ line-height:1.4!important;
+ font-size:10px!important;
+ letter-spacing:.07em!important;
+}
+.master-document-arrow{font-size:17px!important;line-height:1!important;color:#e4cc98!important}
+.site-footer{
+ width:100%!important;
+ margin:0!important;
+ padding:30px clamp(18px,5vw,70px) 20px!important;
+ box-sizing:border-box!important;
+ border-top:1px solid rgba(201,169,106,.25)!important;
+ background:#040c17!important;
+}
+.site-footer-inner{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(260px,auto)!important;
+ align-items:center!important;
+ gap:20px 35px!important;
+ width:100%!important;
+ max-width:1400px!important;
+ margin:0 auto!important;
+}
+.footer-identity{
+ display:flex!important;
+ align-items:center!important;
+ gap:13px!important;
+ min-width:0!important;
+}
+.footer-identity>img{
+ display:block!important;
+ flex:0 0 52px!important;
+ width:52px!important;
+ height:52px!important;
+ object-fit:contain!important;
+ border:1px solid rgba(201,169,106,.55)!important;
+ border-radius:50%!important;
+ background:#fff!important;
+}
+.footer-identity-copy{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+.footer-identity-copy strong{
+ display:block!important;
+ color:#ead7ad!important;
+ font-size:11px!important;
+ font-weight:850!important;
+ line-height:1.5!important;
+ letter-spacing:.13em!important;
+ overflow-wrap:anywhere!important;
+}
+.footer-identity-copy span{
+ display:block!important;
+ color:#a4b4c3!important;
+ font-size:9px!important;
+ line-height:1.5!important;
+ letter-spacing:.06em!important;
+}
+.footer-document{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-end!important;
+ gap:5px!important;
+ min-width:0!important;
+ text-align:right!important;
+}
+.footer-overline{
+ color:#c8ae78!important;
+ font-size:9px!important;
+ font-weight:850!important;
+ letter-spacing:.14em!important;
+ line-height:1.4!important;
+}
+.footer-document strong{
+ color:#e4d2ad!important;
+ font-size:12px!important;
+ font-weight:750!important;
+ line-height:1.5!important;
+ letter-spacing:.025em!important;
+}
+.footer-document>span:last-child{
+ color:#9aabba!important;
+ font-size:10px!important;
+ line-height:1.5!important;
+}
+.footer-navigation{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:9px!important;
+ min-width:0!important;
+ padding-top:13px!important;
+ border-top:1px solid rgba(201,169,106,.16)!important;
+}
+.footer-navigation a{
+ display:inline-flex!important;
+ align-items:center!important;
+ min-height:31px!important;
+ padding:6px 10px!important;
+ border:1px solid rgba(201,169,106,.26)!important;
+ border-radius:5px!important;
+ color:#c9d4df!important;
+ font-size:10px!important;
+ line-height:1.4!important;
+ text-decoration:none!important;
+}
+.footer-navigation a:hover{color:#f0ddb5!important;border-color:rgba(201,169,106,.65)!important}
+.footer-principle{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ flex-wrap:wrap!important;
+ gap:5px!important;
+ padding-top:13px!important;
+ border-top:1px solid rgba(201,169,106,.16)!important;
+ color:#e0c78f!important;
+ font-size:10px!important;
+ font-weight:850!important;
+ line-height:1.5!important;
+ letter-spacing:.1em!important;
+ text-align:right!important;
+}
+.footer-principle i{color:#6e967e!important;font-style:normal!important}
+.footer-copyright{
+ grid-column:1/-1!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding-top:13px!important;
+ border-top:1px solid rgba(201,169,106,.12)!important;
+ color:#8fa1b2!important;
+ font-size:10px!important;
+ line-height:1.75!important;
+ text-align:left!important;
+ overflow-wrap:anywhere!important;
+}
+body[data-theme=light] .master-document-link{
+ background:linear-gradient(110deg,#fff,#f3f6f9)!important;
+ border-color:#d5dee7!important;
+}
+body[data-theme=light] .master-document-kicker{color:#8c6b34!important}
+body[data-theme=light] .master-document-copy h3{color:#2e455b!important}
+body[data-theme=light] .master-document-copy p{color:#53677b!important}
+body[data-theme=light] .master-document-copy p strong{color:#344d65!important}
+body[data-theme=light] .site-footer{background:#eef2f6!important;border-color:#d2dce6!important}
+body[data-theme=light] .footer-identity-copy strong,
+body[data-theme=light] .footer-document strong{color:#2c435a!important}
+body[data-theme=light] .footer-identity-copy span,
+body[data-theme=light] .footer-document>span:last-child,
+body[data-theme=light] .footer-copyright{color:#607489!important}
+body[data-theme=light] .footer-overline,
+body[data-theme=light] .footer-principle{color:#82632f!important}
+body[data-theme=light] .footer-navigation a{color:#3e556c!important;border-color:#c9d4df!important}
+@media(max-width:900px){
+ .master-document-link{grid-template-columns:1fr!important;gap:15px!important}
+ .master-document-button{justify-self:start!important}
+ .site-footer-inner{grid-template-columns:1fr!important;gap:15px!important}
+ .footer-document{align-items:flex-start!important;text-align:left!important}
+ .footer-navigation,.footer-principle{grid-column:1!important;justify-content:flex-start!important}
+ .footer-principle{text-align:left!important}
+ .footer-copyright{grid-column:1!important}
+}
+@media(max-width:560px){
+ .master-document-link{padding:17px!important;margin-top:17px!important}
+ .master-document-copy h3{font-size:20px!important}
+ .master-document-copy p{font-size:11px!important;line-height:1.75!important}
+ .master-document-button{width:100%!important;min-width:0!important;justify-self:stretch!important}
+ .site-footer{padding:23px 17px 17px!important}
+ .footer-identity>img{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .footer-identity-copy strong{font-size:10px!important}
+ .footer-identity-copy span{font-size:8px!important}
+ .footer-document strong{font-size:11px!important}
+ .footer-navigation{gap:7px!important}
+ .footer-navigation a{font-size:9px!important}
+ .footer-principle{font-size:9px!important;letter-spacing:.07em!important}
+ .footer-copyright{font-size:9px!important}
+}
+@media print{
+ .master-document-link,.site-footer{break-inside:avoid!important;box-shadow:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1053,13 +1282,39 @@ body[data-theme=light] .card-note{color:#607489!important}
    </tbody>
   </table>
  </div>
- <div class="toolbar"><div><strong style="color:var(--gold2)">Dokumen induk:</strong><br><small>Rancang Ecosystem Shorebase Facility — 130 bab, menjadi kerangka disiplin dan tata kelola pendukung.</small></div><a class="btn btn-line" href="/eramarindo-corporation-website/shorebase-ecosystem-masterplan/">Buka masterplan shorebase induk →</a></div>
+ <section class="master-document-link" aria-label="Dokumen induk Shorebase">
+ <div class="master-document-copy">
+  <span class="master-document-kicker">PRIMARY REFERENCE · MASTER DOCUMENT</span>
+  <h3>Dokumen Induk Shorebase</h3>
+  <p><strong>Rancang Ecosystem Shorebase Facility</strong> — 130 bab sebagai kerangka disiplin, rekayasa, operasional, dan tata kelola pendukung.</p>
+ </div>
+ <a class="btn btn-line master-document-button" href="/eramarindo-corporation-website/shorebase-ecosystem-masterplan/">
+  <span>Buka Masterplan Induk</span><span class="master-document-arrow" aria-hidden="true">→</span>
+ </a>
+</section>
 </section>
 </main>
-<footer class="footer">
- <div><strong>ERAMARINDO CORPORATION</strong><br><small>PT. ERAMARINDO ANUGERAH PRATAMA · ONE GATE — ONE STANDARD — ONE COMMAND</small></div>
- <small>KEK & Integrated Shorebase 2.500 ha · Conceptual planning edition · 21 December 2026</small>
- <small><a href="/eramarindo-corporation-website/">Beranda</a> · <a href="/eramarindo-corporation-website/shorebase-ecosystem-masterplan/">Masterplan induk</a></small>
+<footer class="site-footer">
+ <div class="site-footer-inner">
+  <div class="footer-identity">
+   <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo Eramarindo Corporation" width="52" height="52" loading="lazy">
+   <div class="footer-identity-copy">
+    <strong>ERAMARINDO CORPORATION</strong>
+    <span>PT. ERAMARINDO ANUGERAH PRATAMA</span>
+   </div>
+  </div>
+  <div class="footer-document">
+   <span class="footer-overline">DOCUMENT / EDITION</span>
+   <strong>KEK &amp; Integrated Shorebase · 2,500 ha</strong>
+   <span>Conceptual Planning Edition · 21 December 2026</span>
+  </div>
+  <nav class="footer-navigation" aria-label="Footer navigation">
+   <a href="/eramarindo-corporation-website/">Beranda Eramarindo</a>
+   <a href="/eramarindo-corporation-website/shorebase-ecosystem-masterplan/">Masterplan Induk</a>
+  </nav>
+  <div class="footer-principle">ONE GATE <i>·</i> ONE STANDARD <i>·</i> ONE COMMAND</div>
+  <p class="footer-copyright">© Eramarindo Corporation. Conceptual planning information only; project locations, engineering designs, capacity, permits, funding and implementation status remain subject to formal validation and approval.</p>
+ </div>
 </footer>
 <script>
 (function(){
