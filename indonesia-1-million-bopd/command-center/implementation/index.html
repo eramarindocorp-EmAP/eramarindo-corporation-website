@@ -113,6 +113,18 @@ source_reference + metadata</div></div>
 <div class="card"><span class="tag">PHASE E</span><h3>Operational UAT</h3><p>Authorised pilot, security tests, operator validation, end-user training and service readiness.</p></div>
 <div class="card"><span class="tag">PHASE F</span><h3>Public Disclosure</h3><p>Aggregate publishing pipeline, review gate, cache control, public evidence and change log.</p></div>
 </div><div class="note">Technology vendor, cloud provider, database host, API deployment target and identity provider remain subject to a separate approved architecture and procurement decision. The current public website remains GitHub Pages and does not host the private backend.</div></section>
+
+<section class="section" id="artifacts"><div class="kicker">10 · Technical Artifact Library</div><h2>Open the supporting implementation specifications.</h2>
+<div class="grid g2">
+<div class="card"><h3>OpenAPI 3.1 Contract</h3><p>REST endpoints, request/response schemas, authentication schemes, ingestion and error contracts.</p><p><a href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/backend/openapi.yaml" target="_blank" rel="noopener noreferrer">Open OpenAPI specification ↗</a></p></div>
+<div class="card"><h3>PostgreSQL Logical Schema</h3><p>Identity, project, source registry, production batches, measurements, stage-gate decisions, risk, restricted finance and audit data model.</p><p><a href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/backend/schema.sql" target="_blank" rel="noopener noreferrer">Open database schema ↗</a></p></div>
+<div class="card"><h3>RBAC &amp; Maker-Checker</h3><p>Role boundaries, project scope, segregation of duties, data classification and minimum access-control tests.</p><p><a href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/backend/RBAC.md" target="_blank" rel="noopener noreferrer">Open RBAC specification ↗</a></p></div>
+<div class="card"><h3>Data Integration &amp; Activation</h3><p>Work packages, source onboarding, production measurement contract, ingestion lifecycle, security and release gates.</p><p><a href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/backend/INTEGRATION.md" target="_blank" rel="noopener noreferrer">Open integration plan ↗</a></p></div>
+<div class="card"><h3>Backend Technical README</h3><p>System boundary, deployment assumptions and technical file index.</p><p><a href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/backend/README.md" target="_blank" rel="noopener noreferrer">Open technical README ↗</a></p></div>
+<div class="card"><h3>Environment Variable Template</h3><p>Names of runtime configuration variables only. No credentials, tokens or secret values are included.</p><p><a href="/eramarindo-corporation-website/indonesia-1-million-bopd/command-center/backend/.env.example" target="_blank" rel="noopener noreferrer">Open safe environment template ↗</a></p></div>
+</div>
+<div class="note warn">These are draft implementation artifacts. Their presence online does not mean that the private API, database, OIDC tenant, data-source credentials or SCADA/operator connection has been deployed.</div>
+</section>
 </main>
 </div>
 <footer class="footer"><div class="footin"><b>ERAMARINDO CORPORATION</b><span>TRINITY ENERGY COMMAND CENTER · TECHNICAL BLUEPRINT</span><span>ONE GATE · ONE STANDARD · ONE COMMAND</span></div></footer>
