@@ -136,10 +136,18 @@ export function buildApp(): FastifyInstance {
     const tenantId = tenantFrom(request.headers);
     return withProjectAccess(request.identity!, tenantId, request.params.projectId, "project:read", async (client, ctx) => {
       const result = await client.query(
-        "SELECT (SELECT COUNT(*)::int FROM pmo.work_packages WHERE tenant_id=$1 AND project_id=$2) AS "workPackageCount", (SELECT COUNT(*)::int FROM pmo.risk_items WHERE tenant_id=$1 AND project_id=$2 AND status NOT IN ('closed','accepted')) AS "openRiskCount", (SELECT COUNT(*)::int FROM pmo.milestones WHERE tenant_id=$1 AND project_id=$2 AND target_date<CURRENT_DATE AND status NOT IN ('accepted','cancelled')) AS "milestoneOverdueCount", (SELECT code || ':' || status FROM pmo.decision_gates WHERE tenant_id=$1 AND project_id=$2 ORDER BY created_at ASC LIMIT 1) AS "gateStatus"",
+        "SELECT (SELECT COUNT(*)::int FROM pmo.work_packages WHERE tenant_id=$1 AND project_id=$2) AS work_package_count, (SELECT COUNT(*)::int FROM pmo.risk_items WHERE tenant_id=$1 AND project_id=$2 AND status NOT IN ('closed','accepted')) AS open_risk_count, (SELECT COUNT(*)::int FROM pmo.milestones WHERE tenant_id=$1 AND project_id=$2 AND target_date<CURRENT_DATE AND status NOT IN ('accepted','cancelled')) AS milestone_overdue_count, (SELECT code || ':' || status FROM pmo.decision_gates WHERE tenant_id=$1 AND project_id=$2 ORDER BY created_at ASC LIMIT 1) AS gate_status",
         [ctx.tenantId, ctx.projectId]
       );
-      return { projectId: ctx.projectId, ...result.rows[0], asOf: new Date().toISOString() };
+      const row = result.rows[0];
+      return {
+        projectId: ctx.projectId,
+        workPackageCount: row.work_package_count,
+        openRiskCount: row.open_risk_count,
+        milestoneOverdueCount: row.milestone_overdue_count,
+        gateStatus: row.gate_status,
+        asOf: new Date().toISOString()
+      };
     });
   });
 
