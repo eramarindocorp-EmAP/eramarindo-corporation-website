@@ -1,0 +1,9 @@
+role,domain,read,create,update,approve_or_decide,export,restrictions
+platform_admin,platform_configuration,yes,yes,yes,no,limited,"No default project decision authority; break-glass access is time-bound and audited"
+project_director,project_controls,yes,limited,limited,delegated_gate_decisions,limited,"Only within signed delegation and recorded decision authority"
+pmo_manager,project_controls,yes,yes,yes,operational_acceptance_only,yes,"No self-approval of own high-risk change; project scope required"
+work_package_owner,assigned_work_packages,yes,yes,assigned_records,no,no,"Limited to assigned WPs; submit evidence for review"
+procurement_legal_hse,assigned_domain,yes,yes,assigned_records,domain_review_if_delegated,limited,"Bid/contract/permit data classification enforced"
+independent_reviewer,assigned_assurance_scope,yes,review_observations,no,independent_assurance_signoff,yes,"Must be independent from preparer and vendor"
+auditor,authorized_audit_scope,yes,no,no,no,yes,"Read-only; each audit export is logged"
+viewer,non_restricted_summary,yes,no,no,no,no,"No confidential/restricted data or private evidence"
