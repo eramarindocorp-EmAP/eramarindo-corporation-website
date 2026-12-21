@@ -173,6 +173,330 @@ body[data-theme=light] .navline a{color:#344b65}
 }
 @media(max-width:420px){.form-grid{grid-template-columns:1fr}.flow-grid{grid-template-columns:1fr}.metric b{font-size:19px}.stat b{font-size:21px}.hero h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* KEK SHOREBASE — photographic industrial visuals and readable native HTML diagrams */
+.utilities-showcase{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:19px!important;
+}
+.utilities-showcase>.utility-card{
+ display:flex!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ height:100%!important;
+ padding:20px!important;
+ border:1px solid rgba(201,169,106,.34)!important;
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#10273e 0%,#0a1c2e 100%)!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.16)!important;
+}
+.utilities-showcase>.utility-card h3{
+ margin:7px 0 12px!important;
+ font-size:22px!important;
+ line-height:1.26!important;
+}
+.utilities-showcase .shorebase-photo{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0 0 13px!important;
+ padding:0!important;
+ overflow:hidden!important;
+ border:1px solid rgba(201,169,106,.3)!important;
+ border-radius:9px!important;
+ background:#071727!important;
+}
+.utilities-showcase .shorebase-photo img{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ height:auto!important;
+ aspect-ratio:16/9!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ border:0!important;
+ border-radius:0!important;
+}
+.utilities-showcase .shorebase-photo figcaption{
+ display:block!important;
+ padding:8px 11px!important;
+ color:#9fb0c0!important;
+ font-size:10px!important;
+ line-height:1.45!important;
+ border-top:1px solid rgba(201,169,106,.15)!important;
+ background:rgba(255,255,255,.025)!important;
+}
+.utilities-showcase .utility-intro{
+ margin:0 0 13px!important;
+ color:#c4d0dc!important;
+ font-size:13px!important;
+ line-height:1.7!important;
+}
+.energy-source-grid{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;
+ margin:1px 0 13px!important;
+}
+.system-tile{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ min-width:0!important;
+ min-height:68px!important;
+ padding:10px 11px!important;
+ border:1px solid rgba(66,166,151,.36)!important;
+ border-radius:8px!important;
+ background:rgba(10,115,94,.12)!important;
+}
+.system-tile b{
+ color:#e7d6ad!important;
+ font-size:12px!important;
+ font-weight:800!important;
+ line-height:1.4!important;
+}
+.system-tile span{
+ margin-top:4px!important;
+ color:#aebfcd!important;
+ font-size:10.5px!important;
+ line-height:1.45!important;
+ overflow-wrap:anywhere!important;
+}
+.shorebase-process{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:7px!important;
+ margin:1px 0 12px!important;
+}
+.process-step{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ min-width:0!important;
+ min-height:118px!important;
+ padding:10px 9px!important;
+ border:1px solid rgba(201,169,106,.32)!important;
+ border-top:3px solid #b99b60!important;
+ border-radius:7px!important;
+ background:linear-gradient(160deg,rgba(23,53,75,.9),rgba(7,24,40,.96))!important;
+}
+.process-step>span{
+ color:#d8be87!important;
+ font-size:9px!important;
+ font-weight:900!important;
+ letter-spacing:.09em!important;
+ line-height:1.35!important;
+}
+.process-step>b{
+ margin-top:6px!important;
+ color:#f0e2c3!important;
+ font-size:11.5px!important;
+ line-height:1.4!important;
+}
+.process-step>small{
+ margin-top:5px!important;
+ color:#aebfce!important;
+ font-size:9.5px!important;
+ line-height:1.5!important;
+ overflow-wrap:anywhere!important;
+}
+.assurance-band{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:5px!important;
+ margin:2px 0 12px!important;
+ padding:11px 13px!important;
+ border:1px solid rgba(48,159,134,.38)!important;
+ border-left:3px solid #299b7d!important;
+ border-radius:7px!important;
+ background:rgba(8,123,98,.12)!important;
+}
+.assurance-band>b{
+ color:#dfc98e!important;
+ font-size:10px!important;
+ line-height:1.4!important;
+ letter-spacing:.1em!important;
+}
+.assurance-band>span{
+ color:#c3d0db!important;
+ font-size:10.5px!important;
+ line-height:1.5!important;
+}
+.utility-systems{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+ margin:2px 0 12px!important;
+}
+.utility-group{
+ min-width:0!important;
+ padding:12px!important;
+ border:1px solid rgba(201,169,106,.28)!important;
+ border-radius:8px!important;
+ background:rgba(6,22,38,.48)!important;
+}
+.utility-group>h4{
+ margin:0 0 9px!important;
+ padding-bottom:8px!important;
+ border-bottom:1px solid rgba(201,169,106,.22)!important;
+ color:#e6d3a8!important;
+ font-size:10px!important;
+ line-height:1.45!important;
+ letter-spacing:.07em!important;
+}
+.utility-list{display:grid!important;gap:7px!important}
+.system-row{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:2px!important;
+ min-width:0!important;
+ padding:7px 8px!important;
+ border:1px solid rgba(102,143,166,.22)!important;
+ border-radius:6px!important;
+ background:rgba(255,255,255,.025)!important;
+}
+.system-row>b{
+ color:#e5edf3!important;
+ font-size:11px!important;
+ line-height:1.35!important;
+}
+.system-row>span{
+ color:#9fb2c2!important;
+ font-size:9.5px!important;
+ line-height:1.45!important;
+ overflow-wrap:anywhere!important;
+}
+.circular-principles{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:7px!important;
+ margin:1px 0 11px!important;
+}
+.circular-step{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ min-width:0!important;
+ min-height:94px!important;
+ padding:10px 9px!important;
+ border:1px solid rgba(75,160,128,.35)!important;
+ border-radius:7px!important;
+ background:linear-gradient(155deg,rgba(7,111,86,.2),rgba(9,30,43,.85))!important;
+}
+.circular-step>span{
+ color:#d5bd81!important;
+ font-size:9px!important;
+ font-weight:900!important;
+ letter-spacing:.1em!important;
+}
+.circular-step>b{
+ margin-top:5px!important;
+ color:#c8ebdc!important;
+ font-size:10px!important;
+ line-height:1.35!important;
+}
+.circular-step>small{
+ margin-top:5px!important;
+ color:#a8bdc8!important;
+ font-size:9px!important;
+ line-height:1.45!important;
+}
+.environmental-controls{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;
+ margin:0 0 12px!important;
+}
+.environmental-controls>div{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:3px!important;
+ min-width:0!important;
+ padding:9px 10px!important;
+ border:1px solid rgba(201,169,106,.2)!important;
+ border-radius:6px!important;
+ background:rgba(255,255,255,.025)!important;
+}
+.environmental-controls b{
+ color:#e4d3ae!important;
+ font-size:10.5px!important;
+ line-height:1.4!important;
+}
+.environmental-controls span{
+ color:#aebfce!important;
+ font-size:9.5px!important;
+ line-height:1.5!important;
+}
+.utilities-showcase .card-note{
+ margin:0!important;
+ margin-top:auto!important;
+ padding-top:11px!important;
+ border-top:1px solid rgba(201,169,106,.18)!important;
+ color:#9eafbf!important;
+ font-size:10.5px!important;
+ line-height:1.65!important;
+}
+.utilities-showcase .utility-card>p:not(.utility-intro):not(.card-note){
+ font-size:13px!important;
+ line-height:1.75!important;
+}
+body[data-theme=light] .utilities-showcase>.utility-card{
+ background:linear-gradient(145deg,#fff,#f3f6fa)!important;
+ border-color:#d4dee8!important;
+ box-shadow:0 10px 22px rgba(22,42,62,.06)!important;
+}
+body[data-theme=light] .utilities-showcase .utility-intro{color:#52667b!important}
+body[data-theme=light] .system-tile,
+body[data-theme=light] .process-step,
+body[data-theme=light] .utility-group,
+body[data-theme=light] .system-row,
+body[data-theme=light] .circular-step,
+body[data-theme=light] .environmental-controls>div{
+ background:#f7f9fb!important;border-color:#d9e2ea!important;
+}
+body[data-theme=light] .system-tile b,
+body[data-theme=light] .process-step>b,
+body[data-theme=light] .utility-group>h4,
+body[data-theme=light] .system-row>b,
+body[data-theme=light] .environmental-controls b{color:#31475e!important}
+body[data-theme=light] .system-tile span,
+body[data-theme=light] .process-step>small,
+body[data-theme=light] .system-row>span,
+body[data-theme=light] .circular-step>small,
+body[data-theme=light] .environmental-controls span{color:#607489!important}
+body[data-theme=light] .assurance-band{background:#eef7f4!important;border-color:#b9d6cd!important}
+body[data-theme=light] .assurance-band>b{color:#286a58!important}
+body[data-theme=light] .assurance-band>span{color:#536c69!important}
+body[data-theme=light] .card-note{color:#607489!important}
+@media(max-width:1000px){
+ .utilities-showcase{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+ .shorebase-process{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .process-step{min-height:106px!important}
+ .energy-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ .utilities-showcase{grid-template-columns:1fr!important}
+ .utilities-showcase>.utility-card{padding:17px!important}
+ .utilities-showcase>.utility-card h3{font-size:21px!important}
+ .shorebase-process{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .process-step{min-height:96px!important}
+ .energy-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .utility-systems{grid-template-columns:1fr!important}
+ .circular-principles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .environmental-controls{grid-template-columns:1fr!important}
+}
+@media(max-width:420px){
+ .utilities-showcase>.utility-card{padding:14px!important}
+ .shorebase-process{grid-template-columns:1fr!important}
+ .process-step{min-height:0!important}
+ .energy-source-grid{grid-template-columns:1fr 1fr!important}
+ .circular-principles{grid-template-columns:1fr 1fr!important}
+ .shorebase-photo img{aspect-ratio:16/10!important}
+ .shorebase-photo figcaption{font-size:9px!important}
+}
+
 </style>
 </head>
 <body>
@@ -521,11 +845,100 @@ body[data-theme=light] .navline a{color:#344b65}
  <div class="eyebrow">07 · Common utilities & systems</div>
  <h2 class="section-title">Arsitektur energi, air, logistik dan kendali lingkungan.</h2>
  <p class="lead">Shared utilities perlu dirancang dengan basis demand yang sama agar tidak terjadi over-design atau kekurangan kapasitas ketika tenant industri mulai masuk. Kapasitas 350 MW dibaca sebagai target awal yang wajib dipecah menjadi installed capacity, dependable capacity, peak demand, reserve margin dan kebutuhan energi tahunan.</p>
- <div class="grid grid-2" style="margin-top:20px">
-  <article class="card"><span class="tag">Power architecture</span><h3>Hybrid energy portfolio</h3><img src="/eramarindo-corporation-website/assets/energy/energy-infrastructure-overview.svg" alt="Diagram arsitektur energi dan infrastruktur" style="width:100%;height:auto;margin-top:10px;background:#f5f7fa;border-radius:6px" loading="lazy"><p>Wind, PV solar, tidal dan sea-wave resources dievaluasi melalui resource assessment, grid stability, intermittency, storage requirement, dispatch strategy, maintenance access dan life-cycle cost.</p></article>
-  <article class="card"><span class="tag">Marine ecosystem</span><h3>Port-to-shorebase operating flow</h3><img src="/eramarindo-corporation-website/assets/shorebase/shorebase-operating-flow.svg" alt="Diagram alur operasi shorebase" style="width:100%;height:auto;margin-top:10px;background:#f5f7fa;border-radius:6px" loading="lazy"><p>Alur kapal, cargo, rig material, fuel, warehouse, customs interface, inland transport dan emergency services diintegrasikan melalui SOP serta terminal operating procedures.</p></article>
-  <article class="card"><span class="tag">Water & desalination</span><h3>Water security & process treatment</h3><img src="/eramarindo-corporation-website/assets/shorebase/shorebase-utilities-systems.svg" alt="Diagram sistem utilitas shorebase" style="width:100%;height:auto;margin-top:10px;background:#f5f7fa;border-radius:6px" loading="lazy"><p>SWRO, pretreatment, post-treatment, industrial water, potable water, storage, wastewater, brine outfall dan monitoring harus diuji melalui water balance dan marine dispersion study.</p></article>
-  <article class="card"><span class="tag">Waste & environmental</span><h3>Circular economy and effluent control</h3><img src="/eramarindo-corporation-website/assets/eswm/eswm-wastewater-treatment.svg" alt="Diagram pengelolaan air limbah" style="width:100%;height:auto;margin-top:10px;background:#f5f7fa;border-radius:6px" loading="lazy"><p>Waste hierarchy, resource recovery, wastewater management, hazardous-waste custody chain, emissions, air quality, biodiversity and environmental monitoring menjadi bagian dari desain kawasan sejak tahap awal.</p></article>
+ <div class="grid grid-2 utilities-showcase" style="margin-top:22px">
+  <article class="card utility-card">
+   <span class="tag">Power architecture</span>
+   <h3>Hybrid energy portfolio</h3>
+   <figure class="shorebase-photo">
+    <img src="https://images.unsplash.com/photo-1764948935347-3f21c9c31945?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Photograph of a coastal industrial energy landscape with wind turbines, storage tanks and marine infrastructure." loading="lazy" decoding="async">
+    <figcaption>Referensi fotografis: energi pesisir dan infrastruktur industri. Foto: Henrique Ferreira / Unsplash.</figcaption>
+   </figure>
+   <p class="utility-intro">Portofolio sumber energi dinilai berdasarkan keandalan, biaya siklus hidup, kebutuhan tenant, dan kemampuan integrasi ke jaringan kawasan.</p>
+   <div class="energy-source-grid">
+    <div class="system-tile"><b>Solar PV</b><span>Utility-scale and rooftop generation</span></div>
+    <div class="system-tile"><b>Wind</b><span>Onshore / offshore resource assessment</span></div>
+    <div class="system-tile"><b>Marine energy</b><span>Tidal and wave feasibility screening</span></div>
+    <div class="system-tile"><b>Energy storage</b><span>BESS, reserve and dispatch support</span></div>
+    <div class="system-tile"><b>Thermal backup</b><span>Transition fuel and firming capacity</span></div>
+    <div class="system-tile"><b>Grid integration</b><span>Protection, stability and redundancy</span></div>
+   </div>
+   <p class="card-note">Final mix requires measured resource data, grid studies, environmental assessment, land availability and a bankable energy model.</p>
+  </article>
+
+  <article class="card utility-card">
+   <span class="tag">Marine ecosystem</span>
+   <h3>Port-to-shorebase operating flow</h3>
+   <figure class="shorebase-photo">
+    <img src="https://images.unsplash.com/photo-1769144256207-bc4bb75b29db?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Aerial photograph of a cargo vessel berthed beside a container terminal with ship-to-shore cranes." loading="lazy" decoding="async">
+    <figcaption>Referensi fotografis: terminal kargo dan kapal niaga. Foto: Haris Illahi / Unsplash.</figcaption>
+   </figure>
+   <p class="utility-intro">Rantai layanan menghubungkan kapal, terminal, pengendalian operasi, penanganan kargo, pergudangan, dan penerima layanan.</p>
+   <div class="shorebase-process" aria-label="Five-stage shorebase operating model">
+    <div class="process-step"><span>01 · MARINE</span><b>Vessel & berthing</b><small>Port call, berth planning, marine coordination</small></div>
+    <div class="process-step"><span>02 · CONTROL</span><b>Planning & HSE</b><small>Permits, safety, control room and command</small></div>
+    <div class="process-step"><span>03 · CARGO</span><b>Receive & inspect</b><small>Handling, staging, traceability and custody</small></div>
+    <div class="process-step"><span>04 · LOGISTICS</span><b>Store & dispatch</b><small>Warehouse, inventory, fleet and distribution</small></div>
+    <div class="process-step"><span>05 · CLIENT</span><b>Service handover</b><small>Delivery evidence, close-out and feedback</small></div>
+   </div>
+   <div class="assurance-band"><b>SHARED SERVICES & ASSURANCE</b><span>Engineering · Procurement · Human Capital · Legal & Compliance · Digital / OT-IT · Risk & Audit · Emergency Response</span></div>
+  </article>
+
+  <article class="card utility-card">
+   <span class="tag">Water & desalination</span>
+   <h3>Water security & process treatment</h3>
+   <figure class="shorebase-photo">
+    <img src="https://images.pexels.com/photos/35425759/pexels-photo-35425759/free-photo-of-aerial-view-of-modern-water-treatment-facility.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="Aerial photograph of a modern industrial wastewater treatment facility with circular clarifiers and process basins." loading="lazy" decoding="async">
+    <figcaption>Referensi fotografis: fasilitas pengolahan air dan clarifier. Foto: Pexels, image 35425759.</figcaption>
+   </figure>
+   <p class="utility-intro">Sistem air perlu dirancang dari water balance yang menghubungkan sumber baku, proses, penyimpanan, distribusi, limbah, dan pemantauan.</p>
+   <div class="utility-systems">
+    <section class="utility-group">
+     <h4>PHYSICAL UTILITY SYSTEMS</h4>
+     <div class="utility-list">
+      <div class="system-row"><b>Power</b><span>Generation, distribution and backup</span></div>
+      <div class="system-row"><b>Water</b><span>Intake, SWRO, potable and process water</span></div>
+      <div class="system-row"><b>Wastewater</b><span>Pretreatment, treatment and reuse</span></div>
+      <div class="system-row"><b>Fire & safety</b><span>Firewater, detection and response</span></div>
+      <div class="system-row"><b>Site infrastructure</b><span>Drainage, roads and access systems</span></div>
+     </div>
+    </section>
+    <section class="utility-group digital-group">
+     <h4>DIGITAL & CONTROL SYSTEMS</h4>
+     <div class="utility-list">
+      <div class="system-row"><b>OT / SCADA</b><span>Process monitoring and control</span></div>
+      <div class="system-row"><b>ERP / WMS</b><span>Business, warehouse and inventory</span></div>
+      <div class="system-row"><b>Cybersecurity</b><span>Segmentation, access and logs</span></div>
+      <div class="system-row"><b>Data & analytics</b><span>KPI, reporting and prediction</span></div>
+      <div class="system-row"><b>Trinity governance</b><span>Role-based oversight and audit trail</span></div>
+     </div>
+    </section>
+   </div>
+   <div class="assurance-band"><b>INDEPENDENT SAFETY LAYERS</b><span>Authority approval · Change management · Testing · Maintenance · Emergency response</span></div>
+   <p class="card-note">SWRO capacity, pretreatment, post-treatment, brine outfall, water quality and marine dispersion require engineering and environmental verification.</p>
+  </article>
+
+  <article class="card utility-card">
+   <span class="tag">Waste & environmental</span>
+   <h3>Circular economy and effluent control</h3>
+   <figure class="shorebase-photo">
+    <img src="https://images.pexels.com/photos/36751337/pexels-photo-36751337/free-photo-of-recycling-workers-sorting-waste-in-butwal-facility.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="Photograph of workers sorting recyclable materials along an industrial conveyor at a recycling facility." loading="lazy" decoding="async">
+    <figcaption>Referensi fotografis: pemilahan material daur ulang. Foto: CP Khanal / Pexels.</figcaption>
+   </figure>
+   <p class="utility-intro">Pengelolaan limbah dan emisi dimasukkan sejak awal agar sumber daya dapat dipulihkan, risiko terkendali, dan kepatuhan lingkungan terukur.</p>
+   <div class="circular-principles">
+    <div class="circular-step"><span>01</span><b>PREVENT & REDUCE</b><small>Hindari dan kurangi timbulan dari sumber.</small></div>
+    <div class="circular-step"><span>02</span><b>REUSE</b><small>Gunakan kembali material dan air bila aman.</small></div>
+    <div class="circular-step"><span>03</span><b>RECYCLE</b><small>Pilah dan daur ulang material yang layak.</small></div>
+    <div class="circular-step"><span>04</span><b>RECOVER</b><small>Pulihkan material atau energi secara terkendali.</small></div>
+   </div>
+   <div class="environmental-controls">
+    <div><b>Wastewater & effluent</b><span>Sampling, treatment, discharge and reuse standards</span></div>
+    <div><b>Hazardous waste</b><span>Segregation, manifest and licensed custody chain</span></div>
+    <div><b>Emissions & air quality</b><span>Monitoring, thresholds and corrective action</span></div>
+    <div><b>Biodiversity & community</b><span>Baseline, mitigation and grievance response</span></div>
+   </div>
+   <p class="card-note">Environmental baseline, permit conditions and monitoring thresholds must be confirmed through the project’s applicable environmental assessment and approvals.</p>
+  </article>
  </div>
  <h3 style="font:500 24px Georgia,serif;color:var(--gold2);margin:30px 0 12px">Neraca sistem yang perlu dihitung</h3>
  <div class="flow-grid">
