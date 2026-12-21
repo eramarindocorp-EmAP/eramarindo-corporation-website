@@ -518,7 +518,7 @@ function irrOf(flows){
 function renderBarChart(flows){
  var max=Math.max.apply(null,flows.map(function(x){return Math.abs(x);}).concat([1])),baseline=145,barW=65,gap=36,html='<line x1="24" y1="'+baseline+'" x2="656" y2="'+baseline+'" stroke="#6b7e91" stroke-width="1"/>';
  flows.forEach(function(cf,i){var x=42+i*(barW+gap),h=Math.max(2,Math.abs(cf)/max*105),y=cf>=0?baseline-h:baseline;html+='<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="4" fill="'+(cf>=0?'#2ca887':'#bd8051')+'"/><text x="'+(x+barW/2)+'" y="'+(cf>=0?y-8:y+h+15)+'" text-anchor="middle" fill="#e4edf4" font-size="9">'+fmt.format(cf)+'</text><text x="'+(x+barW/2)+'" y="252" text-anchor="middle" fill="#aebdcb" font-size="10">'+(i===0?'T0':'T'+i)+'</text>'});
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-label="Cashflow chart">'+html+'</svg>';
+ return '<svg id="cashflowChart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-label="Cashflow chart">'+html+'</svg>';
 }
 function renderSensitivity(baseRate,life,capex,rev,opex,ramp){
  var deltas=[-4,-2,0,2,4],vals=[],flows=[];
@@ -529,7 +529,7 @@ function renderSensitivity(baseRate,life,capex,rev,opex,ramp){
  var x0=58,w=590,zero=208;
  var out='<line x1="'+x0+'" y1="235" x2="640" y2="235" stroke="#6b7e91"/>';
  vals.forEach(function(v,i){var x=80+i*112,h=30+(v.npv-min)/(max-min)*130,y=210-h;out+='<rect x="'+x+'" y="'+y+'" width="54" height="'+h+'" rx="4" fill="'+(i===2?'#c9a96a':'#277f74')+'"/><text x="'+(x+27)+'" y="'+(y-7)+'" fill="#e4edf4" text-anchor="middle" font-size="9">'+fmt.format(v.npv)+'</text><text x="'+(x+27)+'" y="254" fill="#aebdcb" text-anchor="middle" font-size="10">'+v.rate.toFixed(1)+'%</text>';});
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-label="NPV sensitivity at discount rates minus four to plus four percentage points">'+out+'</svg>';
+ return '<svg id="sensitivityChart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-label="NPV sensitivity at discount rates minus four to plus four percentage points">'+out+'</svg>';
 }
 function calculate(){
  var s=sums(),life=Math.max(5,Math.min(50,Number(document.getElementById('projectLife').value)||25)),rate=Math.max(0,Math.min(60,Number(document.getElementById('discountRate').value)||0));
@@ -545,7 +545,7 @@ function calculate(){
  var n=npvAt(rate/100,flows),irr=irrOf(flows);
  document.getElementById('outNpv').textContent=fmt.format(n);
  document.getElementById('outIrr').textContent=irr===null?'Tidak terbentuk':(irr*100).toFixed(2)+'%';
- document.getElementById('cashflowChart').outerHTML=renderBarChart(flows.slice(0,Math.min(9,flows.length)));
+ document.getElementById('cashflowChart').outerHTML=renderBarChart(flows.slice(0,Math.min(6,flows.length)));
  document.getElementById('cashflowChart').id='cashflowChart';
  document.getElementById('sensitivityChart').outerHTML=renderSensitivity(rate,life,s.capex,s.revenue,s.opex,ramp);
  document.getElementById('sensitivityChart').id='sensitivityChart';
