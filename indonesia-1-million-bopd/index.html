@@ -60,6 +60,61 @@ td{line-height:1.6}
 @media(max-width:1050px){.hero-grid{grid-template-columns:1fr .8fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){body{font-size:15px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:0}.hero-art img{height:230px;width:100%;max-width:100%}.gallery{grid-template-columns:1fr}.gallery img,.gallery img[src$=".svg"]{height:230px}.section p,.section li,.hero p{font-size:15px}.toc a{font-size:12px}}
 
+
+/* ERAMARINDO BOPD VISUAL REFINEMENT — 2026-12-22 */
+body{font-size:17px;line-height:1.76}
+.hero{background-image:radial-gradient(ellipse at 82% 10%,rgba(25,76,111,.48),transparent 42%),linear-gradient(115deg,#061426 0%,#0a223a 62%,#071629 100%);background-position:center;background-size:cover}
+.hero:before{opacity:.55}
+.hero-grid{grid-template-columns:minmax(0,1.16fr) minmax(350px,.84fr);gap:clamp(28px,4vw,56px)}
+.hero-art{min-height:380px}
+.hero-art img{width:100%;max-width:560px;height:360px;object-fit:cover;object-position:center 42%;filter:none;border-radius:16px;border:1px solid rgba(240,215,158,.55);box-shadow:0 24px 58px rgba(0,0,0,.45)}
+.hero-photo-credit{position:absolute;left:12px;bottom:11px;max-width:72%;padding:6px 9px;border-radius:5px;background:rgba(4,15,28,.82);color:#d7e1e9;font-size:10px;line-height:1.35;letter-spacing:.02em}
+.hero-stamp{right:0;bottom:10px}
+.hero p,.section p,.section li{font-size:17px;line-height:1.76}
+.ctrl{font-size:12px;padding:10px 14px}
+.brand b{font-size:12px}
+.brand small{font-size:10px}
+.toc a{font-size:14px;line-height:1.55;padding:10px 10px}
+.sidebar h3{font-size:13px}
+.section h2{font-size:clamp(29px,3.3vw,43px)}
+.section h3{font-size:21px}
+.lead{font-size:18px;line-height:1.8}
+.small,.muted{font-size:14px}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gallery figure{display:flex;flex-direction:column;min-width:0;min-height:100%}
+.gallery img{height:270px;object-fit:cover}
+.gallery figure.wide-visual{grid-column:1/-1}
+.gallery img[src$=".svg"]{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center;background:#081d31;padding:12px}
+.gallery figcaption{font-size:14px;line-height:1.65;padding:15px 16px}
+.gallery figcaption b{font-size:16px;margin-bottom:7px}
+.card p,.stage span{font-size:14px;line-height:1.65}
+.kpi span{font-size:14px}
+table{font-size:14px}
+th{font-size:13px}
+td{line-height:1.65}
+.flow-step{font-size:14px}
+.flow-step small{font-size:12px}
+.stage b,.stage strong{font-size:14px}
+.note{font-size:15px;line-height:1.75}
+@media(max-width:1050px){
+ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ body{font-size:15px}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-art{min-height:0}
+ .hero-art img{height:250px;max-width:100%}
+ .hero-photo-credit{font-size:9px;max-width:65%}
+ .gallery{grid-template-columns:1fr}
+ .gallery figure.wide-visual{grid-column:auto}
+ .gallery img{height:230px}
+ .gallery img[src$=".svg"]{height:auto;max-height:none;padding:8px}
+ .hero p,.section p,.section li{font-size:15px}
+ .toc a{font-size:12px}
+ .lead{font-size:16px}
+}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -86,8 +141,8 @@ td{line-height:1.6}
    <div class="hero-slogan">RESCUE THE BARREL · RECOVER THE RESERVE · ACCELERATE THE FIELD · DISCOVER THE FUTURE</div>
   </div>
   <div class="hero-art">
-   <img src="https://images.pexels.com/photos/9336587/pexels-photo-9336587.jpeg?cs=srgb&dl=pexels-aron-razif-98492360-9336587.jpg&fm=jpg" alt="Foto referensi fasilitas produksi minyak dan gas lepas pantai; bukan aset operasi Eramarindo">
-   <div class="hero-stamp">2030 · STRATEGIC TARGET 1,000,000 BOPD</div>
+   <img src="https://images.pexels.com/photos/3216911/pexels-photo-3216911.jpeg?cs=srgb&dl=pexels-jan-rune-smenes-reite-221584-3216911.jpg&fm=jpg" alt="Foto referensi platform produksi minyak lepas pantai Draugen di North Sea, Norwegia; bukan aset operasi Eramarindo">
+   <div class="hero-stamp">2030 · STRATEGIC TARGET 1,000,000 BOPD</div><div class="hero-photo-credit">Reference photo: Jan-Rune Smenes Reite / Pexels · North Sea, Norway</div>
   </div>
  </div>
 </section>
@@ -454,12 +509,12 @@ td{line-height:1.6}
    <h2>Technical context, infrastructure and digital execution.</h2>
    <p class="lead">Visuals are engineering reference images and conceptual illustrations. They are not representations of a selected Eramarindo project site or an approved engineering design.</p>
    <div class="gallery">
-    <figure><img loading="lazy" src="https://images.pexels.com/photos/9336587/pexels-photo-9336587.jpeg?cs=srgb&dl=pexels-aron-razif-98492360-9336587.jpg&fm=jpg" alt="Foto referensi kompleks fasilitas produksi minyak dan gas lepas pantai"><figcaption><b>Upstream &amp; Offshore</b>Foto udara kompleks produksi offshore di Malaysia · Sumber foto: Pexels / Aron Razif.</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.pexels.com/photos/30445637/pexels-photo-30445637.png?cs=srgb&dl=pexels-ganesh-ramsumair-489944037-30445637.jpg&fm=jpg" alt="Foto referensi platform produksi minyak lepas pantai pada cahaya senja"><figcaption><b>Upstream &amp; Offshore</b>Foto referensi platform offshore pada cahaya senja · Ganesh Ramsumair / Pexels. Visual ilustratif, bukan lokasi proyek Eramarindo.</figcaption></figure>
     <figure><img loading="lazy" src="https://images.pexels.com/photos/6767962/pexels-photo-6767962.jpeg?cs=srgb&dl=pexels-tomfisk-6767962.jpg&fm=jpg" alt="Foto udara kilang minyak di Banten, Indonesia"><figcaption><b>Processing &amp; Refining</b>Foto udara fasilitas kilang minyak di Banten, Indonesia · Sumber foto: Pexels / Tom Fisk.</figcaption></figure>
-    <figure><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/energy-infrastructure-overview.svg" alt="Energy infrastructure systems diagram"><figcaption><b>Energy Infrastructure</b>Gathering, transport, storage and processing interface.</figcaption></figure>
-    <figure><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/digital-energy-command-center-v2.svg" alt="Digital energy command center diagram"><figcaption><b>Digital Command Center</b>Data integration and portfolio visibility.</figcaption></figure>
-    <figure><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/project-bankability-framework.svg" alt="Project bankability framework diagram"><figcaption><b>Project Bankability</b>Evidence, risk, economics and investment gates.</figcaption></figure>
-    <figure><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/implementation-stage-gates.svg" alt="Implementation stage gates framework"><figcaption><b>Stage-Gate Governance</b>Structured project maturity and approvals.</figcaption></figure>
+    <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/energy-infrastructure-overview.svg" alt="Energy infrastructure systems diagram"><figcaption><b>Energy Infrastructure</b>Gathering, transport, storage and processing interface.</figcaption></figure>
+    <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/digital-energy-command-center-v2.svg" alt="Digital energy command center diagram"><figcaption><b>Digital Command Center</b>Data integration and portfolio visibility.</figcaption></figure>
+    <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/project-bankability-framework.svg" alt="Project bankability framework diagram"><figcaption><b>Project Bankability</b>Evidence, risk, economics and investment gates.</figcaption></figure>
+    <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/implementation-stage-gates.svg" alt="Implementation stage gates framework"><figcaption><b>Stage-Gate Governance</b>Structured project maturity and approvals.</figcaption></figure>
    </div>
   </section>
 
