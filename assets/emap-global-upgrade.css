@@ -97,3 +97,122 @@ html[dir=rtl] .btn,html[dir=rtl] button{letter-spacing:normal}
     padding-inline: 16px !important;
   }
 }
+
+
+/* ERAMARINDO GLOBAL VISUAL & DATA PRESENTATION SYSTEM v3.0 — 2026-12-22 */
+/* Photographs and editorial images: consistent framing without cropping diagrams or brand marks. */
+main img:not([alt*="logo" i]):not([src*="logo" i]),
+article img:not([alt*="logo" i]):not([src*="logo" i]),
+.content-section img:not([alt*="logo" i]):not([src*="logo" i]),
+.wrap img:not([alt*="logo" i]):not([src*="logo" i]) {
+  max-width: 100%;
+  border-radius: 10px;
+  background: #0d2035;
+}
+main img[width][height]:not([alt*="logo" i]):not([src*="logo" i]),
+article img[width][height]:not([alt*="logo" i]):not([src*="logo" i]) {
+  height: auto;
+}
+main img[loading="lazy"], article img[loading="lazy"] { content-visibility: auto; }
+figure { min-width: 0; margin-inline: 0; }
+figure img { display: block; width: 100%; }
+figcaption, .caption, .image-caption, .figure-caption {
+  max-width: 100%;
+  margin-top: .55rem;
+  color: var(--emap-theme-muted, #aeb9c7);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+
+/* Tables: enterprise hierarchy, horizontal access on narrow screens, no forced clipping. */
+.table-wrap, .table-responsive, .table-container, .table-scroll, .table-wrapper, .data-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--emap-theme-border, rgba(201,169,106,.28));
+  border-radius: 10px;
+}
+table {
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+thead th, table th {
+  position: relative;
+  font-weight: 800;
+  letter-spacing: .025em;
+  line-height: 1.4;
+}
+tbody tr:nth-child(even) td { background: rgba(148,163,184,.045); }
+tbody tr:hover td { background: rgba(201,169,106,.075); }
+td, th { overflow-wrap: anywhere; }
+caption { padding: .7rem .85rem; text-align: start; font-weight: 700; color: inherit; }
+@media (max-width: 760px) {
+  .table-wrap, .table-responsive, .table-container, .table-scroll, .table-wrapper, .data-table-wrap {
+    display: block;
+    max-width: 100%;
+  }
+  table { min-width: 620px; font-size: .82rem; }
+  table th, table td { padding: .58rem .65rem; }
+}
+
+/* Charts, dashboards and diagrams: preserve aspect ratio and readable labels. */
+.chart, .chart-card, .chart-wrap, .chart-container, .graph, .graph-card,
+.visualization, .visualization-card, .data-visual, .analytics-chart,
+[class*="chart-container"], [class*="graph-container"] {
+  min-width: 0;
+  max-width: 100%;
+}
+.chart svg, .chart-card svg, .chart-wrap svg, .chart-container svg,
+.graph svg, .visualization svg, .analytics-chart svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+canvas { max-width: 100%; }
+.chart text, .chart-card text, .chart-wrap text, .chart-container text,
+.graph text, .visualization text {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.chart, .chart-card, .chart-wrap, .chart-container, .graph, .graph-card,
+.visualization, .visualization-card, .data-visual, .analytics-chart {
+  border-radius: 10px;
+}
+.chart-legend, .legend, .chart-caption, .data-source, .source-note {
+  font-size: .78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.map, .map-frame, .map-container, [id*="map"], [class*="map-container"] {
+  min-width: 0;
+  max-width: 100%;
+}
+.map iframe, .map-frame iframe, .map-container iframe { width: 100%; max-width: 100%; border: 0; }
+
+/* Content hierarchy and accessibility across long-form project pages. */
+main :is(h1,h2,h3,h4) { text-wrap: balance; }
+main :is(p,li,dd,dt) { overflow-wrap: anywhere; }
+main :is(.card,.panel,.section-card,.content-card,.module-card,.chapter-card,.pillar-card,.sector-card,.access-card) {
+  min-width: 0;
+}
+main :is(img,svg,video,iframe,canvas) { max-width: 100%; }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--emap-gold-soft, #e7d2a6);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  main :is(.grid,.grid-2,.grid-3,.grid-4,.sector-grid,.pillar-grid,.access-grid,.split,.contact-wrap,.reader-grid) {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  main :is(.card,.panel,.section-card,.content-card,.module-card,.chapter-card) {
+    padding: clamp(14px, 4vw, 22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
