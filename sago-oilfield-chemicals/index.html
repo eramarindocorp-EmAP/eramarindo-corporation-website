@@ -23,13 +23,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 14px
 .roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.phase{padding:22px;border-top:2px solid var(--gold);background:#10243a}.phase small{color:var(--gold2);font-weight:800;letter-spacing:.12em}.phase h3{font:500 21px Georgia,serif;color:#fff;margin:9px 0}.phase p{font-size:12px;color:var(--muted)}
 .refs a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}.refs li{margin:12px 0;color:var(--muted);font-size:13px}
 footer{padding:30px 0;background:#040c16;border-top:1px solid var(--line);color:#96a4b6;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-body.light{--bg:#f2f5f8;--ink:#16273d;--muted:#52647a;--line:rgba(120,93,43,.24);background:var(--bg);color:var(--ink)}body.light header{background:#f8faf2ee}body.light .brand strong{color:#172b44}body.light .hero h1,body.light .section-head h2,body.light .phase h3{color:#fff}body.light .card,body.light .phase{background:#fff}body.light .card p,body.light .card li,body.light td{color:#53647a}body.light .darkband{background:#e7edf3}body.light .chart{background:#fff}body.light .callout{color:#34465b}
+body[data-theme="light"]{--bg:#f2f5f8;--ink:#16273d;--muted:#52647a;--line:rgba(120,93,43,.24);background:var(--bg);color:var(--ink)}body[data-theme="light"] header{background:#f8faf2ee}body[data-theme="light"] .brand strong{color:#172b44}body[data-theme="light"] .hero h1,body[data-theme="light"] .section-head h2,body[data-theme="light"] .phase h3{color:#fff}body[data-theme="light"] .card,body[data-theme="light"] .phase{background:#fff}body[data-theme="light"] .card p,body[data-theme="light"] .card li,body[data-theme="light"] td{color:#53647a}body[data-theme="light"] .darkband{background:#e7edf3}body[data-theme="light"] .chart{background:#fff}body[data-theme="light"] .callout{color:#34465b}
 @media(max-width:900px){.grid.four{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.flow div:not(:last-child):after{content:"⌄";right:48%;top:auto;bottom:-20px}}
 @media(max-width:640px){.wrap{width:min(100% - 30px,1200px)}.head{padding:10px 0;align-items:flex-start;flex-direction:column}.hero{min-height:570px}.hero-inner{padding:75px 0 100px}.hero p{font-size:14px}section{padding:60px 0}.grid.two,.grid.three,.grid.four,.split,.roadmap{grid-template-columns:1fr}.photo{min-height:230px}.card{padding:20px}#supply-map{height:330px}.brand img{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261222-sago01" defer></script>
 </head>
 <body>
 <header><div class="wrap head">
@@ -86,7 +87,6 @@ body.light{--bg:#f2f5f8;--ink:#16273d;--muted:#52647a;--line:rgba(120,93,43,.24)
 </main>
 <footer><div class="wrap foot"><span>© Eramarindo Corporation · Strategic Research &amp; Industrial Development</span><span>One Gate · One Standard · One Command</span></div></footer>
 <script>
-(function(){const b=document.body,t=document.getElementById('themeToggle');try{const saved=localStorage.getItem('emap-sago-theme');if(saved==='light')b.classList.add('light')}catch(e){}function label(){t.textContent=b.classList.contains('light')?'☾ NIGHT MODE':'☀ DAY MODE'}label();t.addEventListener('click',()=>{b.classList.toggle('light');try{localStorage.setItem('emap-sago-theme',b.classList.contains('light')?'light':'dark')}catch(e){}label()})})();
 if(window.L){const map=L.map('supply-map',{scrollWheelZoom:false}).setView([-2.5,132.5],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:11,attribution:'© OpenStreetMap contributors'}).addTo(map);const spots=[{p:[-4.2,136.8],n:'Papua — wilayah survei indikatif',d:'Bukan lokasi pemasok atau perkebunan terverifikasi.'},{p:[-3.2,130.5],n:'Seram, Maluku — wilayah survei indikatif',d:'Bukan lokasi pemasok atau perkebunan terverifikasi.'},{p:[-3.7,128.2],n:'Ambon, Maluku — simpul logistik indikatif',d:'Perlu studi akses dan jaringan pengolahan.'}];spots.forEach(s=>L.marker(s.p).addTo(map).bindPopup('<strong>'+s.n+'</strong><br>'+s.d));}
 </script>
 </body></html>
