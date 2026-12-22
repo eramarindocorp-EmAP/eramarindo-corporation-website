@@ -78,6 +78,28 @@ body[data-theme="light"] .founder{background:#fff;color:#40566c}
 @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.poster{max-width:520px}.hero-copy{max-width:850px}}
 @media(max-width:620px){.topbar{align-items:flex-start}.brand{font-size:9px}.brand img{width:40px;height:40px}.actions{justify-content:flex-end}.hero{padding-top:45px}.poster-flow{grid-template-columns:repeat(2,1fr)}.principle-grid{grid-template-columns:1fr}.section{padding-top:55px;padding-bottom:55px}}
 @media print{.topbar,.hero-cta,footer{display:none!important}body{background:#fff;color:#111}.hero{display:block;min-height:0;background:#fff;padding:25px}.poster{box-shadow:none;break-inside:avoid}.poster-image img{max-height:none}.section{padding:24px}.principle{break-inside:avoid}}
+
+/* Refined Amanah and Integrity poster system */
+.poster{max-width:650px;border-radius:18px;background:#061326}
+.poster-brand{display:flex;align-items:center;justify-content:center;gap:13px;padding:17px 20px 13px;background:linear-gradient(110deg,#081b30,#0d2b46,#081b30);border-bottom:1px solid rgba(213,179,110,.3)}
+.poster-brand img{width:58px;height:58px;flex:none;object-fit:contain;background:#fff;border:1px solid var(--gold);border-radius:50%;padding:3px;box-shadow:0 0 22px rgba(39,139,211,.23)}
+.poster-brand b{display:block;color:#fff;font-size:12px;letter-spacing:.12em}
+.poster-brand small{display:block;color:var(--gold2);font-size:9px;letter-spacing:.09em;margin-top:5px}
+.poster-visual{margin:0;background:#061326}
+.poster-visual img{display:block;width:100%;height:auto;aspect-ratio:1400/760;object-fit:cover;background:#061326}
+.poster-visual figcaption{padding:7px 12px;background:#0a2038;color:#d9bd7d;text-align:center;font-size:9px;font-weight:800;letter-spacing:.2em;border-top:1px solid rgba(213,179,110,.22)}
+.poster-heading{padding:20px 20px 4px;text-align:center;color:#fff;font:700 clamp(21px,2.1vw,27px)/1.14 Georgia,serif;letter-spacing:.025em}
+.poster-heading span{color:var(--gold2)}
+.poster-sub{padding:8px 16px 18px;text-align:center;color:#a9d9e8;font-size:9px;font-weight:800;letter-spacing:.15em}
+.poster-flow{margin:0 17px 16px;padding:15px 7px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center;border-top:1px solid rgba(213,179,110,.34);border-bottom:1px solid rgba(213,179,110,.34)}
+.poster-flow div{min-width:0;padding:3px}
+.poster-flow b{display:block;color:var(--gold2);font-size:clamp(8px,.85vw,11px);line-height:1.35;letter-spacing:.035em}
+.poster-flow span{display:block;margin-top:5px;color:#b7c7d6;font-size:8px;line-height:1.35;letter-spacing:.03em}
+.poster-footer{padding:13px 16px;background:linear-gradient(90deg,#896128,#f1d89c,#a97c36);color:#111b29;text-align:center;font-size:clamp(8px,.82vw,10px);font-weight:900;line-height:1.5;letter-spacing:.045em}
+.poster-bottom{padding:13px 14px;background:linear-gradient(90deg,#06372f,#0b5945,#06372f);color:#e6f5ec;text-align:center;font-size:9px;font-weight:900;letter-spacing:.1em}
+@media(max-width:900px){.poster{max-width:620px}}
+@media(max-width:620px){.poster-brand{padding:13px}.poster-brand img{width:48px;height:48px}.poster-brand b{font-size:10px}.poster-heading{font-size:23px}.poster-flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.poster-flow b{font-size:10px}.poster-flow span{font-size:9px}.poster-footer{font-size:9px;padding:12px}}
+
 </style>
 </head>
 <body>
@@ -99,8 +121,25 @@ body[data-theme="light"] .founder{background:#fff;color:#40566c}
 <p class="lead">Hal yang wajib dipahami oleh setiap Insan Eramarindo: semakin besar kepercayaan dan investasi yang diberikan, semakin besar amanah, tanggung jawab, kedewasaan karakter, dan kewaspadaan yang harus dijaga.</p>
 <div class="hero-cta"><a class="btn btn-gold" href="#prinsip">BACA PRINSIP</a><a class="btn btn-line" href="#pesan-founder">PESAN FOUNDER</a></div>
 </div>
-<article class="poster poster-image" aria-label="Poster visual Amanah dan Integritas Insan Eramarindo">
-<img src="/eramarindo-corporation-website/assets/Poster%20Inspiratif%20Eramarindo_%20Integritas%20dan%20Amanah%20(1).png" alt="Poster resmi Eramarindo tentang integritas, amanah, tanggung jawab dan ketangguhan insan Eramarindo" loading="eager" decoding="async">
+<article class="poster poster-rebuilt" aria-label="Empat pilar nilai Insan Eramarindo">
+ <div class="poster-brand">
+  <img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Logo resmi EmAP">
+  <div><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></div>
+ </div>
+ <figure class="poster-visual">
+  <img src="/eramarindo-corporation-website/assets/amanah-integritas-four-pillars.svg" alt="Empat pilar emas dan emerald yang disatukan oleh satu lengkung, melambangkan Amanah, Tanggung Jawab, Ketangguhan dan Integritas." loading="eager" decoding="async">
+  <figcaption>FOUR PILLARS · ONE STANDARD</figcaption>
+ </figure>
+ <div class="poster-heading">EMPAT PILAR KARAKTER<br><span>INSAN ERAMARINDO</span></div>
+ <div class="poster-sub">TRUST · RESPONSIBILITY · RESILIENCE · INTEGRITY</div>
+ <div class="poster-flow">
+  <div><b>AMANAH</b><span>KEHORMATAN</span></div>
+  <div><b>TANGGUNG JAWAB</b><span>KEWAJIBAN</span></div>
+  <div><b>KETANGGUHAN</b><span>KARAKTER</span></div>
+  <div><b>INTEGRITAS</b><span>TANPA KOMPROMI</span></div>
+ </div>
+ <div class="poster-footer">AMANAH ADALAH KEHORMATAN · TANGGUNG JAWAB ADALAH KEWAJIBAN</div>
+ <div class="poster-bottom">ONE TEAM — ONE INTEGRITY — ONE COMMAND</div>
 </article>
 </section>
 <section class="section" id="prinsip">
