@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
 <title id="t">Waspada terhadap Crab Mentality — Eramarindo Corporation</title>
-<desc id="d">Poster edukasi budaya kerja yang menjelaskan tanda-tanda crab mentality, dampaknya, dan budaya kolaborasi Eramarindo.</desc>
+<desc id="d">Poster edukasi budaya kerja tentang perilaku yang menghambat keberhasilan rekan, dampaknya bagi organisasi, dan komitmen membangun kolaborasi yang sehat.</desc>
 <defs>
  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06152d"/><stop offset=".55" stop-color="#092b52"/><stop offset="1" stop-color="#041225"/></linearGradient>
  <linearGradient id="gold" x2="1"><stop stop-color="#8d6422"/><stop offset=".45" stop-color="#ffe6a0"/><stop offset="1" stop-color="#b88632"/></linearGradient>
@@ -19,27 +19,27 @@
  <rect x="70" y="150" width="1460" height="3" fill="url(#gold)"/>
  <text x="800" y="235" fill="#f5d98f" font-size="30" text-anchor="middle" font-weight="700" letter-spacing="7">BUDAYA KERJA · KESADARAN ORGANISASI</text>
  <text x="800" y="330" fill="#fff" font-size="92" text-anchor="middle" font-weight="900" letter-spacing="-3">CRAB <tspan fill="#f3ca69">MENTALITY</tspan></text>
- <text x="800" y="378" fill="#bfe8ff" font-size="30" text-anchor="middle">Rasa iri terhadap kesuksesan orang lain</text>
+ <text x="800" y="378" fill="#bfe8ff" font-size="30" text-anchor="middle">Sikap yang menghambat orang lain untuk berkembang dan berhasil</text>
  <rect x="70" y="425" width="700" height="280" rx="22" fill="#0a1d37" stroke="#e6b64f" stroke-width="2"/>
  <rect x="830" y="425" width="700" height="280" rx="22" fill="#0a1d37" stroke="#22c6a0" stroke-width="2"/>
- <text x="110" y="480" fill="#ffcf71" font-size="30" font-weight="800">TANDA-TANDA YANG PERLU DIWASPADAI</text>
+ <text x="110" y="480" fill="#ffcf71" font-size="30" font-weight="800">PERILAKU YANG PERLU DIWASPADAI</text>
  <g fill="#f4f7fb" font-size="24">
-  <text x="120" y="535">✕  Tidak senang melihat rekan berkembang.</text>
-  <text x="120" y="578">✕  Meremehkan hasil dan kontribusi orang lain.</text>
-  <text x="120" y="621">✕  Menyebarkan gosip atau informasi negatif.</text>
-  <text x="120" y="664">✕  Menghambat kolaborasi dan peluang tim.</text>
+  <text x="120" y="535">✕  Tidak mendukung perkembangan rekan kerja.</text>
+  <text x="120" y="578">✕  Meremehkan pencapaian dan kontribusi orang lain.</text>
+  <text x="120" y="621">✕  Menyebarkan gosip atau informasi yang merugikan.</text>
+  <text x="120" y="664">✕  Menghambat kolaborasi dan kesempatan tim.</text>
  </g>
- <text x="870" y="480" fill="#6de6c2" font-size="30" font-weight="800">BUDAYA ERAMARINDO YANG DIBANGUN</text>
+ <text x="870" y="480" fill="#6de6c2" font-size="30" font-weight="800">BUDAYA KERJA YANG KITA BANGUN</text>
  <g fill="#f4f7fb" font-size="24">
-  <text x="880" y="535">✓  Menghargai dan mendukung keberhasilan.</text>
-  <text x="880" y="578">✓  Berkompetisi secara sehat dan profesional.</text>
-  <text x="880" y="621">✓  Berbagi pengetahuan dan pengalaman.</text>
-  <text x="880" y="664">✓  Saling mengangkat dan memberdayakan.</text>
+  <text x="880" y="535">✓  Menghargai pencapaian dan kontribusi secara adil.</text>
+  <text x="880" y="578">✓  Bersaing secara sehat, etis, dan profesional.</text>
+  <text x="880" y="621">✓  Berbagi pengetahuan serta pengalaman.</text>
+  <text x="880" y="664">✓  Saling mendukung dan memberdayakan rekan kerja.</text>
  </g>
  <rect x="70" y="740" width="1460" height="92" rx="18" fill="#071a31" stroke="#42baff" stroke-width="2"/>
- <text x="800" y="780" fill="#f6d98e" font-size="24" text-anchor="middle" font-weight="800" letter-spacing="3">KOMITMEN KITA</text>
- <text x="800" y="815" fill="#fff" font-size="24" text-anchor="middle">Zero Tolerance for Sabotage  ·  Merit-Based Recognition  ·  Open Communication  ·  Fair Investigation</text>
- <text x="800" y="895" fill="#ffe39b" font-size="38" text-anchor="middle" font-weight="900">JANGAN MENARIK ORANG LAIN TURUN</text>
- <text x="800" y="940" fill="#fff" font-size="34" text-anchor="middle" font-weight="800">HANYA KARENA KITA TIDAK MAMPU NAIK BERSAMA.</text>
- <text x="800" y="980" fill="#f5d98f" font-size="18" text-anchor="middle" letter-spacing="4">ONE TEAM  |  ONE PURPOSE  |  ONE STANDARD  |  ONE COMMAND</text>
+ <text x="800" y="780" fill="#f6d98e" font-size="24" text-anchor="middle" font-weight="800" letter-spacing="3">KOMITMEN BERSAMA</text>
+ <text x="800" y="815" fill="#fff" font-size="24" text-anchor="middle">Anti-sabotase  ·  Apresiasi Berbasis Kinerja  ·  Komunikasi Terbuka  ·  Penanganan yang Adil</text>
+ <text x="800" y="895" fill="#ffe39b" font-size="36" text-anchor="middle" font-weight="900">JANGAN MENJATUHKAN ORANG LAIN</text>
+ <text x="800" y="940" fill="#fff" font-size="30" text-anchor="middle" font-weight="800">HANYA KARENA KITA BELUM BERHASIL BERTUMBUH BERSAMA.</text>
+ <text x="800" y="980" fill="#f5d98f" font-size="18" text-anchor="middle" letter-spacing="4">SATU TIM  |  SATU TUJUAN  |  SATU STANDAR  |  SATU KOMANDO</text>
 </g></svg>
