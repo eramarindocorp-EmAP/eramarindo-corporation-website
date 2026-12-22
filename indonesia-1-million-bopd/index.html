@@ -115,6 +115,30 @@ td{line-height:1.65}
  .lead{font-size:16px}
 }
 
+
+/* Engineering photo refresh and visual accessibility — December 2026 */
+.hero-art{min-height:360px}
+.hero-art img{width:100%;max-width:560px;height:360px;object-fit:cover;object-position:center 42%;border-radius:16px;border:1px solid rgba(240,215,158,.55);box-shadow:0 24px 58px rgba(0,0,0,.45)}
+.hero-photo-credit{font-size:11px;line-height:1.55;color:#e7dfcf;background:rgba(4,14,27,.8);padding:8px 11px;border:1px solid rgba(214,179,108,.3);border-radius:7px;max-width:92%;margin-top:8px}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gallery figure{box-shadow:0 14px 34px rgba(0,0,0,.22);border-color:rgba(214,179,108,.3)}
+.gallery img{height:270px;object-fit:cover;object-position:center}
+.gallery figure.wide-visual{grid-column:1/-1}
+.gallery figure.wide-visual img:not([src$=".svg"]){height:auto;max-height:560px;aspect-ratio:2/1;object-fit:cover;object-position:center}
+.gallery figure.photo-visual{background:linear-gradient(145deg,#102941,#071a2c)}
+.gallery figcaption{font-size:14px;line-height:1.7;padding:16px 18px}
+.gallery figcaption b{font-size:17px;margin-bottom:7px}
+.gallery figcaption a{color:var(--gold2);text-decoration:underline;text-underline-offset:2px}
+.hero-photo-credit a{color:var(--gold2)}
+@media(max-width:720px){
+ .hero-art{min-height:0}
+ .hero-art img{height:250px;max-width:100%}
+ .gallery{grid-template-columns:1fr}
+ .gallery figure.wide-visual{grid-column:auto}
+ .gallery img{height:230px}
+ .gallery figure.wide-visual img:not([src$=".svg"]){height:auto;aspect-ratio:16/9}
+}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -141,8 +165,8 @@ td{line-height:1.65}
    <div class="hero-slogan">RESCUE THE BARREL · RECOVER THE RESERVE · ACCELERATE THE FIELD · DISCOVER THE FUTURE</div>
   </div>
   <div class="hero-art">
-   <img src="https://images.pexels.com/photos/3216911/pexels-photo-3216911.jpeg?cs=srgb&dl=pexels-jan-rune-smenes-reite-221584-3216911.jpg&fm=jpg" alt="Foto referensi platform produksi minyak lepas pantai Draugen di North Sea, Norwegia; bukan aset operasi Eramarindo">
-   <div class="hero-stamp">2030 · STRATEGIC TARGET 1,000,000 BOPD</div><div class="hero-photo-credit">Reference photo: Jan-Rune Smenes Reite / Pexels · North Sea, Norway</div>
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Unocol_Oil_Production_Platform_P9_Horizon_North_Sea.jpg?width=1800" alt="Foto referensi platform produksi minyak Unocol P9 Horizon di North Sea; bukan aset operasi Eramarindo">
+   <div class="hero-stamp">2030 · STRATEGIC TARGET 1,000,000 BOPD</div><div class="hero-photo-credit">Foto referensi: Unocol Oil Production Platform P9 Horizon, North Sea · ImagePerson / Wikimedia Commons · CC BY 4.0. Bukan aset Eramarindo.</div>
   </div>
  </div>
 </section>
@@ -509,10 +533,10 @@ td{line-height:1.65}
    <h2>Technical context, infrastructure and digital execution.</h2>
    <p class="lead">Visuals are engineering reference images and conceptual illustrations. They are not representations of a selected Eramarindo project site or an approved engineering design.</p>
    <div class="gallery">
-    <figure><img loading="lazy" src="https://images.pexels.com/photos/30445637/pexels-photo-30445637.png?cs=srgb&dl=pexels-ganesh-ramsumair-489944037-30445637.jpg&fm=jpg" alt="Foto referensi platform produksi minyak lepas pantai pada cahaya senja"><figcaption><b>Upstream &amp; Offshore</b>Foto referensi platform offshore pada cahaya senja · Ganesh Ramsumair / Pexels. Visual ilustratif, bukan lokasi proyek Eramarindo.</figcaption></figure>
-    <figure><img loading="lazy" src="https://images.pexels.com/photos/6767962/pexels-photo-6767962.jpeg?cs=srgb&dl=pexels-tomfisk-6767962.jpg&fm=jpg" alt="Foto udara kilang minyak di Banten, Indonesia"><figcaption><b>Processing &amp; Refining</b>Foto udara fasilitas kilang minyak di Banten, Indonesia · Sumber foto: Pexels / Tom Fisk.</figcaption></figure>
-    <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/energy-infrastructure-overview.svg" alt="Energy infrastructure systems diagram"><figcaption><b>Energy Infrastructure</b>Gathering, transport, storage and processing interface.</figcaption></figure>
-    <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/digital-energy-command-center-v2.svg" alt="Digital energy command center diagram"><figcaption><b>Digital Command Center</b>Data integration and portfolio visibility.</figcaption></figure>
+    <figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1_North_Sea_oil_platform_240918.jpg?width=1600" alt="Foto referensi platform minyak dan gas di North Sea lepas Skotlandia"><figcaption><b>Upstream &amp; Offshore</b>Platform minyak/gas di North Sea lepas Skotlandia, difoto dari MV Pollux pada 24 September 2018 · NAC / Wikimedia Commons · CC BY-SA 4.0. Referensi visual, bukan aset Eramarindo.</figcaption></figure>
+    <figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bayway_Refinery,_New_Jersey.jpg?width=1800" alt="Foto udara Bayway Refinery di Linden, New Jersey, Amerika Serikat"><figcaption><b>Processing &amp; Refining</b>Foto udara Bayway Refinery, Linden, New Jersey, Amerika Serikat; foto 31 Januari 2026 · Quintin Soloviev / Wikimedia Commons · CC BY 4.0. Bukan kilang di Indonesia atau aset Eramarindo.</figcaption></figure>
+    <figure class="wide-visual photo-visual"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Oil_terminal_tank_farm.jpg?width=1800" alt="Foto referensi fasilitas terminal penyimpanan minyak dan tank farm"><figcaption><b>Energy Infrastructure · Fuel Storage &amp; Terminal</b>Foto referensi terminal tangki minyak, diambil 8 Mei 2021 · Amin / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Oil_terminal_tank_farm.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 · Sumber foto</a>. Foto ini bukan lokasi proyek atau aset Eramarindo.</figcaption></figure>
+    <figure class="wide-visual photo-visual"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Control_Center_Elektro_Ljubljana_using_CyberNoc.jpg?width=1600" alt="Foto ruang kendali Elektro Ljubljana untuk pemantauan aset energi"><figcaption><b>Digital Command Center · Energy Operations</b>Foto pusat kendali Elektro Ljubljana, 5 Maret 2025 · Maxzie1993 / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Control_Center_Elektro_Ljubljana_using_CyberNoc.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 · Sumber foto</a>. Foto referensi teknologi, bukan ruang kendali Eramarindo.</figcaption></figure>
     <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/project-bankability-framework.svg" alt="Project bankability framework diagram"><figcaption><b>Project Bankability</b>Evidence, risk, economics and investment gates.</figcaption></figure>
     <figure class="wide-visual"><img loading="lazy" src="/eramarindo-corporation-website/assets/energy/implementation-stage-gates.svg" alt="Implementation stage gates framework"><figcaption><b>Stage-Gate Governance</b>Structured project maturity and approvals.</figcaption></figure>
    </div>
