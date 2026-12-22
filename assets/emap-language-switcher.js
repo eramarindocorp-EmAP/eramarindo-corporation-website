@@ -22,6 +22,13 @@
 
   function ensureBrandStyles() {
     var head = document.head || document.documentElement;
+    if (!document.querySelector('link[data-emap-global-visual-style="true"],link[href*="emap-global-upgrade.css"]')) {
+      var visualStyle = document.createElement("link");
+      visualStyle.rel = "stylesheet";
+      visualStyle.href = ROOT + "assets/emap-global-upgrade.css?v=20261222-global-visual-v3";
+      visualStyle.setAttribute("data-emap-global-visual-style", "true");
+      head.appendChild(visualStyle);
+    }
     if (!document.querySelector('link[data-emap-brand-style="true"],link[href*="emap-permanent-brand.css"]')) {
       var link = document.createElement("link");
       link.rel = "stylesheet";
