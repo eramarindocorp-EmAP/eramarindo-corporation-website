@@ -33,7 +33,7 @@ h1 em{color:var(--gold2);font-style:normal}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 .btn-gold{background:linear-gradient(110deg,#b78b3e,#f2dca7);color:#111c2b}
 .btn-line{border:1px solid var(--line);color:var(--gold2)}
-.poster{position:relative;z-index:1;max-width:590px;width:100%;margin:auto;border:1px solid rgba(241,219,168,.65);border-radius:16px;overflow:hidden;background:linear-gradient(145deg,rgba(8,25,46,.97),rgba(4,13,26,.98));box-shadow:0 30px 100px #0008,0 0 50px rgba(29,133,196,.2)}
+.poster{position:relative;z-index:1;max-width:680px;width:100%;margin:auto;border:1px solid rgba(241,219,168,.65);border-radius:16px;overflow:hidden;background:#061326;box-shadow:0 30px 100px #0008,0 0 50px rgba(29,133,196,.2)}.poster-image img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;background:#061326}.poster-image{transition:transform .35s ease,box-shadow .35s ease}.poster-image:hover{box-shadow:0 34px 110px #000a,0 0 60px rgba(29,133,196,.3)}
 .poster-top{padding:25px 28px 12px;text-align:center}
 .poster-top img{width:82px;height:82px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--gold);box-shadow:0 0 28px #1688ff55}
 .poster-top .small{font-size:9px;color:var(--gold2);letter-spacing:.2em;margin-top:8px}
@@ -77,7 +77,7 @@ body[data-theme="light"] .statement .line{color:#17304b}
 body[data-theme="light"] .founder{background:#fff;color:#40566c}
 @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.poster{max-width:520px}.hero-copy{max-width:850px}}
 @media(max-width:620px){.topbar{align-items:flex-start}.brand{font-size:9px}.brand img{width:40px;height:40px}.actions{justify-content:flex-end}.hero{padding-top:45px}.poster-flow{grid-template-columns:repeat(2,1fr)}.principle-grid{grid-template-columns:1fr}.section{padding-top:55px;padding-bottom:55px}}
-@media print{.topbar,.hero-cta,footer{display:none!important}body{background:#fff;color:#111}.hero{display:block;min-height:0;background:#fff;padding:25px}.poster{box-shadow:none;break-inside:avoid}.section{padding:24px}.principle{break-inside:avoid}}
+@media print{.topbar,.hero-cta,footer{display:none!important}body{background:#fff;color:#111}.hero{display:block;min-height:0;background:#fff;padding:25px}.poster{box-shadow:none;break-inside:avoid}.poster-image img{max-height:none}.section{padding:24px}.principle{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -99,22 +99,8 @@ body[data-theme="light"] .founder{background:#fff;color:#40566c}
 <p class="lead">Hal yang wajib dipahami oleh setiap Insan Eramarindo: semakin besar kepercayaan dan investasi yang diberikan, semakin besar amanah, tanggung jawab, kedewasaan karakter, dan kewaspadaan yang harus dijaga.</p>
 <div class="hero-cta"><a class="btn btn-gold" href="#prinsip">BACA PRINSIP</a><a class="btn btn-line" href="#pesan-founder">PESAN FOUNDER</a></div>
 </div>
-<article class="poster" aria-label="Poster prinsip Insan Eramarindo">
-<div class="poster-top"><img src="/eramarindo-corporation-website/assets/emap-official-logo.jpg" alt="Emblem resmi EmAP"><div class="small">PT. ERAMARINDO ANUGERAH PRATAMA</div></div>
-<div class="poster-art" aria-hidden="true">
-<svg class="wing" viewBox="0 0 600 240" role="img" aria-label="Ilustrasi sayap elang simbol ketangguhan">
-<defs><linearGradient id="feather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f4e8"/><stop offset=".55" stop-color="#9fb5c7"/><stop offset="1" stop-color="#304d68"/></linearGradient></defs>
-<path d="M300 190 C220 130 120 100 10 30 C90 55 160 68 232 95 C175 53 125 27 70 4 C170 30 245 72 300 115 C355 72 430 30 530 4 C475 27 425 53 368 95 C440 68 510 55 590 30 C480 100 380 130 300 190Z" fill="url(#feather)" stroke="#f4d99a" stroke-width="3"/>
-<path d="M300 184L300 70M300 160L220 90M300 160L380 90M300 142L150 55M300 142L450 55" stroke="#d7e7f1" stroke-width="4" opacity=".7"/>
-</svg>
-</div>
-<div class="poster-title">HAL YANG DIPAHAMI<br>OLEH SETIAP INSAN ERAMARINDO</div>
-<div class="poster-sub">TRUST → RESPONSIBILITY → RESILIENCE → INTEGRITY</div>
-<div class="poster-flow">
-<div><b>AMANAH</b><span>KEHORMATAN</span></div><div><b>TANGGUNG JAWAB</b><span>KEWAJIBAN</span></div><div><b>KETANGGUHAN</b><span>KARAKTER</span></div><div><b>INTEGRITAS</b><span>NON-NEGOTIABLE</span></div>
-</div>
-<div class="poster-footer">TRUST IS AN HONOR · RESPONSIBILITY IS A DUTY</div>
-<div class="poster-bottom">ONE TEAM — ONE INTEGRITY — ONE COMMAND</div>
+<article class="poster poster-image" aria-label="Poster visual Amanah dan Integritas Insan Eramarindo">
+<img src="/eramarindo-corporation-website/assets/Poster%20Inspiratif%20Eramarindo_%20Integritas%20dan%20Amanah%20(1).png" alt="Poster resmi Eramarindo tentang integritas, amanah, tanggung jawab dan ketangguhan insan Eramarindo" loading="eager" decoding="async">
 </article>
 </section>
 <section class="section" id="prinsip">
