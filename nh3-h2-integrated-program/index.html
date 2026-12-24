@@ -202,6 +202,60 @@ main.layout{display:grid!important;visibility:visible!important;opacity:1!import
 .hero-visual{display:block!important;min-width:0!important;overflow:hidden!important}
 .hero-visual .hero-art{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;aspect-ratio:16/9!important}
 
+
+/* NH3-H2 HERO REBUILD v2 — stable viewport, real photographic asset, balanced responsive layout */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important}
+body{margin:0!important}
+#overview.hero{
+ width:100%!important;max-width:100%!important;margin:0!important;
+ overflow:clip!important;isolation:isolate;
+ background:
+  radial-gradient(ellipse at 82% 18%,rgba(8,123,98,.22),transparent 38%),
+  linear-gradient(115deg,#06162a 0%,#0a2540 52%,#082b3b 100%)!important;
+}
+#overview .hero-in{
+ width:100%!important;max-width:1480px!important;min-width:0!important;
+ margin:0 auto!important;padding:clamp(44px,5vw,76px) clamp(22px,5vw,76px) clamp(38px,4vw,60px)!important;
+ display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+ gap:clamp(24px,3.5vw,54px)!important;align-items:center!important;
+}
+#overview .hero-in>div{min-width:0!important;width:auto!important;max-width:100%!important}
+#overview .eyebrow{display:block;max-width:100%;font-size:clamp(9px,.72vw,11px);letter-spacing:.18em;line-height:1.6}
+#overview h1{font-size:clamp(40px,4.6vw,68px)!important;line-height:1.02!important;letter-spacing:-.035em!important;margin:16px 0 20px!important;overflow-wrap:normal!important}
+#overview .hero-in>div>p{max-width:58ch!important;font-size:clamp(14px,1.05vw,16px)!important;line-height:1.75!important}
+#overview .hero-visual{
+ display:flex!important;flex-direction:column!important;align-self:center!important;
+ width:100%!important;max-width:760px!important;min-width:0!important;height:auto!important;
+ margin:0!important;padding:0!important;border:1px solid rgba(201,169,106,.42)!important;
+ border-radius:16px!important;overflow:hidden!important;
+ background:#071b2c!important;box-shadow:0 24px 70px rgba(0,0,0,.32)!important;
+}
+#overview .hero-visual img,
+#overview .hero-visual img.hero-photo{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;
+ margin:0!important;padding:0!important;background:#071b2c!important;
+}
+#overview .hero-visual figcaption{
+ display:block!important;margin:0!important;padding:12px 15px!important;
+ color:#c2cedb!important;background:#0b1c2d!important;font-size:11px!important;line-height:1.6!important
+}
+#overview .chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:24px!important}
+#overview .chip{font-size:10px!important;padding:7px 11px!important;white-space:normal!important}
+#overview .notice{width:calc(100% - 2*clamp(16px,3vw,42px))!important;max-width:1390px!important;margin:0 auto 24px!important}
+@media(max-width:1050px){
+ #overview .hero-in{grid-template-columns:minmax(0,1fr)!important;max-width:860px!important;padding:44px 28px 42px!important;gap:26px!important}
+ #overview .hero-visual{max-width:100%!important}
+ #overview h1{font-size:clamp(42px,7vw,62px)!important}
+}
+@media(max-width:620px){
+ #overview .hero-in{padding:34px 18px 32px!important;gap:22px!important}
+ #overview h1{font-size:clamp(38px,11vw,52px)!important}
+ #overview .hero-visual img,#overview .hero-visual img.hero-photo{aspect-ratio:4/3!important;object-fit:cover!important}
+ #overview .notice{width:calc(100% - 24px)!important;padding:12px!important}
+}
+
 </style>
 <script>
 window.gtranslateSettings = {
@@ -249,7 +303,7 @@ window.gtranslateSettings = {
    <div class="chips"><span class="chip">NH₃ → H₂</span><span class="chip">Engineering Digital Thread</span><span class="chip">Evidence Before Status</span><span class="chip">Trinity Command Center</span></div>
   </div>
   <figure class="hero-visual">
-   <img class="hero-photo" src="../assets/energy/nh3-h2-realistic-hero.webp" alt="Ilustrasi fotorealistis fasilitas industri amonia dan hidrogen terintegrasi di kawasan pesisir saat senja" width="1600" height="900" loading="eager" fetchpriority="high">
+   <img class="hero-photo" src="../assets/energy/nh3-h2-realistic-hero.webp?v=20261225-hero-v2" alt="Ilustrasi fotorealistis fasilitas industri amonia dan hidrogen terintegrasi di kawasan pesisir saat senja" width="1600" height="900" loading="eager" fetchpriority="high">
    <figcaption>Visual konseptual fasilitas rantai nilai amonia–hidrogen. Bukan dokumentasi fasilitas proyek yang telah dibangun atau beroperasi.</figcaption>
   </figure>
  </div>
