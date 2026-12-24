@@ -529,28 +529,29 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
 }
 
 
-/* FROM MINUS TO HEROES — authentic founder portrait feature */
-.from-minus-heroes{max-width:1500px;margin-inline:auto;padding-top:94px;padding-bottom:94px}
-.fmth-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:clamp(18px,3vw,38px);align-items:stretch}
-.fmth-portrait{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(201,169,106,.42);border-radius:7px;background:#050d18;box-shadow:0 24px 70px rgba(0,0,0,.25)}
-.fmth-portrait img{display:block;width:100%;height:100%;max-height:720px;object-fit:cover;object-position:center 18%}
-.fmth-story{position:relative;isolation:isolate;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,5vw,76px);border:1px solid rgba(201,169,106,.45);border-radius:7px;background:#071426 url('/eramarindo-corporation-website/assets/from-minus-to-heroes-flag.webp') center/cover no-repeat}
-.fmth-story:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,rgba(4,13,27,.94) 0%,rgba(4,13,27,.82) 58%,rgba(4,13,27,.52) 100%)}
-.fmth-story .section-kicker{color:var(--gold2)}
-.fmth-story h2{max-width:700px;margin:22px 0 20px;color:#f6f1e7;font:italic 500 clamp(43px,6vw,78px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+/* FROM MINUS TO HEROES — identity-preserving executive portrait feature */
+.from-minus-heroes{max-width:1500px;margin-inline:auto;padding:clamp(64px,7vw,104px) clamp(18px,2vw,28px);position:relative}
+.fmth-layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.2vw,46px);align-items:center}
+.fmth-portrait{position:relative;margin:0;min-width:0;max-width:520px;width:100%;justify-self:center;padding:12px;overflow:hidden;border:1px solid rgba(201,169,106,.48);border-radius:10px;background:radial-gradient(ellipse at 50% 15%,rgba(15,87,111,.32),transparent 55%),linear-gradient(145deg,#0b1c30,#030a13);box-shadow:0 28px 80px rgba(0,0,0,.32)}
+.fmth-portrait:before{content:"";position:absolute;inset:5px;border:1px solid rgba(231,210,166,.13);border-radius:6px;pointer-events:none}
+.fmth-portrait img{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:760px;object-fit:contain;object-position:center;border-radius:4px}
+.fmth-portrait figcaption{position:relative;z-index:2;padding:12px 8px 3px;color:#d9c89f;font-size:9px;font-weight:800;letter-spacing:.2em;text-align:center;text-transform:uppercase}
+.fmth-story{position:relative;isolation:isolate;min-height:590px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,5vw,76px);border:1px solid rgba(201,169,106,.48);border-radius:10px;background:#071426 url('/eramarindo-corporation-website/assets/from-minus-to-heroes-flag.webp') center/cover no-repeat;box-shadow:0 28px 80px rgba(0,0,0,.22)}
+.fmth-story:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(112deg,rgba(4,13,27,.96) 0%,rgba(4,13,27,.88) 55%,rgba(4,13,27,.62) 100%)}
+.fmth-story .section-kicker{color:var(--gold2);letter-spacing:.24em}
+.fmth-story h2{max-width:720px;margin:22px 0 20px;color:#f6f1e7;font:italic 500 clamp(44px,6.2vw,82px)/.96 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
 .fmth-story h2 span{display:block;color:var(--gold2)}
-.fmth-story p{max-width:610px;color:#e0e6ee;font-size:clamp(14px,1.3vw,17px);line-height:1.85}
-.fmth-story .fmth-indonesian{margin-top:14px;color:#d0d9e5}
-.fmth-rule{width:100px;height:2px;margin:28px 0 24px;background:linear-gradient(90deg,var(--gold2),transparent)}
-.fmth-signature{margin-top:35px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.2em;line-height:1.7}
-@media(max-width:760px){
- .from-minus-heroes{padding-top:68px;padding-bottom:68px}
- .fmth-layout{grid-template-columns:minmax(0,1fr);gap:16px}
- .fmth-portrait{max-width:480px;margin-inline:auto}
- .fmth-portrait img{height:auto;max-height:680px;object-fit:contain;object-position:center}
- .fmth-story{min-height:430px;padding:32px 25px;background-position:center}
- .fmth-story h2{font-size:clamp(42px,12vw,62px)}
-}
+.fmth-story p{max-width:620px;color:#e0e6ee;font-size:clamp(14px,1.25vw,17px);line-height:1.9}
+.fmth-story .fmth-indonesian{margin-top:8px;color:#d0d9e5}
+.fmth-rule{width:112px;height:2px;margin:26px 0 22px;background:linear-gradient(90deg,var(--gold2),rgba(231,210,166,0))}
+.fmth-values{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.fmth-values span{padding:8px 12px;border:1px solid rgba(231,210,166,.35);border-radius:3px;color:#f0e4c9;font-size:9px;font-weight:800;letter-spacing:.13em}
+.fmth-cta{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-top:28px;padding:13px 17px;border:1px solid rgba(231,210,166,.72);border-radius:3px;color:#f3dfb2;font-size:10px;font-weight:800;letter-spacing:.13em;transition:background .2s,border-color .2s,transform .2s}
+.fmth-cta:hover{background:rgba(201,169,106,.13);border-color:#f0d69c;transform:translateY(-2px)}
+.fmth-signature{margin-top:30px;color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.18em;line-height:1.8}
+@media(max-width:900px){.fmth-layout{grid-template-columns:minmax(0,1fr);gap:20px}.fmth-portrait{max-width:470px}.fmth-story{min-height:0;max-width:900px;width:100%;margin-inline:auto}}
+@media(max-width:760px){.from-minus-heroes{padding:58px 16px 68px}.fmth-layout{gap:16px}.fmth-portrait{max-width:420px;padding:9px}.fmth-portrait img{max-height:none;object-fit:contain}.fmth-story{padding:34px 25px;background-position:center;min-height:0}.fmth-story h2{font-size:clamp(43px,12vw,64px)}.fmth-values{gap:7px}.fmth-values span{font-size:8px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.fmth-cta{transition:none}.fmth-cta:hover{transform:none}}
 
 </style>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-eifc01" defer></script>
@@ -1201,14 +1202,17 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
 <section class="content-section from-minus-heroes" id="from-minus-to-heroes" aria-labelledby="fmth-title">
  <div class="fmth-layout">
   <figure class="fmth-portrait">
-   <img src="/eramarindo-corporation-website/assets/from-minus-to-heroes-portrait.webp" alt="Potret asli Ferdynand Marthing mengenakan tuxedo hitam, kemeja putih, dasi kupu-kupu dan kacamata" loading="lazy" width="320" height="574">
+   <img src="/eramarindo-corporation-website/assets/from-minus-to-heroes-portrait.webp?v=20261225-identity-lock" alt="Potret asli dalam tuxedo hitam, kemeja putih dan kacamata; wajah dan ciri visual dipertahankan sesuai foto sumber" loading="lazy" decoding="async" width="1143" height="2048">
+   <figcaption>From Minus To Heroes · Leadership Portrait</figcaption>
   </figure>
   <div class="fmth-story">
-   <div class="section-kicker">Leadership · Human Excellence</div>
+   <div class="section-kicker">Leadership · Human Excellence · Resilience</div>
    <h2 id="fmth-title">From Minus To <span>Heroes.</span></h2>
-   <p>Turning challenges into character, courage and lasting legacy.</p>
+   <p>Every challenge can become a turning point. Character is strengthened through discipline, courage is proven through responsibility, and a meaningful legacy is built through consistent action.</p>
    <div class="fmth-rule" aria-hidden="true"></div>
-   <p class="fmth-indonesian">Mengubah tantangan menjadi pembelajaran, membangun karakter dengan integritas, dan melangkah menuju kontribusi yang bermakna.</p>
+   <p class="fmth-indonesian">Setiap tantangan dapat menjadi titik balik. Karakter dibangun melalui disiplin, keberanian dibuktikan melalui tanggung jawab, dan warisan yang bermakna diwujudkan melalui tindakan yang konsisten.</p>
+   <div class="fmth-values" aria-label="Leadership values"><span>CHARACTER</span><span>INTEGRITY</span><span>ACCOUNTABILITY</span><span>IMPACT</span></div>
+   <a class="fmth-cta" href="#about">EXPLORE OUR CORPORATE PHILOSOPHY <span aria-hidden="true">→</span></a>
    <span class="fmth-signature">ERAMARINDO · ONE GATE · ONE STANDARD · ONE COMMAND</span>
   </div>
  </div>
