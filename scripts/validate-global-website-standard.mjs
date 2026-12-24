@@ -22,6 +22,7 @@ const requiredAssets = [
   "assets/emap-official-logo.jpg",
   "assets/emap-site-tools.js",
   "assets/emap-professional-header.css",
+  "assets/emap-corporate-experience.css",
   "assets/site-search-pages.json",
   "sitemap.xml"
 ];
@@ -68,6 +69,20 @@ if (!languageScript.includes("function ensureGlobalMetadata()") ||
 }
 if (!languageScript.includes("emap-professional-header.css?v=20261214-enterprise6")) {
   failures.push("Global language loader must use the current corporate experience stylesheet version.");
+}
+if (!languageScript.includes("emap-corporate-experience.css?v=20261225-enterprise01")) {
+  failures.push("Global language loader must load the shared corporate experience stylesheet.");
+}
+const corporateExperiencePath = path.join(root, "assets/emap-corporate-experience.css");
+const corporateExperienceStyle = fs.existsSync(corporateExperiencePath)
+  ? fs.readFileSync(corporateExperiencePath, "utf8")
+  : "";
+if (corporateExperienceStyle && (
+    !corporateExperienceStyle.includes("Global Corporate Experience Standard v4.0") ||
+    !corporateExperienceStyle.includes('body[data-theme="light"]') ||
+    !corporateExperienceStyle.includes('body[data-theme="dark"]')
+  )) {
+  failures.push("Corporate experience stylesheet must provide verified Day/Night design tokens.");
 }
 
 const requiredHeaderRules = [
