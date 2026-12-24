@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Integrated Ammonia to Hydrogen Industrial Value Chain</title><desc id="d">Conceptual coastal ammonia terminal, cracking and hydrogen purification facility at sunset, with process chain labels.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071a34"/><stop offset=".52" stop-color="#174b70"/><stop offset="1" stop-color="#e49b61"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#12617a"/><stop offset="1" stop-color="#071c32"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#1c5272" stop-opacity=".96"/><stop offset="1" stop-color="#071b31" stop-opacity=".96"/></linearGradient>
+ <linearGradient id="steel" x2="1" y2="0"><stop stop-color="#49677b"/><stop offset=".5" stop-color="#d8d9c8"/><stop offset="1" stop-color="#607d8e"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#b8893f"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+ <pattern id="stars" width="90" height="70" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r="1.2" fill="#fff" opacity=".24"/><circle cx="56" cy="42" r="1" fill="#e9d4a3" opacity=".3"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/><rect width="1600" height="570" fill="url(#stars)"/>
+<circle cx="1320" cy="250" r="95" fill="#ffd89b" opacity=".16" filter="url(#glow)"/><circle cx="1320" cy="250" r="57" fill="#ffe1a6" opacity=".22"/>
+<path d="M0 485 Q220 425 430 470T850 450T1250 460T1600 430V610H0Z" fill="#0c2b43" opacity=".68"/>
+<!-- skyline and process buildings -->
+<g fill="#102f49" opacity=".95"><path d="M0 500h160v-90h70v90h75v-130h70v130h120v-80h75v80h100v-120h75v120h90v-75h90v75h100v-115h70v115h100v-90h75v90h130v-130h75v130h130v-70h90v70h95v130H0Z"/></g>
+<!-- refinery towers -->
+<g stroke="#d8c58d" stroke-width="5" fill="none">
+ <path d="M470 590V330h42v260M477 375h28M477 420h28M477 465h28M477 510h28M477 555h28"/>
+ <path d="M550 590V260h34v330M555 310h24M555 360h24M555 410h24M555 460h24M555 510h24"/>
+ <path d="M615 590V385h31v205M620 430h21M620 475h21M620 520h21"/>
+ <path d="M700 590V420h38v170M705 460h28M705 500h28M705 540h28"/>
+ <path d="M770 590V350h42v240M777 395h28M777 440h28M777 485h28M777 530h28"/>
+</g>
+<g fill="#f6c76f" opacity=".85"><circle cx="491" cy="345" r="7"/><circle cx="568" cy="275" r="7"/><circle cx="632" cy="399" r="6"/><circle cx="790" cy="365" r="7"/></g>
+<!-- pipe rack -->
+<g stroke="#c5a66a" stroke-width="7" fill="none"><path d="M390 590H1090M420 560H1130M440 530H1040M470 500H960"/><path d="M440 510v105m95-105v105m95-105v105m95-105v105m95-105v105m95-105v105m95-105v105"/></g>
+<g stroke="#8ec4d0" stroke-width="5" fill="none"><path d="M0 650H1600"/><path d="M0 680H1600"/></g>
+<!-- ammonia storage tanks -->
+<g><ellipse cx="275" cy="568" rx="120" ry="26" fill="#e2e3d4"/><path d="M155 568v130q120 50 240 0V568" fill="url(#steel)" stroke="#f2d69a" stroke-width="4"/><ellipse cx="275" cy="698" rx="120" ry="28" fill="#8297a0" stroke="#f2d69a" stroke-width="4"/><ellipse cx="275" cy="568" rx="120" ry="26" fill="#dfe3d9" stroke="#f2d69a" stroke-width="4"/>
+<ellipse cx="930" cy="565" rx="90" ry="20" fill="#e5e4d7"/><path d="M840 565v120q90 38 180 0V565" fill="url(#steel)" stroke="#f2d69a" stroke-width="4"/><ellipse cx="930" cy="685" rx="90" ry="22" fill="#8297a0" stroke="#f2d69a" stroke-width="4"/><ellipse cx="930" cy="565" rx="90" ry="20" fill="#dfe3d9" stroke="#f2d69a" stroke-width="4"/></g>
+<!-- hydrogen spheres -->
+<g><circle cx="1135" cy="570" r="72" fill="url(#steel)" stroke="#f4d89a" stroke-width="4"/><circle cx="1268" cy="585" r="58" fill="url(#steel)" stroke="#f4d89a" stroke-width="4"/><path d="M1065 620h140m-125-95h110M1210 630h116" stroke="#d8c18a" stroke-width="4" fill="none"/><path d="M1135 642v34m-30 0h60M1268 643v30m-25 0h50" stroke="#d8c18a" stroke-width="4"/></g>
+<!-- ship and terminal -->
+<g transform="translate(1300 600)"><path d="M0 55h265l-38 75H55Z" fill="#102b44" stroke="#e8c77f" stroke-width="5"/><rect x="62" y="12" width="110" height="45" fill="#d6ded6" stroke="#d6c18c" stroke-width="3"/><rect x="88" y="-12" width="50" height="24" fill="#f1e8d1"/><path d="M118 -12v-60h5v60m-5-43h-28v7h28" stroke="#f0d28c" stroke-width="4" fill="none"/><path d="M15 137q40 15 80 0t80 0t80 0" stroke="#7dd0db" stroke-width="5" fill="none"/></g>
+<!-- road and green verge -->
+<path d="M0 770Q380 720 710 760T1200 755T1600 720V900H0Z" fill="#0b392f"/><path d="M880 900Q1060 780 1240 740t360-40v200Z" fill="#263f4a"/><path d="M1110 900Q1260 790 1420 755t180-25" stroke="#e5d7a8" stroke-width="6" stroke-dasharray="32 22" fill="none"/>
+<g fill="#17684f"><circle cx="80" cy="780" r="32"/><circle cx="145" cy="785" r="27"/><circle cx="380" cy="790" r="36"/><circle cx="520" cy="785" r="28"/><circle cx="1510" cy="770" r="35"/></g>
+<!-- labels -->
+<g font-family="Arial,sans-serif" font-weight="700" fill="#fff"><text x="185" y="635" font-size="31" fill="#12314a">NH₃</text><text x="185" y="670" font-size="20" fill="#173a52">AMMONIA STORAGE</text><text x="865" y="575" font-size="24" fill="#15354c">NH₃</text><text x="1085" y="580" font-size="23" fill="#15354c">H₂</text><text x="1080" y="608" font-size="15" fill="#15354c">HYDROGEN</text><text x="1410" y="680" font-size="18" fill="#f7e4bc">NH₃ CARRIER</text></g>
+<!-- top process ribbon -->
+<rect x="42" y="34" width="1516" height="175" rx="24" fill="url(#glass)" stroke="#d8bc7a" stroke-opacity=".8" stroke-width="2"/>
+<text x="78" y="80" fill="#f1d79d" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="2">INTEGRATED AMMONIA → HYDROGEN VALUE CHAIN</text>
+<g font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#fff">
+ <g transform="translate(74 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">NH₃ SUPPLY</text><text x="90" y="56" font-size="14" fill="#e5c77f">Production / sourcing</text></g>
+ <g transform="translate(286 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">TERMINAL</text><text x="90" y="56" font-size="14" fill="#e5c77f">Storage & logistics</text></g>
+ <g transform="translate(498 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">CRACKING</text><text x="90" y="56" font-size="14" fill="#e5c77f">Ammonia conversion</text></g>
+ <g transform="translate(710 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">PURIFICATION</text><text x="90" y="56" font-size="14" fill="#e5c77f">Hydrogen quality</text></g>
+ <g transform="translate(922 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">H₂ STORAGE</text><text x="90" y="56" font-size="14" fill="#e5c77f">Compression & storage</text></g>
+ <g transform="translate(1134 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">DISTRIBUTION</text><text x="90" y="56" font-size="14" fill="#e5c77f">Pipeline / transport</text></g>
+ <g transform="translate(1346 106)"><rect width="180" height="76" rx="13" fill="#123b57" stroke="#75a6b7"/><text x="90" y="32">END MARKETS</text><text x="90" y="56" font-size="14" fill="#e5c77f">Industrial demand</text></g>
+</g>
+<path d="M255 144h27m0 0-9-8m9 8-9 8M467 144h27m0 0-9-8m9 8-9 8M679 144h27m0 0-9-8m9 8-9 8M891 144h27m0 0-9-8m9 8-9 8M1103 144h27m0 0-9-8m9 8-9 8M1315 144h27m0 0-9-8m9 8-9 8" stroke="#f2c96d" stroke-width="4" fill="none"/>
+<text x="60" y="855" font-family="Arial,sans-serif" font-size="18" fill="#f1d69b" letter-spacing="2">ERAMARINDO CORPORATION  •  CONCEPTUAL INDUSTRIAL VISUAL  •  NOT AN OPERATING FACILITY PHOTOGRAPH</text>
+</svg>
