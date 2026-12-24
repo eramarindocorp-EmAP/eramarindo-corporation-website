@@ -528,6 +528,30 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
   .nav-resource-panel>.resource-featured>.eipaum-feature-card>p{font-size:13.5px!important}
 }
 
+
+/* FROM MINUS TO HEROES — authentic founder portrait feature */
+.from-minus-heroes{max-width:1500px;margin-inline:auto;padding-top:94px;padding-bottom:94px}
+.fmth-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:clamp(18px,3vw,38px);align-items:stretch}
+.fmth-portrait{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(201,169,106,.42);border-radius:7px;background:#050d18;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.fmth-portrait img{display:block;width:100%;height:100%;max-height:720px;object-fit:cover;object-position:center 18%}
+.fmth-story{position:relative;isolation:isolate;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,5vw,76px);border:1px solid rgba(201,169,106,.45);border-radius:7px;background:#071426 url('/eramarindo-corporation-website/assets/from-minus-to-heroes-flag.webp') center/cover no-repeat}
+.fmth-story:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,rgba(4,13,27,.94) 0%,rgba(4,13,27,.82) 58%,rgba(4,13,27,.52) 100%)}
+.fmth-story .section-kicker{color:var(--gold2)}
+.fmth-story h2{max-width:700px;margin:22px 0 20px;color:#f6f1e7;font:italic 500 clamp(43px,6vw,78px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+.fmth-story h2 span{display:block;color:var(--gold2)}
+.fmth-story p{max-width:610px;color:#e0e6ee;font-size:clamp(14px,1.3vw,17px);line-height:1.85}
+.fmth-story .fmth-indonesian{margin-top:14px;color:#d0d9e5}
+.fmth-rule{width:100px;height:2px;margin:28px 0 24px;background:linear-gradient(90deg,var(--gold2),transparent)}
+.fmth-signature{margin-top:35px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.2em;line-height:1.7}
+@media(max-width:760px){
+ .from-minus-heroes{padding-top:68px;padding-bottom:68px}
+ .fmth-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ .fmth-portrait{max-width:480px;margin-inline:auto}
+ .fmth-portrait img{height:auto;max-height:680px;object-fit:contain;object-position:center}
+ .fmth-story{min-height:430px;padding:32px 25px;background-position:center}
+ .fmth-story h2{font-size:clamp(42px,12vw,62px)}
+}
+
 </style>
 <script src="/eramarindo-corporation-website/assets/emap-language-switcher.js?v=20261216-eifc01" defer></script>
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css?v=20261225-chevron01">
@@ -1041,7 +1065,8 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
     <a href="/eramarindo-corporation-website/human-capital-executive-search/">Human Capital</a>
     <a href="/eramarindo-corporation-website/team-eramarindo-identitas/">Team Identity</a>
     <a href="/eramarindo-corporation-website/integrated-gourami-aquaculture/">Aquaculture</a>
-    <a href="#contact">Contact</a>
+    <a href="#from-minus-to-heroes">Leadership</a>
+     <a href="#contact">Contact</a>
     
    </div>
    <details class="nav-resource-menu" id="resourceMenu">
@@ -1172,6 +1197,23 @@ body[data-theme="light"] .resource-group a:hover,body[data-theme="light"] .resou
  <div class="trust-item"><b>Investment Management</b><span>Capital allocation guided by feasibility, risk and governance.</span></div>
  <div class="trust-item"><b>Trusted Partnership</b><span>Collaboration built on integrity and accountability.</span></div>
 </div></div>
+
+<section class="content-section from-minus-heroes" id="from-minus-to-heroes" aria-labelledby="fmth-title">
+ <div class="fmth-layout">
+  <figure class="fmth-portrait">
+   <img src="/eramarindo-corporation-website/assets/from-minus-to-heroes-portrait.webp" alt="Potret asli Ferdynand Marthing mengenakan tuxedo hitam, kemeja putih, dasi kupu-kupu dan kacamata" loading="lazy" width="320" height="574">
+  </figure>
+  <div class="fmth-story">
+   <div class="section-kicker">Leadership · Human Excellence</div>
+   <h2 id="fmth-title">From Minus To <span>Heroes.</span></h2>
+   <p>Turning challenges into character, courage and lasting legacy.</p>
+   <div class="fmth-rule" aria-hidden="true"></div>
+   <p class="fmth-indonesian">Mengubah tantangan menjadi pembelajaran, membangun karakter dengan integritas, dan melangkah menuju kontribusi yang bermakna.</p>
+   <span class="fmth-signature">ERAMARINDO · ONE GATE · ONE STANDARD · ONE COMMAND</span>
+  </div>
+ </div>
+</section>
+
 <section class="content-section" id="about">
  <div class="split">
   <div><div class="section-kicker">Who We Are</div><h2 class="section-title">A strategic partner for sustainable growth.</h2><p class="section-lead">Eramarindo Corporation, under PT. Eramarindo Anugerah Pratama, is positioned as an Indonesian holding company focused on strategic partnerships, investment initiatives, project management, and asset management. Our approach supports the investment lifecycle — from opportunity origination and feasibility through development, operations, and long-term asset management.</p></div>
