@@ -57,6 +57,13 @@
       headerStyle.setAttribute("data-emap-professional-header", "true");
       head.appendChild(headerStyle);
     }
+    if (!document.querySelector('link[data-emap-corporate-experience="true"]')) {
+      var corporateExperienceStyle = document.createElement("link");
+      corporateExperienceStyle.rel = "stylesheet";
+      corporateExperienceStyle.href = ROOT + "assets/emap-corporate-experience.css?v=20261225-enterprise01";
+      corporateExperienceStyle.setAttribute("data-emap-corporate-experience", "true");
+      head.appendChild(corporateExperienceStyle);
+    }
   }
 
   function ensureSiteTools() {
