@@ -53,6 +53,54 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
 @media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-in{grid-template-columns:1fr}.hero-visual img{height:280px}}
 @media(max-width:620px){.topin{align-items:flex-start}.menu{display:inline-flex}.nav{display:none;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:9px 4px;border-top:1px solid rgba(201,169,106,.12)}.sidebar nav{grid-template-columns:1fr}.cards,.photo-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:110px 1fr 55px}.hero-in{padding-top:50px}.hero-visual img{height:220px}.reader-tools{grid-template-columns:1fr}.reader-tools span{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* NH3-H2 visual correction v2 — explicit masthead row and intrinsic image ratios */
+.topbar .topin.header-inner{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:9px!important;width:100%;max-width:1480px;
+ padding:10px clamp(16px,3vw,42px)!important
+}
+.topbar .masthead-row{
+ display:grid!important;grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);
+ align-items:center;gap:18px;width:100%;min-width:0
+}
+.topbar .brand{grid-area:auto;min-width:0;max-width:100%}
+.topbar .actions.header-actions{
+ grid-area:auto;display:flex!important;align-items:center;justify-content:flex-end;
+ gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;width:100%
+}
+.topbar .emap-header-services{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
+.topbar .emap-service-chip{max-width:145px;min-width:100px;white-space:normal;padding:6px 8px}
+.topbar #emap-language-switcher select{width:auto!important;min-width:125px!important;max-width:155px!important}
+.topbar .nav{display:flex!important;position:relative!important;inset:auto!important;grid-area:auto!important;
+ justify-content:center;align-items:center;gap:4px 13px;width:100%;min-width:0;padding:8px 0 1px;margin:0;
+ border-top:1px solid rgba(201,169,106,.18)}
+.topbar .nav a{font-size:10px;line-height:1.45;white-space:normal;text-align:center;padding:5px 3px}
+.hero-visual img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;padding:0!important}
+.photo-grid img{display:block;width:100%;height:auto!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center;padding:0!important}
+.photo-grid figure{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.photo-grid figcaption{flex:1 0 auto;line-height:1.55}
+.visual svg{height:auto!important;max-height:none!important;overflow:visible}
+@media(max-width:1100px){
+ .topbar .masthead-row{grid-template-columns:1fr;gap:10px}
+ .topbar .actions.header-actions{justify-content:flex-start}
+ .topbar .emap-header-services{justify-content:flex-start}
+ .topbar .nav{justify-content:flex-start;flex-wrap:wrap}
+}
+@media(max-width:850px){
+ .topbar .nav{display:none!important;flex-direction:column;align-items:stretch;max-height:62vh;overflow-y:auto}
+ .topbar .nav.open{display:flex!important}
+ .topbar .nav a{text-align:left;padding:9px 6px}
+}
+@media(max-width:620px){
+ .topbar .topin.header-inner{padding:9px 14px!important}
+ .topbar .masthead-row{grid-template-columns:minmax(0,1fr)}
+ .topbar .actions.header-actions{width:100%;justify-content:flex-start}
+ .topbar .emap-header-services{width:100%;justify-content:flex-start}
+ .topbar .emap-service-chip{flex:1 1 105px;max-width:none}
+ .hero-in{padding-top:38px}
+}
+
 /* NH3-H2 page visual correction — scoped to prevent global header injection collisions */
 .topbar{position:sticky!important;top:0!important;z-index:1000!important;isolation:isolate}
 .topbar .topin.header-inner{display:grid!important;grid-template-columns:minmax(260px,1fr) auto;grid-template-areas:"brand actions" "nav nav";align-items:center;gap:10px 20px;width:100%;max-width:1480px;margin:0 auto;padding:12px clamp(16px,3vw,42px)!important;min-width:0}
@@ -105,8 +153,10 @@ body[data-theme="light"] .topbar .nav a{color:#40566e}
 <body>
 <header class="topbar">
  <div class="topin header-inner">
+  <div class="masthead-row">
   <a class="brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
   <div class="actions header-actions"><button class="menu" id="menuToggle" type="button" aria-expanded="false">MENU</button><div id="emap-language-switcher" aria-label="13 website languages"></div><button class="theme" id="emap-theme-toggle" type="button">☀ DAY / NIGHT</button></div>
+  </div>
   <nav class="nav" id="mainNav"><a href="#overview">Overview</a><a href="#value-chain">Value Chain</a><a href="#engineering">Engineering</a><a href="#registry">Canonical Registry</a><a href="#data-governance">Governance</a><a href="#finance">Finance & Commercial</a><a href="#hse">HSE & Safety</a><a href="#digital">TCC & AI</a><a href="#roadmap">Roadmap</a><a href="#library">Document Library</a></nav>
  </div>
 </header>
