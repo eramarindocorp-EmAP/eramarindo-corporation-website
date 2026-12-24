@@ -3,6 +3,10 @@
 
 Public corporate website and static microsites for Eramarindo Corporation.
 
+## Shared corporate experience standard
+
+All public HTML pages load the shared EMAP corporate experience layer through the global language switcher. The layer harmonizes the corporate header, navigation, typography, content cards, tables, controls, footers and responsive behavior using Eramarindo navy, emerald and gold. It supports the existing Day/Night theme and 13-language interface, including Arabic and Hebrew RTL. Page-specific editorial content, locally supplied hero photography, maps, diagrams, charts and reader interactions remain in their original page structures. GitHub Pages remains the only approved publication platform.
+
 ## Website structure
 - `few-nexus-shorebase/` — FEW Nexus & Shorebase Ketahanan Nasional public reading edition: Food–Energy–Water relationship diagram, Shorebase systems architecture, thematic photo gallery, seven-region/38-province searchable register, candidate pilot screening, 2027–2031 roadmap, Human Capital Master Plan, CAPEX–OPEX governance, investor and financial assurance framework, KPI and draft Perpres policy outline. Uses the official Eramarindo identity, shared language switcher and Day/Night Mode. Financial amounts, salary/payroll detail and unverified investor assumptions are withheld; policy, site and finance status are clearly marked as proposals/planning, not government approval or committed funding.
 - `executive-management-uniform/` — EMAP-UM-001 Executive Management & Department Heads Uniform Engineering Standard, with the corporate visual catalogue, eligibility scope, identity and construction design basis, management-use controls, and explicit pre-production vendor validation notes. Uses the shared 13-language selector and Day/Night theme experience; planning visual only, not a signed-off manufacturing specification.
