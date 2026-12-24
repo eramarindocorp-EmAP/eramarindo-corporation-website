@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Eramarindo Food Valley integrated agricultural landscape</title>
+<desc id="desc">Bright editorial illustration of productive farmland, greenhouses, processing facilities, renewable energy, logistics and forested hills.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80c7e9"/><stop offset=".62" stop-color="#d8edee"/><stop offset="1" stop-color="#f7e7c7"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#5c9c78"/><stop offset="1" stop-color="#2c6952"/></linearGradient>
+ <linearGradient id="field1" x2="0" y2="1"><stop stop-color="#86bd70"/><stop offset="1" stop-color="#357c4d"/></linearGradient>
+ <linearGradient id="field2" x2="0" y2="1"><stop stop-color="#c0cd74"/><stop offset="1" stop-color="#5d963f"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#f7fbf6"/><stop offset="1" stop-color="#c7d9d1"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#aeb8b1"/><stop offset="1" stop-color="#657771"/></linearGradient>
+ <pattern id="rows" width="34" height="22" patternUnits="userSpaceOnUse"><path d="M0 20 Q17 7 34 20" fill="none" stroke="#d3df9a" stroke-width="3" opacity=".7"/></pattern>
+ <pattern id="solar" width="35" height="20" patternUnits="userSpaceOnUse"><rect width="35" height="20" rx="2" fill="#295d72"/><path d="M17.5 0v20M0 10h35" stroke="#9ed1dc" stroke-width="1" opacity=".75"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1330" cy="135" r="64" fill="#fff2bd" opacity=".92"/>
+<g fill="#fff" opacity=".62"><ellipse cx="260" cy="150" rx="100" ry="22"/><ellipse cx="310" cy="140" rx="68" ry="27"/><ellipse cx="365" cy="153" rx="75" ry="18"/><ellipse cx="1000" cy="105" rx="85" ry="20"/><ellipse cx="1050" cy="94" rx="58" ry="26"/></g>
+<path d="M0 330L155 215 265 278 400 170 520 280 670 188 815 290 965 205 1105 285 1250 176 1400 260 1510 188 1600 235V520H0Z" fill="#88aeb0"/>
+<path d="M0 360L165 270 300 333 455 230 590 332 735 254 900 340 1030 260 1190 350 1350 236 1480 320 1600 260V570H0Z" fill="#648e7b"/>
+<path d="M0 390Q250 300 500 385T990 370T1600 350V900H0Z" fill="url(#hill)"/>
+<path d="M0 490Q280 385 560 460T1080 450T1600 430V900H0Z" fill="#3f8856"/>
+<g opacity=".92">
+ <path d="M0 525Q210 430 450 490T890 490T1350 470T1600 490V900H0Z" fill="#79b45c"/>
+ <path d="M0 620Q300 510 610 590T1150 560T1600 555V900H0Z" fill="#3e8a4f"/>
+ <path d="M0 735Q300 610 680 695T1240 665T1600 680V900H0Z" fill="#a4bd57"/>
+</g>
+<!-- patchwork crop fields -->
+<path d="M0 520Q170 460 340 500L280 900H0Z" fill="url(#field2)"/>
+<path d="M0 520Q170 460 340 500L280 900H0Z" fill="url(#rows)" opacity=".55"/>
+<path d="M355 500Q570 470 760 520L700 900H285Z" fill="url(#field1)"/>
+<path d="M355 500Q570 470 760 520L700 900H285Z" fill="url(#rows)" opacity=".5"/>
+<path d="M780 520Q1020 475 1220 520L1320 900H700Z" fill="#6eaa55"/>
+<path d="M780 520Q1020 475 1220 520L1320 900H700Z" fill="url(#rows)" opacity=".6"/>
+<path d="M1240 520Q1440 470 1600 490V900H1320Z" fill="#8eb85c"/>
+<path d="M1240 520Q1440 470 1600 490V900H1320Z" fill="url(#rows)" opacity=".55"/>
+<!-- distant orchards -->
+<g fill="#2e7650"><circle cx="80" cy="430" r="24"/><circle cx="116" cy="424" r="20"/><circle cx="153" cy="432" r="24"/><circle cx="1460" cy="423" r="24"/><circle cx="1495" cy="413" r="21"/><circle cx="1530" cy="427" r="24"/></g>
+<!-- greenhouses -->
+<g transform="translate(170 350)">
+ <path d="M0 125V72Q120 -70 250 72V125Z" fill="#e8f5e8" fill-opacity=".7" stroke="#eaf6f2" stroke-width="10"/>
+ <path d="M32 125V74Q120 -30 218 74V125M83 125V46M167 125V46" fill="none" stroke="#91c6b8" stroke-width="5"/>
+ <path d="M0 125h250" stroke="#426d54" stroke-width="8"/>
+</g>
+<g transform="translate(445 393) scale(.78)">
+ <path d="M0 125V72Q120 -70 250 72V125Z" fill="#ecf8f3" fill-opacity=".72" stroke="#eff8f4" stroke-width="10"/>
+ <path d="M32 125V74Q120 -30 218 74V125M83 125V46M167 125V46" fill="none" stroke="#9bc9b8" stroke-width="5"/>
+ <path d="M0 125h250" stroke="#426d54" stroke-width="8"/>
+</g>
+<!-- agro-industrial complex -->
+<g>
+ <path d="M690 355L750 310 820 355 880 310 950 355V490H690Z" fill="url(#roof)" stroke="#547a72" stroke-width="5"/>
+ <path d="M715 370h210v120H715Z" fill="#d9e8e2" stroke="#76978d" stroke-width="4"/>
+ <path d="M740 395h48v65h-48zM810 395h48v65h-48zM880 395h25v65h-25z" fill="#4c7780"/>
+ <path d="M680 490h290" stroke="#dbe6dd" stroke-width="9"/>
+ <path d="M975 375h170v115H975Z" fill="#e9f0e8" stroke="#6c8980" stroke-width="5"/>
+ <path d="M1000 398h42v54h-42zM1055 398h42v54h-42z" fill="#5c8790"/>
+ <path d="M978 374l82-42 85 42" fill="#c6d4cc" stroke="#6c8980" stroke-width="5"/>
+ <!-- rooftop vents -->
+ <g fill="#7d9d94"><rect x="760" y="330" width="14" height="18"/><rect x="850" y="330" width="14" height="18"/><rect x="1020" y="342" width="14" height="18"/></g>
+ <!-- silos -->
+ <g><rect x="630" y="300" width="48" height="175" rx="22" fill="#e9eee6" stroke="#6b9185" stroke-width="5"/><path d="M630 330h48M630 440h48" stroke="#a6c0b4" stroke-width="4"/><rect x="580" y="325" width="42" height="150" rx="19" fill="#d6e2dc" stroke="#6b9185" stroke-width="5"/><path d="M580 354h42M580 440h42" stroke="#a6c0b4" stroke-width="4"/></g>
+</g>
+<!-- trucks -->
+<g transform="translate(1120 450)"><rect width="76" height="37" rx="4" fill="#f3f7f0"/><rect x="76" y="12" width="32" height="25" rx="4" fill="#d6e5dd"/><circle cx="24" cy="40" r="10" fill="#2f4544"/><circle cx="84" cy="40" r="10" fill="#2f4544"/></g>
+<!-- solar array -->
+<g transform="translate(1260 515)"><path d="M0 0l230 0-18 75H15Z" fill="url(#solar)" stroke="#d7e7d9" stroke-width="3"/><path d="M24 77h190M65 75v22M175 75v22" stroke="#e4eadf" stroke-width="5"/></g>
+<!-- winding access road -->
+<path d="M1600 605C1390 575 1280 645 1120 665C910 692 860 620 700 680C535 742 450 820 275 900H445C580 820 645 770 755 740C915 700 980 766 1170 735C1345 708 1470 650 1600 660Z" fill="url(#road)" stroke="#e4e7d8" stroke-width="8"/>
+<path d="M1600 635C1400 610 1290 675 1130 695C950 715 865 660 720 708C580 755 500 835 355 900" fill="none" stroke="#fff6d7" stroke-width="5" stroke-dasharray="28 24"/>
+<!-- orchard rows and tree clusters -->
+<g fill="#2f704b">
+ <circle cx="85" cy="650" r="24"/><circle cx="120" cy="638" r="27"/><circle cx="155" cy="652" r="22"/>
+ <circle cx="80" cy="748" r="26"/><circle cx="120" cy="740" r="24"/><circle cx="160" cy="750" r="25"/>
+ <circle cx="520" cy="560" r="18"/><circle cx="550" cy="550" r="18"/><circle cx="580" cy="561" r="18"/>
+ <circle cx="1360" cy="450" r="22"/><circle cx="1395" cy="442" r="24"/><circle cx="1430" cy="454" r="20"/>
+</g>
+<g fill="#a8cf79"><circle cx="87" cy="646" r="9"/><circle cx="121" cy="633" r="10"/><circle cx="155" cy="649" r="9"/><circle cx="83" cy="744" r="9"/><circle cx="122" cy="735" r="10"/><circle cx="160" cy="745" r="9"/></g>
+<rect x="0" y="0" width="1600" height="900" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10"/>
+</svg>
