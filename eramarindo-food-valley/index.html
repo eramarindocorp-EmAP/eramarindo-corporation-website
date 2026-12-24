@@ -36,6 +36,204 @@ body[data-theme=light]{background:#f1f4f7;color:#17263b}body[data-theme=light] .
 @media(max-width:900px){.quick-grid,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.zone-grid{grid-template-columns:1fr}.cover-grid{grid-template-columns:1fr}.flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.quick-grid,.grid2,.grid3,.grid4,.doc-list,.timeline,.flow-grid{grid-template-columns:1fr}.hero{min-height:630px}.hero-inner{padding-top:75px}.hero h1{font-size:43px}.section{padding:55px 0}.brand img{width:42px;height:42px}.nav{gap:6px 10px}.nav a{font-size:8px}}
 @media print{.header,.actions,.tools,.nav{display:none!important}body{background:#fff;color:#111}.hero{min-height:0;background:#fff!important}.hero:before,.hero:after{display:none}.hero h1,.hero p{color:#14243a}.section,.section.alt{background:#fff!important;color:#111;break-inside:avoid}.section h2,.section h3{color:#14243a}.lead,.card p,.card li,.doc p,.chapter .body{color:#333}details.chapter:not([open])>.body{display:block}.footer{background:#fff;color:#333}}
+
+/* ==========================================================
+   FOOD VALLEY — GLOBAL LIGHTING & BACKGROUND REFINEMENT
+   Brighter daylight surfaces; luminous, readable night mode.
+   ========================================================== */
+body[data-theme="light"]{
+  background:#f7faf8!important;
+  color:#1c3445!important;
+}
+body[data-theme="light"] .header{
+  background:rgba(250,253,251,.98)!important;
+  border-bottom:1px solid #d6e2dc!important;
+  box-shadow:0 5px 22px rgba(28,52,69,.07);
+}
+body[data-theme="light"] .header-inner{background:transparent!important}
+body[data-theme="light"] .brand strong{color:#163b35!important}
+body[data-theme="light"] .brand small{color:#71816f!important}
+body[data-theme="light"] .tools button,
+body[data-theme="light"] .tools select{
+  background:#fff!important;
+  color:#24463f!important;
+  border-color:#c8b783!important;
+  box-shadow:0 3px 12px rgba(29,63,55,.06);
+}
+body[data-theme="light"] .nav{
+  background:rgba(246,250,247,.98)!important;
+  border-top:1px solid #e4ebe6;
+}
+body[data-theme="light"] .nav a{
+  color:#425c58!important;
+}
+body[data-theme="light"] .nav a:hover{
+  color:#966f2d!important;
+}
+body[data-theme="light"] .hero:before{
+  background:
+    linear-gradient(90deg,rgba(7,32,34,.72) 0%,rgba(7,32,34,.43) 43%,rgba(7,32,34,.10) 100%),
+    linear-gradient(0deg,rgba(7,32,34,.38),transparent 58%),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=88") center 52%/cover no-repeat!important;
+}
+body[data-theme="light"] .hero:after{
+  background:radial-gradient(circle at 78% 26%,rgba(151,199,147,.20),transparent 38%)!important;
+}
+body[data-theme="light"] .hero p{color:#f3f7f2!important}
+body[data-theme="light"] .quick{
+  background:linear-gradient(135deg,#ffffff,#edf5ef)!important;
+  border-color:#d6e2d9!important;
+  box-shadow:0 10px 28px rgba(31,66,53,.08)!important;
+}
+body[data-theme="light"] .quick b{color:#17483d!important}
+body[data-theme="light"] .quick span{color:#596f65!important}
+body[data-theme="light"] .section{
+  background:#f7faf8!important;
+  border-color:#e1e9e3!important;
+}
+body[data-theme="light"] .section.alt{
+  background:linear-gradient(180deg,#edf4ef 0%,#f4f8f5 100%)!important;
+  border-color:#dce7df!important;
+}
+body[data-theme="light"] .section h2{color:#1d4439!important}
+body[data-theme="light"] .section h3{color:#274d40!important}
+body[data-theme="light"] .lead,
+body[data-theme="light"] .sublead{color:#50675d!important}
+body[data-theme="light"] .card,
+body[data-theme="light"] .zone,
+body[data-theme="light"] .doc,
+body[data-theme="light"] .chart-card,
+body[data-theme="light"] details.chapter,
+body[data-theme="light"] .cover{
+  background:#fff!important;
+  border-color:#d9e5dc!important;
+  box-shadow:0 8px 24px rgba(34,70,55,.055)!important;
+}
+body[data-theme="light"] .card p,
+body[data-theme="light"] .card li,
+body[data-theme="light"] .zone p,
+body[data-theme="light"] .zone li,
+body[data-theme="light"] .doc p,
+body[data-theme="light"] .chart-card p,
+body[data-theme="light"] details.chapter .body{
+  color:#52685f!important;
+}
+body[data-theme="light"] .card h3,
+body[data-theme="light"] .zone h3,
+body[data-theme="light"] .doc h3,
+body[data-theme="light"] .chart-card h3,
+body[data-theme="light"] details.chapter summary,
+body[data-theme="light"] details.chapter summary strong{
+  color:#244a3e!important;
+}
+body[data-theme="light"] .index,
+body[data-theme="light"] .zone-id{color:#287963!important}
+body[data-theme="light"] .zone-area{color:#8e692e!important}
+body[data-theme="light"] .tag{
+  color:#28664f!important;
+  border-color:#a8cbb9!important;
+  background:#f2f8f3!important;
+}
+body[data-theme="light"] .cover img{background:#f2f6f2!important}
+body[data-theme="light"] .cover figcaption{color:#61736a!important}
+body[data-theme="light"] .cover figcaption b{color:#244a3e!important}
+body[data-theme="light"] .flow-node{
+  background:linear-gradient(145deg,#f9fcfa,#e6f1e9)!important;
+  border-color:#c9ddd0!important;
+  box-shadow:0 5px 15px rgba(35,78,59,.04);
+}
+body[data-theme="light"] .flow-node b{color:#225344!important}
+body[data-theme="light"] .flow-node span{color:#5a7065!important}
+body[data-theme="light"] .phase{
+  background:linear-gradient(155deg,#fff,#edf4ef)!important;
+  border-color:#c9b47e!important;
+  box-shadow:0 7px 20px rgba(35,78,59,.05);
+}
+body[data-theme="light"] .phase b{color:#245b49!important}
+body[data-theme="light"] .phase strong{color:#415b50!important}
+body[data-theme="light"] .phase p{color:#5e7168!important}
+body[data-theme="light"] .bar-track{background:#dfe9e1!important}
+body[data-theme="light"] .bar-fill{background:linear-gradient(90deg,#16886b,#d2ad62)!important}
+body[data-theme="light"] .table-wrap{
+  background:#fff!important;
+  border-color:#d9e5dc!important;
+  box-shadow:0 8px 24px rgba(34,70,55,.04);
+}
+body[data-theme="light"] .kpi-table th,
+body[data-theme="light"] .data-table th{
+  background:#e5efe8!important;
+  color:#254d3f!important;
+}
+body[data-theme="light"] .kpi-table td,
+body[data-theme="light"] .data-table td{
+  color:#425b51!important;
+  border-color:#e0e9e2!important;
+}
+body[data-theme="light"] .kpi-table tr:nth-child(even) td,
+body[data-theme="light"] .data-table tr:nth-child(even) td{background:#f6faf7!important}
+body[data-theme="light"] .chart-card svg text{fill:#3e5a4e!important}
+body[data-theme="light"] .note{
+  background:#edf6ef!important;
+  border-left-color:#27856a!important;
+  color:#36594b!important;
+}
+body[data-theme="light"] .quote{
+  color:#2d5144!important;
+  background:linear-gradient(110deg,#edf5ee,#f8faf7)!important;
+  border-left-color:#b18a43!important;
+}
+body[data-theme="light"] .author-sign{color:#52685f!important;border-color:#dce6df!important}
+body[data-theme="light"] .author-sign b{color:#214c3d!important}
+body[data-theme="light"] .footer{
+  background:linear-gradient(110deg,#e9f1eb,#f5f8f5)!important;
+  color:#50665b!important;
+  border-top-color:#d5e2d8!important;
+}
+body[data-theme="light"] .footer b{color:#214c3d!important}
+body[data-theme="light"] .footer a{color:#765a27!important}
+body[data-theme="light"] .status{
+  background:rgba(17,54,43,.46)!important;
+  border-color:rgba(231,210,166,.70)!important;
+  color:#fff4d8!important;
+}
+body[data-theme="light"] .quick-grid{filter:none}
+body[data-theme="light"] .card:hover,
+body[data-theme="light"] .zone:hover,
+body[data-theme="light"] .doc:hover{
+  box-shadow:0 14px 32px rgba(34,70,55,.10)!important;
+}
+
+/* Lighter navy surfaces in night mode: preserve brand depth without crushing detail. */
+body:not([data-theme="light"]){
+  background:#10243a!important;
+}
+body:not([data-theme="light"]) .header{
+  background:rgba(12,35,52,.97)!important;
+}
+body:not([data-theme="light"]) .section{
+  background:#10243a!important;
+}
+body:not([data-theme="light"]) .section.alt{
+  background:linear-gradient(180deg,#142d42,#10243a)!important;
+}
+body:not([data-theme="light"]) .card,
+body:not([data-theme="light"]) .zone,
+body:not([data-theme="light"]) .doc,
+body:not([data-theme="light"]) .chart-card,
+body:not([data-theme="light"]) details.chapter,
+body:not([data-theme="light"]) .cover{
+  background:linear-gradient(145deg,#1a3a4d,#142c40)!important;
+  border-color:rgba(201,169,106,.34)!important;
+}
+body:not([data-theme="light"]) .quick{
+  background:linear-gradient(135deg,#1b3b4b,#153247)!important;
+}
+body:not([data-theme="light"]) .flow-node,
+body:not([data-theme="light"]) .phase{
+  background:linear-gradient(145deg,#1b4050,#17364a)!important;
+}
+body:not([data-theme="light"]) .footer{background:#0a1d30!important}
+
 </style>
 </head>
 <body>
