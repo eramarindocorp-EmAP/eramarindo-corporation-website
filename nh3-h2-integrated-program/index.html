@@ -60,7 +60,7 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
  <div class="topin">
   <a class="brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
   <div class="actions"><button class="menu" id="menuToggle" type="button" aria-expanded="false">MENU</button><div id="emap-language-switcher" aria-label="13 website languages"></div><button class="theme" id="emap-theme-toggle" type="button">☀ DAY / NIGHT</button></div>
-  <nav class="nav" id="mainNav"><a href="#overview">Overview</a><a href="#value-chain">Value Chain</a><a href="#engineering">Engineering</a><a href="#registry">Canonical Registry</a><a href="#governance">Governance</a><a href="#finance">Finance & Commercial</a><a href="#hse">HSE & Safety</a><a href="#digital">TCC & AI</a><a href="#roadmap">Roadmap</a><a href="#library">Document Library</a></nav>
+  <nav class="nav" id="mainNav"><a href="#overview">Overview</a><a href="#value-chain">Value Chain</a><a href="#engineering">Engineering</a><a href="#registry">Canonical Registry</a><a href="#data-governance">Governance</a><a href="#finance">Finance & Commercial</a><a href="#hse">HSE & Safety</a><a href="#digital">TCC & AI</a><a href="#roadmap">Roadmap</a><a href="#library">Document Library</a></nav>
  </div>
 </header>
 <section class="hero" id="overview">
@@ -236,7 +236,7 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
    <p>Roadmap berikut adalah rencana implementasi yang diusulkan untuk fondasi data dan API, bukan bukti pekerjaan telah dimulai atau selesai. Timeline bergantung pada penunjukan PIC, akses source repository, platform, keamanan dan persetujuan.</p>
    <div class="timeline"><div class="phase"><b>01</b><small>DAYS 1–5</small><p>Mobilize owners, scope, authority and platform decisions.</p></div><div class="phase"><b>02</b><small>DAYS 6–15</small><p>Validate schema, ERD, dictionary and API contract.</p></div><div class="phase"><b>03</b><small>DAYS 16–25</small><p>Database migrations, roles, constraints and audit.</p></div><div class="phase"><b>04</b><small>DAYS 26–35</small><p>Registry, evidence, decision and change services.</p></div><div class="phase"><b>05</b><small>DAYS 36–45</small><p>TCC read integration and telemetry.</p></div><div class="phase"><b>06</b><small>DAYS 46–60</small><p>Assurance, UAT, restore tests and release decision.</p></div></div>
    <h3>Workstream distribution — scope map, not progress percentage</h3>
-   <div class="progress-chart"><div class="bar-row"><span>Data model</span><div class="bar"><i style="width:100%"></i></div><em>Defined</em></div><div class="bar-row"><span>API contract</span><div class="bar"><i style="width:100%"></i></div><em>Drafted</em></div><div class="bar-row"><span>Security hardening</span><div class="bar"><i style="width:45%"></i></div><em>To build</em></div><div class="bar-row"><span>Live database</span><div class="bar"><i style="width:0%"></i></div><em>Not deployed</em></div><div class="bar-row"><span>TCC integration</span><div class="bar"><i style="width:0%"></i></div><em>Not deployed</em></div></div>
+   <div class="progress-chart"><div class="bar-row"><span>Data model</span><div class="bar"><i style="width:100%"></i></div><em>Defined</em></div><div class="bar-row"><span>API contract</span><div class="bar"><i style="width:100%"></i></div><em>Drafted</em></div><div class="bar-row"><span>Security hardening</span><div class="bar"><i style="width:0%"></i></div><em>Not started</em></div><div class="bar-row"><span>Live database</span><div class="bar"><i style="width:0%"></i></div><em>Not deployed</em></div><div class="bar-row"><span>TCC integration</span><div class="bar"><i style="width:0%"></i></div><em>Not deployed</em></div></div>
    <p class="muted">Bars illustrate document maturity categories only; they are not measured project progress, earned value, completion percentages or verified deployment status.</p>
   </section>
 
@@ -266,6 +266,77 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
    <tr><td>Supporting Pack</td><td>PostgreSQL DDL & OpenAPI YAML v1.0</td><td>Reference schema migration dan REST API contract untuk review dan pengujian.</td><td><span class="pill">Technical draft</span></td></tr>
    <tr><td>Supporting Pack</td><td>Database & API Test / Release Control v1.0</td><td>Test cases, environment register dan release gate checklist.</td><td><span class="pill">NOT_RUN</span></td></tr>
    </tbody></table></div>
+   <h3>Rincian lengkap CE-NH3H2-013 · Inventory & Gap Assessment</h3>
+   <p>Inventarisasi meliputi sebelas domain: Governance & Strategy; Program & PMO; Engineering; Process Safety / HSE; Commercial; Finance; Legal & Regulatory; Digital / TCC; Data & AI Governance; Cybersecurity / OT; People & Operations. Setiap asset harus mencatat canonical ID, nama, tipe, owner, custodian, lokasi sumber, revision/version, confidentiality, status verifikasi dan evidence reference.</p>
+   <div class="table-wrap"><table><thead><tr><th>Gap ID</th><th>Provisional gap</th><th>Priority</th><th>Required verification</th></tr></thead><tbody>
+   <tr><td>GAP-NH3H2-001</td><td>Canonical Registry</td><td>P1 · High</td><td>Confirm authoritative master records, identifiers, owners and duplicate resolution.</td></tr>
+   <tr><td>GAP-NH3H2-002</td><td>Engineering Source Package</td><td>P0 · Critical</td><td>Locate approved design basis, PFD, H&amp;MB, P&amp;ID, equipment data and revision history.</td></tr>
+   <tr><td>GAP-NH3H2-003</td><td>Process Safety Package</td><td>P0 · Critical</td><td>Locate HAZID/HAZOP/LOPA/QRA/SIL/PSSR records and action close-out evidence.</td></tr>
+   <tr><td>GAP-NH3H2-004</td><td>Commercial Offtake</td><td>P1 · High</td><td>Verify counterparty, contract binding status, product quality, volume and delivery terms.</td></tr>
+   <tr><td>GAP-NH3H2-005</td><td>Financial Model Assurance</td><td>P1 · High</td><td>Locate source workbook, formulas, model version, assumptions, debt schedule and independent review.</td></tr>
+   <tr><td>GAP-NH3H2-006</td><td>Site / Feedstock Basis</td><td>P1 · High</td><td>Verify site rights, utility, logistics, feedstock quality and permitting constraints.</td></tr>
+   <tr><td>GAP-NH3H2-007</td><td>TCC Live Integration</td><td>P1 · High</td><td>Confirm environment, endpoint, authentication, data freshness and integration tests.</td></tr>
+   <tr><td>GAP-NH3H2-008</td><td>AI Authority Controls</td><td>P1 · High</td><td>Verify permission boundary, human approval workflow and audit evidence.</td></tr>
+   <tr><td>GAP-NH3H2-009</td><td>Evidence / Audit Registry</td><td>P1 · High</td><td>Confirm evidence lineage, immutability, retention, audit and retrieval.</td></tr>
+   <tr><td>GAP-NH3H2-010</td><td>Regulatory Applicability</td><td>P1 · High</td><td>Complete jurisdiction/activity matrix and authoritative current-source review.</td></tr>
+   </tbody></table></div>
+   <p class="muted">Seluruh gap di atas merupakan daftar pemeriksaan provisional berdasarkan konteks kerja, bukan hasil audit repository atau verifikasi lapangan. P0/P1 tidak boleh ditutup tanpa bukti yang dapat diperiksa.</p>
+   <h3>Inventory scoring — diagnostic only</h3>
+   <p>Setiap asset dapat dinilai pada skala 0–4 untuk: existence, completeness, authority, freshness, evidence, integration dan security. Nilai agregat hanya alat diagnostik. Nilai tinggi tidak dapat mengompensasi kegagalan kritis pada process safety, authority, evidence atau cybersecurity.</p>
+   <h3>Rincian lengkap CE-NH3H2-014 · Data Quality & Entity Controls</h3>
+   <div class="table-wrap"><table><thead><tr><th>Rule</th><th>Validation requirement</th></tr></thead><tbody>
+   <tr><td>DQ-001</td><td>Canonical ID global unik; UUID unik; alternate key unik pada issuer/scope yang ditentukan.</td></tr>
+   <tr><td>DQ-002</td><td>Record ACTIVE wajib memiliki owner dan steward yang aktif.</td></tr>
+   <tr><td>DQ-003</td><td>VERIFIED / APPROVED / LIVE / CLOSED wajib memiliki evidence valid; approval wajib memiliki decision record.</td></tr>
+   <tr><td>DQ-004</td><td>valid_to harus lebih besar dari valid_from; cegah overlap untuk atribut single-valued.</td></tr>
+   <tr><td>DQ-005</td><td>version_no naik monoton; perubahan tidak menimpa snapshot historis.</td></tr>
+   <tr><td>DQ-006</td><td>Data bersumber eksternal mencatat source_system, source_reference, extraction_time dan quality note.</td></tr>
+   <tr><td>DQ-007</td><td>Nilai kuantitatif wajib menyimpan numeric_value, unit_code, basis, period dan conversion provenance.</td></tr>
+   <tr><td>DQ-008</td><td>Finance record wajib menyimpan currency, price date, nominal/real basis, tax basis, scenario dan model version.</td></tr>
+   <tr><td>DQ-009</td><td>MoU / EOI / non-binding tidak boleh dipetakan sebagai firm contracted revenue.</td></tr>
+   <tr><td>DQ-010</td><td>Dokumen keselamatan kritis memerlukan review kompeten, evidence dan approval.</td></tr>
+   <tr><td>DQ-011</td><td>Field/record classification mengikuti access policy; export harus dicatat.</td></tr>
+   <tr><td>DQ-012</td><td>Tidak boleh ada orphan relation; deletion dibatasi dan retirement mempertahankan relasi.</td></tr>
+   </tbody></table></div>
+   <h3>Role & separation-of-duties matrix</h3>
+   <div class="table-wrap"><table><thead><tr><th>Role</th><th>Permitted action</th><th>Prohibited / separation</th></tr></thead><tbody>
+   <tr><td>Data Owner</td><td>Accountable for definition, scope and quality.</td><td>Tidak otomatis memiliki hak platform administration.</td></tr>
+   <tr><td>Data Steward</td><td>Metadata, data quality, draft correction and reconciliation.</td><td>Tidak menyetujui keputusan bisnis atas nama owner.</td></tr>
+   <tr><td>Contributor</td><td>Create draft and submit update proposal.</td><td>Tidak self-verify atau self-approve jika kebijakan melarang.</td></tr>
+   <tr><td>Verifier</td><td>Independent evidence and quality verification.</td><td>Tidak menggantikan approval authority.</td></tr>
+   <tr><td>Approver</td><td>Approve within delegated authority and scope.</td><td>Wajib memiliki authority basis dan evidence.</td></tr>
+   <tr><td>Auditor</td><td>Read-only assurance and traceability review.</td><td>Tidak mengubah record yang diaudit.</td></tr>
+   <tr><td>Platform Administrator</td><td>Technical configuration, access operations and platform support.</td><td>Privilege teknis bukan kewenangan persetujuan bisnis.</td></tr>
+   <tr><td>AI Service</td><td>Permitted read, analysis and draft proposal.</td><td>Tidak approve, self-authorize, delete audit atau release process safety.</td></tr>
+   </tbody></table></div>
+   <h3>Rincian lengkap CE-NH3H2-015 · API Contract</h3>
+   <div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Method</th><th>Purpose</th><th>Required controls</th></tr></thead><tbody>
+   <tr><td>/api/v1/registry/{entity}/{canonical_id}</td><td>GET</td><td>Retrieve authorized record</td><td>Read scope, ABAC, ETag, redaction</td></tr>
+   <tr><td>/api/v1/registry/{entity}</td><td>POST</td><td>Create draft record</td><td>Create scope, idempotency key, schema validation</td></tr>
+   <tr><td>/api/v1/registry/{entity}/{canonical_id}</td><td>PATCH</td><td>Submit controlled update proposal</td><td>Update scope, If-Match, no silent overwrite</td></tr>
+   <tr><td>/api/v1/evidence</td><td>POST</td><td>Register evidence metadata</td><td>Evidence scope, hash, classification, idempotency</td></tr>
+   <tr><td>/api/v1/decisions</td><td>POST</td><td>Register formal human decision</td><td>Decision scope, authority validation, evidence links</td></tr>
+   <tr><td>/api/v1/changes</td><td>POST</td><td>Submit managed change request</td><td>Change scope and mandatory impact assessment</td></tr>
+   <tr><td>/api/v1/workflows/{id}/transitions</td><td>POST</td><td>Request controlled transition</td><td>Transition scope, policy engine, human authority</td></tr>
+   <tr><td>/api/v1/audit/events</td><td>GET</td><td>Query authorized audit trail</td><td>Audit scope, pagination and purpose logging</td></tr>
+   <tr><td>/api/v1/health</td><td>GET</td><td>Technical liveness/readiness only</td><td>Must not imply business readiness or process safety</td></tr>
+   </tbody></table></div>
+   <p>Mutating requests require authenticated actor, X-Correlation-ID and Idempotency-Key. PATCH requires If-Match / ETag. Server derives actor identity from validated credentials; client cannot self-assert approver identity. Recommended HTTP semantics: 200 retrieval/update, 201 created, 202 workflow accepted, 400 malformed request, 401 unauthenticated, 403 unauthorized, 404 not found/concealed, 409 conflict, 412 stale ETag, 422 validation failure, 429 rate limit, 500 generic internal error and 503 dependency unavailable.</p>
+   <h3>State transition prerequisites</h3>
+   <div class="table-wrap"><table><thead><tr><th>Transition</th><th>Minimum prerequisites</th><th>Authority</th></tr></thead><tbody>
+   <tr><td>DRAFT → ACTIVE</td><td>Owner, steward, required fields, validation pass and appropriate evidence.</td><td>Data Owner / delegated authority</td></tr>
+   <tr><td>UNDER_REVIEW → VERIFIED</td><td>Checklist passed, independent reviewer and linked evidence.</td><td>Authorized verifier</td></tr>
+   <tr><td>PENDING → APPROVED</td><td>Decision record, authority basis, valid evidence and conditions.</td><td>Human approver under delegation matrix</td></tr>
+   <tr><td>IMPLEMENTED → LIVE</td><td>Release checklist, security/UAT/restore evidence and operational owner acceptance.</td><td>Formal release authority</td></tr>
+   <tr><td>OPEN → CLOSED</td><td>Actions complete, closure evidence and residual risk acceptance where applicable.</td><td>Accountable owner / closure authority</td></tr>
+   <tr><td>Any → SUPERSEDED</td><td>Replacement linked, effective date and impact trace.</td><td>Data Owner / Steward approval</td></tr>
+   </tbody></table></div>
+   <h3>Supporting Implementation Pack · 12 controlled work packages</h3>
+   <div class="table-wrap"><table><thead><tr><th>Work package</th><th>Deliverable</th></tr></thead><tbody>
+   <tr><td>CE-NH3H2-001</td><td>Context Engineering Master Policy</td></tr><tr><td>CE-NH3H2-002</td><td>Canonical Context & Data Dictionary</td></tr><tr><td>CE-NH3H2-003</td><td>Engineering Digital Thread</td></tr><tr><td>CE-NH3H2-004</td><td>Financial Context & Model Governance</td></tr><tr><td>CE-NH3H2-005</td><td>HSE & Process Safety Context</td></tr><tr><td>CE-NH3H2-006</td><td>Commercial & Offtake Context</td></tr><tr><td>CE-NH3H2-007</td><td>AI Agent Authority & Handoff</td></tr><tr><td>CE-NH3H2-008</td><td>Evidence & Audit Assurance</td></tr><tr><td>CE-NH3H2-009</td><td>Management of Change Procedure</td></tr><tr><td>CE-NH3H2-010</td><td>TCC API & Integration Specification</td></tr><tr><td>CE-NH3H2-011</td><td>Golden Test & AI Evaluation</td></tr><tr><td>CE-NH3H2-012</td><td>60-Day Implementation & UAT Plan</td></tr>
+   </tbody></table></div>
+   <h3>Control workbook sheet register</h3>
+   <p>Master_Registry; Assumptions; Evidence; Decisions; Risks; Change_Requests; Gate_Assessment; Contracts_Offtake; Financial_Inputs; Engineering_Deliverables; Agent_Handoff; WBS; API_Register; Golden_Tests; RACI; 60_Day_Plan; UAT_Checklist. Supporting asset/gap workbook: README; Asset_Register; Gap_Register; Repository_Map; Domain_Owners; Verification_Log; Remediation_Plan; 10_Day_Sprint; Decision_Log; Change_Log.</p>
    <h3>Dokumen pendukung — isi yang harus tersedia pada master repository</h3>
    <details><summary>CE-NH3H2-013 · Asset Register & Gap Assessment</summary><div class="detail-body"><p>Memuat domain Governance & Strategy; Program & PMO; Engineering; Process Safety/HSE; Commercial; Finance; Legal & Regulatory; Digital/TCC; Data & AI Governance; Cybersecurity/OT; People & Operations. Status inventarisasi: KNOWN—CONTEXT ONLY, LOCATED, VERIFIED, APPROVED, IN_PROGRESS, PROPOSED, MISSING dan SUPERSEDED. Temuan gap bersifat provisional sampai repository dan owner melakukan verifikasi.</p></div></details>
    <details><summary>CE-NH3H2-014 · Canonical Registry & Data Governance</summary><div class="detail-body"><p>Menetapkan 20 entitas inti, canonical identity, relationship rules, common data dictionary, lima status terpisah, 12 data quality rules, evidence and decision governance, bitemporal versioning, MoC, RBAC/ABAC, API contract, reference architecture, Ferguson AI guardrails dan 60-day implementation proposal.</p></div></details>
