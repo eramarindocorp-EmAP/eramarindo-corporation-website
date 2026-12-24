@@ -148,6 +148,32 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
 body[data-theme="light"] .topbar .emap-service-chip{background:#fff;color:#29435f;border-color:#d7e0e8}
 body[data-theme="light"] .topbar .nav a{color:#40566e}
 
+
+/* FINAL IMAGE RENDERING OVERRIDE — placed last to defeat legacy fixed-height rules */
+.topbar .hero-visual{
+  display:block!important;align-self:center!important;min-width:0!important;
+  height:auto!important;max-height:none!important;padding:0!important;
+  background:#0b1c2e!important;overflow:hidden!important;
+}
+.topbar .hero-visual img,
+.topbar .hero-visual > img,
+.topbar figure.hero-visual img{
+  display:block!important;width:100%!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:auto!important;object-fit:initial!important;object-position:center!important;
+  padding:0!important;margin:0!important;transform:none!important;
+}
+.topbar .hero-visual figcaption{display:block!important;margin:0!important}
+.topbar .photo-grid figure{height:auto!important;min-height:0!important;align-self:start!important}
+.topbar .photo-grid figure img,
+.topbar .photo-grid img{
+  display:block!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  object-fit:initial!important;object-position:center!important;padding:0!important;
+  margin:0!important;background:#0b1c2e!important;
+}
+.topbar .photo-grid figure figcaption{margin:0!important}
+
 </style>
 </head>
 <body>
