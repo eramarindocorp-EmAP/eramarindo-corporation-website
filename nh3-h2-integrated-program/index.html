@@ -11,7 +11,7 @@
 <title>NH₃ → H₂ Integrated Ammonia–Hydrogen Program | Eramarindo Corporation</title>
 <link rel="icon" href="../assets/emap-official-logo.jpg">
 <link rel="stylesheet" href="../assets/emap-global-upgrade.css">
-<script src="../assets/emap-language-switcher.js" defer></script>
+
 <style>
 :root{--navy:#071426;--navy2:#10243b;--gold:#c9a96a;--gold2:#ead8b1;--emerald:#087b62;--line:rgba(201,169,106,.25);--muted:#aeb9c7;--copy:#c7d0dc;--panel:#0d1e31;--panel2:#132941}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--navy);color:#f5f3ed;font:15px/1.75 Inter,Arial,sans-serif}a{color:var(--gold2)}button,input{font:inherit}
@@ -174,7 +174,39 @@ body[data-theme="light"] .topbar .nav a{color:#40566e}
 }
 .topbar .photo-grid figure figcaption{margin:0!important}
 
+
+/* Isolated NH3-H2 page shell: do not inherit global header/translation layout mutations */
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
+body{margin:0!important;position:relative!important}
+header.topbar{position:sticky!important;inset-block-start:0!important;z-index:1000!important;width:100%!important;height:auto!important;min-height:0!important;transform:none!important}
+.topbar .topin.header-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;height:auto!important;min-height:0!important;transform:none!important}
+.topbar .masthead-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;width:100%!important;min-height:64px!important}
+.topbar .brand{display:flex!important;align-items:center!important;flex:0 1 auto!important}
+.topbar .actions.header-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex:1 1 auto!important}
+.topbar #emap-language-switcher{display:block!important;position:relative!important;inset:auto!important;transform:none!important;min-width:130px!important;max-width:180px!important}
+.topbar #emap-language-switcher select{display:block!important;position:relative!important;inset:auto!important;transform:none!important;max-width:100%!important}
+.topbar nav.nav{display:flex!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;min-height:0!important;flex-wrap:wrap!important;justify-content:center!important}
+.hero{display:block!important;position:relative!important;visibility:visible!important;opacity:1!important;transform:none!important;min-height:0!important}
+.hero-in{display:grid!important;visibility:visible!important;opacity:1!important;transform:none!important}
+main.layout{display:grid!important;visibility:visible!important;opacity:1!important;transform:none!important}
+@media(max-width:850px){
+ .topbar .masthead-row{align-items:flex-start!important;flex-direction:column!important}
+ .topbar .actions.header-actions{width:100%!important;justify-content:flex-start!important;flex-wrap:wrap!important}
+ .topbar nav.nav{display:none!important;flex-direction:column!important;align-items:stretch!important}
+ .topbar nav.nav.open{display:flex!important}
+ .hero-in{grid-template-columns:minmax(0,1fr)!important}
+}
+
 </style>
+<script>
+window.gtranslateSettings = {
+  default_language: "id",
+  languages: "id|en|ar|de|fr|zh-CN|ja|it|iw|es|ko|th|hi",
+  native_language_names: true,
+  wrapper_selector: "#emap-language-switcher"
+};
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 </head>
 <body>
 <header class="topbar">
