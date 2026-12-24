@@ -224,6 +224,15 @@ body[data-theme="light"] main :is(p,li,dd,dt,.lead,.section-lead,.description,.i
 body[data-theme="dark"] main :is(p,li,dd,dt,.lead,.section-lead,.description,.intro-copy,.summary-copy){
   color:#c2ced9;
 }
+body[data-theme="light"] main :is(.hero,.page-hero,.hero-section,.masthead-hero) :is(h1,h2,h3,h4,p,.eyebrow,.kicker,.section-kicker,.lead,.hero-copy,.hero-meta,.hero-foot){
+  color:#fff!important;
+}
+body[data-theme="dark"] main :is(.hero,.page-hero,.hero-section,.masthead-hero) :is(h1,h2,h3,h4,p,.eyebrow,.kicker,.section-kicker,.lead,.hero-copy,.hero-meta,.hero-foot){
+  color:#fff!important;
+}
+body[data-theme="light"] main :is(.hero,.page-hero,.hero-section,.masthead-hero) :is(.pill,.tag,.chip,.hero-tags span,.hero-meta span){
+  color:#f4ead5!important;
+}
 body[data-theme="light"] main :is(.eyebrow,.kicker,.section-kicker,.card-index,.phase-kicker,.label,.status,.num,.number){
   color:#087b62;
 }
@@ -273,10 +282,10 @@ body[data-theme="light"] :is(.section,.section.alt,.section-dark,.content-sectio
   border-color:#e0e7ee;
 }
 body[data-theme="light"] :is(.section.alt,.section-dark,.section-dark .wrap,.section-dark .content-section){
-  background:#eaf0f5!important;color:#172b42!important;
+  background-color:#eaf0f5!important;color:#172b42!important;
 }
 body[data-theme="dark"] :is(.section.alt,.section-dark,.section-dark .wrap,.section-dark .content-section){
-  background:linear-gradient(125deg,#071b34,#0a2949 58%,#071d38)!important;
+  background-color:#081f3b!important;
   color:#eef3f7!important;
 }
 body[data-theme="light"] :is(.section.alt,.section-dark) :is(h1,h2,h3,h4){color:#123454!important}
