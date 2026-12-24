@@ -1,0 +1,35 @@
+name: Restore Food Valley poster artwork
+
+on:
+  push:
+    paths:
+      - ".restore-food-valley-poster/**"
+      - ".github/workflows/restore-food-valley-poster.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore-poster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Rebuild and verify poster
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .restore-food-valley-poster/part-*.txt | base64 --decode > eramarindo-food-valley/food-valley-ecosystem-poster.webp
+          test "$(stat -c%s eramarindo-food-valley/food-valley-ecosystem-poster.webp)" -eq 18660
+          file eramarindo-food-valley/food-valley-ecosystem-poster.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eramarindo-food-valley/food-valley-ecosystem-poster.webp
+          git rm -r .restore-food-valley-poster
+          git rm .github/workflows/restore-food-valley-poster.yml
+          git commit -m "Restore original Eramarindo Food Valley ecosystem poster"
+          git push origin HEAD:main
