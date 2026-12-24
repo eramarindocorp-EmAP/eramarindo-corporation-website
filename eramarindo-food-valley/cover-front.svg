@@ -3,7 +3,7 @@
 <title id="t">Eramarindo Food Valley front cover</title><desc id="d">Corporate cover with productive farmland, integrated food industry, logistics and global market theme.</desc>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d8ebf3"/><stop offset=".55" stop-color="#fff0d7"/><stop offset="1" stop-color="#f1c98f"/></linearGradient><linearGradient id="green" x2="0" y2="1"><stop stop-color="#0d4639"/><stop offset="1" stop-color="#031d19"/></linearGradient><linearGradient id="gold" x2="1" y2="0"><stop stop-color="#8a6428"/><stop offset=".5" stop-color="#f2d98c"/><stop offset="1" stop-color="#a77b2a"/></linearGradient><clipPath id="scene"><rect x="0" y="480" width="1024" height="690"/></clipPath></defs>
 <rect width="1024" height="1536" fill="url(#sky)"/>
-<image xlink:href="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" x="0" y="435" width="1024" height="760" preserveAspectRatio="xMidYMid slice" clip-path="url(#scene)"/>
+<image xlink:href="../assets/food-valley-scene.svg" x="0" y="435" width="1024" height="760" preserveAspectRatio="xMidYMid slice" clip-path="url(#scene)"/>
 <rect x="0" y="0" width="270" height="480" fill="#073a30" opacity=".97"/>
 <path d="M0 0h270v235L0 450z" fill="#0b5140" opacity=".7"/>
 <path d="M96 88c-7-35 18-67 73-81 2 55-18 86-73 81zm-1 8c20-31 49-47 81-63-16 29-42 52-81 63z" fill="url(#gold)"/>
