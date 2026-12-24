@@ -53,13 +53,60 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
 @media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-in{grid-template-columns:1fr}.hero-visual img{height:280px}}
 @media(max-width:620px){.topin{align-items:flex-start}.menu{display:inline-flex}.nav{display:none;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:9px 4px;border-top:1px solid rgba(201,169,106,.12)}.sidebar nav{grid-template-columns:1fr}.cards,.photo-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:110px 1fr 55px}.hero-in{padding-top:50px}.hero-visual img{height:220px}.reader-tools{grid-template-columns:1fr}.reader-tools span{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* NH3-H2 page visual correction — scoped to prevent global header injection collisions */
+.topbar{position:sticky!important;top:0!important;z-index:1000!important;isolation:isolate}
+.topbar .topin.header-inner{display:grid!important;grid-template-columns:minmax(260px,1fr) auto;grid-template-areas:"brand actions" "nav nav";align-items:center;gap:10px 20px;width:100%;max-width:1480px;margin:0 auto;padding:12px clamp(16px,3vw,42px)!important;min-width:0}
+.topbar .brand{grid-area:brand;min-width:0;max-width:100%;white-space:normal}
+.topbar .actions.header-actions{grid-area:actions;display:flex!important;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;width:auto}
+.topbar .emap-header-services{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.topbar .emap-service-chip{min-width:0;max-width:150px;padding:7px 9px;border:1px solid rgba(201,169,106,.35);border-radius:10px;background:rgba(255,255,255,.035);color:#e7d2a6;line-height:1.25}
+.topbar .emap-service-chip b{display:block;font-size:9px;white-space:normal}
+.topbar .emap-service-chip small{display:block;font-size:8px}
+.topbar #emap-language-switcher select{max-width:145px;min-width:115px}
+.topbar .nav{grid-area:nav;display:flex!important;justify-content:center;align-items:center;gap:5px 14px;width:100%;min-width:0;padding:9px 0 2px;margin:0;border-top:1px solid rgba(201,169,106,.14)}
+.topbar .nav a{font-size:10px;line-height:1.4;white-space:normal;text-align:center;padding:5px 4px}
+.hero-in{grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:clamp(24px,4vw,54px)}
+.hero-visual{min-width:0}
+.hero-visual img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0b1c2e;padding:0}
+.photo-grid figure{display:flex;flex-direction:column;min-width:0}
+.photo-grid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#0b1c2e;padding:7px}
+.visual{min-width:0;overflow:hidden}
+.visual svg{width:100%;height:auto;max-height:none;display:block}
+.chapter{min-width:0;overflow-wrap:anywhere}
+.chapter h2,.chapter h3,.chapter h4{max-width:100%;text-wrap:pretty;overflow-wrap:break-word}
+.chapter p,.chapter li{max-width:90ch}
+.table-wrap{max-width:100%}
+@media(max-width:1050px){
+ .topbar .topin.header-inner{grid-template-columns:1fr;grid-template-areas:"brand" "actions" "nav";gap:10px}
+ .topbar .actions.header-actions{justify-content:flex-start}
+ .topbar .emap-header-services{justify-content:flex-start}
+ .topbar .nav{justify-content:flex-start}
+ .hero-in{grid-template-columns:1fr}
+ .hero-visual{max-width:850px}
+}
+@media(max-width:620px){
+ .topbar .topin.header-inner{padding:10px 14px!important}
+ .topbar .actions.header-actions{width:100%;justify-content:flex-start}
+ .topbar .emap-header-services{width:100%;justify-content:flex-start}
+ .topbar .emap-service-chip{flex:1 1 105px;max-width:none}
+ .topbar .nav{display:none!important;flex-direction:column;align-items:stretch;max-height:60vh;overflow:auto}
+ .topbar .nav.open{display:flex!important}
+ .topbar .nav a{text-align:left;padding:9px 6px}
+ .topbar .menu{display:inline-flex}
+ .hero-in{padding-top:42px}
+ .hero-visual img{height:auto;aspect-ratio:16/9}
+ .photo-grid{grid-template-columns:1fr}
+}
+body[data-theme="light"] .topbar .emap-service-chip{background:#fff;color:#29435f;border-color:#d7e0e8}
+body[data-theme="light"] .topbar .nav a{color:#40566e}
+
 </style>
 </head>
 <body>
 <header class="topbar">
- <div class="topin">
+ <div class="topin header-inner">
   <a class="brand" href="../"><img src="../assets/emap-official-logo.jpg" alt="Eramarindo Corporation"><span><b>ERAMARINDO CORPORATION</b><small>PT. ERAMARINDO ANUGERAH PRATAMA</small></span></a>
-  <div class="actions"><button class="menu" id="menuToggle" type="button" aria-expanded="false">MENU</button><div id="emap-language-switcher" aria-label="13 website languages"></div><button class="theme" id="emap-theme-toggle" type="button">☀ DAY / NIGHT</button></div>
+  <div class="actions header-actions"><button class="menu" id="menuToggle" type="button" aria-expanded="false">MENU</button><div id="emap-language-switcher" aria-label="13 website languages"></div><button class="theme" id="emap-theme-toggle" type="button">☀ DAY / NIGHT</button></div>
   <nav class="nav" id="mainNav"><a href="#overview">Overview</a><a href="#value-chain">Value Chain</a><a href="#engineering">Engineering</a><a href="#registry">Canonical Registry</a><a href="#data-governance">Governance</a><a href="#finance">Finance & Commercial</a><a href="#hse">HSE & Safety</a><a href="#digital">TCC & AI</a><a href="#roadmap">Roadmap</a><a href="#library">Document Library</a></nav>
  </div>
 </header>
@@ -71,7 +118,7 @@ body[data-theme="light"]{background:#f2f5f8;color:#172940}body[data-theme="light
    <p>Kerangka strategis dan tata kelola pengembangan rantai nilai NH₃ → H₂: produksi atau pengadaan amonia, penyimpanan dan logistik, ammonia cracking, pemurnian hidrogen, penyimpanan, distribusi, serta pengembangan pasar industri.</p>
    <div class="chips"><span class="chip">NH₃ → H₂</span><span class="chip">Engineering Digital Thread</span><span class="chip">Evidence Before Status</span><span class="chip">Trinity Command Center</span></div>
   </div>
-  <figure class="hero-visual"><img src="../assets/images/design-engineering/downstream-refinery.webp" alt="Ilustrasi fasilitas industri hilir dan infrastruktur proses energi" loading="eager"><figcaption>Ilustrasi fasilitas industri hilir. Bukan foto fasilitas proyek NH₃ → H₂ yang telah dibangun atau beroperasi.</figcaption></figure>
+  <figure class="hero-visual"><img src="../assets/energy/energy-infrastructure-overview.svg" alt="Ilustrasi fasilitas industri hilir dan infrastruktur proses energi" loading="eager"><figcaption>Ilustrasi fasilitas industri hilir. Bukan foto fasilitas proyek NH₃ → H₂ yang telah dibangun atau beroperasi.</figcaption></figure>
  </div>
  <div class="notice"><strong>STATUS PUBLIKASI:</strong> Master library ini adalah edisi informasi strategis dan rancangan tata kelola. Bukan pernyataan bahwa proyek telah memperoleh pendanaan, izin, kontrak offtake, persetujuan investasi, selesai dibangun, atau beroperasi. Angka investasi, data komersial sensitif, kredensial dan informasi keamanan internal tidak dipublikasikan.</div>
 </section>
