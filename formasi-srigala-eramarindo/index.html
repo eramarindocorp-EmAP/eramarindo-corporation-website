@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="Formasi Srigala Eramarindo Corporation — public online reading edition of the strategic management doctrine, command structure, master policy, SOP, KPI, risk governance, Trinity command framework and leadership academy.">
+<meta name="description" content="Formasi Srigala 2.0 Eramarindo Corporation — 48-chapter public reading edition with master policy, 15 SOPs, approval matrix, financial governance, national budget controls, regional readiness, KPI, risk framework and Trinity architecture.">
 <title>Formasi Srigala | Eramarindo Corporation</title>
 <link rel="icon" type="image/jpeg" href="/eramarindo-corporation-website/assets/emap-official-logo.jpg">
 <link rel="stylesheet" href="/eramarindo-corporation-website/assets/emap-global-upgrade.css">
@@ -243,6 +243,24 @@ body[data-theme="light"] header.top.emap-global-header-shell .header-home-action
 @media(prefers-reduced-motion:reduce){
   header.top.emap-global-header-shell *{transition:none!important}
 }
+
+/* Formasi Srigala 2.0 public edition — added reading components */
+.sop-item{margin:9px 0;border:1px solid rgba(201,169,106,.22);border-radius:8px;background:rgba(255,255,255,.025);padding:0 13px}
+.sop-item>summary{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(160px,230px);align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.sop-item>summary::-webkit-details-marker{display:none}
+.sop-item>summary:after{content:"＋";color:var(--gold);font-size:17px;justify-self:end}
+.sop-item[open]>summary:after{content:"−"}
+.sop-code{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--gold2);border:1px solid rgba(201,169,106,.45);border-radius:5px;padding:5px 7px;text-align:center}
+.sop-item>summary strong{font-size:12px;color:#f1e5c9}
+.sop-owner{font-size:10px;color:var(--muted);text-align:right}
+.sop-body{padding:13px 2px 14px;border-top:1px solid var(--line)}
+.visual-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(170px,1fr);gap:14px;margin:16px 0}
+.visual-grid figure{margin:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.025)}
+.visual-grid img{display:block;width:100%;height:260px;object-fit:cover;object-position:center;border-radius:6px;background:#fff}
+.visual-grid figure:nth-child(2) img{object-fit:contain;padding:22px}
+.visual-grid figcaption{font-size:10px;line-height:1.55;color:var(--muted);margin-top:9px}
+@media(max-width:760px){.sop-item>summary{grid-template-columns:1fr auto;gap:6px;padding:10px 0}.sop-code{justify-self:start}.sop-owner{grid-column:1;text-align:left}.sop-item>summary:after{grid-column:2;grid-row:1/3}.visual-grid{grid-template-columns:1fr}.visual-grid img{height:auto;max-height:280px}}
+
 </style>
 </head>
 <body>
@@ -271,7 +289,7 @@ body[data-theme="light"] header.top.emap-global-header-shell .header-home-action
 <div class="kicker">Strategic Management · Leadership · Governance · Execution</div>
 <h1>FORMASI SRIGALA <span>ERAMARINDO CORPORATION</span></h1>
 <p class="lead">Satu kawanan. Satu arah. Satu standar. Satu komando. Kerangka manajemen terintegrasi untuk menyatukan strategi, kepemimpinan, tujuh unit strategis, tata kelola, pelaksanaan, pengendalian risiko, dan pengembangan manusia dalam satu sistem organisasi yang dapat ditelusuri.</p>
-<div class="pills"><span class="pill">MASTER POLICY & SOP</span><span class="pill">48 BAB</span><span class="pill">15 SOP OPERASIONAL</span><span class="pill">NATIONAL FINANCIAL CONTROL</span><span class="pill">7 UNIT STRATEGIS</span><span class="pill">PUBLIC ONLINE READING EDITION</span><span class="pill">VERSION 1.0 · DRAFT</span></div>
+<div class="pills"><span class="pill">MASTER POLICY & SOP</span><span class="pill">48 BAB</span><span class="pill">15 SOP OPERASIONAL</span><span class="pill">NATIONAL FINANCIAL CONTROL</span><span class="pill">7 UNIT STRATEGIS</span><span class="pill">PUBLIC ONLINE READING EDITION</span><span class="pill">VERSION 2.0 · DRAFT</span></div>
 <div class="status"><strong>STATUS: RANCANGAN STRATEGIS — BELUM DISAHKAN.</strong><br>Halaman ini merupakan edisi baca publik untuk menjelaskan kerangka Formasi Srigala. Dokumen belum menjadi kebijakan resmi sebelum review Legal, persetujuan pejabat/organ perseroan yang berwenang, penetapan tanggal efektif, dan penerbitan controlled copy. Nama pejabat, batas nominal DOA, data karyawan, anggaran internal, rekening, kontrak rahasia, dan informasi operasional terbatas tidak ditampilkan. Seluruh target dan angka contoh pada dashboard merupakan simulasi, bukan data aktual perusahaan.</div>
 </div></section>
 <div class="quick"><input class="search" id="chapterSearch" type="search" placeholder="Cari bab, SOP, jabatan, KPI, risiko, formulir atau istilah…" aria-label="Cari isi Formasi Srigala"><div class="hint" id="searchCount" aria-live="polite">48 bab tersedia · pilih judul untuk membaca</div></div>
