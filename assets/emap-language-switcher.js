@@ -8,14 +8,7 @@
   var LANGUAGE_CODES = ["id", "en", "ar", "de", "fr", "zh-CN", "ja", "it", "iw", "es", "ko", "th", "hi"];
   var RTL_LANGUAGES = ["ar", "iw"];
   function countLanguageMarkers(text, markers) {
-    var escaped = markers.map(function (word) {
-      return word.replace(/[.*+?^${}()|[\]\\]/g, "\\  var source = (document.documentElement.getAttribute("lang") || "id").toLowerCase().split("-")[0];
-
-  // GTranslate v5 manages its own language state. Do not write legacy
-  // googtrans cookies or override its internal language storage.
-  if (source !== "en" && source !== "id") source = "id";");
-    });
-    var expression = new RegExp("\\b(?:" + escaped.join("|") + ")\\b", "gi");
+    var expression = new RegExp("\\b(?:" + markers.join("|") + ")\\b", "gi");
     return (text.match(expression) || []).length;
   }
 
@@ -26,24 +19,8 @@
     var bodyText = document.body ? (document.body.innerText || document.body.textContent || "") : "";
     bodyText = bodyText.replace(/\\s+/g, " ").trim();
     if (bodyText.length >= 160) {
-      var indonesianMarkers = [
-        "yang", "dan", "untuk", "dengan", "dalam", "dari", "adalah", "pada",
-        "serta", "atau", "tidak", "sebagai", "terhadap", "bahwa", "ini",
-        "tersebut", "menjadi", "akan", "telah", "setiap", "kebutuhan",
-        "pelaksanaan", "pengawasan", "pengelolaan", "pengaturan", "tujuan",
-        "ruang lingkup", "persetujuan", "ketentuan", "berlaku", "dapat",
-        "harus", "perusahaan", "pegawai", "karyawan", "jabatan", "anggaran",
-        "tata kelola", "sumber daya", "pemerintah", "masyarakat"
-      ];
-      var englishMarkers = [
-        "the", "and", "for", "with", "from", "this", "that", "these",
-        "those", "are", "is", "was", "were", "will", "shall", "must",
-        "should", "policy", "governance", "department", "framework",
-        "system", "implementation", "requirements", "scope", "purpose",
-        "management", "business", "financial", "control", "process",
-        "performance", "evidence", "approval", "responsibility", "standard",
-        "organization", "employee", "budget", "procurement", "supply chain"
-      ];
+      var indonesianMarkers = ["yang","dan","untuk","dengan","dalam","dari","adalah","pada","serta","atau","tidak","sebagai","terhadap","bahwa","ini","tersebut","menjadi","akan","telah","setiap","kebutuhan","pelaksanaan","pengawasan","pengelolaan","pengaturan","tujuan","ruang lingkup","persetujuan","ketentuan","berlaku","dapat","harus","perusahaan","pegawai","karyawan","jabatan","anggaran","tata kelola","sumber daya","pemerintah","masyarakat"];
+      var englishMarkers = ["the","and","for","with","from","this","that","these","those","are","is","was","were","will","shall","must","should","policy","governance","department","framework","system","implementation","requirements","scope","purpose","management","business","financial","control","process","performance","evidence","approval","responsibility","standard","organization","employee","budget","procurement","supply chain"];
       var idScore = countLanguageMarkers(bodyText, indonesianMarkers);
       var enScore = countLanguageMarkers(bodyText, englishMarkers);
       if (idScore >= 7 && idScore > enScore * 1.12) return "id";
@@ -54,9 +31,7 @@
     return declared === "en" ? "en" : "id";
   }
 
-  // Determine the translation source from an explicit page override or the
-  // dominant language of the rendered page. Several legacy pages had an
-  // inaccurate lang="id" declaration despite English source content.
+  // Detect source language from a page override or dominant visible content.
   var source = detectPageSourceLanguage();
   document.documentElement.setAttribute("data-emap-detected-source-language", source);
   document.documentElement.setAttribute("lang", source);
