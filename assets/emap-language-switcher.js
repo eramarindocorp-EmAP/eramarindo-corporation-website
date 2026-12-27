@@ -17,7 +17,7 @@
     if (override === "en" || override === "id") return override;
 
     var bodyText = document.body ? (document.body.innerText || document.body.textContent || "") : "";
-    bodyText = bodyText.replace(/\\s+/g, " ").trim();
+    bodyText = bodyText.replace(/\s+/g, " ").trim();
     if (bodyText.length >= 160) {
       var indonesianMarkers = ["yang","dan","untuk","dengan","dalam","dari","adalah","pada","serta","atau","tidak","sebagai","terhadap","bahwa","ini","tersebut","menjadi","akan","telah","setiap","kebutuhan","pelaksanaan","pengawasan","pengelolaan","pengaturan","tujuan","ruang lingkup","persetujuan","ketentuan","berlaku","dapat","harus","perusahaan","pegawai","karyawan","jabatan","anggaran","tata kelola","sumber daya","pemerintah","masyarakat"];
       var englishMarkers = ["the","and","for","with","from","this","that","these","those","are","is","was","were","will","shall","must","should","policy","governance","department","framework","system","implementation","requirements","scope","purpose","management","business","financial","control","process","performance","evidence","approval","responsibility","standard","organization","employee","budget","procurement","supply chain"];
